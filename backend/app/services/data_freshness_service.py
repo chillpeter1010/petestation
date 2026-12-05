@@ -426,6 +426,44 @@ def build_data_freshness_report(
         )
     )
 
+    expected_path = root / "Batter/expected_stats" / f"{year}.json"
+    expected = _read_json(expected_path)
+    datasets.append(_dataset(
+        "batter_expected_stats", "Official batter expected statistics",
+        status="unverified" if expected else "unavailable", data_as_of=None, source_as_of=None,
+        generated_at=expected.get("fetched_at"), rows=len(expected.get("rows", [])) if expected else None,
+        automation="daily", affected_pages=["/batters/leaderboard", "/batter-personal"],
+        artifact_version=expected.get("snapshot_id"),
+        warnings=["Official whole-season summary; fetch time is not a verified source-through date. Local PA may differ after revisions."] if expected else [],
+    ))
+
+    venue_pointer=_read_json(root/'venues/current.json')
+    venue_manifest=_read_json(root/'venues'/venue_pointer['snapshot_path']) if venue_pointer else {}
+    venue_attempt=_read_json(root/'venues/last_attempt.json')
+    geometry=venue_manifest.get('geometries',{}).get(str(year),[])
+    enabled_geometry=sum(bool(g['enabled']) for g in geometry)
+    datasets.append(_dataset('ballpark_geometry','Versioned ballpark sources',
+        status='stale' if venue_attempt.get('status') in {'stale','failed'} else 'partial' if geometry else 'unavailable',
+        data_as_of=None,source_as_of=None,generated_at=venue_attempt.get('generated_at') or venue_attempt.get('fetched_at'),
+        rows=enabled_geometry,automation='daily incremental schedule; static asset at most weekly',
+        artifact_version=venue_pointer.get('version'),publication_status='pending_user_alignment',
+        affected_pages=['/batter-personal','/batters/lab/batted-ball'],
+        warnings=[f'{enabled_geometry}/{len(geometry)} venue/year outlines source-checked; unverified official artwork is explicitly labeled, and only missing artwork uses a generic reference. Fetch time is not source-through.']))
+    spray=_read_json(root/'Batter/spray'/f'{year}.status.json')
+    datasets.append(_dataset('batter_spray_points','Official event spray points',
+        status='stale' if spray.get('failed_count') else 'unverified' if spray else 'unavailable',
+        data_as_of=spray.get('local_through'),source_as_of=None,generated_at=spray.get('generated_at'),
+        rows=spray.get('players'),automation='daily changed-player refresh; resumable per player',
+        affected_pages=['/batter-personal','/batters/lab/batted-ball'],depends_on=['statcast_pitch_data'],
+        warnings=[f'Failed player downloads: {spray.get("failed_count",0)}. Local BBE cutoff is not official source-through; player count does not imply complete coordinate coverage.']))
+    research=_read_json(root/'Batter/research_refresh'/f'{year}.json')
+    datasets.append(_dataset('batter_research_artifacts','Batter Regression and BBE artifacts',
+        status='unverified' if research else 'unavailable',data_as_of=None,source_as_of=None,
+        generated_at=research.get('generated_at'),automation='daily after source stages; source-fingerprint invalidation',
+        artifact_version=research.get('regression_version'),affected_pages=['/batters/lab/regression','/batters/lab/batted-ball'],
+        depends_on=['statcast_pitch_data','batter_expected_stats','batter_timing','ballpark_geometry','batter_spray_points'],
+        warnings=['Derived aggregate cache; snapshot time is not a verified source-through date. Failed source stages block scheduled artifact rebuilding.']))
+
     transaction_path = root / f"MLB{year}" / f"mlb_{year}_transactions.json"
     transactions = _read_json(transaction_path)
     transaction_as_of = _date_text(transactions.get("petehubPeriodEnd"))

@@ -2,6 +2,10 @@
   <main class="lab-hub">
     <section class="hub-hero"><span>Batter Lab</span><h1>Study the hitter’s response.</h1><p>Research workbenches separate swing decisions, bat-to-ball execution, and damage instead of compressing them into one grade.</p></section>
     <section class="study-grid">
+      <NuxtLink class="study-card" to="/batters/lab/ml"><span>Temporal prediction</span><h2>ML 預測實驗</h2><strong>背景執行、時間驗證與模型比較</strong></NuxtLink>
+      <NuxtLink class="study-card" to="/batters/lab/swing-path"><span>Swing mechanics</span><h2>Swing Path &amp; Attack Angle</h2><strong>左右投與球種分組</strong></NuxtLink>
+      <NuxtLink class="study-card" to="/batters/lab/batted-ball"><span>Batted-ball shape</span><h2>Batted Ball Profile</h2><strong>擊球型態與方向分布</strong></NuxtLink>
+      <NuxtLink class="study-card" to="/batters/lab/regression"><span>Cross-metric research</span><h2>Regression</h2><strong>探索整季欄位關聯</strong></NuxtLink>
       <NuxtLink class="study-card tags" to="/batters/lab/tags"><span>Player archetypes</span><h2>Batter Tag Lab</h2><strong>Review tags</strong></NuxtLink>
       <NuxtLink class="study-card" to="/batters/lab/stuff-attack"><span>Pitch quality</span><h2>Stuff Attack</h2><strong>Open research</strong></NuxtLink>
       <NuxtLink class="study-card timing" to="/batters/lab/swing-timing"><span>Bat-to-ball alignment</span><h2>Swing Timing</h2><strong>Open research</strong></NuxtLink>

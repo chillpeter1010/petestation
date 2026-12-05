@@ -9,24 +9,20 @@ import pandas as pd
 
 from app.api.schemas.common import AnalysisResponse, MetricItem, ResponseMeta, TablePayload
 from app.core.config import settings
-from app.repositories.pitch_repository import get_season_duckdb_path, resolve_pitch_table
-from app.services.discipline_service import add_discipline_flags, build_discipline_panel_groups
+from app.repositories.pitch_repository import available_db_years, get_season_duckdb_path, resolve_pitch_table
 from app.services.pitch_location_score_service import load_pitch_location_scores
 from app.services.pitch_stuff_cache_service import load_pitch_stuff_scores
 from app.services.wpa_service import attach_plate_appearance_wpa, one_wpa_value_per_pa
+from app.services.batter_expected_stats_service import attach_official_expected_stats, snapshot_path as expected_stats_snapshot_path
+from app.services.batter_metric_contract import (
+    IN_PLAY_DESCRIPTIONS, SWING_DESCRIPTIONS, WHIFF_DESCRIPTIONS,
+    TRACKING_DESCRIPTIONS, bunt_sql, sql_values,
+    add_batter_discipline_flags as add_discipline_flags,
+    build_batter_discipline_panels as build_discipline_panel_groups,
+)
 
 ZONE_X = (-0.83, 0.83)
 ZONE_Z = (1.5, 3.5)
-SWING_DESCRIPTIONS = {
-    "swinging_strike",
-    "swinging_strike_blocked",
-    "foul",
-    "foul_tip",
-    "hit_into_play",
-    "foul_bunt",
-    "missed_bunt",
-}
-WHIFF_DESCRIPTIONS = {"swinging_strike", "swinging_strike_blocked", "foul_tip", "missed_bunt"}
 STRIKE_DESCRIPTIONS = {
     "called_strike",
     "swinging_strike",
@@ -38,6 +34,35 @@ STRIKE_DESCRIPTIONS = {
     "missed_bunt",
 }
 _BATTER_LEADERBOARD_CACHE: dict[tuple[int, str], tuple[int, pd.DataFrame]] = {}
+
+
+def get_batter_seasons(batter_id: int) -> dict[str, list[int]]:
+    paths = [get_season_duckdb_path(year, settings.data_dir) for year in available_db_years(settings.data_dir)]
+    signature = tuple((str(path.resolve()), path.stat().st_mtime_ns) for path in paths)
+    years, catcher_years = _batter_seasons_cached(batter_id, signature)
+    return {"available_years": list(years), "catcher_years": list(catcher_years)}
+
+
+@lru_cache(maxsize=256)
+def _batter_seasons_cached(batter_id: int, signature: tuple) -> tuple[tuple[int, ...], tuple[int, ...]]:
+    years, catcher_years = [], []
+    for path, _ in signature:
+        with duckdb.connect(path, read_only=True) as conn:
+            table = resolve_pitch_table({row[0] for row in conn.execute("SHOW TABLES").fetchall()})
+            if not table:
+                continue
+            columns = {row[1] for row in conn.execute(f"PRAGMA table_info('{table}')").fetchall()}
+            catcher = "count(*) FILTER (WHERE fielder_2 = ?)" if "fielder_2" in columns else "0"
+            values = [batter_id, batter_id] if "fielder_2" in columns else [batter_id]
+            batting_count, catcher_count = conn.execute(
+                f"SELECT count(*) FILTER (WHERE batter = ?), {catcher} FROM {table} WHERE game_type = 'R'", values
+            ).fetchone()
+            year = int(Path(path).stem.split('_')[-1])
+            if batting_count:
+                years.append(year)
+            if catcher_count:
+                catcher_years.append(year)
+    return tuple(years), tuple(catcher_years)
 
 
 def list_batter_options(year: int, team: str = "All") -> list[dict[str, Any]]:
@@ -61,6 +86,7 @@ def list_batter_leaderboard(year: int, team: str = "All") -> list[dict[str, Any]
     stats = _load_batter_duckdb_leaderboard(year)
     if not stats.empty:
         stats = _apply_batter_name_fallbacks(stats, year)
+        stats = attach_official_expected_stats(stats, year)
         if team and team != "All":
             stats = stats[stats["team"] == team]
         stats = stats.sort_values(["plate_appearances", "pitches", "name"], ascending=[False, False, True])
@@ -82,6 +108,7 @@ def list_batter_leaderboard(year: int, team: str = "All") -> list[dict[str, Any]
         stats = stats.drop(columns=[column for column in stats.columns if column.endswith("_pitch")])
 
     stats = _apply_batter_name_fallbacks(stats, year)
+    stats = attach_official_expected_stats(stats, year)
     stats["team"] = stats["team"].fillna("-").astype(str).replace({"": "-"})
     if team and team != "All":
         stats = stats[stats["team"] == team]
@@ -91,9 +118,17 @@ def list_batter_leaderboard(year: int, team: str = "All") -> list[dict[str, Any]
 
 
 def get_batter_personal_overview(year: int, batter_id: int) -> AnalysisResponse:
+    paths = [get_season_duckdb_path(year, settings.data_dir),
+             settings.data_dir / "Batter" / f"{year}_batter_savant.csv", expected_stats_snapshot_path(year)]
+    signature = tuple((str(path.resolve()), path.stat().st_mtime_ns if path.exists() else 0) for path in paths)
+    return _batter_overview_cached(year, batter_id, signature).model_copy(deep=True)
+
+
+@lru_cache(maxsize=64)
+def _batter_overview_cached(year: int, batter_id: int, signature: tuple) -> AnalysisResponse:
     leaderboard = list_batter_leaderboard(year)
     selected = next((row for row in leaderboard if row.get("player_id") == batter_id), None)
-    pitch_rows = _load_batter_pitch_rows(year, batter_id)
+    pitch_rows = _load_batter_pitch_rows(year, batter_id, include_scores=False)
 
     summary = [
         _metric("games", "Games", selected.get("games") if selected else pitch_rows["game_pk"].nunique() if not pitch_rows.empty else 0),
@@ -138,7 +173,15 @@ def get_batter_personal_overview(year: int, batter_id: int) -> AnalysisResponse:
     }
 
     return AnalysisResponse(
-        meta=ResponseMeta(year=year, data_updated_at=_max_pitch_date(pitch_rows), warnings=[]),
+        meta=ResponseMeta(year=year, data_updated_at=_max_pitch_date(pitch_rows), warnings=[
+            "Season metrics are calculated from the local regular-season Statcast snapshot; official revisions may differ.",
+            "PR uses local players with at least 50 PA, with average ranks for ties; it is not the official Savant qualification population.",
+            "Local Batting RE24 sums delta_run_exp and is not official Batting Run Value. Bat speed uses tracked non-bunt competitive swings; EV excludes bunts.",
+            "Hard-Hit and Barrel use all BBE with tracked support audited separately; no measurement source returns missing. LA Sweet-Spot is a local tracked-LA rate, not a certified official match.",
+            *( ["xBA/xSLG/xwOBA使用Savant官方整季摘要；PA及其他數據來自本地逐球資料，官方修訂可能有少量樣本差異。"]
+               if selected and selected.get("expected_stats_source") else
+               ["No official expected-stat season snapshot is available; local expected stats remain missing when required BBE inputs are incomplete."] ),
+        ]),
         summary=summary,
         charts={
             "selected_batter": _selected_batter_payload(year, batter_id, selected),
@@ -158,9 +201,15 @@ def get_batter_personal_discipline(
     pitch_result: str = "All",
     start_date: str | None = None,
     end_date: str | None = None,
+    pitcher_hand: str = "All",
+    batted_ball: str = "All",
 ) -> AnalysisResponse:
     pitch_rows = _load_batter_pitch_rows(year, batter_id)
-    filtered = _apply_batter_filters(pitch_rows, stand, count, pitch, pitch_result, start_date, end_date)
+    from app.services.batter_direction_service import DIRECTIONS, attach_directions, direction_path
+    direction_requested = any(value in DIRECTIONS or ' ' in value for value in _filter_values(batted_ball))
+    if direction_requested:
+        pitch_rows = attach_directions(pitch_rows, year)
+    filtered = _apply_batter_filters(pitch_rows, stand, count, pitch, pitch_result, start_date, end_date,pitcher_hand,batted_ball)
     at_bats = int(filtered["is_ab"].sum()) if not filtered.empty else 0
     hits = int(filtered["is_hit"].sum()) if not filtered.empty else 0
 
@@ -176,10 +225,13 @@ def get_batter_personal_discipline(
     panel_groups = build_discipline_panel_groups(filtered, _batter_location_point_rows)
 
     return AnalysisResponse(
-        meta=ResponseMeta(year=year, data_updated_at=_max_pitch_date(pitch_rows), warnings=[]),
+        meta=ResponseMeta(year=year, data_updated_at=_max_pitch_date(pitch_rows), warnings=(
+            [f"Official direction labels: {int((pitch_rows['is_in_play'] & pitch_rows['batted_direction'].notna()).sum())} / {int(pitch_rows['is_in_play'].sum())} local BBE; unlabeled events excluded."]
+            if direction_requested else [])),
         summary=summary,
         charts={
             "filters": _batter_filter_options(pitch_rows),
+            "direction_available": direction_path(year).exists(),
             "panel_groups": panel_groups,
         },
         tables={
@@ -196,7 +248,7 @@ def get_batter_personal_discipline(
     )
 
 
-def _load_batter_pitch_rows(year: int, batter_id: int) -> pd.DataFrame:
+def _load_batter_pitch_rows(year: int, batter_id: int, include_scores: bool = True) -> pd.DataFrame:
     db_path = get_season_duckdb_path(year, settings.data_dir)
     if not db_path.exists():
         return _empty_pitch_rows()
@@ -217,10 +269,10 @@ def _load_batter_pitch_rows(year: int, batter_id: int) -> pd.DataFrame:
             [batter_id],
         ).fetchdf()
 
-    return _normalize_batter_pitch_rows(attach_plate_appearance_wpa(raw, year, settings.data_dir))
+    return _normalize_batter_pitch_rows(attach_plate_appearance_wpa(raw, year, settings.data_dir), include_scores=include_scores)
 
 
-def _normalize_batter_pitch_rows(raw: pd.DataFrame) -> pd.DataFrame:
+def _normalize_batter_pitch_rows(raw: pd.DataFrame, include_scores: bool = True) -> pd.DataFrame:
     if raw.empty:
         return _empty_pitch_rows()
 
@@ -247,8 +299,8 @@ def _normalize_batter_pitch_rows(raw: pd.DataFrame) -> pd.DataFrame:
     ]:
         frame[column] = pd.to_numeric(frame[column], errors="coerce")
 
-    cached_stuff = load_pitch_stuff_scores(frame)
-    cached_location = load_pitch_location_scores(frame)
+    cached_stuff = load_pitch_stuff_scores(frame) if include_scores else pd.Series(float('nan'), index=frame.index)
+    cached_location = load_pitch_location_scores(frame) if include_scores else pd.Series(float('nan'), index=frame.index)
     frame["pitch_stuff_plus"] = pd.to_numeric(frame["pitch_stuff_plus"], errors="coerce").fillna(cached_stuff).round(1)
     frame["location_plus_pitch"] = pd.to_numeric(frame["location_plus_pitch"], errors="coerce").fillna(cached_location).round(1)
     missing_video = frame["video_url"].fillna("").astype(str).str.strip().isin(["", "None", "nan", "NaN"])
@@ -274,8 +326,8 @@ def _normalize_batter_pitch_rows(raw: pd.DataFrame) -> pd.DataFrame:
     frame["is_swing"] = frame["description"].isin(SWING_DESCRIPTIONS)
     frame["is_whiff"] = frame["description"].isin(WHIFF_DESCRIPTIONS)
     frame["is_strike"] = frame["description"].isin(STRIKE_DESCRIPTIONS) | (frame["type"].fillna("").astype(str).str.upper() == "S")
-    frame["is_in_play"] = frame["description"].eq("hit_into_play")
-    frame["is_hard_hit"] = frame["launch_speed"].ge(95)
+    frame["is_in_play"] = frame["description"].isin(IN_PLAY_DESCRIPTIONS)
+    frame["is_hard_hit"] = frame["is_in_play"] & frame["launch_speed"].ge(95)
     frame["is_hit"] = frame["events"].isin({"single", "double", "triple", "home_run"})
     frame["is_walk"] = frame["events"].isin({"walk", "intent_walk"})
     frame["is_strikeout"] = frame["events"].isin({"strikeout", "strikeout_double_play"})
@@ -360,6 +412,8 @@ def _apply_batter_filters(
     pitch_result: str,
     start_date: str | None,
     end_date: str | None,
+    pitcher_hand: str = "All",
+    batted_ball: str = "All",
 ) -> pd.DataFrame:
     if rows.empty:
         return rows
@@ -368,6 +422,13 @@ def _apply_batter_filters(
     count_values = _filter_values(count)
     pitch_values = _filter_values(pitch)
     result_values = _filter_values(pitch_result)
+    hand_values=_filter_values(pitcher_hand)
+    batted_values=_filter_values(batted_ball)
+    if hand_values:
+        filtered=filtered[filtered['p_throws'].isin(hand_values)]
+    if batted_values:
+        from app.services.batter_direction_service import batted_ball_mask
+        filtered=filtered[batted_ball_mask(filtered,batted_values)]
     if stand_values:
         filtered = filtered[filtered["stand"].isin(stand_values)]
     if count_values:
@@ -479,7 +540,7 @@ def _build_batter_percentile_profile(year: int, batter_id: int) -> list[dict[str
 
     qualified = [row for row in leaderboard if (_nullable_int(row.get("plate_appearances")) or 0) >= 50]
     specs = [
-        ("batting_run_value", "Batting Run Value", "runs", True),
+        ("batting_run_value", "Local Batting RE24", "runs", True),
         ("xwoba", "xwOBA", "rate", True),
         ("xba", "xBA", "rate", True),
         ("xslg", "xSLG", "rate", True),
@@ -502,9 +563,10 @@ def _build_batter_percentile_profile(year: int, batter_id: int) -> list[dict[str
             if (numeric := _nullable_float(row.get(key))) is not None
         ]
         percentile = None
-        if value is not None and population:
-            favorable = sum(candidate <= value for candidate in population) if higher_is_better else sum(candidate >= value for candidate in population)
-            percentile = round(max(1.0, min(100.0, favorable / len(population) * 100)), 0)
+        if value is not None and population and (_nullable_int(selected.get("plate_appearances")) or 0) >= 50:
+            rank = sum(candidate < value for candidate in population) + (sum(candidate == value for candidate in population) + 1) / 2
+            raw_pr = (rank - 1) / (len(population) - 1) * 100 if len(population) > 1 else 50
+            percentile = round(raw_pr if higher_is_better else 100 - raw_pr, 0)
         profile.append(
             {
                 "key": key,
@@ -522,36 +584,28 @@ def _build_batter_game_log(rows: pd.DataFrame) -> TablePayload:
     columns = ["Date", "Opponent", "Pitches", "PA", "AB", "H", "HR", "BB", "SO", "AVG", "wOBA", "Game WPA", "Max EV", "HH"]
     if rows.empty:
         return _table(columns, [])
-    grouped = []
-    for (_, game_pk), group in rows.groupby(["game_date", "game_pk"], dropna=False):
-        at_bats = int(group["is_ab"].sum())
-        hits = int(group["is_hit"].sum())
-        offense_team = _mode_string(group["offense_team"])
-        home_team = _mode_string(group["home_team"])
-        away_team = _mode_string(group["away_team"])
-        opponent = away_team if offense_team == home_team else home_team
-        game_wpa = one_wpa_value_per_pa(group, "batter_wpa").sum(min_count=1)
-        woba_denom = pd.to_numeric(group["woba_denom"], errors="coerce").sum(min_count=1)
-        woba_value = pd.to_numeric(group["woba_value"], errors="coerce").sum(min_count=1)
-        grouped.append(
-            {
-                "Date": group["game_date"].iloc[0],
-                "Opponent": opponent if opponent != "-" else "-",
-                "Pitches": len(group),
-                "PA": _count_plate_appearances(group),
-                "AB": at_bats,
-                "H": hits,
-                "HR": int((group["events"] == "home_run").sum()),
-                "BB": int(group["is_walk"].sum()),
-                "SO": int(group["is_strikeout"].sum()),
-                "AVG": _format_rate(hits / at_bats if at_bats else None),
-                "wOBA": _round(woba_value / woba_denom, 3) if pd.notna(woba_denom) and woba_denom > 0 else None,
-                "Game WPA": _round(game_wpa, 3) if pd.notna(game_wpa) else None,
-                "Max EV": _round(group["launch_speed"].max(), 1),
-                "HH": int(group["is_hard_hit"].sum()),
-            }
-        )
-    return _table(columns, sorted(grouped, key=lambda row: str(row["Date"]), reverse=True))
+    working = rows.copy()
+    working['_pa'] = working['events'].ne('') & working['events'].ne('truncated_pa') & ~working.duplicated(['game_pk', 'at_bat_number'], keep='last')
+    working['_hr'] = working['events'].eq('home_run')
+    working['_wpa'] = one_wpa_value_per_pa(working, 'batter_wpa')
+    working['_opponent'] = working['away_team'].where(working['offense_team'].eq(working['home_team']), working['home_team'])
+    sums = working.groupby(['game_date', 'game_pk'], dropna=False).agg(
+        Opponent=('_opponent', 'first'), Pitches=('game_pk', 'size'), PA=('_pa', 'sum'),
+        AB=('is_ab', 'sum'), H=('is_hit', 'sum'), HR=('_hr', 'sum'), BB=('is_walk', 'sum'),
+        SO=('is_strikeout', 'sum'), numerator=('woba_value', 'sum'), denominator=('woba_denom', 'sum'),
+        max_ev=('launch_speed', 'max'), HH=('is_hard_hit', 'sum'))
+    sums['Game WPA'] = working.groupby(['game_date', 'game_pk'], dropna=False)['_wpa'].sum(min_count=1)
+    payload = []
+    for row in sums.reset_index().to_dict('records'):
+        row['Date'] = row.pop('game_date')
+        row['AVG'] = _format_rate(row['H'] / row['AB'] if row['AB'] else None)
+        row['wOBA'] = _round(row.pop('numerator') / row['denominator'], 3) if row['denominator'] else None
+        row.pop('denominator')
+        row['Max EV'] = _round(row.pop('max_ev'), 1)
+        row['Game WPA'] = _round(row['Game WPA'], 3)
+        row.pop('game_pk')
+        payload.append(row)
+    return _table(columns, sorted(payload, key=lambda row: str(row['Date']), reverse=True))
 
 
 def _build_batter_pitch_mix(rows: pd.DataFrame) -> TablePayload:
@@ -875,6 +929,7 @@ def _load_batter_duckdb_leaderboard(year: int) -> pd.DataFrame:
                     nullif(trim(CAST({team_expr} AS VARCHAR)), '') AS team,
                     lower(coalesce(CAST(p.events AS VARCHAR), '')) AS events,
                     lower(coalesce(CAST(p.description AS VARCHAR), '')) AS description,
+                    {bunt_sql(available, 'p')} AS is_bunt,
                     try_cast({source('launch_speed')} AS DOUBLE) AS launch_speed,
                     try_cast({source('launch_angle')} AS DOUBLE) AS launch_angle,
                     try_cast({source('launch_speed_angle')} AS DOUBLE) AS launch_speed_angle,
@@ -889,37 +944,42 @@ def _load_batter_duckdb_leaderboard(year: int) -> pd.DataFrame:
                 FROM {source_table} p
                 WHERE p.game_type = 'R'
                   AND p.batter IS NOT NULL
+                QUALIFY row_number() OVER (PARTITION BY p.game_pk, p.at_bat_number, p.pitch_number ORDER BY p.batter) = 1
+            ), swing_cutoffs AS (
+                SELECT player_id, quantile_cont(bat_speed, 0.10) AS competitive_cutoff
+                FROM regular
+                WHERE NOT is_bunt AND bat_speed IS NOT NULL
+                  AND description IN ({sql_values(TRACKING_DESCRIPTIONS)})
+                GROUP BY player_id
             ), pitch_stats AS (
                 SELECT
                     player_id,
                     count(DISTINCT game_pk) AS games,
                     count(*) AS pitches,
-                    avg(launch_speed) FILTER (WHERE description = 'hit_into_play' AND launch_speed IS NOT NULL) AS avg_ev,
-                    max(launch_speed) FILTER (WHERE description = 'hit_into_play') AS max_ev,
-                    avg(bat_speed) FILTER (WHERE bat_speed IS NOT NULL) AS avg_bat_speed,
+                    avg(launch_speed) FILTER (WHERE description IN ({sql_values(IN_PLAY_DESCRIPTIONS)}) AND NOT is_bunt AND launch_speed IS NOT NULL) AS avg_ev,
+                    max(launch_speed) FILTER (WHERE description IN ({sql_values(IN_PLAY_DESCRIPTIONS)})) AS max_ev,
+                    avg(bat_speed) FILTER (WHERE NOT is_bunt AND bat_speed IS NOT NULL
+                        AND description IN ({sql_values(TRACKING_DESCRIPTIONS)})
+                        AND (bat_speed >= competitive_cutoff OR (bat_speed >= 60 AND launch_speed >= 90))) AS avg_bat_speed,
                     sum(delta_run_exp) FILTER (WHERE delta_run_exp IS NOT NULL) AS batting_run_value,
-                    count(*) FILTER (WHERE description = 'hit_into_play' AND launch_angle BETWEEN 8 AND 32) * 1.0
-                        / nullif(count(*) FILTER (WHERE description = 'hit_into_play' AND launch_angle IS NOT NULL), 0) AS sweet_spot_rate,
+                    count(*) FILTER (WHERE description IN ({sql_values(IN_PLAY_DESCRIPTIONS)}) AND launch_angle BETWEEN 8 AND 32) * 1.0
+                        / nullif(count(*) FILTER (WHERE description IN ({sql_values(IN_PLAY_DESCRIPTIONS)}) AND launch_angle IS NOT NULL), 0) AS sweet_spot_rate,
                     count(*) FILTER (
                         WHERE zone NOT BETWEEN 1 AND 9
-                          AND description IN (
-                            'swinging_strike', 'swinging_strike_blocked', 'foul', 'foul_tip',
-                            'hit_into_play', 'foul_bunt', 'missed_bunt', 'bunt_foul_tip', 'swinging_pitchout'
-                          )
+                          AND description IN ({sql_values(SWING_DESCRIPTIONS)})
                     ) * 1.0 / nullif(count(*) FILTER (WHERE zone NOT BETWEEN 1 AND 9), 0) AS chase_rate,
-                    count(*) FILTER (WHERE description = 'hit_into_play' AND launch_speed >= 95) * 1.0
-                        / nullif(count(*) FILTER (WHERE description = 'hit_into_play' AND launch_speed IS NOT NULL), 0) AS hard_hit_rate,
-                    count(*) FILTER (WHERE launch_speed_angle = 6) * 1.0
-                        / nullif(count(launch_speed_angle), 0) AS barrel_rate,
+                    CASE WHEN count(launch_speed) FILTER (WHERE description IN ({sql_values(IN_PLAY_DESCRIPTIONS)})) > 0 THEN
+                        count(*) FILTER (WHERE description IN ({sql_values(IN_PLAY_DESCRIPTIONS)}) AND launch_speed >= 95) * 1.0
+                        / nullif(count(*) FILTER (WHERE description IN ({sql_values(IN_PLAY_DESCRIPTIONS)})), 0) END AS hard_hit_rate,
+                    CASE WHEN count(launch_speed_angle) FILTER (WHERE description IN ({sql_values(IN_PLAY_DESCRIPTIONS)})) > 0 THEN
+                        count(*) FILTER (WHERE description IN ({sql_values(IN_PLAY_DESCRIPTIONS)}) AND launch_speed_angle = 6) * 1.0
+                        / nullif(count(*) FILTER (WHERE description IN ({sql_values(IN_PLAY_DESCRIPTIONS)})), 0) END AS barrel_rate,
                     count(*) FILTER (
-                        WHERE description IN ('swinging_strike', 'swinging_strike_blocked', 'missed_bunt', 'swinging_pitchout')
+                        WHERE description IN ({sql_values(WHIFF_DESCRIPTIONS)})
                     ) * 1.0 / nullif(count(*) FILTER (
-                        WHERE description IN (
-                            'swinging_strike', 'swinging_strike_blocked', 'foul', 'foul_tip',
-                            'hit_into_play', 'foul_bunt', 'missed_bunt', 'bunt_foul_tip', 'swinging_pitchout'
-                        )
+                        WHERE description IN ({sql_values(SWING_DESCRIPTIONS)})
                     ), 0) AS whiff_rate
-                FROM regular
+                FROM regular LEFT JOIN swing_cutoffs USING (player_id)
                 GROUP BY player_id
             ), terminal AS (
                 SELECT *
@@ -941,12 +1001,20 @@ def _load_batter_duckdb_leaderboard(year: int) -> pd.DataFrame:
                     sum(CASE events WHEN 'single' THEN 1 WHEN 'double' THEN 2 WHEN 'triple' THEN 3 WHEN 'home_run' THEN 4 ELSE 0 END) AS total_bases,
                     count(*) FILTER (WHERE events = 'hit_by_pitch') AS hit_by_pitch,
                     count(*) FILTER (WHERE events IN ('sac_fly', 'sac_fly_double_play')) AS sacrifice_flies,
-                    sum(coalesce(woba_value, 0)) FILTER (WHERE coalesce(woba_denom, 0) > 0)
-                        / nullif(sum(woba_denom) FILTER (WHERE coalesce(woba_denom, 0) > 0), 0) AS woba,
-                    sum(CASE WHEN events NOT IN ({ab_events}) THEN coalesce(estimated_ba, 0) ELSE 0 END) AS expected_hits,
-                    sum(CASE WHEN events NOT IN ({ab_events}) THEN coalesce(estimated_slg, 0) ELSE 0 END) AS expected_total_bases,
-                    sum(coalesce(estimated_woba, woba_value, 0)) FILTER (WHERE coalesce(woba_denom, 0) > 0)
-                        / nullif(sum(woba_denom) FILTER (WHERE coalesce(woba_denom, 0) > 0), 0) AS xwoba
+                    CASE WHEN count(*) FILTER (WHERE coalesce(woba_denom, 0) > 0 AND woba_value IS NULL) = 0 THEN
+                        sum(woba_value) FILTER (WHERE coalesce(woba_denom, 0) > 0)
+                        / nullif(sum(woba_denom) FILTER (WHERE coalesce(woba_denom, 0) > 0), 0) END AS woba,
+                    CASE WHEN count(*) FILTER (WHERE events NOT IN ({ab_events})
+                        AND description IN ({sql_values(IN_PLAY_DESCRIPTIONS)}) AND estimated_ba IS NULL) = 0 THEN
+                        sum(CASE WHEN events NOT IN ({ab_events}) THEN coalesce(estimated_ba, 0) ELSE 0 END) END AS expected_hits,
+                    CASE WHEN count(*) FILTER (WHERE events NOT IN ({ab_events})
+                        AND description IN ({sql_values(IN_PLAY_DESCRIPTIONS)}) AND estimated_slg IS NULL) = 0 THEN
+                        sum(CASE WHEN events NOT IN ({ab_events}) THEN coalesce(estimated_slg, 0) ELSE 0 END) END AS expected_total_bases,
+                    CASE WHEN count(*) FILTER (WHERE coalesce(woba_denom, 0) > 0 AND
+                        CASE WHEN description IN ({sql_values(IN_PLAY_DESCRIPTIONS)}) THEN estimated_woba ELSE woba_value END IS NULL) = 0 THEN
+                        sum(CASE WHEN description IN ({sql_values(IN_PLAY_DESCRIPTIONS)}) THEN estimated_woba ELSE woba_value END)
+                        FILTER (WHERE coalesce(woba_denom, 0) > 0)
+                        / nullif(sum(woba_denom) FILTER (WHERE coalesce(woba_denom, 0) > 0), 0) END AS xwoba
                 FROM terminal
                 GROUP BY player_id
             ), team_usage AS (
@@ -1071,6 +1139,9 @@ def _load_batter_csv(year: int) -> pd.DataFrame:
         "xslg": "xslg",
         "xwoba": "xwoba",
         "exit_velocity_avg": "avg_ev",
+        "avg_swing_speed": "avg_bat_speed",
+        "sweet_spot_percent": "sweet_spot_rate",
+        "oz_swing_percent": "chase_rate",
         "hard_hit_percent": "hard_hit_rate",
         "barrel_batted_rate": "barrel_rate",
         "whiff_percent": "whiff_rate",
@@ -1095,7 +1166,7 @@ def _load_batter_csv(year: int) -> pd.DataFrame:
             frame[column] = pd.to_numeric(frame[column], errors="coerce")
         else:
             frame[column] = None
-    for column in ["hard_hit_rate", "barrel_rate", "whiff_rate", "strikeout_rate", "walk_rate"]:
+    for column in ["hard_hit_rate", "barrel_rate", "whiff_rate", "strikeout_rate", "walk_rate", "sweet_spot_rate", "chase_rate"]:
         frame[column] = frame[column].map(_percent_to_rate)
 
     return frame[_batter_columns()].reset_index(drop=True)
@@ -1245,6 +1316,7 @@ def _nullable_int(value: object) -> int | None:
 def _row_to_payload(row: dict[str, Any]) -> dict[str, Any]:
     return {
         "player_id": int(row["player_id"]),
+        "expected_stats_source": row.get("expected_stats_source") if isinstance(row.get("expected_stats_source"), dict) else None,
         "name": str(row.get("name") or "Unknown Batter"),
         "team": str(row.get("team") or "-"),
         "games": _nullable_int(row.get("games")) or 0,

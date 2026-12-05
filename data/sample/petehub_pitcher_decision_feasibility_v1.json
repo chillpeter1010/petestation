@@ -1,0 +1,830 @@
+{
+  "version": "decision_feasibility_v1",
+  "date": "2026-11-22",
+  "completed_slices": [
+    "16.11.1"
+  ],
+  "stop": "16.11.1",
+  "protocol": {
+    "version": "decision_feasibility_v1",
+    "date": "2026-11-22",
+    "slice": "16.11.1",
+    "purpose": "Falsifiable feasibility/stop audit; separate fixed-D design impossibility, broader available support, and unproven policy value.",
+    "read_columns": {
+      "frame": [
+        "decision_id",
+        "game_pk",
+        "team_id",
+        "appearance_id",
+        "outgoing_pitcher_id",
+        "role",
+        "phase",
+        "inning",
+        "half",
+        "anchor_at",
+        "seen_pa_count",
+        "population",
+        "past_support",
+        "e_new",
+        "m_new",
+        "g_new",
+        "h",
+        "lookback_complete",
+        "B_training_cutoff",
+        "B_wpa",
+        "D_pool_n",
+        "D_pool_mass",
+        "D_proposed",
+        "D_direction",
+        "changed",
+        "endpoint_observed",
+        "actual_joint_new",
+        "pool_member"
+      ],
+      "candidate": [
+        "decision_id",
+        "pitcher_id",
+        "chosen",
+        "q",
+        "q_D",
+        "own_hand",
+        "own_arsenal_type"
+      ]
+    },
+    "outcomes": "Do not read y_wpa/y_re24 or fit/estimate a new effect. changed/R/chosen are counted AFTER frozen predecision masks, never used to select a new policy.",
+    "bound": "For positive weights Kish ESS=(sum w)^2/sum(w^2)<=number positive observed weights<=intervention opportunities. Fixed year-specific D may thus be unable to satisfy previous ESS500 by construction.",
+    "funnel": "Same2023/24 frozen D thresholds and replay. Count all/panel/past-support/context/B-positive/candidate constraints/persistence/final emission, plus observed actual matches. Broader-context counts are diagnostic ceilings, not an alternative profitable policy.",
+    "clusters": "Report games, appearances, pitchers; repeated boundaries/options are not independent samples. No power calculation or effect significance claim in this slice.",
+    "support_holes": "Inspect own hand/arsenal category target h*q_D mass with zero observed chosen D-pool matches; compare broad frozen-context data. Finite-sample absence is not proof of structural population positivity violation.",
+    "stop": "Complete16.11.1 only.16.11.2 must assess power/practical targets before a single conditional16.11.3 repair;16.11.4 must choose continue/narrow/close. No infinite model search or automatic17.",
+    "test2025_outcomes_examined": false,
+    "model_fits": 0,
+    "new_policy_selected": false
+  },
+  "folds": [
+    {
+      "year": 2023,
+      "funnel": [
+        {
+          "stage": "all_boundaries",
+          "n": 139565,
+          "games": 2429,
+          "appearances": 18479,
+          "pitchers": 853,
+          "known": 139054,
+          "actual_changes": 14221,
+          "actual_nominal_entries": 10759,
+          "actual_original_q_matches": 6805,
+          "actual_D_pool_matches": 5759,
+          "matched_appearances": 5759,
+          "matched_games": 2238,
+          "pool_weights": {
+            "n": 5759,
+            "ess": 2697.019946909133,
+            "equal_weight_ceiling": 5759,
+            "weight_efficiency": 0.46831393417418526
+          }
+        },
+        {
+          "stage": "fixed_panel",
+          "n": 20493,
+          "games": 2423,
+          "appearances": 7066,
+          "pitchers": 639,
+          "known": 20393,
+          "actual_changes": 4831,
+          "actual_nominal_entries": 4587,
+          "actual_original_q_matches": 2920,
+          "actual_D_pool_matches": 2502,
+          "matched_appearances": 2502,
+          "matched_games": 1714,
+          "pool_weights": {
+            "n": 2502,
+            "ess": 1357.6674281186981,
+            "equal_weight_ceiling": 2502,
+            "weight_efficiency": 0.5426328649555149
+          }
+        },
+        {
+          "stage": "past_supported_cells",
+          "n": 18386,
+          "games": 2422,
+          "appearances": 6764,
+          "pitchers": 632,
+          "known": 18296,
+          "actual_changes": 4426,
+          "actual_nominal_entries": 4198,
+          "actual_original_q_matches": 2663,
+          "actual_D_pool_matches": 2289,
+          "matched_appearances": 2289,
+          "matched_games": 1637,
+          "pool_weights": {
+            "n": 2289,
+            "ess": 1193.6006905402032,
+            "equal_weight_ceiling": 2289,
+            "weight_efficiency": 0.5214507167060739
+          }
+        },
+        {
+          "stage": "context_clock_support",
+          "n": 11882,
+          "games": 2402,
+          "appearances": 5807,
+          "pitchers": 616,
+          "known": 11817,
+          "actual_changes": 3350,
+          "actual_nominal_entries": 3175,
+          "actual_original_q_matches": 2006,
+          "actual_D_pool_matches": 1766,
+          "matched_appearances": 1766,
+          "matched_games": 1356,
+          "pool_weights": {
+            "n": 1766,
+            "ess": 1070.3500893714925,
+            "equal_weight_ceiling": 1766,
+            "weight_efficiency": 0.6060872533247409
+          }
+        },
+        {
+          "stage": "B_positive_signal",
+          "n": 3818,
+          "games": 1622,
+          "appearances": 2375,
+          "pitchers": 562,
+          "known": 3800,
+          "actual_changes": 1128,
+          "actual_nominal_entries": 1057,
+          "actual_original_q_matches": 605,
+          "actual_D_pool_matches": 531,
+          "matched_appearances": 531,
+          "matched_games": 495,
+          "pool_weights": {
+            "n": 531,
+            "ess": 337.6169541886425,
+            "equal_weight_ceiling": 531,
+            "weight_efficiency": 0.6358134730482911
+          }
+        },
+        {
+          "stage": "two_candidates",
+          "n": 3189,
+          "games": 1452,
+          "appearances": 2002,
+          "pitchers": 533,
+          "known": 3175,
+          "actual_changes": 968,
+          "actual_nominal_entries": 915,
+          "actual_original_q_matches": 551,
+          "actual_D_pool_matches": 507,
+          "matched_appearances": 507,
+          "matched_games": 475,
+          "pool_weights": {
+            "n": 507,
+            "ess": 354.3015717996939,
+            "equal_weight_ceiling": 507,
+            "weight_efficiency": 0.6988196682439721
+          }
+        },
+        {
+          "stage": "candidate_probability_mass",
+          "n": 1899,
+          "games": 965,
+          "appearances": 1216,
+          "pitchers": 435,
+          "known": 1889,
+          "actual_changes": 565,
+          "actual_nominal_entries": 535,
+          "actual_original_q_matches": 383,
+          "actual_D_pool_matches": 365,
+          "matched_appearances": 365,
+          "matched_games": 344,
+          "pool_weights": {
+            "n": 365,
+            "ess": 277.96496937538063,
+            "equal_weight_ceiling": 365,
+            "weight_efficiency": 0.7615478613024127
+          }
+        },
+        {
+          "stage": "bounded_joint_mass",
+          "n": 1877,
+          "games": 958,
+          "appearances": 1207,
+          "pitchers": 431,
+          "known": 1867,
+          "actual_changes": 562,
+          "actual_nominal_entries": 532,
+          "actual_original_q_matches": 382,
+          "actual_D_pool_matches": 364,
+          "matched_appearances": 364,
+          "matched_games": 343,
+          "pool_weights": {
+            "n": 364,
+            "ess": 277.6824962383962,
+            "equal_weight_ceiling": 364,
+            "weight_efficiency": 0.7628640006549346
+          }
+        },
+        {
+          "stage": "same_direction_persistence_opportunities",
+          "n": 290,
+          "games": 200,
+          "appearances": 214,
+          "pitchers": 167,
+          "known": 288,
+          "actual_changes": 69,
+          "actual_nominal_entries": 67,
+          "actual_original_q_matches": 49,
+          "actual_D_pool_matches": 49,
+          "matched_appearances": 49,
+          "matched_games": 47,
+          "pool_weights": {
+            "n": 49,
+            "ess": 44.45189453166771,
+            "equal_weight_ceiling": 49,
+            "weight_efficiency": 0.907181521054443
+          }
+        },
+        {
+          "stage": "frozen_pool_interventions",
+          "n": 211,
+          "games": 198,
+          "appearances": 211,
+          "pitchers": 165,
+          "known": 210,
+          "actual_changes": 41,
+          "actual_nominal_entries": 40,
+          "actual_original_q_matches": 27,
+          "actual_D_pool_matches": 27,
+          "matched_appearances": 27,
+          "matched_games": 25,
+          "pool_weights": {
+            "n": 27,
+            "ess": 24.94375395607241,
+            "equal_weight_ceiling": 27,
+            "weight_efficiency": 0.923842739113793
+          }
+        },
+        {
+          "stage": "broader_pool_context_without_B_or_replay",
+          "n": 6243,
+          "games": 1822,
+          "appearances": 3234,
+          "pitchers": 556,
+          "known": 6207,
+          "actual_changes": 1821,
+          "actual_nominal_entries": 1736,
+          "actual_original_q_matches": 1308,
+          "actual_D_pool_matches": 1252,
+          "matched_appearances": 1252,
+          "matched_games": 1015,
+          "pool_weights": {
+            "n": 1252,
+            "ess": 997.7949868526931,
+            "equal_weight_ceiling": 1252,
+            "weight_efficiency": 0.7969608521187644
+          }
+        },
+        {
+          "stage": "frozen_continue_interventions",
+          "n": 786,
+          "games": 680,
+          "appearances": 786,
+          "pitchers": 341,
+          "known": 778,
+          "actual_changes": 194,
+          "actual_nominal_entries": 181,
+          "actual_original_q_matches": 124,
+          "actual_D_pool_matches": 101,
+          "matched_appearances": 101,
+          "matched_games": 100,
+          "pool_weights": {
+            "n": 101,
+            "ess": 60.5899450667557,
+            "equal_weight_ceiling": 101,
+            "weight_efficiency": 0.599900446205502
+          }
+        }
+      ],
+      "pool_replay_reasons": {
+        "awaiting_same_direction_persistence": 1587,
+        "emitted": 211,
+        "appearance_already_intervened": 79
+      },
+      "ceilings": [
+        {
+          "direction": "pool",
+          "interventions": 211,
+          "n": 27,
+          "ess": 24.94375395607241,
+          "equal_weight_ceiling": 27,
+          "weight_efficiency": 0.923842739113793,
+          "matched_games": 25,
+          "matched_appearances": 27,
+          "matched_pitchers": 25,
+          "required_ESS": 500,
+          "intervention_count_itself_below_gate": true,
+          "fixed_observed_sample_cannot_pass_by_reweighting": true,
+          "idealized_opportunities_for_ESS500": 4230,
+          "scale_hint": "linear current-yield extrapolation only; not a power calculation, no independence/drift guarantee"
+        },
+        {
+          "direction": "continue",
+          "interventions": 786,
+          "n": 587,
+          "ess": 488.9374605389283,
+          "equal_weight_ceiling": 587,
+          "weight_efficiency": 0.8329428629283275,
+          "matched_games": 529,
+          "matched_appearances": 587,
+          "matched_pitchers": 292,
+          "required_ESS": 500,
+          "intervention_count_itself_below_gate": false,
+          "fixed_observed_sample_cannot_pass_by_reweighting": false,
+          "idealized_opportunities_for_ESS500": 804,
+          "scale_hint": "linear current-yield extrapolation only; not a power calculation, no independence/drift guarantee"
+        }
+      ],
+      "empirical_category_holes": [
+        {
+          "field": "own_arsenal_type",
+          "level": "L:breaking:90to95",
+          "target_weight_share": 0.0018055736559998402,
+          "frozen_D_observed_n": 0,
+          "broader_context_observed_n": 17
+        },
+        {
+          "field": "own_arsenal_type",
+          "level": "L:breaking:95plus",
+          "target_weight_share": 0.0010688815878403947,
+          "frozen_D_observed_n": 0,
+          "broader_context_observed_n": 6
+        },
+        {
+          "field": "own_arsenal_type",
+          "level": "L:fastball:90to95",
+          "target_weight_share": 0.03268441445844776,
+          "frozen_D_observed_n": 0,
+          "broader_context_observed_n": 52
+        },
+        {
+          "field": "own_arsenal_type",
+          "level": "L:fastball:95plus",
+          "target_weight_share": 0.018411458317935496,
+          "frozen_D_observed_n": 0,
+          "broader_context_observed_n": 18
+        },
+        {
+          "field": "own_arsenal_type",
+          "level": "L:fastball:under90",
+          "target_weight_share": 0.007035474590962686,
+          "frozen_D_observed_n": 0,
+          "broader_context_observed_n": 26
+        },
+        {
+          "field": "own_arsenal_type",
+          "level": "L:mixed:95plus",
+          "target_weight_share": 0.0005525280167849392,
+          "frozen_D_observed_n": 0,
+          "broader_context_observed_n": 3
+        },
+        {
+          "field": "own_arsenal_type",
+          "level": "L:mixed:under90",
+          "target_weight_share": 0.003274090057659971,
+          "frozen_D_observed_n": 0,
+          "broader_context_observed_n": 5
+        },
+        {
+          "field": "own_arsenal_type",
+          "level": "L:offspeed:90to95",
+          "target_weight_share": 0.0011181712950585339,
+          "frozen_D_observed_n": 0,
+          "broader_context_observed_n": 3
+        },
+        {
+          "field": "own_arsenal_type",
+          "level": "R:fastball:under90",
+          "target_weight_share": 0.007141894464632484,
+          "frozen_D_observed_n": 0,
+          "broader_context_observed_n": 11
+        },
+        {
+          "field": "own_arsenal_type",
+          "level": "R:mixed:under90",
+          "target_weight_share": 0.000287994448564328,
+          "frozen_D_observed_n": 0,
+          "broader_context_observed_n": 1
+        },
+        {
+          "field": "own_arsenal_type",
+          "level": "R:offspeed:90to95",
+          "target_weight_share": 0.00966043212683156,
+          "frozen_D_observed_n": 0,
+          "broader_context_observed_n": 8
+        }
+      ],
+      "broad_context_count_ceiling_ge500": true,
+      "broad_context_kish_ESS_ge500": true,
+      "scope_warning": "Broader-context counts do not establish balance, gain, independence or a deployable alternative policy.",
+      "test2025_outcomes_examined": false
+    },
+    {
+      "year": 2024,
+      "funnel": [
+        {
+          "stage": "all_boundaries",
+          "n": 138074,
+          "games": 2427,
+          "appearances": 18363,
+          "pitchers": 841,
+          "known": 137715,
+          "actual_changes": 14334,
+          "actual_nominal_entries": 10937,
+          "actual_original_q_matches": 7073,
+          "actual_D_pool_matches": 5987,
+          "matched_appearances": 5987,
+          "matched_games": 2271,
+          "pool_weights": {
+            "n": 5987,
+            "ess": 2586.740243754207,
+            "equal_weight_ceiling": 5987,
+            "weight_efficiency": 0.43205950288194533
+          }
+        },
+        {
+          "stage": "fixed_panel",
+          "n": 19805,
+          "games": 2421,
+          "appearances": 7027,
+          "pitchers": 656,
+          "known": 19744,
+          "actual_changes": 4857,
+          "actual_nominal_entries": 4692,
+          "actual_original_q_matches": 3060,
+          "actual_D_pool_matches": 2614,
+          "matched_appearances": 2614,
+          "matched_games": 1774,
+          "pool_weights": {
+            "n": 2614,
+            "ess": 1372.3109744158821,
+            "equal_weight_ceiling": 2614,
+            "weight_efficiency": 0.5249850705493045
+          }
+        },
+        {
+          "stage": "past_supported_cells",
+          "n": 19436,
+          "games": 2420,
+          "appearances": 6985,
+          "pitchers": 655,
+          "known": 19378,
+          "actual_changes": 4778,
+          "actual_nominal_entries": 4616,
+          "actual_original_q_matches": 3012,
+          "actual_D_pool_matches": 2577,
+          "matched_appearances": 2577,
+          "matched_games": 1763,
+          "pool_weights": {
+            "n": 2577,
+            "ess": 1343.5530794517617,
+            "equal_weight_ceiling": 2577,
+            "weight_efficiency": 0.5213632438695234
+          }
+        },
+        {
+          "stage": "context_clock_support",
+          "n": 12283,
+          "games": 2403,
+          "appearances": 5936,
+          "pitchers": 631,
+          "known": 12241,
+          "actual_changes": 3581,
+          "actual_nominal_entries": 3459,
+          "actual_original_q_matches": 2247,
+          "actual_D_pool_matches": 2002,
+          "matched_appearances": 2002,
+          "matched_games": 1479,
+          "pool_weights": {
+            "n": 2002,
+            "ess": 1212.7497931670991,
+            "equal_weight_ceiling": 2002,
+            "weight_efficiency": 0.6057691274560935
+          }
+        },
+        {
+          "stage": "B_positive_signal",
+          "n": 4087,
+          "games": 1749,
+          "appearances": 2559,
+          "pitchers": 550,
+          "known": 4081,
+          "actual_changes": 1282,
+          "actual_nominal_entries": 1228,
+          "actual_original_q_matches": 796,
+          "actual_D_pool_matches": 711,
+          "matched_appearances": 711,
+          "matched_games": 636,
+          "pool_weights": {
+            "n": 711,
+            "ess": 425.1911018963389,
+            "equal_weight_ceiling": 711,
+            "weight_efficiency": 0.5980184274210112
+          }
+        },
+        {
+          "stage": "two_candidates",
+          "n": 3538,
+          "games": 1609,
+          "appearances": 2259,
+          "pitchers": 519,
+          "known": 3532,
+          "actual_changes": 1141,
+          "actual_nominal_entries": 1096,
+          "actual_original_q_matches": 744,
+          "actual_D_pool_matches": 692,
+          "matched_appearances": 692,
+          "matched_games": 620,
+          "pool_weights": {
+            "n": 692,
+            "ess": 460.0997499310011,
+            "equal_weight_ceiling": 692,
+            "weight_efficiency": 0.6648840316921981
+          }
+        },
+        {
+          "stage": "candidate_probability_mass",
+          "n": 2098,
+          "games": 1077,
+          "appearances": 1380,
+          "pitchers": 437,
+          "known": 2095,
+          "actual_changes": 666,
+          "actual_nominal_entries": 638,
+          "actual_original_q_matches": 502,
+          "actual_D_pool_matches": 485,
+          "matched_appearances": 485,
+          "matched_games": 449,
+          "pool_weights": {
+            "n": 485,
+            "ess": 385.3848808730513,
+            "equal_weight_ceiling": 485,
+            "weight_efficiency": 0.7946080018001058
+          }
+        },
+        {
+          "stage": "bounded_joint_mass",
+          "n": 2087,
+          "games": 1075,
+          "appearances": 1375,
+          "pitchers": 437,
+          "known": 2084,
+          "actual_changes": 665,
+          "actual_nominal_entries": 638,
+          "actual_original_q_matches": 502,
+          "actual_D_pool_matches": 485,
+          "matched_appearances": 485,
+          "matched_games": 449,
+          "pool_weights": {
+            "n": 485,
+            "ess": 385.3848808730513,
+            "equal_weight_ceiling": 485,
+            "weight_efficiency": 0.7946080018001058
+          }
+        },
+        {
+          "stage": "same_direction_persistence_opportunities",
+          "n": 312,
+          "games": 199,
+          "appearances": 216,
+          "pitchers": 163,
+          "known": 312,
+          "actual_changes": 80,
+          "actual_nominal_entries": 79,
+          "actual_original_q_matches": 60,
+          "actual_D_pool_matches": 58,
+          "matched_appearances": 58,
+          "matched_games": 53,
+          "pool_weights": {
+            "n": 58,
+            "ess": 53.25324919124618,
+            "equal_weight_ceiling": 58,
+            "weight_efficiency": 0.9181594688145892
+          }
+        },
+        {
+          "stage": "frozen_pool_interventions",
+          "n": 213,
+          "games": 197,
+          "appearances": 213,
+          "pitchers": 162,
+          "known": 213,
+          "actual_changes": 49,
+          "actual_nominal_entries": 48,
+          "actual_original_q_matches": 36,
+          "actual_D_pool_matches": 35,
+          "matched_appearances": 35,
+          "matched_games": 35,
+          "pool_weights": {
+            "n": 35,
+            "ess": 32.36147218974481,
+            "equal_weight_ceiling": 35,
+            "weight_efficiency": 0.924613491135566
+          }
+        },
+        {
+          "stage": "broader_pool_context_without_B_or_replay",
+          "n": 6511,
+          "games": 1834,
+          "appearances": 3386,
+          "pitchers": 548,
+          "known": 6484,
+          "actual_changes": 1949,
+          "actual_nominal_entries": 1890,
+          "actual_original_q_matches": 1483,
+          "actual_D_pool_matches": 1419,
+          "matched_appearances": 1419,
+          "matched_games": 1109,
+          "pool_weights": {
+            "n": 1419,
+            "ess": 1171.1743663413686,
+            "equal_weight_ceiling": 1419,
+            "weight_efficiency": 0.8253519142645304
+          }
+        },
+        {
+          "stage": "frozen_continue_interventions",
+          "n": 992,
+          "games": 844,
+          "appearances": 992,
+          "pitchers": 387,
+          "known": 990,
+          "actual_changes": 276,
+          "actual_nominal_entries": 270,
+          "actual_original_q_matches": 188,
+          "actual_D_pool_matches": 170,
+          "matched_appearances": 170,
+          "matched_games": 166,
+          "pool_weights": {
+            "n": 170,
+            "ess": 132.7898592037603,
+            "equal_weight_ceiling": 170,
+            "weight_efficiency": 0.7811168188456489
+          }
+        }
+      ],
+      "pool_replay_reasons": {
+        "awaiting_same_direction_persistence": 1775,
+        "emitted": 213,
+        "appearance_already_intervened": 99
+      },
+      "ceilings": [
+        {
+          "direction": "pool",
+          "interventions": 213,
+          "n": 35,
+          "ess": 32.36147218974481,
+          "equal_weight_ceiling": 35,
+          "weight_efficiency": 0.924613491135566,
+          "matched_games": 35,
+          "matched_appearances": 35,
+          "matched_pitchers": 32,
+          "required_ESS": 500,
+          "intervention_count_itself_below_gate": true,
+          "fixed_observed_sample_cannot_pass_by_reweighting": true,
+          "idealized_opportunities_for_ESS500": 3291,
+          "scale_hint": "linear current-yield extrapolation only; not a power calculation, no independence/drift guarantee"
+        },
+        {
+          "direction": "continue",
+          "interventions": 992,
+          "n": 715,
+          "ess": 609.5400873696614,
+          "equal_weight_ceiling": 715,
+          "weight_efficiency": 0.8525036186988271,
+          "matched_games": 633,
+          "matched_appearances": 715,
+          "matched_pitchers": 335,
+          "required_ESS": 500,
+          "intervention_count_itself_below_gate": false,
+          "fixed_observed_sample_cannot_pass_by_reweighting": false,
+          "idealized_opportunities_for_ESS500": 814,
+          "scale_hint": "linear current-yield extrapolation only; not a power calculation, no independence/drift guarantee"
+        }
+      ],
+      "empirical_category_holes": [
+        {
+          "field": "own_arsenal_type",
+          "level": "L:breaking:90to95",
+          "target_weight_share": 0.011700369331833655,
+          "frozen_D_observed_n": 0,
+          "broader_context_observed_n": 14
+        },
+        {
+          "field": "own_arsenal_type",
+          "level": "L:fastball:95plus",
+          "target_weight_share": 0.014213781540800767,
+          "frozen_D_observed_n": 0,
+          "broader_context_observed_n": 25
+        },
+        {
+          "field": "own_arsenal_type",
+          "level": "L:fastball:under90",
+          "target_weight_share": 0.013974807627032246,
+          "frozen_D_observed_n": 0,
+          "broader_context_observed_n": 26
+        },
+        {
+          "field": "own_arsenal_type",
+          "level": "L:mixed:90to95",
+          "target_weight_share": 0.007001357382416414,
+          "frozen_D_observed_n": 0,
+          "broader_context_observed_n": 13
+        },
+        {
+          "field": "own_arsenal_type",
+          "level": "L:mixed:95plus",
+          "target_weight_share": 0.0019167404044549026,
+          "frozen_D_observed_n": 0,
+          "broader_context_observed_n": 2
+        },
+        {
+          "field": "own_arsenal_type",
+          "level": "L:mixed:under90",
+          "target_weight_share": 0.003743281090632123,
+          "frozen_D_observed_n": 0,
+          "broader_context_observed_n": 4
+        },
+        {
+          "field": "own_arsenal_type",
+          "level": "R:breaking:90to95",
+          "target_weight_share": 0.03764967277952518,
+          "frozen_D_observed_n": 0,
+          "broader_context_observed_n": 45
+        },
+        {
+          "field": "own_arsenal_type",
+          "level": "R:breaking:95plus",
+          "target_weight_share": 0.03239951560304049,
+          "frozen_D_observed_n": 0,
+          "broader_context_observed_n": 50
+        },
+        {
+          "field": "own_arsenal_type",
+          "level": "R:breaking:under90",
+          "target_weight_share": 0.0009513585608363655,
+          "frozen_D_observed_n": 0,
+          "broader_context_observed_n": 3
+        },
+        {
+          "field": "own_arsenal_type",
+          "level": "R:fastball:95plus",
+          "target_weight_share": 0.07850248458106181,
+          "frozen_D_observed_n": 0,
+          "broader_context_observed_n": 99
+        },
+        {
+          "field": "own_arsenal_type",
+          "level": "R:mixed:90to95",
+          "target_weight_share": 0.025701010185087334,
+          "frozen_D_observed_n": 0,
+          "broader_context_observed_n": 38
+        },
+        {
+          "field": "own_arsenal_type",
+          "level": "R:offspeed:90to95",
+          "target_weight_share": 0.0015739342916301945,
+          "frozen_D_observed_n": 0,
+          "broader_context_observed_n": 12
+        },
+        {
+          "field": "own_arsenal_type",
+          "level": "R:offspeed:under90",
+          "target_weight_share": 0.0017522719353879133,
+          "frozen_D_observed_n": 0,
+          "broader_context_observed_n": 2
+        }
+      ],
+      "broad_context_count_ceiling_ge500": true,
+      "broad_context_kish_ESS_ge500": true,
+      "scope_warning": "Broader-context counts do not establish balance, gain, independence or a deployable alternative policy.",
+      "test2025_outcomes_examined": false
+    }
+  ],
+  "fixed_D_pool_gate_impossible_by_reweighting": true,
+  "whole_project_dead_end_established": false,
+  "next": "16.11.2 power/practical-target/data-cost decision before any conditional repair",
+  "slice17_entry_allowed": false,
+  "recommendation_allowed": false,
+  "test2025_outcomes_examined": false,
+  "methodNotes": [
+    "固定D換人介入只有211／213點，原要求該臂ESS>=500與設計不相容；ESS不大於正權重觀測筆數，這個版本不能靠換權重或模型通過。前輪應先檢查這個上限。",
+    "已觀測對得上目標人選的27／35筆，比介入點更少；候補option列或同登板多個PA不等於更多獨立結果。回放reason與unique games／appearances分開保存。",
+    "完整funnel列出舊母體／過去格／時點支持／B訊號／候補門檻／持續性／去重／冷卻損失，不以當年WPA或RE24挑策略。",
+    "較寬的既有支持情境只作數量診斷，不能宣稱多介入就會有收益，不能把它當作已通過的新策略。所有規則修訂須另版前定義。",
+    "零觀測但目標mass>0的手別／球路格是有限樣本支持缺口；若較寬情境有資料，可見限制來自篩選，仍不證明可以因果外推。",
+    "idealized_opportunities_for_ESS500只按當前yield與權重效率線性外推，不是正式檢定力或未來資料保證；相關性及漂移可能增加需求。",
+    "本輪沒有讀y_wpa／y_re24值、沒有重估收益／訓練模型／調門檻／開封2025；先回答可行性，16.11.2才審效應量與成本。",
+    "可停止的是目前資料／策略設計下的收益識別路線；是否還有可行的受限問題待裁決，不能用已投入成本當繼續理由。16.11.3只有事先可行才允許一次修訂，否則進16.11.4縮限或結案。"
+  ]
+}

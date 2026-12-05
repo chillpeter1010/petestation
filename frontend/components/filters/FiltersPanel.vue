@@ -38,12 +38,16 @@
 <script setup lang="ts">
 import type { PitcherOption } from '~/types/api'
 
+const props = defineProps<{ requestedPitcherId?: number | null }>()
 const filters = useAnalysisFilters()
 const api = useApi()
 
 const pitchers = ref<PitcherOption[]>([])
 const isLoading = ref(false)
 const loadError = ref('')
+let requestVersion = 0
+let pendingRequestedId: number | null = null
+onBeforeUnmount(() => { requestVersion++ })
 
 const teamOptions = computed(() => {
   return [...new Set(pitchers.value.map((pitcher) => pitcher.team).filter(Boolean))].sort()
@@ -57,23 +61,50 @@ const filteredPitchers = computed(() => {
 })
 
 watch(
-  () => [filters.year, filters.role] as const,
-  async () => {
+  () => [filters.year, filters.role, props.requestedPitcherId] as const,
+  async ([year, role, requestedId], previous) => {
+    if (Number.isInteger(requestedId) && Number(requestedId) > 0 && (!previous || requestedId !== previous[2])) {
+      pendingRequestedId = Number(requestedId)
+    }
+    const version = ++requestVersion
     isLoading.value = true
     loadError.value = ''
     try {
-      pitchers.value = await api.pitchers({ year: filters.year, role: filters.role })
-      filters.team = teamOptions.value.includes(filters.team) ? filters.team : teamOptions.value[0] || ''
+      let options = await api.pitchers({ year, role })
+      if (version !== requestVersion) return
+      const targetId = pendingRequestedId
+      let resolvedRole = role
+      if (targetId && !options.some(p => p.value === targetId)) {
+        const otherRole = role === 'RP' ? 'SP' : 'RP'
+        const otherOptions = await api.pitchers({ year, role: otherRole })
+        if (version !== requestVersion) return
+        if (otherOptions.some(p => p.value === targetId)) { options = otherOptions; resolvedRole = otherRole }
+      }
+      pitchers.value = options
+      if (targetId) {
+        const target = options.find(p => p.value === targetId)
+        // An explicit player link must never silently open the first pitcher.
+        filters.team = target?.team || ''
+        filters.pitcherId = targetId
+        pendingRequestedId = null
+        if (!target) { loadError.value = '指定投手不在該年度選單中，已保留指定球員；請確認年份。'; return }
+        filters.role = resolvedRole
+        return
+      }
+      const current = options.find(p => p.value === filters.pitcherId)
+      filters.team = current?.team || (teamOptions.value.includes(filters.team) ? filters.team : teamOptions.value[0] || '')
       filters.pitcherId = filteredPitchers.value.some((pitcher) => pitcher.value === filters.pitcherId)
         ? filters.pitcherId
         : filteredPitchers.value[0]?.value || null
     } catch (error) {
+      if (version !== requestVersion) return
       pitchers.value = []
       filters.team = ''
-      filters.pitcherId = null
+      if (pendingRequestedId) filters.pitcherId = pendingRequestedId
+      else filters.pitcherId = null
       loadError.value = error instanceof Error ? error.message : 'Failed to load pitchers.'
     } finally {
-      isLoading.value = false
+      if (version === requestVersion) isLoading.value = false
     }
   },
   { immediate: true }
@@ -82,6 +113,7 @@ watch(
 watch(
   () => filters.team,
   () => {
+    if (isLoading.value || loadError.value) return
     const currentPitcherIsAvailable = filteredPitchers.value.some(
       (pitcher) => pitcher.value === filters.pitcherId
     )

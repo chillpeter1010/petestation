@@ -1,0 +1,3667 @@
+{
+  "schema": "ballpark_geometry_repair_v1",
+  "generated_at": "2026-12-04T14:12:22+00:00",
+  "manifest_version": "063c865e72092c3b6b71fdfbcf017c64d5a7b8c2733fa3f3805870c92200b1e7",
+  "source": {
+    "url": "https://baseballsavant.mlb.com/savant-player/henry-davis-680779?stats=statcast-r-hitting-mlb",
+    "path": "raw/8845a90b14a9e39e61368238986f012b1428292bd16f66644bc2bf11e844966d.html",
+    "sha256": "8845a90b14a9e39e61368238986f012b1428292bd16f66644bc2bf11e844966d",
+    "fetched_at": "2026-12-04T12:01:25.376274+00:00"
+  },
+  "years": {
+    "2021": {
+      "entries": [
+        {
+          "venue_id": 1,
+          "name": "Angel Stadium",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 0.6135405663579263,
+            "cf": 0.25274386123373915,
+            "rf_line": 0.2604952086052208
+          },
+          "reference_max_anchor_error_ft": 4.364442577651744,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 2,
+          "name": "Oriole Park at Camden Yards",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 0.29574755937250075,
+            "cf": -0.39324433856069163,
+            "rf_line": -2.393045470879713
+          },
+          "reference_max_anchor_error_ft": 2.294861892875531,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 3,
+          "name": "Fenway Park",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 0.27669832602026645,
+            "cf": 0.15597260431411542,
+            "rf_line": 2.138565089822748
+          },
+          "reference_max_anchor_error_ft": 10.948813790232919,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 4,
+          "name": "Rate Field",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": -0.24515809246071285,
+            "cf": -0.07959577171840237,
+            "rf_line": 0.1303530503357706
+          },
+          "reference_max_anchor_error_ft": 0.49590819068015435,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 5,
+          "name": "Progressive Field",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 0.00014899434023618596,
+            "cf": 0.054903010008558795,
+            "rf_line": 0.029000259947338236
+          },
+          "reference_max_anchor_error_ft": 0.5558067023231956,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 7,
+          "name": "Kauffman Stadium",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 0.698502027820382,
+            "cf": -0.004023560824691685,
+            "rf_line": -1.000785323096693
+          },
+          "reference_max_anchor_error_ft": 2.9272258089820866,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 10,
+          "name": "Oakland Coliseum",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 0.31252066784446697,
+            "cf": 0.4314068824462538,
+            "rf_line": 0.1502903785595322
+          },
+          "reference_max_anchor_error_ft": 1.5811662916696605,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 12,
+          "name": "Tropicana Field",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 0.09316432990806334,
+            "cf": 0.2534739696091606,
+            "rf_line": -0.11412893287689485
+          },
+          "reference_max_anchor_error_ft": 3.5278083817225365,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 14,
+          "name": "Rogers Centre",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 0.049921237762362125,
+            "cf": 0.3401440842359875,
+            "rf_line": 0.11505524338383566
+          },
+          "reference_max_anchor_error_ft": 1.9105897555564297,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 15,
+          "name": "Chase Field",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 0.1136058076539257,
+            "cf": 0.27215938653216654,
+            "rf_line": 0.47797155781296397
+          },
+          "reference_max_anchor_error_ft": 2.825342786141789,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 17,
+          "name": "Wrigley Field",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": -3.1339558954239237,
+            "cf": 2.0573398141625034,
+            "rf_line": 1.814272212862818
+          },
+          "reference_max_anchor_error_ft": 2.5777186853629246,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 19,
+          "name": "Coors Field",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 0.33837741191871373,
+            "cf": 0.3100977505446849,
+            "rf_line": -1.040987115325379
+          },
+          "reference_max_anchor_error_ft": 2.006997750544656,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 22,
+          "name": "UNIQLO Field at Dodger Stadium",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 0.5283809822609555,
+            "cf": 0.6078496025284039,
+            "rf_line": -0.03444117766588306
+          },
+          "reference_max_anchor_error_ft": 3.1541973386605378,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 31,
+          "name": "PNC Park",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": -0.06771490797046908,
+            "cf": -0.2092034225156567,
+            "rf_line": 0.29939574896843624
+          },
+          "reference_max_anchor_error_ft": 1.8429703546079281,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 32,
+          "name": "American Family Field",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 0.2510472971471813,
+            "cf": 0.28499123687498695,
+            "rf_line": 0.2326713912934224
+          },
+          "reference_max_anchor_error_ft": 1.5431997434999403,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 680,
+          "name": "T-Mobile Park",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 0.43281050827715717,
+            "cf": 0.3394312102296908,
+            "rf_line": 0.41055675966981653
+          },
+          "reference_max_anchor_error_ft": 3.163556928958485,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 2392,
+          "name": "Daikin Park",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": -0.1485611267341369,
+            "cf": 0.12940736528764774,
+            "rf_line": 0.24390471797113378
+          },
+          "reference_max_anchor_error_ft": 1.1333177861209265,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 2394,
+          "name": "Comerica Park",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 0.32109290503495913,
+            "cf": 0.18763991507591982,
+            "rf_line": 0.05233810089094959
+          },
+          "reference_max_anchor_error_ft": 12.584861527026874,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 2395,
+          "name": "Oracle Park",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": -0.01377390260284983,
+            "cf": 7.54674593750002,
+            "rf_line": 5.373102305743657
+          },
+          "reference_max_anchor_error_ft": 1.7715382028983413,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 2536,
+          "name": "TD Ballpark",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {},
+          "reference_max_anchor_error_ft": null,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": false,
+          "actual_schedule_venue": true,
+          "display": "generic",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 2602,
+          "name": "Great American Ball Park",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 0.34725071273322783,
+            "cf": 0.21951739057891473,
+            "rf_line": 0.263034436192072
+          },
+          "reference_max_anchor_error_ft": 1.57921049230697,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 2680,
+          "name": "Petco Park",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": -0.05208226567458496,
+            "cf": -0.11037821801119208,
+            "rf_line": -1.1590756725746587
+          },
+          "reference_max_anchor_error_ft": 1.5702020633239044,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 2681,
+          "name": "Citizens Bank Park",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": -0.3847236091335162,
+            "cf": -0.17236493999109825,
+            "rf_line": -0.08279029371101387
+          },
+          "reference_max_anchor_error_ft": 2.5528489828225815,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 2735,
+          "name": "BB&T Ballpark",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {},
+          "reference_max_anchor_error_ft": null,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": false,
+          "actual_schedule_venue": true,
+          "display": "generic",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 2756,
+          "name": "Sahlen Field",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {},
+          "reference_max_anchor_error_ft": null,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": false,
+          "actual_schedule_venue": true,
+          "display": "generic",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 2889,
+          "name": "Busch Stadium",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 0.2673843285729163,
+            "cf": 0.16655173965619952,
+            "rf_line": 0.46410945974099604
+          },
+          "reference_max_anchor_error_ft": 3.5475828872012585,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 3289,
+          "name": "Citi Field",
+          "state": "historical_geometry_unverified",
+          "source_family": "official_svg_aZ_transform",
+          "anchor_residuals_ft": {
+            "lf_line": 0.31404100082664854,
+            "cf": -0.7651496552721824,
+            "rf_line": 0.6404610554479859
+          },
+          "reference_max_anchor_error_ft": 0.7651496552721824,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 3309,
+          "name": "Nationals Park",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": -0.24741109370785352,
+            "cf": -0.15050909684629232,
+            "rf_line": -0.12100691331318103
+          },
+          "reference_max_anchor_error_ft": 0.9796630224749947,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 3312,
+          "name": "Target Field",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 0.5658459158172491,
+            "cf": 0.3970659152803364,
+            "rf_line": -0.04899971835169481
+          },
+          "reference_max_anchor_error_ft": 1.18641529702262,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 3313,
+          "name": "Yankee Stadium",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 0.5207215756209393,
+            "cf": 0.3681787336299749,
+            "rf_line": 0.35873647073037773
+          },
+          "reference_max_anchor_error_ft": 2.758207667297768,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 4169,
+          "name": "loanDepot park",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 0.5524110112803555,
+            "cf": 10.19998303127528,
+            "rf_line": 0.252515320293071
+          },
+          "reference_max_anchor_error_ft": 1.2809362644525208,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 4705,
+          "name": "Truist Park",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 0.1311303570963105,
+            "cf": 0.21160736169446182,
+            "rf_line": -0.04990224152970768
+          },
+          "reference_max_anchor_error_ft": 1.118884688262824,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 5325,
+          "name": "Globe Life Field",
+          "state": "historical_geometry_unverified",
+          "source_family": "official_svg_aZ_transform",
+          "anchor_residuals_ft": {
+            "lf_line": 1.3944633068429084,
+            "cf": 0.5352246964283154,
+            "rf_line": 2.3534100607946016
+          },
+          "reference_max_anchor_error_ft": 2.3534100607946016,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 5445,
+          "name": "Field of Dreams",
+          "state": "historical_geometry_unverified",
+          "source_family": "official_svg_aZ_transform",
+          "anchor_residuals_ft": {
+            "lf_line": 0.3435387845238438,
+            "cf": 0.4615999991088984,
+            "rf_line": 1.0027695033209625
+          },
+          "reference_max_anchor_error_ft": 1.0027695033209625,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": false,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        }
+      ],
+      "source_checked": 0,
+      "official_reference": 31,
+      "generic_actual": [
+        {
+          "venue_id": 2536,
+          "name": "TD Ballpark",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {},
+          "reference_max_anchor_error_ft": null,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": false,
+          "actual_schedule_venue": true,
+          "display": "generic",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 2735,
+          "name": "BB&T Ballpark",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {},
+          "reference_max_anchor_error_ft": null,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": false,
+          "actual_schedule_venue": true,
+          "display": "generic",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 2756,
+          "name": "Sahlen Field",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {},
+          "reference_max_anchor_error_ft": null,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": false,
+          "actual_schedule_venue": true,
+          "display": "generic",
+          "manual_acceptance": "pending"
+        }
+      ],
+      "primary_generic": []
+    },
+    "2022": {
+      "entries": [
+        {
+          "venue_id": 1,
+          "name": "Angel Stadium",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 0.7337307599528913,
+            "cf": 0.21709994986150605,
+            "rf_line": 0.38621909644632524
+          },
+          "reference_max_anchor_error_ft": 4.490166465492848,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 2,
+          "name": "Oriole Park at Camden Yards",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 0.30159430800654263,
+            "cf": -0.3484212470158923,
+            "rf_line": -2.472232508692173
+          },
+          "reference_max_anchor_error_ft": 2.3007086415095728,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 3,
+          "name": "Fenway Park",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 0.27669832602026645,
+            "cf": 0.15597260431411542,
+            "rf_line": 2.138565089822748
+          },
+          "reference_max_anchor_error_ft": 10.948813790232919,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 4,
+          "name": "Rate Field",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": -0.23207404508622176,
+            "cf": -0.10725967020113103,
+            "rf_line": 0.07474284306255186
+          },
+          "reference_max_anchor_error_ft": 0.5089922380546454,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 5,
+          "name": "Progressive Field",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 0.00014899434023618596,
+            "cf": 0.054903010008558795,
+            "rf_line": 0.029000259947338236
+          },
+          "reference_max_anchor_error_ft": 0.5558067023231956,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 7,
+          "name": "Kauffman Stadium",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 0.698502027820382,
+            "cf": -0.004023560824691685,
+            "rf_line": -1.000785323096693
+          },
+          "reference_max_anchor_error_ft": 2.9272258089820866,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 10,
+          "name": "Oakland Coliseum",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 0.31252066784446697,
+            "cf": 0.4314068824462538,
+            "rf_line": 0.1502903785595322
+          },
+          "reference_max_anchor_error_ft": 1.5811662916696605,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 12,
+          "name": "Tropicana Field",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 0.09316432990806334,
+            "cf": 0.2534739696091606,
+            "rf_line": -0.11412893287689485
+          },
+          "reference_max_anchor_error_ft": 3.5278083817225365,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 14,
+          "name": "Rogers Centre",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 0.02518588354791973,
+            "cf": 0.27464333928412543,
+            "rf_line": 0.0903445029929344
+          },
+          "reference_max_anchor_error_ft": 1.8858790151655285,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 15,
+          "name": "Chase Field",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 0.1136058076539257,
+            "cf": 0.27215938653216654,
+            "rf_line": 0.47797155781296397
+          },
+          "reference_max_anchor_error_ft": 2.825342786141789,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 17,
+          "name": "Wrigley Field",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": -0.46339312681800493,
+            "cf": 1.9028823172242824,
+            "rf_line": 1.8216890742405099
+          },
+          "reference_max_anchor_error_ft": 2.5851355467406165,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 19,
+          "name": "Coors Field",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 0.33837741191871373,
+            "cf": 0.3100977505446849,
+            "rf_line": -1.040987115325379
+          },
+          "reference_max_anchor_error_ft": 2.006997750544656,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 22,
+          "name": "UNIQLO Field at Dodger Stadium",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 0.5411040758465333,
+            "cf": 0.3828983752575823,
+            "rf_line": 0.11213929801425593
+          },
+          "reference_max_anchor_error_ft": 3.3007778143406767,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 31,
+          "name": "PNC Park",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": -0.06771490797046908,
+            "cf": -0.2092034225156567,
+            "rf_line": 0.29939574896843624
+          },
+          "reference_max_anchor_error_ft": 1.8429703546079281,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 32,
+          "name": "American Family Field",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 0.2510472971471813,
+            "cf": 0.28499123687498695,
+            "rf_line": 0.2326713912934224
+          },
+          "reference_max_anchor_error_ft": 1.5431997434999403,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 680,
+          "name": "T-Mobile Park",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 0.43281050827715717,
+            "cf": 0.3394312102296908,
+            "rf_line": 0.41055675966981653
+          },
+          "reference_max_anchor_error_ft": 3.163556928958485,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 2392,
+          "name": "Daikin Park",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": -0.1485611267341369,
+            "cf": 0.12940736528764774,
+            "rf_line": 0.24390471797113378
+          },
+          "reference_max_anchor_error_ft": 1.1333177861209265,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 2394,
+          "name": "Comerica Park",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 0.32109290503495913,
+            "cf": 0.18763991507591982,
+            "rf_line": 0.05233810089094959
+          },
+          "reference_max_anchor_error_ft": 12.584861527026874,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 2395,
+          "name": "Oracle Park",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": -0.01377390260284983,
+            "cf": 7.54674593750002,
+            "rf_line": 5.373102305743657
+          },
+          "reference_max_anchor_error_ft": 1.7715382028983413,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 2602,
+          "name": "Great American Ball Park",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 0.34725071273322783,
+            "cf": 0.21951739057891473,
+            "rf_line": 0.263034436192072
+          },
+          "reference_max_anchor_error_ft": 1.57921049230697,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 2680,
+          "name": "Petco Park",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 0.010429482594645378,
+            "cf": 0.07042833634625367,
+            "rf_line": -0.8564941979029754
+          },
+          "reference_max_anchor_error_ft": 1.2676205886522212,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 2681,
+          "name": "Citizens Bank Park",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": -0.42248772188457906,
+            "cf": -0.13521224943258403,
+            "rf_line": -0.08251781388429436
+          },
+          "reference_max_anchor_error_ft": 2.5150848700715187,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 2735,
+          "name": "Muncy Bank Ballpark",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {},
+          "reference_max_anchor_error_ft": null,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": false,
+          "actual_schedule_venue": true,
+          "display": "generic",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 2889,
+          "name": "Busch Stadium",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 0.2673843285729163,
+            "cf": 0.16655173965619952,
+            "rf_line": 0.46410945974099604
+          },
+          "reference_max_anchor_error_ft": 3.5475828872012585,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 3289,
+          "name": "Citi Field",
+          "state": "historical_geometry_unverified",
+          "source_family": "official_svg_aZ_transform",
+          "anchor_residuals_ft": {
+            "lf_line": 0.31404100082664854,
+            "cf": -0.7651496552721824,
+            "rf_line": 0.6404610554479859
+          },
+          "reference_max_anchor_error_ft": 0.7651496552721824,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 3309,
+          "name": "Nationals Park",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": -0.24741109370785352,
+            "cf": -0.15050909684629232,
+            "rf_line": -0.12100691331318103
+          },
+          "reference_max_anchor_error_ft": 0.9796630224749947,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 3312,
+          "name": "Target Field",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 0.5658459158172491,
+            "cf": 0.3970659152803364,
+            "rf_line": -0.04899971835169481
+          },
+          "reference_max_anchor_error_ft": 1.18641529702262,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 3313,
+          "name": "Yankee Stadium",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 0.5207215756209393,
+            "cf": 0.3681787336299749,
+            "rf_line": 0.35873647073037773
+          },
+          "reference_max_anchor_error_ft": 2.758207667297768,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 4169,
+          "name": "loanDepot park",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 0.5524110112803555,
+            "cf": 10.19998303127528,
+            "rf_line": 0.252515320293071
+          },
+          "reference_max_anchor_error_ft": 1.2809362644525208,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 4705,
+          "name": "Truist Park",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 0.1311303570963105,
+            "cf": 0.21160736169446182,
+            "rf_line": -0.04990224152970768
+          },
+          "reference_max_anchor_error_ft": 1.118884688262824,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 5325,
+          "name": "Globe Life Field",
+          "state": "historical_geometry_unverified",
+          "source_family": "official_svg_aZ_transform",
+          "anchor_residuals_ft": {
+            "lf_line": 1.3944633068429084,
+            "cf": 0.5352246964283154,
+            "rf_line": 2.3534100607946016
+          },
+          "reference_max_anchor_error_ft": 2.3534100607946016,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 5445,
+          "name": "Field of Dreams",
+          "state": "historical_geometry_unverified",
+          "source_family": "official_svg_aZ_transform",
+          "anchor_residuals_ft": {
+            "lf_line": 0.3435387845238438,
+            "cf": 0.4615999991088984,
+            "rf_line": 1.0027695033209625
+          },
+          "reference_max_anchor_error_ft": 1.0027695033209625,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": false,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        }
+      ],
+      "source_checked": 0,
+      "official_reference": 31,
+      "generic_actual": [
+        {
+          "venue_id": 2735,
+          "name": "Muncy Bank Ballpark",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {},
+          "reference_max_anchor_error_ft": null,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": false,
+          "actual_schedule_venue": true,
+          "display": "generic",
+          "manual_acceptance": "pending"
+        }
+      ],
+      "primary_generic": []
+    },
+    "2023": {
+      "entries": [
+        {
+          "venue_id": 1,
+          "name": "Angel Stadium",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": -0.6744401310118064,
+            "cf": 0.0748091028330009,
+            "rf_line": 0.14462703477306604
+          },
+          "reference_max_anchor_error_ft": 4.248574403819589,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 2,
+          "name": "Oriole Park at Camden Yards",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 0.3986582056948009,
+            "cf": -0.15290845119511687,
+            "rf_line": -2.518058954313233
+          },
+          "reference_max_anchor_error_ft": 2.397772539197831,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 3,
+          "name": "Fenway Park",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 0.9157745054389466,
+            "cf": 0.17317574394371604,
+            "rf_line": 0.7415112176925049
+          },
+          "reference_max_anchor_error_ft": 9.551759918102675,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 4,
+          "name": "Rate Field",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": -0.14101824045911826,
+            "cf": 0.016904864369678307,
+            "rf_line": 0.2697548988757603
+          },
+          "reference_max_anchor_error_ft": 0.6000480426817489,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 5,
+          "name": "Progressive Field",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": -0.02953477890855538,
+            "cf": 0.026289092161903227,
+            "rf_line": -0.024593928069009507
+          },
+          "reference_max_anchor_error_ft": 0.526122929074404,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 7,
+          "name": "Kauffman Stadium",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 1.864940960032925,
+            "cf": 1.5054979600222964,
+            "rf_line": 1.4025123319321438
+          },
+          "reference_max_anchor_error_ft": 5.330523464010923,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 10,
+          "name": "Oakland Coliseum",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 0.2750834461152749,
+            "cf": -0.39756355786687436,
+            "rf_line": 0.06369425039724774
+          },
+          "reference_max_anchor_error_ft": 1.5437290699404684,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 12,
+          "name": "Tropicana Field",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 0.016089464823437538,
+            "cf": 0.08183149080747398,
+            "rf_line": -0.06475516345545884
+          },
+          "reference_max_anchor_error_ft": 3.4507335166379107,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 14,
+          "name": "Rogers Centre",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": -0.015118229112147219,
+            "cf": 0.12065390204611504,
+            "rf_line": 0.09323833271304238
+          },
+          "reference_max_anchor_error_ft": 1.8887728448856365,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 15,
+          "name": "Chase Field",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 0.15101097029247512,
+            "cf": 0.26401060082935146,
+            "rf_line": 0.5378250497421391
+          },
+          "reference_max_anchor_error_ft": 2.885196278070964,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 17,
+          "name": "Wrigley Field",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 0.16048328077090446,
+            "cf": 1.447344935182116,
+            "rf_line": 1.9651648436598066
+          },
+          "reference_max_anchor_error_ft": 2.7286113161599133,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 19,
+          "name": "Coors Field",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 0.3027641566059742,
+            "cf": 0.4915291471677392,
+            "rf_line": -0.4375457117370729
+          },
+          "reference_max_anchor_error_ft": 2.18842914716771,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 22,
+          "name": "UNIQLO Field at Dodger Stadium",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 0.5039146470704168,
+            "cf": 0.4838632240172842,
+            "rf_line": 0.17651179452127508
+          },
+          "reference_max_anchor_error_ft": 3.365150310847696,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 31,
+          "name": "PNC Park",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": -0.07537489421656574,
+            "cf": -0.11409267189014827,
+            "rf_line": 0.3206907093241398
+          },
+          "reference_max_anchor_error_ft": 1.8353103683618315,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 32,
+          "name": "American Family Field",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 0.32410795180180685,
+            "cf": 0.5157978280993234,
+            "rf_line": 0.2958012857306471
+          },
+          "reference_max_anchor_error_ft": 1.6162603981545658,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 680,
+          "name": "T-Mobile Park",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 0.45782774932536086,
+            "cf": 0.5014883182760741,
+            "rf_line": 0.5255999926863524
+          },
+          "reference_max_anchor_error_ft": 3.1885741700066887,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 2392,
+          "name": "Daikin Park",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": -0.11372448916722533,
+            "cf": 0.3597406034518258,
+            "rf_line": 0.24388124356869412
+          },
+          "reference_max_anchor_error_ft": 1.1332943117184868,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 2394,
+          "name": "Comerica Park",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 0.29218559313613923,
+            "cf": 9.482576482869092,
+            "rf_line": 0.061103499499267855
+          },
+          "reference_max_anchor_error_ft": 12.593626925635192,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 2395,
+          "name": "Oracle Park",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 0.014764700553371313,
+            "cf": 7.540187289837036,
+            "rf_line": 5.411323833352867
+          },
+          "reference_max_anchor_error_ft": 1.809759730507551,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 2602,
+          "name": "Great American Ball Park",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 0.21477511817374761,
+            "cf": 0.19628798943682568,
+            "rf_line": 0.29958248912487306
+          },
+          "reference_max_anchor_error_ft": 1.4467348977474899,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 2680,
+          "name": "Petco Park",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": -0.1505238434273224,
+            "cf": 0.0031419804695929088,
+            "rf_line": 0.5180795566207621
+          },
+          "reference_max_anchor_error_ft": 0.3594140962372876,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 2681,
+          "name": "Citizens Bank Park",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": -0.5305882002190856,
+            "cf": -0.14815747884802022,
+            "rf_line": -0.1778538367472038
+          },
+          "reference_max_anchor_error_ft": 2.406984391737012,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 2735,
+          "name": "Muncy Bank Ballpark",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {},
+          "reference_max_anchor_error_ft": null,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": false,
+          "actual_schedule_venue": true,
+          "display": "generic",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 2889,
+          "name": "Busch Stadium",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 0.4521119172620729,
+            "cf": 0.11078986533533453,
+            "rf_line": 0.4135514350813878
+          },
+          "reference_max_anchor_error_ft": 3.732310475890415,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 3289,
+          "name": "Citi Field",
+          "state": "historical_geometry_unverified",
+          "source_family": "official_svg_aZ_transform",
+          "anchor_residuals_ft": {
+            "lf_line": 0.8941786610407121,
+            "cf": -0.6363668629651897,
+            "rf_line": 0.9021190363604319
+          },
+          "reference_max_anchor_error_ft": 0.9021190363604319,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 3309,
+          "name": "Nationals Park",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": -0.4167189513818812,
+            "cf": -0.06375938686284144,
+            "rf_line": -0.2667599065901527
+          },
+          "reference_max_anchor_error_ft": 0.810355164800967,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 3312,
+          "name": "Target Field",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 0.4209999674200162,
+            "cf": 0.06476914285730118,
+            "rf_line": -0.02635538697836637
+          },
+          "reference_max_anchor_error_ft": 1.0415693486253872,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 3313,
+          "name": "Yankee Stadium",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 0.507420275722211,
+            "cf": 0.9853471026346483,
+            "rf_line": 0.3505583955259226
+          },
+          "reference_max_anchor_error_ft": 2.7449063673990395,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 4169,
+          "name": "loanDepot park",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 0.5213936781057669,
+            "cf": 9.816325085911558,
+            "rf_line": 0.1863788982261667
+          },
+          "reference_max_anchor_error_ft": 1.2147998423856166,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 4705,
+          "name": "Truist Park",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 0.07980313624562996,
+            "cf": 0.20364374791012096,
+            "rf_line": -1.216545948753378
+          },
+          "reference_max_anchor_error_ft": 1.0675574674121435,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 5325,
+          "name": "Globe Life Field",
+          "state": "historical_geometry_unverified",
+          "source_family": "official_svg_aZ_transform",
+          "anchor_residuals_ft": {
+            "lf_line": 1.5037127700425117,
+            "cf": 0.608331598048153,
+            "rf_line": 2.248110851203535
+          },
+          "reference_max_anchor_error_ft": 2.248110851203535,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 5340,
+          "name": "Estadio Alfredo Harp Helu",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {},
+          "reference_max_anchor_error_ft": null,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": false,
+          "actual_schedule_venue": true,
+          "display": "generic",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 5381,
+          "name": "London Stadium",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {},
+          "reference_max_anchor_error_ft": null,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": false,
+          "actual_schedule_venue": true,
+          "display": "generic",
+          "manual_acceptance": "pending"
+        }
+      ],
+      "source_checked": 0,
+      "official_reference": 30,
+      "generic_actual": [
+        {
+          "venue_id": 2735,
+          "name": "Muncy Bank Ballpark",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {},
+          "reference_max_anchor_error_ft": null,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": false,
+          "actual_schedule_venue": true,
+          "display": "generic",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 5340,
+          "name": "Estadio Alfredo Harp Helu",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {},
+          "reference_max_anchor_error_ft": null,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": false,
+          "actual_schedule_venue": true,
+          "display": "generic",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 5381,
+          "name": "London Stadium",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {},
+          "reference_max_anchor_error_ft": null,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": false,
+          "actual_schedule_venue": true,
+          "display": "generic",
+          "manual_acceptance": "pending"
+        }
+      ],
+      "primary_generic": []
+    },
+    "2024": {
+      "entries": [
+        {
+          "venue_id": 1,
+          "name": "Angel Stadium",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 0.3145116167758033,
+            "cf": 0.15873644084587113,
+            "rf_line": 0.4989148885505301
+          },
+          "reference_max_anchor_error_ft": 4.602862257597053,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 2,
+          "name": "Oriole Park at Camden Yards",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 0.3007149385891239,
+            "cf": -0.058158228166348636,
+            "rf_line": -2.0275552340739864
+          },
+          "reference_max_anchor_error_ft": 2.299829272092154,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 3,
+          "name": "Fenway Park",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 0.2741231197823595,
+            "cf": 0.7912778003624794,
+            "rf_line": 0.019004651191835364
+          },
+          "reference_max_anchor_error_ft": 8.829253351602006,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 4,
+          "name": "Rate Field",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": -0.2549955054408315,
+            "cf": -0.18994723456410156,
+            "rf_line": 0.05187834290285309
+          },
+          "reference_max_anchor_error_ft": 0.4860707777000357,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 5,
+          "name": "Progressive Field",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": -0.008274426153604963,
+            "cf": 0.09767340757065313,
+            "rf_line": -0.0159556899292852
+          },
+          "reference_max_anchor_error_ft": 0.5473832818293545,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 7,
+          "name": "Kauffman Stadium",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 3.1445332028235953,
+            "cf": -0.01027898866493615,
+            "rf_line": 1.0735957288575264
+          },
+          "reference_max_anchor_error_ft": 5.001606860936306,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 10,
+          "name": "Oakland Coliseum",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 0.08125928782777692,
+            "cf": 0.2279644491070485,
+            "rf_line": 0.0981867380469339
+          },
+          "reference_max_anchor_error_ft": 1.3499049116529704,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 12,
+          "name": "Tropicana Field",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 0.016630602806230854,
+            "cf": -0.13106065274763523,
+            "rf_line": 0.07485455345533865
+          },
+          "reference_max_anchor_error_ft": 3.451274654620704,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 14,
+          "name": "Rogers Centre",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": -0.03580630453939193,
+            "cf": 0.19572097490424767,
+            "rf_line": 0.11001966728105117
+          },
+          "reference_max_anchor_error_ft": 1.9055541794536452,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 15,
+          "name": "Chase Field",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 1.0441373186280316,
+            "cf": -1.4223583917711835,
+            "rf_line": -0.12227279995443041
+          },
+          "reference_max_anchor_error_ft": 3.617868682010112,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 17,
+          "name": "Wrigley Field",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": -4.935186709238167,
+            "cf": 1.8644545317129086,
+            "rf_line": 1.944964981792964
+          },
+          "reference_max_anchor_error_ft": 2.940392988974679,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 19,
+          "name": "Coors Field",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 0.3595138499003383,
+            "cf": 0.3626327788816184,
+            "rf_line": -0.8849840596760714
+          },
+          "reference_max_anchor_error_ft": 2.0595327788815894,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 22,
+          "name": "UNIQLO Field at Dodger Stadium",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 0.5039146470704168,
+            "cf": 0.4838632240172842,
+            "rf_line": 0.17651179452127508
+          },
+          "reference_max_anchor_error_ft": 3.365150310847696,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 31,
+          "name": "PNC Park",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": -0.18506795496273298,
+            "cf": -0.08914976524960139,
+            "rf_line": 0.4375503577489894
+          },
+          "reference_max_anchor_error_ft": 1.8177446357555596,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 32,
+          "name": "American Family Field",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 0.7022532261104288,
+            "cf": 0.7576480509742396,
+            "rf_line": 0.33171679265410603
+          },
+          "reference_max_anchor_error_ft": 1.9944056724631878,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 680,
+          "name": "T-Mobile Park",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 0.43089206998416785,
+            "cf": 0.39862337221808275,
+            "rf_line": 0.4221053208368062
+          },
+          "reference_max_anchor_error_ft": 3.1616384906654957,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 2392,
+          "name": "Daikin Park",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": -0.11372448916722533,
+            "cf": 0.3597406034518258,
+            "rf_line": 0.24388124356869412
+          },
+          "reference_max_anchor_error_ft": 1.1332943117184868,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 2394,
+          "name": "Comerica Park",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": -1.0962358892371071,
+            "cf": 9.66945052262463,
+            "rf_line": 0.9176553462850165
+          },
+          "reference_max_anchor_error_ft": 13.45017877242094,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 2395,
+          "name": "Oracle Park",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 0.029222564210158453,
+            "cf": 7.625602217460084,
+            "rf_line": 5.384092928833297
+          },
+          "reference_max_anchor_error_ft": 1.7825288259879812,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 2602,
+          "name": "Great American Ball Park",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 0.5470712210894249,
+            "cf": 0.5122717307862672,
+            "rf_line": 0.49979019173855477
+          },
+          "reference_max_anchor_error_ft": 1.779031000663167,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 2680,
+          "name": "Petco Park",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": -0.04508893673704506,
+            "cf": -0.3045374895106079,
+            "rf_line": -0.15564582187300857
+          },
+          "reference_max_anchor_error_ft": 0.6347774895106681,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 2681,
+          "name": "Citizens Bank Park",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": -0.3156190141919524,
+            "cf": -0.4759577347325603,
+            "rf_line": -0.16473963438653527
+          },
+          "reference_max_anchor_error_ft": 2.6219535777641454,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 2735,
+          "name": "Journey Bank Ballpark",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {},
+          "reference_max_anchor_error_ft": null,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": false,
+          "actual_schedule_venue": true,
+          "display": "generic",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 2889,
+          "name": "Busch Stadium",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 0.7524769053244427,
+            "cf": 0.029485242951636792,
+            "rf_line": 0.5843484854098051
+          },
+          "reference_max_anchor_error_ft": 4.032675463952785,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 3289,
+          "name": "Citi Field",
+          "state": "historical_geometry_unverified",
+          "source_family": "official_svg_aZ_transform",
+          "anchor_residuals_ft": {
+            "lf_line": 0.8486278763601263,
+            "cf": -0.5561305819692279,
+            "rf_line": 0.8793630265730599
+          },
+          "reference_max_anchor_error_ft": 0.8793630265730599,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 3309,
+          "name": "Nationals Park",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": -0.27661985842297554,
+            "cf": 0.48660024521370815,
+            "rf_line": -0.15813000667083088
+          },
+          "reference_max_anchor_error_ft": 0.9504542577598727,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 3312,
+          "name": "Target Field",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 0.5072188344465758,
+            "cf": 0.4487598557331012,
+            "rf_line": -0.01900973506161563
+          },
+          "reference_max_anchor_error_ft": 1.1277882156519468,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 3313,
+          "name": "Yankee Stadium",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 0.44673225728098487,
+            "cf": 0.4068020306149833,
+            "rf_line": 0.37201128714417564
+          },
+          "reference_max_anchor_error_ft": 2.6842183489578133,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 3949,
+          "name": "Rickwood Field",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {},
+          "reference_max_anchor_error_ft": null,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": false,
+          "actual_schedule_venue": true,
+          "display": "generic",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 4169,
+          "name": "loanDepot park",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 0.485702759206049,
+            "cf": 10.235669184899677,
+            "rf_line": 0.21040506890153665
+          },
+          "reference_max_anchor_error_ft": 1.2388260130609865,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 4705,
+          "name": "Truist Park",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 0.07980313624562996,
+            "cf": 0.20364374791012096,
+            "rf_line": -1.216545948753378
+          },
+          "reference_max_anchor_error_ft": 1.0675574674121435,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 5150,
+          "name": "Gocheok Sky Dome",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {},
+          "reference_max_anchor_error_ft": null,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": false,
+          "actual_schedule_venue": true,
+          "display": "generic",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 5325,
+          "name": "Globe Life Field",
+          "state": "historical_geometry_unverified",
+          "source_family": "official_svg_aZ_transform",
+          "anchor_residuals_ft": {
+            "lf_line": 1.4777347838448804,
+            "cf": 0.4573868197314823,
+            "rf_line": 2.2349546479276796
+          },
+          "reference_max_anchor_error_ft": 2.2349546479276796,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 5340,
+          "name": "Estadio Alfredo Harp Helu",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {},
+          "reference_max_anchor_error_ft": null,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": false,
+          "actual_schedule_venue": true,
+          "display": "generic",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 5381,
+          "name": "London Stadium",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {},
+          "reference_max_anchor_error_ft": null,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": false,
+          "actual_schedule_venue": true,
+          "display": "generic",
+          "manual_acceptance": "pending"
+        }
+      ],
+      "source_checked": 0,
+      "official_reference": 30,
+      "generic_actual": [
+        {
+          "venue_id": 2735,
+          "name": "Journey Bank Ballpark",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {},
+          "reference_max_anchor_error_ft": null,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": false,
+          "actual_schedule_venue": true,
+          "display": "generic",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 3949,
+          "name": "Rickwood Field",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {},
+          "reference_max_anchor_error_ft": null,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": false,
+          "actual_schedule_venue": true,
+          "display": "generic",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 5150,
+          "name": "Gocheok Sky Dome",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {},
+          "reference_max_anchor_error_ft": null,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": false,
+          "actual_schedule_venue": true,
+          "display": "generic",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 5340,
+          "name": "Estadio Alfredo Harp Helu",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {},
+          "reference_max_anchor_error_ft": null,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": false,
+          "actual_schedule_venue": true,
+          "display": "generic",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 5381,
+          "name": "London Stadium",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {},
+          "reference_max_anchor_error_ft": null,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": false,
+          "actual_schedule_venue": true,
+          "display": "generic",
+          "manual_acceptance": "pending"
+        }
+      ],
+      "primary_generic": []
+    },
+    "2025": {
+      "entries": [
+        {
+          "venue_id": 1,
+          "name": "Angel Stadium",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 0.3145116167758033,
+            "cf": 0.15873644084587113,
+            "rf_line": 0.4989148885505301
+          },
+          "reference_max_anchor_error_ft": 4.602862257597053,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 2,
+          "name": "Oriole Park at Camden Yards",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 0.23673644873503008,
+            "cf": -0.857225771908702,
+            "rf_line": -2.621010321249912
+          },
+          "reference_max_anchor_error_ft": 2.23585078223806,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 3,
+          "name": "Fenway Park",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 0.2741231197823595,
+            "cf": 0.7912778003624794,
+            "rf_line": 0.019004651191835364
+          },
+          "reference_max_anchor_error_ft": 8.829253351602006,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 4,
+          "name": "Rate Field",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": -0.2549955054408315,
+            "cf": -0.18994723456410156,
+            "rf_line": 0.05187834290285309
+          },
+          "reference_max_anchor_error_ft": 0.4860707777000357,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 5,
+          "name": "Progressive Field",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": -0.008274426153604963,
+            "cf": 0.09767340757065313,
+            "rf_line": -0.0159556899292852
+          },
+          "reference_max_anchor_error_ft": 0.5473832818293545,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 7,
+          "name": "Kauffman Stadium",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 3.1445332028235953,
+            "cf": -0.01027898866493615,
+            "rf_line": 1.0735957288575264
+          },
+          "reference_max_anchor_error_ft": 5.001606860936306,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 14,
+          "name": "Rogers Centre",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": -0.03580630453939193,
+            "cf": 0.19572097490424767,
+            "rf_line": 0.11001966728105117
+          },
+          "reference_max_anchor_error_ft": 1.9055541794536452,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 15,
+          "name": "Chase Field",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 1.0441373186280316,
+            "cf": -1.4223583917711835,
+            "rf_line": -0.12227279995443041
+          },
+          "reference_max_anchor_error_ft": 3.617868682010112,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 17,
+          "name": "Wrigley Field",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": -4.935186709238167,
+            "cf": 1.8644545317129086,
+            "rf_line": 1.944964981792964
+          },
+          "reference_max_anchor_error_ft": 2.940392988974679,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 19,
+          "name": "Coors Field",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 0.3595138499003383,
+            "cf": 0.3626327788816184,
+            "rf_line": -0.8849840596760714
+          },
+          "reference_max_anchor_error_ft": 2.0595327788815894,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 22,
+          "name": "UNIQLO Field at Dodger Stadium",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 0.5039146470704168,
+            "cf": 0.4838632240172842,
+            "rf_line": 0.17651179452127508
+          },
+          "reference_max_anchor_error_ft": 3.365150310847696,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 31,
+          "name": "PNC Park",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": -0.18506795496273298,
+            "cf": -0.08914976524960139,
+            "rf_line": 0.4375503577489894
+          },
+          "reference_max_anchor_error_ft": 1.8177446357555596,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 32,
+          "name": "American Family Field",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 0.7022532261104288,
+            "cf": 0.7576480509742396,
+            "rf_line": 0.33171679265410603
+          },
+          "reference_max_anchor_error_ft": 1.9944056724631878,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 680,
+          "name": "T-Mobile Park",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 0.43089206998416785,
+            "cf": 0.39862337221808275,
+            "rf_line": 0.4221053208368062
+          },
+          "reference_max_anchor_error_ft": 3.1616384906654957,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 2392,
+          "name": "Daikin Park",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": -0.11372448916722533,
+            "cf": 0.3597406034518258,
+            "rf_line": 0.24388124356869412
+          },
+          "reference_max_anchor_error_ft": 1.1332943117184868,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 2394,
+          "name": "Comerica Park",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": -1.0962358892371071,
+            "cf": 9.66945052262463,
+            "rf_line": 0.9176553462850165
+          },
+          "reference_max_anchor_error_ft": 13.45017877242094,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 2395,
+          "name": "Oracle Park",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 0.029222564210158453,
+            "cf": 7.625602217460084,
+            "rf_line": 5.384092928833297
+          },
+          "reference_max_anchor_error_ft": 1.7825288259879812,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 2397,
+          "name": "Tokyo Dome",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {},
+          "reference_max_anchor_error_ft": null,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": false,
+          "actual_schedule_venue": true,
+          "display": "generic",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 2523,
+          "name": "George M. Steinbrenner Field",
+          "state": "historical_geometry_unverified",
+          "source_family": "official_svg_aZ_transform",
+          "anchor_residuals_ft": {
+            "lf_line": 0.8552472670251063,
+            "cf": 0.11190972064980542,
+            "rf_line": 1.2605178651830897
+          },
+          "reference_max_anchor_error_ft": 1.2605178651830897,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 2529,
+          "name": "Sutter Health Park",
+          "state": "historical_geometry_unverified",
+          "source_family": "official_svg_aZ_transform",
+          "anchor_residuals_ft": {
+            "lf_line": 0.2750447419656439,
+            "cf": 1.8689642433866993,
+            "rf_line": 2.4676858854471106
+          },
+          "reference_max_anchor_error_ft": 2.4676858854471106,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 2602,
+          "name": "Great American Ball Park",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 0.5470712210894249,
+            "cf": 0.5122717307862672,
+            "rf_line": 0.49979019173855477
+          },
+          "reference_max_anchor_error_ft": 1.779031000663167,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 2680,
+          "name": "Petco Park",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": -0.04508893673704506,
+            "cf": -0.3045374895106079,
+            "rf_line": -0.15564582187300857
+          },
+          "reference_max_anchor_error_ft": 0.6347774895106681,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 2681,
+          "name": "Citizens Bank Park",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": -0.3156190141919524,
+            "cf": -0.4759577347325603,
+            "rf_line": -0.16473963438653527
+          },
+          "reference_max_anchor_error_ft": 2.6219535777641454,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 2735,
+          "name": "Journey Bank Ballpark",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {},
+          "reference_max_anchor_error_ft": null,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": false,
+          "actual_schedule_venue": true,
+          "display": "generic",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 2889,
+          "name": "Busch Stadium",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 0.7524769053244427,
+            "cf": 0.029485242951636792,
+            "rf_line": 0.5843484854098051
+          },
+          "reference_max_anchor_error_ft": 4.032675463952785,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 3289,
+          "name": "Citi Field",
+          "state": "historical_geometry_unverified",
+          "source_family": "official_svg_aZ_transform",
+          "anchor_residuals_ft": {
+            "lf_line": 0.8486278763601263,
+            "cf": -0.5561305819692279,
+            "rf_line": 0.8793630265730599
+          },
+          "reference_max_anchor_error_ft": 0.8793630265730599,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 3309,
+          "name": "Nationals Park",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": -0.27661985842297554,
+            "cf": 0.48660024521370815,
+            "rf_line": -0.15813000667083088
+          },
+          "reference_max_anchor_error_ft": 0.9504542577598727,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 3312,
+          "name": "Target Field",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 0.5072188344465758,
+            "cf": 0.4487598557331012,
+            "rf_line": -0.01900973506161563
+          },
+          "reference_max_anchor_error_ft": 1.1277882156519468,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 3313,
+          "name": "Yankee Stadium",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 0.44673225728098487,
+            "cf": 0.4068020306149833,
+            "rf_line": 0.37201128714417564
+          },
+          "reference_max_anchor_error_ft": 2.6842183489578133,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 4169,
+          "name": "loanDepot park",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 0.485702759206049,
+            "cf": 10.235669184899677,
+            "rf_line": 0.21040506890153665
+          },
+          "reference_max_anchor_error_ft": 1.2388260130609865,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 4705,
+          "name": "Truist Park",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 0.07980313624562996,
+            "cf": 0.20364374791012096,
+            "rf_line": -1.216545948753378
+          },
+          "reference_max_anchor_error_ft": 1.0675574674121435,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 5325,
+          "name": "Globe Life Field",
+          "state": "historical_geometry_unverified",
+          "source_family": "official_svg_aZ_transform",
+          "anchor_residuals_ft": {
+            "lf_line": 1.4777347838448804,
+            "cf": 0.4573868197314823,
+            "rf_line": 2.2349546479276796
+          },
+          "reference_max_anchor_error_ft": 2.2349546479276796,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 6130,
+          "name": "Bristol Motor Speedway",
+          "state": "historical_geometry_unverified",
+          "source_family": "official_svg_aZ_transform",
+          "anchor_residuals_ft": {
+            "lf_line": 0.7178982623370871,
+            "cf": 0.40909485962828285,
+            "rf_line": 0.06361651715695871
+          },
+          "reference_max_anchor_error_ft": 0.7178982623370871,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": false,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        }
+      ],
+      "source_checked": 0,
+      "official_reference": 31,
+      "generic_actual": [
+        {
+          "venue_id": 2397,
+          "name": "Tokyo Dome",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {},
+          "reference_max_anchor_error_ft": null,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": false,
+          "actual_schedule_venue": true,
+          "display": "generic",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 2735,
+          "name": "Journey Bank Ballpark",
+          "state": "historical_geometry_unverified",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {},
+          "reference_max_anchor_error_ft": null,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": false,
+          "actual_schedule_venue": true,
+          "display": "generic",
+          "manual_acceptance": "pending"
+        }
+      ],
+      "primary_generic": []
+    },
+    "2026": {
+      "entries": [
+        {
+          "venue_id": 1,
+          "name": "Angel Stadium",
+          "state": "source_checked_pending_user_alignment",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 0.3145116167758033,
+            "cf": 0.15873644084587113,
+            "rf_line": 0.4989148885505301
+          },
+          "reference_max_anchor_error_ft": 4.602862257597053,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "source_checked",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 2,
+          "name": "Oriole Park at Camden Yards",
+          "state": "source_anchor_mismatch",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 0.23673644873503008,
+            "cf": -0.857225771908702,
+            "rf_line": -2.621010321249912
+          },
+          "reference_max_anchor_error_ft": 2.23585078223806,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 3,
+          "name": "Fenway Park",
+          "state": "source_checked_pending_user_alignment",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 0.2741231197823595,
+            "cf": 0.7912778003624794,
+            "rf_line": 0.019004651191835364
+          },
+          "reference_max_anchor_error_ft": 8.829253351602006,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "source_checked",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 4,
+          "name": "Rate Field",
+          "state": "source_checked_pending_user_alignment",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": -0.2549955054408315,
+            "cf": -0.18994723456410156,
+            "rf_line": 0.05187834290285309
+          },
+          "reference_max_anchor_error_ft": 0.4860707777000357,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "source_checked",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 5,
+          "name": "Progressive Field",
+          "state": "source_checked_pending_user_alignment",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": -0.008274426153604963,
+            "cf": 0.09767340757065313,
+            "rf_line": -0.0159556899292852
+          },
+          "reference_max_anchor_error_ft": 0.5473832818293545,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "source_checked",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 7,
+          "name": "Kauffman Stadium",
+          "state": "source_anchor_mismatch",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 2.3442627197183583,
+            "cf": 0.0016453549463335548,
+            "rf_line": 1.1814669636708572
+          },
+          "reference_max_anchor_error_ft": 5.109478095749637,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 12,
+          "name": "Tropicana Field",
+          "state": "source_checked_pending_user_alignment",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 0.016630602806230854,
+            "cf": -0.13106065274763523,
+            "rf_line": 0.07485455345533865
+          },
+          "reference_max_anchor_error_ft": 3.451274654620704,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "source_checked",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 14,
+          "name": "Rogers Centre",
+          "state": "source_checked_pending_user_alignment",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": -0.03580630453939193,
+            "cf": 0.19572097490424767,
+            "rf_line": 0.11001966728105117
+          },
+          "reference_max_anchor_error_ft": 1.9055541794536452,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "source_checked",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 15,
+          "name": "Chase Field",
+          "state": "source_anchor_mismatch",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 1.0441373186280316,
+            "cf": -1.4223583917711835,
+            "rf_line": -0.12227279995443041
+          },
+          "reference_max_anchor_error_ft": 3.617868682010112,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 17,
+          "name": "Wrigley Field",
+          "state": "source_anchor_mismatch",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": -4.935186709238167,
+            "cf": 1.8644545317129086,
+            "rf_line": 1.944964981792964
+          },
+          "reference_max_anchor_error_ft": 2.940392988974679,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 19,
+          "name": "Coors Field",
+          "state": "source_checked_pending_user_alignment",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 0.3595138499003383,
+            "cf": 0.3626327788816184,
+            "rf_line": -0.8849840596760714
+          },
+          "reference_max_anchor_error_ft": 2.0595327788815894,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "source_checked",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 22,
+          "name": "UNIQLO Field at Dodger Stadium",
+          "state": "source_checked_pending_user_alignment",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 0.5039146470704168,
+            "cf": 0.4838632240172842,
+            "rf_line": 0.17651179452127508
+          },
+          "reference_max_anchor_error_ft": 3.365150310847696,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "source_checked",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 31,
+          "name": "PNC Park",
+          "state": "source_checked_pending_user_alignment",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": -0.18506795496273298,
+            "cf": -0.08914976524960139,
+            "rf_line": 0.4375503577489894
+          },
+          "reference_max_anchor_error_ft": 1.8177446357555596,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "source_checked",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 32,
+          "name": "American Family Field",
+          "state": "source_checked_pending_user_alignment",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 0.7022532261104288,
+            "cf": 0.7576480509742396,
+            "rf_line": 0.33171679265410603
+          },
+          "reference_max_anchor_error_ft": 1.9944056724631878,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "source_checked",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 680,
+          "name": "T-Mobile Park",
+          "state": "source_checked_pending_user_alignment",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 0.43089206998416785,
+            "cf": 0.39862337221808275,
+            "rf_line": 0.4221053208368062
+          },
+          "reference_max_anchor_error_ft": 3.1616384906654957,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "source_checked",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 2392,
+          "name": "Daikin Park",
+          "state": "source_checked_pending_user_alignment",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": -0.11372448916722533,
+            "cf": 0.3597406034518258,
+            "rf_line": 0.24388124356869412
+          },
+          "reference_max_anchor_error_ft": 1.1332943117184868,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "source_checked",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 2394,
+          "name": "Comerica Park",
+          "state": "source_anchor_mismatch",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": -1.0962358892371071,
+            "cf": 9.66945052262463,
+            "rf_line": 0.9176553462850165
+          },
+          "reference_max_anchor_error_ft": 13.45017877242094,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 2395,
+          "name": "Oracle Park",
+          "state": "source_anchor_mismatch",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 0.029222564210158453,
+            "cf": 7.625602217460084,
+            "rf_line": 5.384092928833297
+          },
+          "reference_max_anchor_error_ft": 1.7825288259879812,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 2529,
+          "name": "Sutter Health Park",
+          "state": "source_anchor_mismatch",
+          "source_family": "official_svg_aZ_transform",
+          "anchor_residuals_ft": {
+            "lf_line": 0.2750447419656439,
+            "cf": 1.8689642433866993,
+            "rf_line": 2.4676858854471106
+          },
+          "reference_max_anchor_error_ft": 2.4676858854471106,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 2602,
+          "name": "Great American Ball Park",
+          "state": "source_checked_pending_user_alignment",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 0.5470712210894249,
+            "cf": 0.5122717307862672,
+            "rf_line": 0.49979019173855477
+          },
+          "reference_max_anchor_error_ft": 1.779031000663167,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "source_checked",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 2680,
+          "name": "Petco Park",
+          "state": "source_checked_pending_user_alignment",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": -0.04508893673704506,
+            "cf": -0.3045374895106079,
+            "rf_line": -0.15564582187300857
+          },
+          "reference_max_anchor_error_ft": 0.6347774895106681,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "source_checked",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 2681,
+          "name": "Citizens Bank Park",
+          "state": "source_checked_pending_user_alignment",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": -0.3156190141919524,
+            "cf": -0.4759577347325603,
+            "rf_line": -0.16473963438653527
+          },
+          "reference_max_anchor_error_ft": 2.6219535777641454,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "source_checked",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 2735,
+          "name": "Journey Bank Ballpark",
+          "state": "outline_source_missing",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {},
+          "reference_max_anchor_error_ft": null,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": false,
+          "actual_schedule_venue": true,
+          "display": "generic",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 2889,
+          "name": "Busch Stadium",
+          "state": "source_checked_pending_user_alignment",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 0.7524769053244427,
+            "cf": 0.029485242951636792,
+            "rf_line": 0.5843484854098051
+          },
+          "reference_max_anchor_error_ft": 4.032675463952785,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "source_checked",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 3289,
+          "name": "Citi Field",
+          "state": "source_checked_pending_user_alignment",
+          "source_family": "official_svg_aZ_transform",
+          "anchor_residuals_ft": {
+            "lf_line": 0.8486278763601263,
+            "cf": -0.5561305819692279,
+            "rf_line": 0.8793630265730599
+          },
+          "reference_max_anchor_error_ft": 0.8793630265730599,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "source_checked",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 3309,
+          "name": "Nationals Park",
+          "state": "source_checked_pending_user_alignment",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": -0.27661985842297554,
+            "cf": 0.48660024521370815,
+            "rf_line": -0.15813000667083088
+          },
+          "reference_max_anchor_error_ft": 0.9504542577598727,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "source_checked",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 3312,
+          "name": "Target Field",
+          "state": "source_checked_pending_user_alignment",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 0.5072188344465758,
+            "cf": 0.4487598557331012,
+            "rf_line": -0.01900973506161563
+          },
+          "reference_max_anchor_error_ft": 1.1277882156519468,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "source_checked",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 3313,
+          "name": "Yankee Stadium",
+          "state": "source_checked_pending_user_alignment",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 0.44673225728098487,
+            "cf": 0.4068020306149833,
+            "rf_line": 0.37201128714417564
+          },
+          "reference_max_anchor_error_ft": 2.6842183489578133,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "source_checked",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 4169,
+          "name": "loanDepot park",
+          "state": "source_anchor_mismatch",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 0.485702759206049,
+            "cf": 10.235669184899677,
+            "rf_line": 0.21040506890153665
+          },
+          "reference_max_anchor_error_ft": 1.2388260130609865,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 4705,
+          "name": "Truist Park",
+          "state": "source_anchor_mismatch",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {
+            "lf_line": 0.07980313624562996,
+            "cf": 0.20364374791012096,
+            "rf_line": -1.216545948753378
+          },
+          "reference_max_anchor_error_ft": 1.0675574674121435,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 5325,
+          "name": "Globe Life Field",
+          "state": "source_anchor_mismatch",
+          "source_family": "official_svg_aZ_transform",
+          "anchor_residuals_ft": {
+            "lf_line": 1.4777347838448804,
+            "cf": 0.4573868197314823,
+            "rf_line": 2.2349546479276796
+          },
+          "reference_max_anchor_error_ft": 2.2349546479276796,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": true,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 5340,
+          "name": "Estadio Alfredo Harp Helu",
+          "state": "outline_source_missing",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {},
+          "reference_max_anchor_error_ft": null,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": false,
+          "actual_schedule_venue": true,
+          "display": "generic",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 5355,
+          "name": "Las Vegas Ballpark",
+          "state": "source_anchor_mismatch",
+          "source_family": "official_svg_aZ_transform",
+          "anchor_residuals_ft": {
+            "lf_line": 0.3949189806586446,
+            "cf": 0.40610082189118657,
+            "rf_line": 1.1020200438297252
+          },
+          "reference_max_anchor_error_ft": 1.1020200438297252,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": false,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 5445,
+          "name": "Field of Dreams",
+          "state": "source_anchor_mismatch",
+          "source_family": "official_svg_aZ_transform",
+          "anchor_residuals_ft": {
+            "lf_line": 0.3435387845238438,
+            "cf": 0.4615999991088984,
+            "rf_line": 1.0027695033209625
+          },
+          "reference_max_anchor_error_ft": 1.0027695033209625,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": false,
+          "actual_schedule_venue": true,
+          "display": "official_reference",
+          "manual_acceptance": "pending"
+        }
+      ],
+      "source_checked": 20,
+      "official_reference": 12,
+      "generic_actual": [
+        {
+          "venue_id": 2735,
+          "name": "Journey Bank Ballpark",
+          "state": "outline_source_missing",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {},
+          "reference_max_anchor_error_ft": null,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": false,
+          "actual_schedule_venue": true,
+          "display": "generic",
+          "manual_acceptance": "pending"
+        },
+        {
+          "venue_id": 5340,
+          "name": "Estadio Alfredo Harp Helu",
+          "state": "outline_source_missing",
+          "source_family": "native_feet_helper",
+          "anchor_residuals_ft": {},
+          "reference_max_anchor_error_ft": null,
+          "reference_scope": "current_official_artwork_not_certified_historical_configuration",
+          "primary_home": false,
+          "actual_schedule_venue": true,
+          "display": "generic",
+          "manual_acceptance": "pending"
+        }
+      ],
+      "primary_generic": []
+    }
+  },
+  "point_parity": [
+    {
+      "player_id": 680779,
+      "event_coordinate_sha256": "90077d6c2b5d6b0b720b35082da896108911ab69696114168394824627d7934b",
+      "unchanged_from_prior_cache": true,
+      "coverage": {
+        "bbe": 198,
+        "raw_xy": 198,
+        "official_feet": 184,
+        "actual_venue": 198,
+        "video_identity": 198,
+        "coordinate_missing_reasons": {
+          "official_point_missing": 14
+        },
+        "official_player_snapshot": true
+      }
+    },
+    {
+      "player_id": 592450,
+      "event_coordinate_sha256": "dcddba3888dcd1ac46601c8fbb861373d8fd009019a2fb74fbad28b619e2d895",
+      "unchanged_from_prior_cache": true,
+      "coverage": {
+        "bbe": 153,
+        "raw_xy": 153,
+        "official_feet": 151,
+        "actual_venue": 153,
+        "video_identity": 153,
+        "coordinate_missing_reasons": {
+          "official_point_missing": 2
+        },
+        "official_player_snapshot": true
+      }
+    }
+  ],
+  "policy": "User approved official artwork with explicit error/uncalibrated labels; original strict1ft gate remains unchanged.",
+  "transform": "Stadium SVG uses explicit official aZ transform; not a transform of legacy hc hit data.",
+  "error_definition": "Maximum absolute residual across LF/CF/RF anchors only; not an all-wall accuracy bound.",
+  "previous_point_coverage_evidence": "data/sample/petehub_ballpark_d3_d4_v1.json",
+  "manual_acceptance": "pending"
+}

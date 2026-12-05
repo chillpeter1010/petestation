@@ -359,9 +359,10 @@ def build_exact_count_frames(data: pd.DataFrame) -> dict[str, pd.DataFrame]:
     return frames
 
 
-def build_discipline_panel_groups(data: pd.DataFrame, location_builder: LocationPayloadBuilder) -> dict[str, Any]:
+def build_discipline_panel_groups(data: pd.DataFrame, location_builder: LocationPayloadBuilder,
+                                flag_builder: Callable[[pd.DataFrame], pd.DataFrame] = add_discipline_flags) -> dict[str, Any]:
     # All panels use the same flags; derive them once rather than 32 times.
-    data = add_discipline_flags(data)
+    data = flag_builder(data)
     return {
         "result": {
             "pitch_result": frames_to_panel_payloads(RESULT_PANEL_SPECS, build_result_panel_frames(data), location_builder),

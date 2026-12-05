@@ -1,0 +1,51 @@
+{
+  "year": 2026,
+  "generated_at": "2026-12-03T12:47:59+00:00",
+  "local_bbe": 124620,
+  "labeled_bbe": 124611,
+  "unlabeled_bbe": 9,
+  "players": 658,
+  "official_comparable_players": 658,
+  "all_nine_counts_exact_players": 657,
+  "mismatches": [
+    {
+      "player_id": 678011,
+      "local_bbe": 126,
+      "official_bbe": 126.0,
+      "local_counts": {
+        "pull": 44,
+        "straight": 42,
+        "oppo": 40,
+        "pull_gb": 26,
+        "pull_air": 18,
+        "straight_gb": 20,
+        "straight_air": 22,
+        "oppo_gb": 7,
+        "oppo_air": 32
+      },
+      "official_counts": {
+        "pull": 44,
+        "straight": 42,
+        "oppo": 40,
+        "pull_gb": 26,
+        "pull_air": 18,
+        "straight_gb": 20,
+        "straight_air": 22,
+        "oppo_gb": 7,
+        "oppo_air": 33
+      }
+    }
+  ],
+  "henry_davis": {
+    "pull": 104,
+    "straight": 63,
+    "oppo": 31,
+    "pull_gb": 44,
+    "pull_air": 60,
+    "straight_gb": 25,
+    "straight_air": 38,
+    "oppo_gb": 4,
+    "oppo_air": 27
+  },
+  "method": "Official hfPull event membership joined on game_pk/at_bat_number/pitch_number/batter; no inferred angle cutoffs"
+}

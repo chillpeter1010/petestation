@@ -1,6 +1,264 @@
 # API Contracts
 
-## Decision Support16.1–16.3探索回測（2026-11-21，最新）
+## Shared research models E–G（2026-12-05，先行契約）
+
+協定v2在v1 smoke診斷後補前季本人wOBA的persistence baseline，v1另存attempt0，明示test已曝光。所有10候選均限同一complete cohort，另列前季目標缺值；主要paired MAE差對比persistence，也保留平均值比較。每job凍結code/protocol副本並檢查提交後未改版；Windows原子替換遇reader lock有界重試。`DELETE /api/research/jobs/{id}`只移出本人可見清單，保留來源artifact，不能移除活躍工作。
+
+沿research_workbench_v1加入`GET /api/pitchers/lab/regression?year=...`，投手與打者整季研究共用metadata／observation／Workbench，舊metric-explorer API保留。投手新欄為真實面對事件聚合；IP用outs/3，未收齊expected來源不補平均，來源支持量／缺欄明列。角色與樣本篩選只改研究母體，不改既有排行榜。
+
+`POST /api/research/fit`只收role/year、dataset_version、observation_ids、feature_keys≤8、target_key、白名單method及有界alpha／trials_key；服務端重讀同版本，不能提交任意數值、檔案或公式。單季player列、最多2000列、complete cases≥max(30,10*(p+1))。OLS固定HC3／95%區間、rank/VIF檢查；Ridge/Elastic Net固定alpha屬同季描述，Spline為固定結點平滑。Binomial僅相容成功數／試驗數、計數GLM固定log exposure offset；不把任意比例或xwOBA當二項事件。結果有版本、排除、係數／預測／殘差及方法限制。
+
+ML與Regression分流程。`GET /api/research/tasks?role=...`列凍結任務；`POST /api/research/jobs`、`GET /api/research/jobs`、`GET /api/research/jobs/{id}`、`POST /api/research/jobs/{id}/cancel`、`GET /api/research/jobs/{id}/artifact`沿登入身份隔離。固定協定`data/research/research_workbench_eg_v1/protocol.json`：2021→22 train、2022→23 validation、2023→24 test；2025/26不供ML。只用前季本地事件白名單預測次季wOBA，兩季均≥100PA，列未回歸／缺值排除；不是當年可得來源或未曝光holdout。調參只看development、選取紀錄先於test診斷落盤。
+
+背景worker一個、queue最多2、每人活躍最多2、55秒deadline、8欄／每split2000列／單執行緒，支援進度／取消／失敗／重啟中斷；預處理train-only，所有模型同complete cases，固定seed／參數，保存協定／程式與資料hash、split、選取、逐列預測和baseline。瀏覽器只提交與輪詢，不在切軸／同步HTTP訓練。實驗不替換正式模型；source checks與人工驗收分開。
+
+## Official reference geometry opt-in（2026-12-04，使用者明確同意）
+
+使用者同意「顯示官方示意輪廓，標明誤差與未精準校準」。geometry的`enabled`仍只表示年度及LF/CF/RF三錨點<1ft的原准入狀態，不放寬門檻。新增`source_family`、`reference_outline_path`、`reference_anchor_residuals_ft`、`reference_max_anchor_error_ft`、`reference_scope`、`reference_transform`。未通過或未有歷史版本者可顯示獨立官方reference path，UI必須標「官方示意輪廓，未精準校準，年份版本未認證」與三錨點最大差；歷史年另明示沿用現行示意。只有沒有reference來源時維持generic。generic整季跨場模式維持不套單場圍牆。
+
+示意取自既有版號化官方player asset的oZ stadium artwork／hasTransform資料及作者aZ座標契約：有flag先(x*.98+250,-y*.98+420)，再((x-125)*2.42,(y-202)*-2.42)。這是官方球場SVG→feet轉換，不是先前被拒絕的原始擊球hc仿射換算；不以三個距離反推／拉伸輪廓。靜態解析SVG的相對、隱含重複、H/V、C/S/Q/T及閉合路徑，曲線依0.001來源單位誤差上限自適應取樣；未知命令拒收、M子路徑不相接。Citi經此來源轉換通過原門檻，2026 strict由19變20；另外10主場為有標示的官方示意。reference_max_anchor_error_ft不是全牆誤差上界。示意不把當年實測距離標成已對準的牆上數字；該層wall labels停用，原官方年度dimensions仍在來源說明。
+
+新核對證據`data/sample/petehub_ballpark_geometry_repair_v1.json`列逐年場地狀態／實際特殊場缺口，並驗證Davis與Judge的event/venue/x_ft/y_ft hash在改圖前後相同。以下D3/D4歷史配置一律generic的文字，由此次使用者授權的明示reference政策取代；不得因此宣稱歷史牆線或人工畫面驗收通過。
+
+## D3/D4 multi-venue spray and resumable updates（2026-12-04）
+
+`GET /api/batters/personal/spray`保留`batter_spray_v1`及既有rows／pilot，新增`geometries`（venue_id/name/year/enabled/state/outline_path/dimensions/geometry_year/source/anchor_residuals_ft）、`venues`與`default_venue_id`（本人實際在下半局打擊最多的球場，只作選場預設，不填補事件球場），及`source_state`。歷史／缺輪廓／年度尺寸與錨點不符者enabled=false、outline_path=null；前端可選該場但明示通用參考圖，仍只篩該場venue_id的球。generic模式保留整季且不套主場牆線。三錨點門檻沿D2的1ft，未為擴場放寬；gap角度未知不納入。2026版本官方asset沒有歷史年份配置依據，不將同尺寸等同歷史輪廓已認證。
+
+2026以本地有BBE的658位打者為明確收集範圍。官方`full_spray`原始JSON按SHA留版；normalized只發布2021起至來源日期上限的生涯點，每位球員獨立不可變snapshot＋atomic current。year＋UUID再驗證date/event/rawXY/count，沒有UUID或不符仍缺點、不用nearest或hc仿造；0合法、非有限座標保留null。`data/Batter/spray/players/<id>/current.json`為新入口，舊Davis先導仍可回退。這不表示2021–25全聯盟退休球員均已另行收集，也不補造早期母資料play_id。
+
+讀取端不連外。bounded LRU32＋16條等價請求鎖、按player/year的磁碟快取，signature含DB/WAL、direction、player pointer、來源版本及失敗狀態；換版不沿用舊payload，JSON回傳隔離。BBE彙總新增signature相符的磁碟快取，Regression沿原有磁碟快取。前端換球員／年份abort及generation guard，刷新同版本不清選球，失敗保留當前已載入資料；球場／條件切換只處理本地rows，影片只載入點選球。
+
+既有daily_update新增`ballpark_sources`、`batter_spray_sources`、`batter_supplement_sources`、`batter_direction_labels`、`batter_research_artifacts`，沿原lock／heartbeat／durable log／`--step`／`--retry-failed`，不另建排程。來源stages失敗raise且保留前次成功snapshot，後續選中的artifact stage受dependency阻擋。靜態球場asset最多每週檢查，年度schedule每日可更新；球員本地BBE/日期不變且快照七日內直接重用，七日後做修訂檢查。歷史由明確`--year`分批，方向partition只在start/end/hash相符時續用，當週end延長不得沿用截短檔。freshness新增geometry／points／research三組並保留unverified／partial／stale，不將fetched_at或local_through當官方source-through。以下D1/D2僅Davis／PNC敘述為歷史範圍。
+
+## Overview Standard table / direct spray video（2026-12-04）
+
+`GET /api/batters/personal/standard?year=2026&batter_id=680779`（2021–2026，正整數ID）回`batter_standard_v1`：player_id、through_year、rows、total、seasons、total_method、state、source及version。Standard欄位為G/PA/AB/R/H/2B/3B/HR/RBI/BB/SO/SB/CS/HBP/SF/SH/TB/AVG/OBP/SLG/OPS；前端預設Savant式十欄，完整欄可展開。只讀`data/Batter/standard/current.json`指向的本地快照；缺來源回unavailable、rows空、total=null，不在GET連外。
+
+`collect_batter_standard.py`批次收集本地2021–2026母資料全部1667位打者的MLB StatsAPI yearByYear/career、group=hitting、sportId=1、gameType=R。raw來源檔以檔案bytes SHA存不可變檔；normalized player的sha/version依canonical JSON內容建立；manifest原子發布並保留下載時間／來源URL。請求時不掃母DuckDB、不下載、不重建所有球員。這是MLB官方Standard資料，並非把本地Statcast聚合冒稱Savant整季資料；Davis四年及career合計90個欄值已與Savant官方表對帳。
+
+rows只含year<=through_year，並保留早於2021的可取得MLB生涯年度。來源有同季轉隊各隊列及numTeams合併列時，只取官方合併列一次；無合併列才加總計數欄。若所選年已涵蓋來源全部球季，total採官方career；較早年則從截至該年的計數重算，AVG=H/AB、OBP=(H+BB+HBP)/(AB+BB+HBP+SF)、SLG=TB/AB、OPS加未四捨五入OBP與SLG。計數缺值不補0，派生率缺分母留null；派生值Decimal half-up至三位，官方率字串保留。不得平均各季AVG/OPS，也不能把轉隊總列重複加總。回傳物件深複製，避免修改cache污染其他請求。
+
+BatterSprayPanel新增compact opt-in用於Overview右欄，逐球簡要資訊在圖下；既有Personal Batted Ball及Lab同用的select事件現在會在有video_url時直接開共用PitchVideoDialog，沒有來源只選取資訊、不開舊球影片。hover只預覽，首次資料載入不開影片、不預載全部片段。換年度／球員取消舊請求並關閉彈窗，晚到回應受既有generation guard排除。
+
+Overview重排為三欄：左十項既有數據→Standard→WPA，中原PR元件，右共用Spray及簡要資訊。桌面每欄有有界捲動，1179px以下兩欄、760px以下單欄；使用實際CSS欄寬／字級及compact元件幾何，不設定browser zoom或scale整頁。BatterTrendChart compact只改viewBox與座標映射，原WPA／rolling wOBA計算與PR母體不變。
+
+## D1–D2 venue manifest and spray pilot（2026-12-04）
+
+`GET /api/batters/personal/spray?year=2026&batter_id=680779`（year2021–2026、batter_id正整數）只讀母資料與`data/venues/current.json`指向的不可變manifest；不在GET爬網。回`schema/version/year/batter_id/data_through/rows/coverage/venues/pilot/calibration/warnings`。BBE以game_pk＋at_bat_number＋pitch_number＋batter去重，regular-season且沿既有IN_PLAY_DESCRIPTIONS；保留缺圖點球在rows及分母中。每列帶實際事件鍵、date／inning／投打／count／pitch／result、EV/LA/projected distance、可用逐BBE expected欄位、raw hc_x/hc_y、官方方向、play_id/video_url與actual venue。
+
+actual venue僅由官方年度schedule的game_pk對照；衝突／缺值保留null，絕不從home_team推定。官方full_spray用year＋play_id對照，並檢查同日／事件／raw hc座標，只有驗證相符且有限的hc_x_ft/hc_y_ft用於繪圖。舊hc_x/hc_y若不通過affine對帳不得自動轉feet，hit_distance_sc也不得當作實際落點半徑。沒有來源的球保留unavailable及coverage；其他球員未收集full_spray時顯示明確狀態。
+
+D1同時把已映射的venue_id/name接入既有pitch-dataset，共用場地篩選使用同一來源，signature新增venues/current.json。2021三個跨球場續賽（632208/633224/633246）維持缺值，不把game feed最後venue套給全場逐球。PNC官方英尺圖點目前先導只收集680779；其他球員不得在GET即時下載或用legacy hc假冒feet。gap角度不明的對照只作診斷，LF/CF/RF三錨點才採1ft來源檢查門檻。
+
+PNC pilot只啟用官方來源已盤點的2026 configuration；historical geometry與其他球場留D3。整季generic與實際PNC場次為不同展示模式，PNC只能呈現venue_id=31的球；不能把客場球套PNC牆體。SVG與點、壘包、方向參考線及縮放使用相同feet座標框架。方向線是視覺參考，篩選與資料標籤仍用官方event-level direction。圖點並非保證物理落地位置，HR距離另標projected。來源／校準／缺值是source checks，球場對位與操作由使用者人工驗收。
+
+## Batter Personal shared pitch dataset / independent filters（2026-12-04）
+
+`GET /api/batters/personal/pitch-dataset?year=2026&batter_id=680779`（year 2021–2026，batter_id正整數，沿既有登入保護）回`batter-pitch-filter-v1`：`source_version/year/batter_id/data_through/columns/rows/panel_specs/availability`。rows為與columns對齊的columnar矩陣，每個原始regular-season pitch只傳一次；有缺座標的球仍保留在分母。身份為game_pk＋at_bat_number＋pitch_number＋batter，selected_key供圖點選取。panel_specs定義32種既有分組，每球panel_tags只存所屬tag，不複製完整點資料。判決、揮棒／揮空及zone flags沿既有batter_metric_contract／discipline_service計算；原`/personal/discipline`端點保留給其他消費者。
+
+讀取器只讀本地母資料、評分及官方逐球方向，不在GET下載；16-entry LRU只存不可變JSON，回傳獨立解析物件。來源版本含母DuckDB、官方direction、Stuff／Location快取及WAL、Stuff模型metadata的mtime/size與公式版本。母資料不存在404，無該球員出賽回空rows＋32項specs。on_1b/2b/3b全有欄位時，null runner ID表示壘空；欄位不存在時base_state=null，不能假造壘空。沒有venue_id時availability=false，不拿home_team代替真實球場。
+
+BatterPitchWorkspace在同一球員年度首次進Zone或Discipline時載入一次，兩頁及各自A/B直接共用記憶體rows；改篩選不再HTTP查詢。兩頁各自保留條件，首次比對把A深複製至B，修改B不更動A；關閉／重開比較保留B。換球員／年份重設條件、取消舊請求，generation guard排除晚到回應；5分鐘既有auto-refresh取得版本，失敗保留舊資料並顯示錯誤。離開頁面清理請求，無全域使用者資料快取。
+
+同組OR、跨組AND，未選不限，日期含首尾；任意條件組比對按鈕開啟B編輯，再顯示A/B圖與摘要，不代表統計／因果檢定。共用DisciplineFiltersBar新增groups＋filters模式；其他既有消費者保留原props/v-model模式，尚未全面搬成新資料集。新組包含壘包、對戰投手（Batter語境）、捕手ID、場地、投手手別、打擊側、球數、Statcast zone、description判決、擊球型態、官方方向／交叉、launch_speed_angle六分類品質、球種及打席結果。場地與沒有官方逐球Timing標籤的功能顯示未接入；不以彙總比例當逐球標籤。
+
+前端小圖指標沿既有panel分母，明細沿原表格分母（兩者既有NON_AB_EVENTS差異保留）；僅當前panel group建圖，明細展開才建立表格。表格使用與Python一致的binary float ties-to-even四捨五入；EV平均以補償加總降低誤差，與pandas未四捨五入值一致至浮點精度，但半位數邊界的最後0.1 mph可能不同，不能宣稱所有顯示字串逐字一致。影片只在選球後沿既有共用Dialog／Player解析，不預載全部影片。
+
+### Zone Treemap context selection（2026-12-04）
+
+Treemap可另選pitchHands R/L（有缺值時另列Unknown）；初始全含，空陣列明確為0球。以p_throws比對，不能用打擊側或缺值推定。這層與側欄母體AND，再與所選區塊AND；同步卡片／情境表／亮點與熱圖，圖上側欄母體保持。A/B手別陣列獨立，首次比較複製；四dimension切換保留手別，換球員年度重設。未傳pitchHands的共用Treemap消費者預設全含。
+
+此為既有pitch-dataset上的前端互動，不新增API。四種dimension為pitch、count（投球前壞球－好球）、batted_direction（GB/FB/LD/PU × 官方Pull/Straight/Oppo）、quality（launch_speed_angle 1–6）。前兩者分母為全部側欄篩選投球，後兩者只計is_in_play BBE，未追蹤／缺分類保留Unknown區塊；不能把整季summary或圖上幾何角度冒充逐球官方方向。點選區塊或圖例再次點選清除，換dimension清除；側欄使該類歸零也清除。Treemap本身保留側欄母體，不因點選自我縮成單一區塊。
+
+A/B各自保存dimension/key；首次比較複製A至B，後續互不更動。所選rows同步上方資訊卡與下方四組35欄情境表。上方欄位順序兩側共用，點表頭加入／移除，白名單去重最多6項，localStorage `petehub.zone.metrics.v1`只存欄位偏好，不存球員資料或篩選結果。儲存不可用時仍可操作；換球員／年度重設區塊選取但保留欄位偏好。原預設六項數值與既有pitchSummary一致。
+
+AVG/OBP/SLG/OPS/BB%/K%只計選中投球內的終結打席（排除truncated_pa，按game/PA去重），不回填曾出現該類球的整打席。OBP=(H+BB+HBP)/(AB+BB+HBP+SF)，SLG=TB/AB。型態／品質率分母全部所選BBE；Hard-Hit沿is_hard_hit，完全無EV量測則缺值；六分類完全無來源則缺值。紀律延用共同flags；缺座標不當區外。沒有Medium/Soft閾值代理或官方進階summary反推。
+
+StrikeZoneScatter的highlightedRows為可選raw-row identity Set；未傳入維持其他消費者行為。選中點後畫且明亮，其他點淡化，熱圖只使用所選subset；座標範圍與好球帶仍沿側欄母體。缺座標不畫在(0,0)，真實0保留；點球仍傳原始row給既有影片流程。無逐類影片預載或篩選HTTP。source-only Node計算／TypeScript檢查不等於瀏覽器速度或使用者操作驗收。
+
+## Swing Path source replacement / Personal embedded profile（2026-12-03）
+
+`GET /api/batters/lab/swing-path?year=2026&pitcher_hand=R`只讀本地分手別CSV，回球員×實際打擊側×球種列，competitive_swings為支持量。來源groupBy=api_pitch_type_group03必須產生api_pitch_type；CSV缺分組欄或身份重複拒絕。ideal_attack_angle_rate從0–1轉0–100，其餘角度/距離/棒速保留原單位。2021/22官方空檔顯示unavailable，不用其他年替代。先前新建stance入口/API已撤下，原始CSV留存。
+
+Personal Batted Ball按鈕改頁內activeTab，不再以NuxtLink跳Lab；BatterBattedBallProfile為共享展示元件，embedded模式跟隨Personal的year/player且不改寫路由為Lab。Personal篩選改明確import以避免新增元件未載入；資料限制沿既有discipline契約，不把官方summary當逐球標籤。
+
+## Batter Personal discipline filters（2026-12-03）
+
+同日B2 v4再准入ISO/BABIP（本地terminal計數、不以rounded AVG/SLG求ISO、零分母null）、EV50（非短打BBE有限EV最高ceil(n/2)）、原始Hyper Speed及batter-relative Intercept X/Y均值。官方Squared-Up%/Blast%讀per_swing×100，先驗證competitiveSW=contact+whiffs及per_contact同分子；支持量為官方competitiveSW，不混本地SW。新增`swords`原生count，支持量1筆官方record；既有`swords_pct`保持未驗證分母停用。官方來源stale留數值但不可fit。2026為94/117可用概念，117增加1項Swords count，不是117個獨立進階量。來源與本地標籤在metric metadata明列，保留缺值及各自支持量。
+
+2026-12-04 B2收尾：Regression v3新增六個整季local軸：swings／batted_balls（包含短打、事件分類支持量為pitches）、zone_swing_pct（本地幾何zone，支持量為該zone可定位球數）、rv_per_100_seen（known delta_run_exp球）、adjusted_rv_per_100_seen（observed RV減同context均值後加league均值，僅known-RV配對樣本）、avg_attack_direction（非短打出棒、已追蹤棒頭水平方向，native signed deg，並非擊球spray方向）。無Stuff+門檻；原Stuff/Timing篩選值不搬入整季。season_bat_speed保留alias_of:avg_bat_speed原因並不重複開軸，bat_speed_delta只允許player_window/player_pitch_type粒度，現player_season回incompatible_scope；不發布固定0。2026可用85／116概念，並非每年每人皆85欄。Bat Tracking參考snapshot與last_attempt加入來源fingerprint；已收但未准入的Squared-Up／Blast／Swords顯示missing＋明確理由，不再誤稱未收集。
+
+同日修正Profile來源失效：batted_ball_signature納入current pointer、last_attempt及normalized snapshot；來源失敗後保留值並即時更新stale狀態。direction collector成功發布同步最後嘗試狀態；`--repair-state`只驗證既有manifest/hash/筆數/事件唯一及方向標籤後修正狀態，不下載、不改原始觀測或fetch time。
+
+`GET /api/batters/personal/discipline`新增`pitcher_hand=All|R|L|R,L`及`batted_ball=All|GB|AIR|FB|LD|PU`（多值comma-separated）。同組OR、跨組AND，AIR展開FB+LD+PU，並與is_in_play交集；缺bb_type不假裝已分類。unsupported token422。預設All保留原行為，summary/location_points/panel_groups/detail tables同用filtered frame。既有stand/count/pitch/pitch_result/date繼續有效，共用DisciplineFiltersBar只增加extra-filters slot，不改其他消費者。
+
+方向篩選另接受`Pull|Straight|Oppo`及`Pull GB|Straight GB|Oppo GB|Pull AIR|Straight AIR|Oppo AIR`，同組OR、Type／Direction／Cross三組之間AND。官方`statcast_search/csv`的`hfPull=Pull|Straightaway|Opposite`篩選匯出逐球集合，以game_pk＋at_bat_number＋pitch_number＋batter連回本地母資料，與本地bb_type交叉；不使用未校準hc分箱。來源保留分週raw gzip、hash、URL及date/year驗證，整年全部分段成功且無事件重疊才發布events.csv.gz。GET只讀本地，不下載。`charts.direction_available`告知UI是否已發布該年來源；未收集年份方向停用，切年清除方向選取；無標籤／無bb_type不硬補。2026已收集，2021–2025未收集。方向條件下meta.warnings附本地BBE標籤覆蓋數；整季Profile及Regression仍使用原官方整季比例，不因Personal篩選改寫。
+
+Timing九類歷史版本f78390a即讀官方swing-timing-miss-distance彙總CSV，比例按n_swings加權，條件平均按n_swings×class rate加權。逐球matchup service計算棒速／whiff／角度等，沒有產生九類標籤；hc是擊球位置，intercept X/Y也不能在缺完整定義／時序下直接當作官方九類。Timing三組九選項仍disabled並說明來源限制。
+
+## C2/C3 Batted Ball Profile（2026-12-03）
+
+`GET /api/batters/lab/batted-ball?year=2026`只接受year2021–2026，未知條件422。每球員一列，含官方BBE／14個0–100比例、來源與本地BBE分類coverage；全部比例以ALL BBE為分母。正式方向用官方整季摘要，未校準hc方向只在local.research_direction_values作研究診斷，不冒充官方。無摘要年份僅發布完整local type比例，方向null。Regression的14個新軸同樣用官方BBE與source kind，缺值／stale不進fit，不下載或在切軸時重建來源。新表格是中性分布，不給好壞PR／熱圖；source-through未知仍null。
+
+## Batter Regression B1–B4（2026-12-02，實作契約）
+
+v2載入修復：聚合持久化至`data/Batter/regression_cache/{year}.json`，source signature及builder/上游程式內容fingerprint吻合才讀取，含schema驗證、原子發布與同process重建鎖。2026已預建，其餘年度首次／來源更新後仍可能重建。116目錄有65個軸有值，其餘8個既有其他scope欄位未接、20個計算未實作、7個官方來源未收集、16個spatial-cell不適用；B2未全數交付。UI預設只列可用欄位，可查看未開放原因。
+
+`GET /api/batters/lab/regression?year=2026&mode=player_season`回`ResearchDataset`（research_workbench_v1）。只開2021–2026本地可用年度的player_season；未知參數、日期／對手／球種條件、其他mode回422。每位球員一列、轉隊合計；response帶全候選metric definitions、來源／scope／版本、支持量、所有canonical cells（含明示null），不回逐球列。候選但未收集／未實作欄位列出原因，不能進fit。來源fingerprint包含DB/WAL identity、官方expected摘要與Timing CSV內容hash及builder版本；快取有界、來源改變失效，切軸只用已載入資料。
+
+父層負責資料載入、球員／隊伍／Minimum PA與搜尋研究樣本、Personal連結及query還原；共用`RegressionWorkbench.vue`接A1 dataset／loading／error／namespace／選取身份，發出run/select/invalidate/axes事件，不自行fetch或硬編碼打者／投手URL。fit沿用linearRegression.ts與Spearman，使用全部共同有效觀測，不使用PR、不取top200；只接受available有限值及非metadata欄位、至少3個完整案例且X/Y不同／非零變異。回報X/Y各有效N、共同N、排除狀態、r/ρ/R²/slope/intercept/雙尾p與單位，CI未實作即明示。選軸、範圍／研究樣本、資料版本或loading/error改變後舊fit失效。
+
+Stuff與Timing保留現有API及研究問題；前端adapter只包裝原數字／支持量成相同ResearchDataset，不用新整季端點替代其篩選結果。Stuff保留分數band／反應曲線／個人連結；Timing保留原篩選與3D／球種矩陣。各消費者提供唯一chartNamespace，圖表另以Vue useId隔離實例。首版不開多元模型、ML或跨年度pooling。
+
+## Batter expected stats repair（2026-12-02，覆蓋下方local-only缺值規則）
+
+整季`GET /api/batters/leaderboard`及Personal Overview的xBA／xSLG／xwOBA優先使用Savant Expected Statistics整季摘要`est_ba/est_slg/est_woba`，以同year＋MLBAM player_id配對，正式保留官方修訂數字。其餘PA／actual stats維持本地統計；不能把舊季初CSV或逐球欄位不完整誤當球員沒有整季預期數據。無官方snapshot時才用原complete-local fallback，不補0或實際擊球值。
+
+`BatterLeaderboardRow.expected_stats_source`為可null metadata object，含`kind=official_season_summary`、本次使用fields、year、source_url、snapshot_id、fetched_at、source_through（未提供則null）、official_pa、official_bbe、local_pa及pa_difference。此欄不是數值研究軸，不算新增進階數據。排行榜Contact顯示來源說明；Overview顯示來源警示。相同本地PA不保證官方修訂樣本相同；例如2026 Yordan官方691 PA、本地692 PA，差異明列，不偷偷改actual PA。
+
+快取為`data/Batter/expected_stats/{year}.json`，同檔原子發布數值與manifest；原CSV按SHA256另存不可變檔。新stage=`batter_expected_stats`，沿既有daily pipeline的lock／heartbeat／retry／logs；官方請求`type=batter, year, min=1, csv=true`，只接受正確年度／身份／欄位，錯誤保留舊snapshot。讀頁、切軸不下載；檔案mtime/size讓reader與Overview快取失效。Freshness明列summary source-through未知，fetch time不當資料截點。這份整季來源不接任意日期／球種／對手split。
+
+2026修復前465位Minimum PA=100打者中，xBA/xSLG各265位空值、xwOBA 8位；修復後三欄都0空值。真實來源／樣本差異／前後對帳見`data/sample/petehub_batter_expected_stats_repair_v1.json`。未將本次targeted來源修復標作C1完整收集完成。
+
+## Batter A2–A4 · definition and payload repair（2026-12-02）
+
+`GET /api/batters/leaderboard`補回服務早已計算、但response_model先前會濾掉的`avg_bat_speed`（mph）、`batting_run_value`（local RE24 runs，非官方BRV）、`sweet_spot_rate`（0–1，本地tracked-LA口徑）、`chase_rate`（0–1，Statcast zone口徑）。前端既有型別已有此四欄；沒有新增Regression HTTP端點。
+
+打者事件分類共用`batter_metric_contract.py`。Whiff含foul_tip、missed_bunt、bunt_foul_tip與swinging_pitchout；Contact在此契約為Swings−Whiffs。短打辨識包含description、sac-bunt events與play text，競爭棒速門檻以完整球員球季非短打tracking swings的p10決定，再套球種／左右投打／Stuff條件。正式投手panel預設分類不變，打者panel透過明示flag builder套此契約。
+
+Avg EV／Avg LA與球棒追蹤平均排除短打；Hard-Hit／Barrel以全部BBE為分母，source-supported EV／class數另留在axis_samples與盤點；完全沒有量測來源時為null。保留local tracked-LA SweetSpot口徑，不為對上截圖更改分子。xBA／xSLG遇必要BBE估計缺值、xwOBA遇eligible PA預期貢獻缺值時回null，不補0或改用實際擊球結果。xwOBAcon仍是接觸支持樣本的平均，不能冒充全PA xwOBA。
+
+Timing官方3D summary維持官方支持母體；其Whiff與本地all-event Whiff分別登記，不能在不同swings支持量間硬對齊。A3離線產物在`data/research/batter_metric_inventory_v1/`：catalog、2021–2026 coverage與2026實際球員對帳；未把候選自動開放為Regression軸。完整限制與人工驗收見主文件第12–14節。
+
+## Research Workbench v1 · A1（2026-12-02，契約已建立，端點尚未發布）
+
+權威設計與範例見 `RESEARCH_WORKBENCH_ROADMAP.md` 第11節。後端 `app/api/schemas/research_workbench.py`、前端 `types/researchWorkbench.ts`；資料契約版本 `research_workbench_v1`。本段不代表新增可用路由；現有API消費者不變。
+
+擬定 Batter endpoint：`GET /api/batters/lab/regression?year=2026&mode=player_season`。`year`映射`scope.season`，`mode`映射`scope.grain`。首版只開整季；未來`player_window`要求同年有序`start_date/end_date`，`player_pitch_type`要求每列pitch_type及相容來源。額外條件須由adapter白名單映射到canonical `scope.filters`；未知條件、非法日期、未實作模式回422，不靜默忽略。合法模式下不相容summary欄位回`incompatible_scope/null`與原因。B2實作服務／快取，不能在切軸或GET中下載來源、訓練或回傳全季逐球列。
+
+Response為`ResearchDataset`：`contract_version/purpose/dataset_version/scope_id/scope/sources/metrics/rows/warnings`。scope固定role、season、grain、日期與條件；來源scope必須吻合非null數值。metrics帶canonical key、aliases、單位scale、公式／分子分母、aggregation、grain、filter capability、sample門檻、來源／版本與lineage。rows以球員／模式唯一，轉隊合計；每個key都回`{value,status,supported_n,reason}`，不漏欄、不補零。
+
+單位：百分比明列`percent_100`或`fraction_1`；xwOBA用native，不當機率；IP數值為outs/3。available必須有足夠已知支持；limited/stale只作首版參考，missing/not_collected/incompatible_scope必須null。所有非available需reason；NaN/Infinity不合法。空資料回rows=[]與原因，不偽造觀測。
+
+Pitcher保留現有`GET /api/pitchers/metric-explorer?year=2026`及其舊response；E2透過adapter轉成共用型別，若需wire升版須另明列兼容方式。A1沒有把舊服務直接改成新response。
+
+Workbench只接資料與狀態，不自行fetch。`run`事件帶`ResearchFitRequest`（dataset_version、scope_id、x_key、y_key、完整observation_ids、ols、equal_observation）；`select`帶observationId，父層負責Personal路由；`invalidate`清除失效結果。B1實作complete-case／全樣本fit與結果顯示；F區擴多元，G區另定預測task/job API。本版run事件不是HTTP訓練端點。
+
+## Pitcher feature study v1（2026-11-25，最新實驗結果）
+
+`frontend/data/pitcherDecisionPlan.json.featureStudy`由`data/sample/petehub_pitcher_feature_study_v1.json`匯出，非新增HTTP API。包含protocol、lineage、funnel、representation_selection、representations、analysis、learning、development、adoption、fit_counts及資格旗標。權威tracker為113/134，workflow_replan.planning_only=false、execution_started=true、execution_stage=21_completed、next=22.1；21父項與21.1–21.6 done，22+未執行。下方planning-only／106/134為原規劃歷史。
+
+funnel為21.1歷史拆帳，兩角色都讀原S2 replay，RP不等於當前S0基準；其captured不能與analysis.primary的REG_P0 early_captured混接。實際21.4／21.5政策對照為SP S2／RP S0，2024全stream原P0重現測試通過。凍結歷史artifact保留，發布時明列此來源限制。
+
+任務保持原20.5同案例未來SP20／RP5顆實體球研究球質水準，未來窗至少80%有效量測，low_event≤−5；缺窗、換下、量測不足為unknown，非負例。SP全群／RP short_profile全phase為主要母體，模型訓練仍全角色。此代理量預測不等生理疲勞、下一PA失分或換投收益。原始B雖不輸入學得分數，標籤及過去支持仍依凍結研究量測，不能聲稱已脫離教師分數。
+
+表示共同13數值（球數／BF、休息／三日／賽季負荷／年齡、局／分差、量測數／來源年齡／coverage）＋5類別；A加8摘要共21，B加30量測共43，C共51，完整ARCH SP87／RP75＋9類別。十量測是球速、轉速、pfx_x/z、延伸、release_pos_x/z、arm_angle、plate_x、plate_z_norm；當下／固定開場／嚴格過去年底exact type reference，invalid／不足支持保留缺值。原始type權重以開場配球固定，只在已量測type內正規化並獨立保留coverage；與舊Plus合成規則的差異見protocol，不把這一有限B等同所有物理表示。A不把Q=observed−expected三者同時輸入。
+
+預處理／fit／校準沿過去段，原監測及標籤身份保持；三表示固定HGB容量。2022／23為已用開發，選擇guard先於2024新診斷，2024早有歷史暴露，2025未讀。精簡採用需兩開發折RMSE≤ARCH×1.005、98.75%比賽×投手Poisson1000次相對MSE差上界≤0.010025、斜率0.8–1.2與支持；C另需對A改善≥1%且區間上界<0。區間不含全部模型／上游重擬合。兩角色選ARCH，原SP S2／RP S0與19 R0保留。
+
+固定表示後政策只改一個因素：P0連續兩次／once-per-appearance／解除需兩低／冷卻>2teamPA；P1只在有效解除後可rearm，未知／跨半局不算解除；P2只改current-high且最近三次取二，仍once。各分支／政策只在過去cal從q=.02/.05/.1選最大合格值，提醒率預算為原P0 q=.1的每百登板數＋0.5，不代表未來提醒數完全一致。CLF只一個L2 logistic C=.1，同表示，train-only中位補值／missing indicators／標準化／OHE，cal sigmoid，fallback明列。REG機率校準用於Brier，AP基線使用原生負回歸分數，避免constant校準改變排序比較。
+
+analysis.primary：alerts／unknown_alerts為次數，PPV僅observed_alerts分母；early_captured／clean_low_events為未先低球質的提前捕捉事件。八主要比較採99.375%固定模型群聚區間，兩開發折提前捕捉增量≥2pp且下界>0，PPV不降超2pp、每百登板誤報及提醒不增超0.5、未知比例不增超5pp、可觀測提醒≥30及事件支持。分類另需提前子集AP相對增益≥5%且下界>0、Brier不劣及ECE≤.03，不得用單年較高PPV取代。全部新政策與分類未採用；automatic_alerts、recommendation_allowed、independent_holdout與causal_efficacy_passed等為false。
+
+learning為選擇後固定ARCH容量25／50／100%原fitrows、同較晚cal的未校準RMSE描述，selection_used=false。18表示＋6分類＋8學習擬合，probability_calibration另12。data/research/pitcher_feature_study_v1/包含來源442hash、協定／fit前增補／guard、模型／逐PA ledger／audit／manifest；稽核546,880列身份、標籤與raw時點。封存後禁止原地覆寫。handoff22只給契約，尚非22推論套件：下一完整血緣、同一as-of builder、批次／逐球一致、新投手／缺量測與年度更新；不能以21 done開產品預警或跳過23驗證。
+
+## Pitcher feature-review planning revision（2026-11-25，最新）
+
+`pitcherDecisionPlan.json.project.workflow_replan.version=pitcher_feature_review_plan_v1`，新增feature_review規劃metadata：representations、comparisons、source_layers、rollback_if與stop。previous_version保留pitcher_next_route_plan_v1，stages／編號／106/134／全部status維持；planning_only=true、execution_started=false、next=21.1。本輪不是新分數、重訓或採用結果，不更動原staminaBridge／staminaReview或正式Plus。
+
+未執行21的順序改為21.1特徵血緣／代數重複／同源燈與漏斗，21.2時間／年度／表示比較協定，21.3固定任務與共同基準比較A摘要／B原始／C混合，21.4先固定表示再有限比較規則與一種風險分類，21.5裁決，21.6分層保留／停止。21.4改依賴21.3，避免一次更動表示／規則／目標。原完整模型僅凍結參照，不以相關／VIF／分裂次數自動刪欄，未知／支持旗標不可隨意省略。
+
+若稽核確認上游洩漏、定義或尺度錯誤，才阻斷受影響新分支、另版修復最早來源（可能是Slice7或20.2／20.3）並重驗；相關及衍生重複不自動等於錯誤，不授權重訓正式Plus。本輪0新fit／回測，2025不開封，警示與推薦仍關閉。
+
+22.1與22.3補血緣、上游版本及推論／標籤依賴分離；23.1與23.2補特徵選擇凍結及研究代理量限制。22.5／23.2／23.3里程碑及24–28範圍維持。source-only規劃更新由plan_pitcher_feature_review.py發布，舊規劃留版；UI文字同步不代表人工驗收。
+
+## Pitcher next-route planning contract（2026-11-23，最新）
+
+新增`pitcherDecisionPlan.json.project.workflow_replan`規劃metadata，version=`pitcher_next_route_plan_v1`：planning_only=true、execution_started=false、next=21.1，stages／previous_to_current／staged_gates／rollback／test_policy明列。不新增分數、HTTP API或模型採用結果；原staminaBridge／staminaReview凍結不改，其handoff21／22等編號是當時語意，現行映射以workflow_replan為準。
+
+新21問題拆解／有限規則及同特徵風險比較；22完整推論鏈與批次／逐球一致性，22.5交可套新資料研究套件；23.2同入口validation，23.3合資格一次test或明示未執行；原21畫面移24，原22收益移25，原24歷史移26、原25前瞻移27、原26其他移28。原23擴為四子項的預測validation/test，移除對收益實驗完成的依賴，預測驗證不必等收益成功。
+
+完成106/134，新增拆分17項不增加完成數；完成至20.7的slice物件及429個凍結研究／來源檔原樣保留，其他專案不變。這是流程退回問題拆解，未退回舊模型權重或低SMD版；原19 R0、SP S2／RP S0有限研究候選、Q／Physical觀測、Command灰燈、警示／推薦關閉都維持。2025未開封，21–27未執行，28deferred。
+
+規劃器plan_pitcher_next_route.py只在舊117版且新項未執行時遷移；重複執行當版為唯讀，已開新項拒絕覆寫。權威tracker再由export_pitcher_decision_plan.py與sync_project_tracker.py產生文件／前端快照。新metadata僅驅動`/lab/decision-support#next-roadmap`規劃展示，UI pending_user，不代表模型或畫面驗證。
+
+## Pitcher Stamina review20.6–20.7 snapshot（2026-11-23，最新）
+
+新增build-time `pitcherDecisionPlan.json.staminaReview`，來源`petehub_pitcher_stamina_bridge_review_v1.json`，完整研究`data/research/pitcher_stamina_bridge_review_v1/`。原staminaBridge凍結不變，內部pending保留20.5歷史語意；目前狀態以review.adoption為準。入口`/lab/decision-support#stamina-review`，UI pending_user。不新增HTTP API／訓練或產品警示，20.6–7研究交付完成不等於正式晉升。
+
+同端點：未來SP20／RP5實投完整窗口、≥80%有效、未來開始嚴格晚於anchor、完成在game close／8h內，沿20.5基準且水準≤−5作事件。主要AP／捕捉使用原不重疊monitor與domain；all-PA labels僅為提醒自己anchor的PPV重建，不把重疊PA當獨立樣本。提前子集current bridge_observed已知且>−5；early capture另外要求activation_clean。future_known=false時future_level與future_low保持null；離場／短登板不是負例。
+
+閾值：原晚校準partition、全部合格PA模型預測最低10%，含未來未知，逐年／角色／variant凍結；O/Q/P/C只用已知觀測分位，其eligible_n與all_calibration_pa不同，不能假裝相同全PA預算。兩相鄰同半局高訊號啟動／兩有效非高解除、最多一登板一次、隊伍冷卻>2PA；先完整角色回放再篩short_profile等群組，早局保留。源缺失／domain／半局／身份／PA不相鄰重置，unknown_reset與released分開，重置不推定恢復。
+
+replay以decision_id對回labels原game_pk／team_id／appearance_id／outgoing_pitcher_id／anchor_at；列high／eligible／emitted／active／released／structural_reset／unknown_reset／activation_at／activation_clean。active與emitted不可混用；事件捕捉在同一monitor anchor看active，不以較早警示配不同預測終點。啟動到未來窗第一球、monitor到第一球、到完成的等待時間分列描述；秒數不等於已驗證提前價值或實際生理起點。
+
+folds.primary為SP全體／短RP全phase的提醒、未知、可觀測PPV、同端點事件／提前捕捉、解除／重置與延遲分布；diagnostics另列全角色、早局、短prefix、長RP、局中／跨局。early_comparison為原S2對S0的AP／提前捕捉率差，四主要指標98.75%比賽×投手Poisson500次固定模型區間；不是完整重擬合、獨立測試或因果區間。quality_increment另列S2對S1，避免把組合增益都算在當下Quality。
+
+adoption.roles：SP research_predictor=S2、RP=S0；兩角色early_warning_supported=false、alert_product_enabled=false、independent_holdout_passed=false。channels：SP trait_expected_bundle僅有限研究預測；RP trait及兩角色Quality／Physical僅觀測監測；Command預設實驗灰燈。獨立trait貢獻未證，任何缺支持仍null／灰燈，不用100，不做合成體力。old19_run_predictor=R0；formal_stamina_replaced／physiological_calibration_passed／causal_efficacy_passed／recommendation_allowed／test2025_outcomes_examined均false。
+
+handoff_contract.json為21的版本／身份／尺度／known／source age／不確定性契約：measurement_version與review version分開，Q/C是偏離研究點、P是研究100尺度幾何穩定，不是正式Plus／生理體力；SE與reliability仍有原20.5限制。下一步只允許研究展示，未執行21或22；收益要另外滿足可用性與因果支持，2025仍封存。本輪0新模型fit，334個既有凍結檔案未改。
+
+## Pitcher Stamina bridge20.1–20.5 snapshot（2026-11-23）
+
+新增build-time `pitcherDecisionPlan.json.staminaBridge`，來源`data/sample/petehub_pitcher_stamina_bridge_v1.json`；完整研究在`data/research/pitcher_stamina_bridge_v1/`，入口`/lab/decision-support#stamina-bridge`。不新增HTTP訓練端點；原batteryIntegration／Clarification與正式Stamina服務保持凍結。20.1–5交付，20.6預警與20.7採用尚未開始。
+
+時間：當年研究量測模型與最多兩過去季已結束登板reference；2021 H2使用7/1前模型，2022–24以開季前模型重測過去／當年同版本。EB、trait／spline、Physical robust尺度只fit reference。2021以前履歷無來源，單／部分季trait=`one_or_partial_season_provisional`，兩過去季另標。研究Plus、精確球種固定mix及RP5球擴充與正式成品不同，不稱正式Stamina數值重現。
+
+逐PA保留原decision_id／appearance_id／outgoing_pitcher_id／anchor_at及原y_run。新`bridge_*`白名單在`pitcher_stamina_bridge.py`：CURVE預期球質水準／population／trait slope（SP每20／RP每5球的研究Plus變化）、trait支持與known；QUALITY為當窗觀測減個人預期（研究Plus點）；PHYSICAL為六幾何漂移按過去同workload固定mix尺度標準化後的研究100尺度及分量；COMMAND為當窗Location值減其獨立預期（研究Plus點），不是捕手目標誤差。三者不可直接平均為體力或正式綜合Plus。各有known、coverage、條件近似SE與heuristic reliability；未知值null，known=0。缺球種不重新正規化mix，最低mix .8、Physical組件權重覆蓋 .75；SE沒有包含估計曲線／trait／early baseline不確定性，不能當經校準的機率。
+
+`available_at_bridge`嚴格早於anchor，`bridge_prefix_pos`記錄同時點最後可用實投，`bridge_age_minutes`為來源年齡；新的reference cutoff另列`bridge_reference_at`。SP前20球／晚窗至少15、RP前5／晚窗至少5才有prefix，最少精確球種開局3／2球供Physical；當前窗口是固定workload bucket中最近合格prefix，非全場最後成品。來源無效量測排除，整體原始實投位置不刪。Primary評估另限開場8h與曲線支持：SP當前35–80球／RP10–55球。
+
+未來目標`bridge_target`為接下來SP20／RP5顆實投的研究Stuff減開季前同人精確球種平均（歷史≥20有效球），完整物理窗且≥80%有效、future_start>anchor、future_end<=game_closed與anchor+8h。不是後窗減前窗。`bridge_monitor`依過去球數每增加一窗取首PA；是否有未來標籤不參與監測選擇。未來／target／預測欄位禁止作模型輸入。模型fit全角色；主要SP全體、RP固定short_profile全phase，extended／全RP僅描述。所有缺未來、被換下及量測不足保持未知，不是負例或反事實。
+
+摘要measurement含各年／角色／主要與全體分母、Q/P/C與trait coverage、條件SE／權重、獨立窗口重複性。folds為S0／S1／S2／S2P／S2C／S2PC同案例RMSE（研究Plus點，低為佳）、校準斜率、配對相對MSE／RMSE及區間；六主要比較Bonferroni99.1667%，診斷95%，固定模型比賽×投手Poisson500次，非全重擬合或因果不確定性。development先凍結，再看已暴露2024，不能據診斷回頭採用。36新回歸模型，不將原19失分Brier與新任務RMSE直接相比。
+
+本輪SP S2對S0通過兩開發折，RP未過；Physical／Command額外比較均未過。改善主要來自trait／預期曲線，沒有證明當場疲勞偵測。`adoption_pending=20.7`、`warning_evaluation_pending=20.6`、old19_retained=R0；formal_stamina_replaced／physiological_calibration_passed／causal_efficacy_passed／recommendation_allowed／test2025_outcomes_examined均false。UI pending_user。
+
+## Pitcher Battery19.7–19.9 clarification snapshot（2026-11-23）
+
+新增build-time `pitcherDecisionPlan.json.batteryClarification`，來源`petehub_pitcher_battery_clarification_v1.json`，完整資料`pitcher_battery_clarification_v1/`。不是替換原batteryIntegration、不是HTTP訓練端點或正式預警模型。研究頁`#battery-integration`下展開`#battery-clarification`，UI pending_user。
+
+19.7資料在原decision_id／appearance_id／anchor保留opening_level／opening_ceiling、opening_fast_fraction／opening_chronic_units、inherited_fast_fraction／ingame_fast_fraction、inherited_chronic_units／ingame_chronic_units、net_level_change／elapsed_appearance_hours。承接與本場分量採原18相同時間衰減與每球1單位，總量符合原19；未知整組null，不以0表示沒疲勞。模型百分比不是生理百分比。
+
+19.8品質任務與19失分任務分開。監測只依過去球數、至少10顆後每增加>=10顆取首PA截點；前／後各10顆實際球、各>=8有效、進場前相同精確球種與量測模型>=20球參考，研究量測訓練截止早於entry。future_started_at>anchor、prior_available_at<anchor、future_available_at<=game_closed_at且<=anchor+8h。標籤為後窗減前窗<=−5研究Plus點，Stuff與Location各自固定；缺前窗／不完整未來窗／量測不足皆未知。未來窗與y_*不可作特徵。前窗共用會混入回歸均值，Location+代理變化不可直接當疲勞真值。
+
+摘要run提供顯式分解對原19 R2相同失分母體的差異；quality涵蓋原全部角色監測（不只舊局中short RP）、B負荷、O觀測、OB觀測＋體力的Brier、固定模型群聚區間、可觀測性與研究訊號負擔。四個角色×品質主要比較98.75%區間，兩失分比較97.5%，非獨立新測試或完整重擬合不確定性。forecast_to_measurement_seconds只是正確已觀測訊號到未來窗口完成的延遲，不等於實證提前價值。
+
+roles為原18首十球Stuff目標的同投手年內置中描述關聯，不是年齡／容量／恢復速率估計；measurement_coupling為事後代數／回歸均值描述，未拿來重新選目標。42次固定HGB、全部development_support=false；old19_selection_unchanged=true、physiological_calibration_passed=false、recommendation_allowed=false、test2025_outcomes_examined=false，20／21未開始。
+
+## Pitcher Battery19 prediction integration snapshot（2026-11-23）
+
+Build-time `pitcherDecisionPlan.json.batteryIntegration`來自`petehub_pitcher_battery_integration_v1.json`；完整資料在`pitcher_battery_integration_v1/`。不新增HTTP API、瀏覽器訓練或即時推薦。研究入口`/lab/decision-support#battery-integration`，原batteryPrototype／batteryRevision保持各自版本。
+
+19主任務是原15.5實際續投可觀測下一PA是否失分；SP原主要母體、RP局中short_profile，未知結果不補0，不能當所有後援／被換下者反事實。新前綴帳本以decision_id／game_pk／appearance_id／outgoing_pitcher_id／anchor_at識別；battery_feature_at等於錨點，battery_latest_input_at及battery_capacity_at嚴格早於錨點。每球成本與容量規則沿18倍率1；RAW／CAP／STATE白名單見`app/services/pitcher_battery_integration.py`。容量entry-frozen，逐PA負荷只含嚴格過去實際投球，暖機／來源不明保持null並標reason。
+
+摘要coverage提供各年度／角色全部、主要、可觀測及體力已知分母；folds提供R0／R1／Rcap／R2 Brier、ECE與配對相對誤差區間，負值較好，百分比不是勝率收益。閾值來自過去晚校準全部截點90分位，相同10%高風險截點預算不等於相同持續警示數。警示ledger保留anchor、prediction、threshold、emitted、primary、狀態、觀測／未知；PPV僅該PA可觀測標籤。比賽×投手Poisson500次為固定模型區間，主要兩角色97.5%、描述分解95%，不含重新擬合或因果不確定性。
+
+decisions兩角色均adopted=R0，predictive_battery_passed=false、independent_holdout_passed=false、causal_efficacy_passed=false、recommendation_allowed=false、test2025_outcomes_examined=false；研究交付完成不覆寫增益旗標。model_fits=18為新HGB，24組舊base/full PA/run預測及6個R0警示回放重現。UI仍pending_user，20／21未執行。structural_feature_usage僅樹節點分裂次數，不是特徵重要性或因果效應。
+
+## Pitcher Battery18.6–18.8 versioned research snapshot（2026-11-23）
+
+Build-time `frontend/data/pitcherDecisionPlan.json.batteryRevision`來自`data/sample/petehub_pitcher_battery_revision_v1.json`，不新增API或瀏覽器訓練。保留原`batteryPrototype`及`batteryFoundation`；v0／foundation凍結資料不改版。完整玩家資產`/research/pitcher-battery-v2/2024/{pitcher_id}.json`，version=`pitcher_battery_revision_v1`，需同時核對year／pitcher_id／version，request ticket阻擋過期回覆；相同6固定ID示例內嵌，其餘855人名單資產可由builder重建，不視為摘要repo內全量已提交。
+
+BatteryRow身分／時間／nullable開場退場延續v0；新增capacity_units／capacity_source／capacity_support、usage_proxy、long_SP_n_observed、career_evidence_status、opening_readiness等。v1每顆記錄投球固定1負荷單位，fast／chronic為負荷記憶，budget欄僅相容傳輸容量緩衝，不能顯示為真實最大球數；v0舊欄仍為原點數。未知沿用同案例遮罩而非0，不能跨未知連曲線；前場退場v0值不混入v1。
+
+calibration提供選定倍率、24次固定投影、2021–23候選選擇與2024已暴露描述診斷；倍率1未變，calibrated=false，predictive_validation_passed／strategy_efficacy_passed／recommendation_allowed均false，test2025_outcomes_examined=false、ui_acceptance=pending_user。比較表共同樣本及分母固定，MSE單位研究Plus點平方，群聚區間為固定投影比賽×投手Poisson重加權，非生理／因果區間。19未執行，xWPA/xRE24與實戰收益不可由此推論。
+
+## Decision Support16.4–16.7名義策略診斷（2026-11-21）
+
+Build-time新增`formalEvaluation`，來源`petehub_pitcher_decision_formal_evaluation_v1.json`。包含四年`coverage`、三年前推`fits/folds`、既有HGB風險強基準`strong_baseline_comparison`、單次換投價值偏移`replacement_sensitivity`及資格旗標。16.4–16.7與16主項研究工作完成56/62，17–21planned。`formal_efficacy_passed/slice17_entry_allowed/recommendation_allowed=false`，2025封存。原`formalReviewStart`和`exploratoryReplay`保留各自交付快照。
+
+主要母體為SP全部及RP局中short_profile；共同支持依過去cell、e∈[.05,.95]、觀測機率>=.1及至少2個支持人選。比較單個index干預後沿自然歷史調度到半局末，非16.3留局末模擬或整場反事實部署。聯合行動機率包含續投、e*m*c池內及e*(1-m)池外殘餘。候選Q用自身能力／負荷與休息；原確認實際可用性／多燈價值策略未識別。
+
+`policy_values`按policy／metric存Direct、SNIPS、DR對續投之差，200次game×outgoing-pitcher固定nuisance百分位95%區間、權重分布及caps10/20/50。WPA為勝率原單位、UI乘100顯示pp，RE24為分。`coach_comparison`為風險策略減歷史調度機制，`balance`有相同目標母體的overlap/IPW SMD、ESS及門檻。權重與原始模型估計異同是診斷，不以Direct窄區間作效益晉升。
+
+風險／球數／LI的`warnings`使用同可觀測原投手PA的AUC、各自提醒負擔、早局與未知。`strong_baseline_comparison`另外比較原HGBbase/full的完整角色已知母體，附精確n及配對Brier區間。共同殘差平移和replacement差值情境均非正式未觀測混雜界。HTTP API未新增，畫面使用者驗收。
+
+## Decision Support正式16主項啟動（2026-11-21，歷史版本）
+
+Build-time snapshot新增`formalReviewStart`，來源`petehub_pitcher_decision_formal_start_v1.json`。包含2024共同截點、可觀測半局結果、留第一投手actor相容與後續actor變動的計數、role／phase分組及先前範圍診斷。16.4為in_progress，16.5–16.7為planned，進度51/62。實際半局結果存在`decision_formal_review_v1/actual_half_endpoints_2024.parquet`，只能在`half_end_at`後用作標籤。其後續策略為實際教練行為，正式效益估計仍在準備。沒有新增HTTP endpoint。
+
+## Decision Support16.1–16.3探索回測（2026-11-21，歷史版本）
 
 Build-time新增`exploratoryReplay`，來源`petehub_pitcher_decision_exploratory_v1.json`。不新增HTTP API。`replay`列2022–24同隊跨SP／RP冷卻回放、各角色提醒／早局／未知／同邊界與提前對應；不是正式多燈換投建議或正確率。`caseFlow`為固定MD5前32場全部共同截點，不依實際行動／收益挑場；`candidateCoverage`含名義人選列、自身歷史及逐欄coverage，當場候補live欄位NaN。`bridgeValidation/selection`六個共同截點actual-actor前推模型（base/rich），排序只2022/23，2024重用診斷。
 
@@ -813,6 +1071,68 @@ Outcome metric extension (additive, 2026-11-05): 16 metrics now include AVG, wOB
 League/PR extension (additive, 2026-11-05, supersedes absolute display coloring): root `benchmark_status/version/min_denominator/min_peers`; each rate adds `league_average`, `raw_pr`, `color_pr`, `peer_count`, `benchmark_status`; metric definitions add `direction=higher|lower|frequency`. Only same year/hand/cell/metric peers with full-season PA>30 and cell denominator>=10 enter the reference group; the weighted pooled league mean is separate from equal-batter midrank PR. At least5 peers and target denominator>=10 are required for color PR. Lower-is-favorable batter metrics reverse100−rawPR; frequency metrics retain rawPR with no quality claim. All ties yieldPR50. Raw AVG/wOBA/% and numerators/denominators remain unchanged. The client uses vivid0/50/100 PR colors and display-only PR interpolation; no missing/stale-reference absolute-color fallback. Outside groups render a narrow feathered halo, not actual pitch-density geometry.
 
 Offline command: `python backend/scripts/build_batter_zone_baseline.py --year 2026`. Cache is per-year `MLB{year}/batter_zone_baseline_v1.json`, atomically published with DB/WAL stat plus aggregation/event-code fingerprint; same raw aggregator used for all peers. Only2026 is built initially. HTTP only reads/enriches and never scans/builds the league; source mismatch gives stale status and noPR until explicit preprocessing. Raw per-batter LRU results are deep-copied before enrichment. The reference artifact contains distributions but API exposes only summary/PR, not the entire population.
+
+## Decision Support16.8 research snapshot（2026-11-21）
+
+`frontend/data/pitcherDecisionPlan.json.decisionRevision` adds the build-time `decision_revision_v1` evidence: fixed-panel `folds[].balance`, same-label `q_comparison` and paired MSE intervals, own-actor `coverage`, `selection`, historical `shadow` counts and fixed hash-selected `examples`. No HTTP training or new API. Prior `formalEvaluation` and `balanceExtension` stay unchanged.
+
+`calibrated_overlap` is retrospective, outcome-blind entropy calibration of each historical action arm to a common overlap-pooled covariate-moment target. It uses current-year A/X and is not a forward behavior propensity. SMD includes all original propensity inputs, missingness, finite-only observed values and declared interactions. Its ESS/normalized-weight gates do not identify causal effects; these weights do not replace joint probabilities in the frozen OPE.
+
+Candidate histories are actor-specific and strictly before `anchor_at`: recent closed-appearance quality, hand/repertoire and shrinkage matchup against the first forecast lineup slot. `actual_target_batter_id` is not a feature. Missing history remains missing, zero pair N means backoff. Coverage denominator is nominal option×decision rows. `conditional_delta_wpa` is a probability-unit Q contrast (display ×100 as pp), `conditional_delta_re24` is runs, MSE uses squared target units. These are not individual causal effects or additive season gains. Historical shadow prediction/version/coverage fields and retrospective endpoint/actual-action columns remain distinct; readiness=`unknown`, recommendation=false. Prospective append-only monitoring remains Slice21.
+
+## Decision Support16.9 A/B/C research（2026-11-21）
+
+Build-time `pitcherDecisionPlan.json.advantageStudy` adds `decision_advantage_v1`: immutable A source count, forward nuisance/B/core split metadata, DR flows, same-target policy estimates, balance, conditional diagnostics, qualification and shadow counts,12 fixed hash-selected examples and8 previously selected timelines. No new prediction API or runtime model fitting. `A` means the preserved risk under the shared research-support replay; original full-boundary alerts are separately labeled. `B` is a past-trained Ridge generalized DR-learner; `B_core` removes new pool-summary features on identical labels/splits; `C` is the predeclared `A_high && B_wpa > .005` rule plus common persistence/cooldown, not a trained feedback stack.
+
+The target uses forward `h=e_new*(1-e_new)` once; candidate target `q` stays frozen uniform over original supported nominal candidates. Behavior `p0=1-e`, `pj=e*m*cj`, outside `e*(1-m)` sums to1. Observation correction `g` and candidate importance ratio are explicit. The16.8 retrospective entropy weights are not behavior probabilities. Policy effects are mean per eligible index under h, not per-trigger gains or summed season wins. WPA probabilities display×100 as pp, RE24 as runs. DR pseudo-outcomes can exceed physical effect bounds due to importance noise; pseudo-MSE and model coefficients are not individual effect accuracy, causal feature importance or true decision correctness.
+
+`DecisionTimelineGame` optionally adds `advantageStudy:boolean` and `advantagePoints[]`: `decisionId,x,role,aRisk,aThreshold,bWpa,bRe24,aAlert,bAlert,cAlert,poolN,trainedThrough,anchorAt,decisionState`. These rows match `phase=anchor`, and `trainedThrough < anchorAt`; no individual causal interval. Historical WE/actual-change markers remain a separate retrospective layer.16.9 natural-followup half endpoints include all plays and differ from16.3 hold-pitcher simulation; old scenarios are cleared on16.9 timeline copies. Research lamps separate risk/value/support, operational decision remains gray. Recommendation/formal efficacy/17-entry false,2025 sealed, UI pending user acceptance. Historical support/cohort membership is not itself a live deployment filter.
+
+## Decision Support16.10 factual baseline/D（2026-11-21）
+
+Build-time `pitcherDecisionPlan.json.baselineImprovement` contains `decision_baseline_improvement_v1`: fixed protocol, flows, actual/model baseline reconciliation, paired policy increments, bridge, intervention-only balance, direction contributions, sensitivity and nominal17-entry gates. Existing A/B/C and previous samples remain immutable. No new model fitting or prediction API.
+
+Actual baseline refers to observed official plays valued using the SAME frozen research WE/RE through the common half endpoint, not external official WPA or season wins. Publish known-only mean, observation HT/normalized means and modeled reference values separately. Primary paired contrast uses `mu_pi-mu_ref + R*(ratio_pi/g-1/g)*(Y-mu_actual)`, h once. Anchored policy value is normalized factual baseline plus this assumption-dependent increment. The unanchored DR-minus-factual-HT additionally contains the baseline bridge `E_h[mu_ref-R/g*mu_actual]`; it is never free intervention profit. D0 must have exact zero paired Direct/SNIPS/DR.
+
+D is a fixed25% target/75% estimated historical-policy mixture only at supported persistent intervention points. B>+.005 targets the restricted c-weighted candidate pool; B<−.005 targets continue. Default follows estimated historical probabilities, never the current logged action as a feature. Candidate c-mass/joint constraints bound target/behavior ratios; they do not confirm actual readiness or create missing counterfactual observations. Active ESS/balance excludes fallback rows. 2023 development and2024 exposed diagnostic,2025 sealed.
+
+`slice17_research_entry_allowed`/`slice17_entry_allowed` are the conjunction of prespecified per-year source/control, active support, baseline equivalence, meaningful paired gain/interval and sensitivity gates. Passing only permits planning one restricted nominal-pool research holdout; it does not authorize executing17 automatically or production recommendations. `original_confirmed_readiness_strategy_ready` and `recommendation_allowed` remain separate. WPA probability units display×100 as pp, RE24 runs, indices overlap and cannot be summed into seasonal wins. User owns visual acceptance.
+
+## Decision Support16.11 feasibility snapshot（2026-11-22）
+
+`frontend/data/pitcherDecisionPlan.json.feasibilityAudit` is an additive build-time snapshot from `petehub_pitcher_decision_feasibility_v1.json`; no new HTTP endpoint or training request. It contains frozen `protocol`, two `folds` of `funnel`, `ceilings`, replay exclusion reasons and empirical target hand/arsenal support holes. Only16.11.1 is completed;16.11.2–4 remain conditional planning. Previous A/B/C/D estimates and failed gates remain unchanged.
+
+`ceilings[].n` counts positive observed target-arm weights; `ess` is Kish ESS, `equal_weight_ceiling=n`, and `interventions` counts frozen emitted points. Thus ESS≤n≤interventions; fixed D's211/213 pool interventions cannot satisfy its original active-armESS500 rule. The500 threshold is a study rule, not a statistical constant, and is not lowered retrospectively. This design/gate incompatibility does not establish a zero true effect. `weight_efficiency=ess/n` is not predictive accuracy. `matched_games/appearances/pitchers` disclose dependence; Kish ESS does not correct clustering.
+
+Each funnel row's `actual_D_pool_matches` requires actual change, known endpoint and chosenq_D>0; `pool_weights` always describes that pool arm, including the separately listed continue-intervention row. `broader_pool_context_without_B_or_replay` retains frozen context/candidate constraints while removing B-sign and replay filters; it is a diagnostic count, not a new selected policy or evidence of balance/gain. `same_direction_persistence_opportunities` precedes appearance deduplication/cooldown. Final broad-context and continue rows are separate diagnostics, not sequential attrition steps. Empirical category holes are finite-sample zero matches with positive targeth*q_D mass, not proven population-level positivity violations.
+
+`idealized_opportunities_for_ESS500` only scales current ESS-per-intervention yield; it is not power, required independentN, required seasons or a future guarantee. `whole_project_dead_end_established=false` means unresolved, not established viability. `slice17_entry_allowed`, `recommendation_allowed` and `test2025_outcomes_examined` remain false. This audit excludes reward-value columns, fits no model and selects no alternative policy.16.11.2 must evaluate practical effect/power/data cost; only go permits one predefined16.11.3 experiment, otherwise16.11.4 narrows/closes the route. User owns visual acceptance at `/lab/decision-support#feasibility-audit`.
+
+## Pitcher battery prototype17.1–17.5（2026-11-23）
+
+`frontend/data/pitcherDecisionPlan.json.batteryPrototype` adds a build-time `pitcher_battery_prototype_v1` snapshot: frozen rule parameters,2024 counts by role/game type,855 pitcher selectors,6 fixed MD5 pitcher examples and official All-Star coverage. `frontend/public/research/pitcher-battery-v1/2024/{pitcher_id}.json` is a generated public player shard with `{version,year,pitcher_id,name,rows}`; the client lazily fetches only a selected nonembedded pitcher and checks identity/version/year, with loading/empty/retry states. Full shards are reproducible ignored artifacts; six compact embedded examples remain available without full deployment data. No new backend endpoint, request-time calculation, model fit or production-score change.
+
+Rows use `(appearance_id,pitcher_id,game_pk,year,role,game_type)` identity; `game_type=R|A`. Entry timestamps are epoch seconds; `opening` and `opening_ceiling` use strictly earlier physical events and closed role histories, whereas `exit` follows known current pitch charges. Numeric fields are null for warmup/source uncertainty; a zero score is a valid model floor, distinct from null. Scope is2021–24 regular-season physical history plus official All-Star pitch events, primary UI2024; no2025/26 data or WPA/RE outcomes read. DOB is an official descriptor snapshot retrieved2026-11-23, converted to age on each historical date; absent DOB uses explicitly flagged neutral age factor, never an invented age.
+
+`battery=clip(100-slow_debt-fast_debt,0,100)` and `ceiling=clip(100-slow_debt,0,100)`. Underlying debt can exceed the display floor. Fast recovery is elapsed days×last-known-role rate×age factor; slow recovery is45-day exponential half-life adjusted by the same factor. Continuous clock recovery, including small intragame credit, is a declared v0 assumption. Each completed physical pitch adds one dose; first actual pitch adds a fixed appearance slow dose. Zero-pitch appearances do not invent warmup consumption; recent3/72h/120h/season summaries do not add duplicate doses. Role switches preserve both debts. SP normal-outing cost80/default90 pitches and20 points/day recovery; RP60/default20 pitches and24 points/day. At least5 prior positive closed same-role counts switch budget to last10 median, boundedSP60–110/RP12–40. These are assumed scaling parameters, not measured maximal endurance. Age factor `clip(1-.012*(age-28),.8,1.1)` changes recovery, not a hard-coded young95/old85 target.
+
+`season_pitches_before/season_appearances_before/season_games_before` exclude the current appearance at opening and count regular-season history. `previous_pitches/recent3_pitches` refer to prior closed regular appearances; `pitches_3d/pitches_5d` include recorded All-Star events. `prior_consecutive_days` counts consecutive prior New York entry dates, not the current date. `gap_recovered_fast/slow` are nonnegative net debt reductions since the last exit, not a sum of gross physiologic recovery. First internal zero debt is an explicit boundary assumption; scores stay null until28 elapsed days and3 prior closed regular appearances. Unreconciled load propagates uncertainty for28 days. Omitted spring/minor/postseason/training/warmup/medical loads remain a scope limitation, including winter gaps.
+
+All-Star2023 includes a mid-PA pitching substitution: parse pitching-substitution events sequentially, not the PA's final matchup actor. Each year's per-pitcher counts reconcile with official boxscore `numberOfPitches`; the initial wrong-identity attempt is retained under `attempt0_allstar_identity`, all folds rebuilt with unchanged battery parameters. No automatic holiday refill.
+
+`exit_floor_count/opening_floor_count` disclose parameter saturation; RP v0 floors are frequent and must be calibrated in18, never used as true exhaustion labels. `predictive_validation_passed/strategy_efficacy_passed/recommendation_allowed/test2025_outcomes_examined=false`; source checks do not establish efficacy. UI acceptance is `pending_user`. `project.roadmap_migration.old_to_new` preserves legacy slice numbering: original17 holdout now22, unfinished16.11.2–4 now21.1–3; all completed tasks and old false strategy gates stay unchanged. New17 is prototype delivery,18–19 calibration/prediction,20 integration,21 causal feasibility,22 separate holdouts,23 historical deployment,24 prospective,25 deferred extensions.
+
+## Pitcher battery18.1–18.5 foundation（2026-11-23）
+
+`frontend/data/pitcherDecisionPlan.json.batteryFoundation` adds `petehub_pitcher_battery_foundation_v1.json`: protocol, field coverage, bounded older workload-source counts, capacity summaries, synthetic scenarios and a locked later-calibration target/candidate catalog. No new API or chart consumer; `batteryPrototype` and its v0 shards remain unchanged. `completed_slices=18.1…18.5`, `stop=18.5`, `calibrated=false`, `full_v1_battery_replay=false`, `model_fits=0`, holdout/recommendation flags false.
+
+Full `capacity_features_<year>.parquet` preserves exactly the83836 v0 entry IDs across2021–24, including All-Star contexts, with pre-entry workload inputs and capacity evidence only. No current final pitches, exit or v0 battery are input columns. Historical role/capacity evidence uses completed load `available_at<entry_at`; recency/order separately use actual appearance/exposure dates. Earlier MLB2017–20 game logs are a bounded24-pitcher source sample chosen only from pre2021GS and fixed ID hashes, latest<=2 seasons each (39 requests/792 usable outings), conservative availability next Jan1; no future-participation eligibility or complete-career claim. Unknown career/entry-inning information remains explicit.
+
+`capacity_units` is a fixed-rule exposure buffer, not maximum safe pitches or percent. `capacity_prior_units`, `capacity_source`, `capacity_support`, recent/total substantial-SP evidence, opener/usage proxies and latest source clocks remain separate. Physical pitch cost fixed1; base capacitySP110/RP35, one-sided shrunk repeated long-SP/multi-inning-RP upper-workload evidence in730 days with365-day weighting. This avoids equating normal one-inning usage with endurance; old SP evidence decays and no player name sets capacity. Proxies are not official team roles.
+
+Candidate `RecoveryState` retains fast/chronic physical-load units through role changes; zero-pitch entry does not reset known dose. Base fast half-lifeSP24h/RP18h increases with previously known dose/capacity, age modifies recovery rate once; slow half-life45days. `ceiling=100*(1-min(.25,.00006*chronic_units))`, `readiness_fraction=max(0,1-fast_units/capacity)`, `battery=ceiling*readiness_fraction`. Underlying debt persists beyond display0. Continuous recovery is a declared assumption; holiday/winter gaps cannot prove complete rest. `snapshot(known=false)` returns nulls. Synthetic scenarios have explicit known starting conditions and are not real v1 replay outputs or physiological validation.
+
+The18.6 catalog is limited to fast-time multipliers.8/1/1.25 with current primary1, fixed capacity/cost/chronic/age scales, no selection executed. Primary later calibration proxy: future first10 actual pitches' research Stuff+ deviation from pre-entry same-exact-type/reference-model baseline, >=8 valid and>=20 prior reference pitches; short/missing follow-up remains unknown. Secondary Location+/raw speed diagnostics do not replace the primary after inspection. Temporal2021–23 internal fit/cal,2024 exposed diagnostic,2025 sealed. Lack of identifiability/support permits keeping assumptions instead of fitting. Prediction improvement is19; causal benefit remains21–22. Initial source-selection and historical-clock corrections are retained under attempt0 paths, without parameter changes.
 
 Keep URLs stable during MVP. If a breaking response change is needed, add a new field first, migrate frontend, then remove the old field later.
 # Ballpark D4 avatar profile (draft, not D5-released)

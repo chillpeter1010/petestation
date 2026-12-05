@@ -12,6 +12,8 @@ from app.services.pitcher_service import list_pitcher_leaderboard
 from app.services.stamina_lab_service import (
     get_stamina_leaderboard,
     stamina_adjusted_season_summary_path,
+    stamina_season_bias_repair_path,
+    stamina_meta_path,
 )
 from app.services.stuff_leaderboard_service import get_stuff_leaderboard, snapshot_path
 
@@ -196,9 +198,12 @@ def get_pitcher_metric_explorer(year: int = 2026, data_dir: Path | None = None) 
     root = Path(data_dir or settings.data_dir)
     paths = [
         get_season_duckdb_path(year, root),
+        get_season_duckdb_path(year, root).with_suffix('.duckdb.wal'),
         root / f"MLB{year}" / f"mlb_{year}_pitcher_game_lines.csv.gz",
         snapshot_path(year, root),
         stamina_adjusted_season_summary_path(year, root),
+        stamina_season_bias_repair_path(year, root),
+        stamina_meta_path(year, root),
         _dashboard_path(year, root),
     ]
     return _cached_metric_explorer(int(year), str(root), tuple(_stamp(path) for path in paths))

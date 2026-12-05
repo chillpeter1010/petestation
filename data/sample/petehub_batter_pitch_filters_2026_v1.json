@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-04",
+  "scope": "Batter Personal shared pitch dataset and independent Zone/Discipline A/B filters",
+  "status": "source_checks_passed_ui_pending",
+  "player_id": 680779,
+  "year": 2026,
+  "pitches": 1121,
+  "compact_dataset_bytes": 803011,
+  "service_cold_seconds": 1.1440513000125065,
+  "service_warm_seconds": 0.004635200020857155,
+  "node_filter_and_summary_mean_ms": 0.0653269999999975,
+  "pytest_cases": 4,
+  "legacy_parity_conditions": 7,
+  "panel_definitions": 32,
+  "detail_tables": 8,
+  "state_checks": ["one_request_for_tabs_and_comparison", "independent_zone_discipline_filters", "A_B_deep_copy_and_retention", "abort_on_context_change", "ignore_stale_and_unmounted_responses"],
+  "limitations": ["No browser or UI acceptance performed", "Latency excludes browser painting and network", "Two EV display half-tenth rounding boundaries in latest fixture; unrounded means agree to floating-point precision", "Venue mapping unavailable", "Timing per-pitch labels unavailable", "Catcher options currently use source player IDs", "Pitcher Personal keeps the legacy filter/data mode"],
+  "commands": ["backend/.venv/Scripts/python.exe -m pytest backend/tests/test_batter_pitch_dataset.py -q", "node frontend/scripts/check-pitch-filter-dataset.mjs", "frontend/node_modules/.bin/vue-tsc.cmd --noEmit -p frontend/.nuxt/tsconfig.json"],
+  "runtime": {"backend_health": 200, "frontend_status": 200, "dataset_openapi_path_registered": true, "unauthenticated_dataset_status": 401}
+}

@@ -1,5 +1,5 @@
 <template>
-  <section class="leaderboard-shell">
+  <section class="leaderboard-shell" :style="{ ...researchTableDensity, '--metric-count': columns.length }">
     <header>
       <div>
         <span class="eyebrow"><ListFilter :size="15" aria-hidden="true" /> Ranked results</span>
@@ -11,14 +11,16 @@
       </div>
     </header>
     <p class="pr-note">PR母體：同年度且符合目前 Minimum PA 的完整聯盟名單；隊伍與搜尋不改變母體。打擊率與品質欄位越高越佳，K%／Whiff% 越低越佳；PA、G、HR、BB、SO 等樣本或累計欄不排名。</p>
+    <p v-if="view === 'contact' && rows.some(row => row.expected_stats_source)" class="pr-note">xBA／xSLG／xwOBA：Savant 官方整季摘要。PA 與其他欄位來自本地逐球統計，官方修訂可能有少量樣本差異。</p>
 
     <div v-if="sortedRows.length" class="table-scroll">
-      <table :class="{ 'table--combined': view === 'standard' }">
+      <table>
+        <colgroup><col class="rank-column" /><col class="player-column" /><col v-for="column in columns" :key="column.key" class="metric-column" /></colgroup>
         <thead>
           <tr>
             <th class="rank-column">#</th>
-            <th class="player-column"><button type="button" @click="sortBy('name')">Player <SortIcon :size="13" /></button></th>
-            <th v-for="column in columns" :key="column.key">
+            <th class="player-column" :aria-sort="ariaSort('name')"><button type="button" @click="sortBy('name')">Player <SortIcon :size="13" /></button></th>
+            <th v-for="column in columns" :key="column.key" :aria-sort="ariaSort(column.key)">
               <button type="button" :class="{ active: sortKey === column.key }" @click="sortBy(column.key)">
                 {{ column.label }} <SortIcon :size="13" />
               </button>
@@ -30,8 +32,8 @@
             <td class="rank-column">{{ index + 1 }}</td>
             <td class="player-column">
               <NuxtLink :to="playerLink(row)">
-                <MlbPlayerHeadshot :player-id="row.player_id" :name="row.name" :size="58" :source-width="160" decorative shape="circle" />
-                <span><strong>{{ row.name }}</strong><small>{{ row.team }} · {{ row.plate_appearances ?? 0 }} PA</small></span>
+                <MlbPlayerHeadshot :player-id="row.player_id" :name="row.name" :size="44" :source-width="160" decorative shape="circle" />
+                <span><strong :title="row.name">{{ row.name }}</strong><small>{{ row.team }} · {{ row.plate_appearances ?? '—' }} PA</small></span>
               </NuxtLink>
             </td>
             <td v-for="column in columns" :key="column.key" :class="metricClass(row, column.key)" :style="metricStyle(row, column.key)">
@@ -49,6 +51,7 @@
 import { ArrowDownUp as SortIcon, ListFilter } from '@lucide/vue'
 import type { BatterLeaderboardRow } from '~/types/api'
 import { buildLeaderboardPercentiles, leaderboardHeatStyle, leaderboardMetricValue, type LeaderboardDisplayMode } from '~/utils/leaderboardDisplay'
+import { researchTableDensity } from '~/utils/tableDensity'
 
 type MetricKey = keyof BatterLeaderboardRow
 type MetricFormat = 'integer' | 'rate' | 'percent' | 'decimal'
@@ -128,8 +131,12 @@ function sortBy(key: MetricKey) {
   else { sortKey.value = key; sortDirection.value = key === 'name' ? 'asc' : 'desc' }
 }
 
+function ariaSort(key: MetricKey) {
+  return sortKey.value === key ? (sortDirection.value === 'asc' ? 'ascending' : 'descending') : 'none'
+}
+
 function formatMetric(value: unknown, format: MetricFormat) {
-  if (value === null || value === undefined) return '-'
+  if (value === null || value === undefined) return '—'
   const numeric = Number(value)
   if (!Number.isFinite(numeric)) return String(value)
   if (format === 'percent') return `${(numeric * 100).toFixed(1)}%`
@@ -163,25 +170,26 @@ function playerLink(row: BatterLeaderboardRow) {
 .leaderboard-shell header > span { color: var(--color-muted-text); font-family: inherit; font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; }
 .header-tools { display: flex; align-items: end; justify-content: flex-end; gap: 14px; flex-wrap: wrap; }
 .header-tools > span { color: var(--color-muted-text); font-size: 12px; font-weight: 700; }
-.pr-note { margin: 0; border-bottom: 1px solid var(--color-border); padding: 10px 22px; color: var(--color-muted-text); font-size: 11px; line-height: 1.5; }
+.pr-note { margin: 0; border-bottom: 1px solid var(--color-border); padding: 10px 22px; color: var(--color-muted-text); font-size: 12px; line-height: 1.5; }
 .eyebrow { display: inline-flex; align-items: center; gap: 8px; color: var(--color-primary); font-size: 13px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; }
 h2 { margin: 7px 0 0; color: var(--color-foreground); font-size: 28px; }
 .table-scroll { max-height: 760px; overflow: auto; }
-table { width: 100%; min-width: 1120px; border-collapse: collapse; font-family: inherit; font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; }
-table.table--combined { min-width: 1760px; }
-th, td { height: 78px; padding: 10px 18px; border-bottom: 1px solid var(--color-border); text-align: right; white-space: nowrap; }
-th { position: sticky; top: 0; z-index: 2; height: 58px; color: var(--color-muted-text); background: color-mix(in srgb, var(--color-surface) 88%, var(--color-muted)); }
-th button { display: inline-flex; align-items: center; gap: 7px; border: 0; padding: 10px 0; color: inherit; background: transparent; cursor: pointer; font: inherit; font-size: 12px; font-weight: 900; text-transform: uppercase; }
+table { width: calc(var(--research-rank-width) + var(--batter-player-width, var(--research-player-width)) + var(--metric-count) * var(--research-metric-width)); table-layout: fixed; border-collapse: separate; border-spacing: 0; font-family: inherit; font-size: var(--research-font-size); font-weight: 700; font-variant-numeric: tabular-nums; }
+th, td { box-sizing: border-box; height: var(--research-row-height); padding: var(--research-cell-padding); border-bottom: 1px solid var(--color-border); text-align: right; white-space: nowrap; }
+th { position: sticky; top: 0; z-index: 2; height: 44px; padding-inline: 8px; color: var(--color-muted-text); background: var(--color-muted); }
+th button { display: inline-flex; align-items: center; gap: 4px; border: 0; padding: 10px 0; color: inherit; background: transparent; cursor: pointer; font: inherit; font-size: 12px; font-weight: 900; text-transform: uppercase; }
 th button.active { color: var(--color-primary); }
-.rank-column { width: 64px; color: var(--color-muted-text); text-align: center; }
-.player-column { position: sticky; left: 0; z-index: 1; min-width: 310px; text-align: left; background: var(--color-surface); }
-th.player-column { z-index: 3; background: color-mix(in srgb, var(--color-surface) 88%, var(--color-muted)); }
+.rank-column { width: var(--research-rank-width); color: var(--color-muted-text); text-align: center; }
+.metric-column { width: var(--research-metric-width); }
+.player-column { width: var(--batter-player-width, var(--research-player-width)); text-align: left; }
+th.player-column, td.player-column { position: sticky; left: 0; z-index: 1; background: var(--color-surface); }
+th.player-column { z-index: 3; background: var(--color-muted); }
 .player-column a { display: flex; align-items: center; gap: 11px; color: var(--color-text); text-decoration: none; }
-.player-column span { display: grid; gap: 3px; }
-.player-column strong { font-family: "Fira Sans", sans-serif; font-size: 16px; }
-.player-column small { color: var(--color-muted-text); font-size: 11px; }
+.player-column span { display: grid; min-width: 0; gap: 3px; }
+.player-column strong { overflow: hidden; text-overflow: ellipsis; font-family: "Fira Sans", sans-serif; font-size: 14px; }
+.player-column small { color: var(--color-muted-text); font-size: 12px; }
 tbody tr:hover td { background: color-mix(in srgb, var(--color-primary) 6%, var(--color-surface)); }
 .sorted-metric { color: var(--color-primary); font-weight: 800; }
 .empty { margin: 0; padding: 38px; color: var(--color-muted-text); text-align: center; }
-@media (max-width: 680px) { .leaderboard-shell > header { align-items: flex-start; flex-direction: column; padding: 17px; } .header-tools { justify-content: flex-start; } th, td { padding-inline: 10px; } .player-column { min-width: 195px; } }
+@media (max-width: 680px) { .leaderboard-shell { --batter-player-width: 220px; } .leaderboard-shell > header { align-items: flex-start; flex-direction: column; padding: 17px; } .header-tools { justify-content: flex-start; } }
 </style>

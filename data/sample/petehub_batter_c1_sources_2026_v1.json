@@ -1,0 +1,211 @@
+{
+  "generated_at": "2026-12-03T07:31:56+00:00",
+  "year": 2026,
+  "collection": [
+    {
+      "status": "partial",
+      "kind": "bat_tracking",
+      "year": 2026,
+      "snapshot_id": "604614c8ecc42c9c32d1fed695ad396150bc176d06874f1eea1438e8af17e6c4",
+      "snapshot_path": "C:\\intern\\project_transfer\\data\\Batter\\supplement_sources\\bat_tracking\\2026\\604614c8ecc42c9c32d1fed695ad396150bc176d06874f1eea1438e8af17e6c4.json",
+      "fetched_at": "2026-12-03T07:31:56+00:00",
+      "source_through": null,
+      "rows": 660,
+      "previous_snapshot_id": "604614c8ecc42c9c32d1fed695ad396150bc176d06874f1eea1438e8af17e6c4",
+      "revision_changed": false
+    },
+    {
+      "status": "available",
+      "kind": "batted_ball",
+      "year": 2026,
+      "snapshot_id": "6e5283b700231ee4f515363736203707defe04403f739f56fce1368a5a128d4d",
+      "snapshot_path": "C:\\intern\\project_transfer\\data\\Batter\\supplement_sources\\batted_ball\\2026\\6e5283b700231ee4f515363736203707defe04403f739f56fce1368a5a128d4d.json",
+      "fetched_at": "2026-12-03T07:31:56+00:00",
+      "source_through": null,
+      "rows": 658,
+      "previous_snapshot_id": "6e5283b700231ee4f515363736203707defe04403f739f56fce1368a5a128d4d",
+      "revision_changed": false
+    }
+  ],
+  "sources": {
+    "bat_tracking": {
+      "rows": 660,
+      "matched_local": 660,
+      "official_only": [],
+      "local_only": [
+        571945,
+        663897
+      ],
+      "source_through": null,
+      "year_evidence": "request seasonStart=seasonEnd; CSV has no year column",
+      "field_nonnull": {
+        "percent_swings_competitive": 660,
+        "hard_swing_rate": 660,
+        "squared_up_per_bat_contact": 659,
+        "squared_up_per_swing": 659,
+        "blast_per_bat_contact": 659,
+        "blast_per_swing": 659,
+        "whiff_per_swing": 659,
+        "batted_ball_event_per_swing": 659,
+        "swings_competitive": 660,
+        "contact": 660,
+        "swords": 660,
+        "whiffs": 660,
+        "batted_ball_events": 660,
+        "avg_bat_speed": 660,
+        "swing_length": 660,
+        "batter_run_value": 660
+      },
+      "henry_davis": {
+        "player_id": 680779,
+        "name": "Davis, Henry",
+        "year": 2026,
+        "values": {
+          "percent_swings_competitive": 0.9060283687943262,
+          "hard_swing_rate": 0.426614481409002,
+          "squared_up_per_bat_contact": 0.2875318066157761,
+          "squared_up_per_swing": 0.2211350293542074,
+          "blast_per_bat_contact": 0.1450381679389313,
+          "blast_per_swing": 0.111545988258317,
+          "whiff_per_swing": 0.2309197651663405,
+          "batted_ball_event_per_swing": 0.3581213307240704,
+          "swings_competitive": 511.0,
+          "contact": 393.0,
+          "swords": 14.0,
+          "whiffs": 118.0,
+          "batted_ball_events": 183.0,
+          "avg_bat_speed": 74.205985753,
+          "swing_length": 7.308730607,
+          "batter_run_value": -24.481452309938632
+        }
+      }
+    },
+    "batted_ball": {
+      "rows": 658,
+      "matched_local": 658,
+      "official_only": [],
+      "local_only": [
+        663897,
+        668974,
+        675448,
+        687394
+      ],
+      "source_through": null,
+      "year_evidence": "CSV year column",
+      "field_nonnull": {
+        "gb_rate": 658,
+        "air_rate": 658,
+        "fb_rate": 658,
+        "ld_rate": 658,
+        "pu_rate": 658,
+        "pull_rate": 658,
+        "straight_rate": 658,
+        "oppo_rate": 658,
+        "pull_gb_rate": 658,
+        "straight_gb_rate": 658,
+        "oppo_gb_rate": 658,
+        "pull_air_rate": 658,
+        "straight_air_rate": 658,
+        "oppo_air_rate": 658,
+        "bbe": 658
+      },
+      "henry_davis": {
+        "player_id": 680779,
+        "name": "Davis, Henry",
+        "year": 2026,
+        "values": {
+          "gb_rate": 0.3686868686868686,
+          "air_rate": 0.6313131313131315,
+          "fb_rate": 0.2575757575757576,
+          "ld_rate": 0.196969696969697,
+          "pu_rate": 0.1767676767676768,
+          "pull_rate": 0.5252525252525251,
+          "straight_rate": 0.3181818181818182,
+          "oppo_rate": 0.1565656565656566,
+          "pull_gb_rate": 0.2222222222222222,
+          "straight_gb_rate": 0.1262626262626262,
+          "oppo_gb_rate": 0.0202020202020202,
+          "pull_air_rate": 0.3030303030303028,
+          "straight_air_rate": 0.191919191919192,
+          "oppo_air_rate": 0.1363636363636363,
+          "bbe": 198.0
+        }
+      }
+    }
+  },
+  "admission": "C1 collection only; not yet wired into UI/Regression",
+  "year_coverage": {
+    "2021": {
+      "bat_tracking": {
+        "status": "unavailable",
+        "rows": 0,
+        "note": "Bat tracking starts in second half2023; no invented2021/2022 values"
+      },
+      "batted_ball": {
+        "status": "not_collected",
+        "rows": 0,
+        "note": "Only explicitly requested year collected"
+      }
+    },
+    "2022": {
+      "bat_tracking": {
+        "status": "unavailable",
+        "rows": 0,
+        "note": "Bat tracking starts in second half2023; no invented2021/2022 values"
+      },
+      "batted_ball": {
+        "status": "not_collected",
+        "rows": 0,
+        "note": "Only explicitly requested year collected"
+      }
+    },
+    "2023": {
+      "bat_tracking": {
+        "status": "not_collected",
+        "rows": 0,
+        "note": "Bat tracking starts in second half2023; no invented2021/2022 values"
+      },
+      "batted_ball": {
+        "status": "not_collected",
+        "rows": 0,
+        "note": "Only explicitly requested year collected"
+      }
+    },
+    "2024": {
+      "bat_tracking": {
+        "status": "not_collected",
+        "rows": 0,
+        "note": "Only explicitly requested year collected"
+      },
+      "batted_ball": {
+        "status": "not_collected",
+        "rows": 0,
+        "note": "Only explicitly requested year collected"
+      }
+    },
+    "2025": {
+      "bat_tracking": {
+        "status": "not_collected",
+        "rows": 0,
+        "note": "Only explicitly requested year collected"
+      },
+      "batted_ball": {
+        "status": "not_collected",
+        "rows": 0,
+        "note": "Only explicitly requested year collected"
+      }
+    },
+    "2026": {
+      "bat_tracking": {
+        "status": "partial",
+        "rows": 660,
+        "note": "Only explicitly requested year collected"
+      },
+      "batted_ball": {
+        "status": "available",
+        "rows": 658,
+        "note": "Only explicitly requested year collected"
+      }
+    }
+  }
+}

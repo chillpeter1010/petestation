@@ -1,0 +1,3445 @@
+{
+  "version": "decision_baseline_improvement_v1",
+  "updatedAt": "2026-11-21",
+  "completed_slices": [
+    "16.10.1",
+    "16.10.2",
+    "16.10.3",
+    "16.10.4"
+  ],
+  "progress_at_completion": {
+    "done": 72,
+    "total": 78
+  },
+  "protocol": {
+    "version": "decision_baseline_improvement_v1",
+    "slices": [
+      "16.10.1",
+      "16.10.2",
+      "16.10.3",
+      "16.10.4"
+    ],
+    "objective": "Primary: incremental defense WPA vs historical managerial behavior on SAME fixed panel/h/half horizon. RE24 companion. Actual plays valued by the SAME frozen research WE/RE, not externally supplied official WPA or season wins.",
+    "population": "Original ordered2023/24 panels, forward h=e*(1-e), reconstructed from predecision old past_cell/e/g/supported_pool and role rules; historical legal cohort still restricts applicability. No Y/R/action-based current-year filtering.",
+    "baseline": "Publish h-weighted observed-only factual mean, observation HT and normalized factual means, model-direct historical mean, model-augmented historical mean. Retain their bridge rather than calling all of them actual performance.",
+    "paired_formula": "Delta_DR=E_h[(mu_pi-mu_ref)+R*(ratio_pi/g-1/g)*(Y-mu_actual)]. Paired Direct model contrast and SNIPS to actual normalized observation-weighted Y. Anchored policy value=factual normalized baseline+Delta_DR, explicitly assumption-dependent. Full unanchored DR-minus-factual-HT=Delta_DR+bridge, bridge=E_h[mu_ref-R/g*mu_actual]. No-override MUST produce exact paired zero; bridge must be separately tested.",
+    "D": "One fixed bidirectional bounded baseline mixture. pi_D=(1-lambda*z)*estimated_forward_historical_policy+lambda*z*target, lambda=.25. z marks supported, persistent one/appearance intervention. Positive B>.005 targets supported candidate pool; negative B<-.005 targets continue. No intervention preserves estimated historical policy probabilities, not the actual future logged action. B only screens; it was trained on original uniform q and is NOT a forecast for this new q_D.",
+    "candidate_support": "Subset of original q>0 options, own PA n>=100, c>=.02, joint p>=.01, rest>=24h,load72<=40, known L/R hand,snapshot age<=86400s. q_D proportional to frozen c over subset, >=2 and c-mass>=.5 and e*m*c-mass>=.05. This bounds pool target/behavior ratio<=20 without treating a cap as a probability. Unknown actual warmup/medical remain unknown.",
+    "context_support": "Past forward panels2022..year-1 coarsened role/phase/outs/bases cells with>=30 EACH action; support learning uses no outcome. Current e in[.1,.9],g>=.8,lookback complete,B cutoff<anchor. Both directions require these; pool direction also candidate support. Two adjacent SAME-direction PA boundaries, same appearance/half, one intervention/appearance, team2PA cooldown, unsupported/gap resets.",
+    "selection": "No D hyperparameter/model search. Rule and all gates fixed before new D outcomes;2023 development,2024 previously exposed diagnostic,2025 sealed. A/B/C/Q/pitch/LI frozen comparisons on same panel; changes in q are part of policy, not population change.",
+    "support_review": "Evaluate ONLY active D-deviation distributions: observed reference vs h*z, observed continue target vs h*z, observed candidate target vs h*z*q_D. Same raw features/missingness plus own candidate covariates. No pretending baseline-fallback cases provide intervention ESS.",
+    "uncertainty": "200 paired game x outgoing-pitcher multinomial bootstrap, fixed frozen nuisance/B; marginal95 and bridge90. No individual or full-refit guarantee. Ratio caps10/20/50 and adverse target value-.005/.01 times E_h[lambda*z]; nominal rest/load is proxy only. Lambda shrinkage alone cannot make an inconclusive interval significant.",
+    "entry17_gates": {
+      "scope": "Only restricted nominal-pool research holdout; original confirmed-readiness product strategy is a separate gate.",
+      "same_rule_no2025_tuning": true,
+      "zero_override_identity": true,
+      "max_smd": 0.1,
+      "minimum_active_arm_ESS": 500,
+      "max_normalized_weight": 20,
+      "bridge90_equivalence_margin_wpa": 0.0005,
+      "mean_wpa_gain_vs_history_min": 0.0005,
+      "DR95_lower_positive_both_years": true,
+      "Direct_and_SNIPS_nonnegative_both_years": true,
+      "caps_and_adverse005_nonnegative": true,
+      "interpretation": "Frozen screening gates, not statistical laws. Passing permits planning one nominal research2025 test, never means already won or permits recommendations. Unknown readiness forbids production, not all hypothetical research."
+    },
+    "stop": "16.10.4; no17 execution, no2025 outcomes, no production promotion",
+    "references": [
+      "https://proceedings.mlr.press/v97/laroche19a.html",
+      "https://proceedings.mlr.press/v37/thomas15.html"
+    ],
+    "test2025_outcomes_examined": false
+  },
+  "flows": [
+    {
+      "year": 2023,
+      "n": 20493,
+      "history_available_at": 1665017128.617,
+      "first_anchor": 1680196394.179,
+      "past_cells": 49,
+      "eligible_cells": 26,
+      "proposed_pool": 1877,
+      "proposed_continue": 5656,
+      "intervention_pool": 211,
+      "intervention_continue": 786,
+      "fallback": 19496,
+      "mixing_fraction": 0.25,
+      "expected_change_probability_delta": -0.0014128980397947269,
+      "model_fits": 0,
+      "test2025_outcomes_examined": false
+    },
+    {
+      "year": 2024,
+      "n": 19805,
+      "history_available_at": 1696198858.767,
+      "first_anchor": 1710929599.049,
+      "past_cells": 49,
+      "eligible_cells": 39,
+      "proposed_pool": 2087,
+      "proposed_continue": 5628,
+      "intervention_pool": 213,
+      "intervention_continue": 992,
+      "fallback": 18600,
+      "mixing_fraction": 0.25,
+      "expected_change_probability_delta": -0.0027433439674442867,
+      "model_fits": 0,
+      "test2025_outcomes_examined": false
+    }
+  ],
+  "folds": [
+    {
+      "year": 2023,
+      "n": 20493,
+      "games": 2423,
+      "baselines": [
+        {
+          "metric": "wpa",
+          "known": 20393,
+          "unknown": 100,
+          "observed_only": {
+            "mean": -0.018330963679945272,
+            "interval95": [
+              -0.024432848535330603,
+              -0.012933251219303762
+            ],
+            "interval90": [
+              -0.023289494265586953,
+              -0.013676089203437315
+            ]
+          },
+          "observation_HT": {
+            "mean": -0.01835806487686227,
+            "interval95": [
+              -0.024483500518278318,
+              -0.012938304934400955
+            ],
+            "interval90": [
+              -0.02334946214328784,
+              -0.013727085849407742
+            ]
+          },
+          "observation_normalized": {
+            "mean": -0.018355054851754506,
+            "interval95": [
+              -0.024474407953547588,
+              -0.012943478079057403
+            ],
+            "interval90": [
+              -0.023311215683984667,
+              -0.013693460946700504
+            ]
+          },
+          "reference_model_direct": {
+            "mean": -0.010930676326936731,
+            "interval95": [
+              -0.011501323976371828,
+              -0.010341126425404976
+            ],
+            "interval90": [
+              -0.011453487442027779,
+              -0.010404212438206084
+            ]
+          },
+          "reference_model_augmented": {
+            "mean": -0.01836674450640661,
+            "interval95": [
+              -0.024486375131458262,
+              -0.012968433136187577
+            ],
+            "interval90": [
+              -0.023347560161768362,
+              -0.013695083931863297
+            ]
+          },
+          "bridge": {
+            "mean": -8.67962954433931e-06,
+            "interval95": [
+              -0.00010897135961500253,
+              5.516271513763334e-05
+            ],
+            "interval90": [
+              -8.177017748351299e-05,
+              5.0145950509963484e-05
+            ]
+          }
+        },
+        {
+          "metric": "re24",
+          "known": 20393,
+          "unknown": 100,
+          "observed_only": {
+            "mean": -0.021905830096554578,
+            "interval95": [
+              -0.06697584594822759,
+              0.02120578922026031
+            ],
+            "interval90": [
+              -0.0618053236031316,
+              0.01495029564643642
+            ]
+          },
+          "observation_HT": {
+            "mean": -0.021933840305550026,
+            "interval95": [
+              -0.06728197630476786,
+              0.021168874058987625
+            ],
+            "interval90": [
+              -0.06170536711966055,
+              0.015012008426382081
+            ]
+          },
+          "observation_normalized": {
+            "mean": -0.021930243989136938,
+            "interval95": [
+              -0.06704917115728301,
+              0.02115305195105638
+            ],
+            "interval90": [
+              -0.061916448993065545,
+              0.01498690876646465
+            ]
+          },
+          "reference_model_direct": {
+            "mean": 0.003862979199616747,
+            "interval95": [
+              0.0009955497098580884,
+              0.006887952807067591
+            ],
+            "interval90": [
+              0.001405673921796218,
+              0.006569992471259035
+            ]
+          },
+          "reference_model_augmented": {
+            "mean": -0.021729035658904484,
+            "interval95": [
+              -0.06702011347704061,
+              0.02148680470758045
+            ],
+            "interval90": [
+              -0.06165621770481934,
+              0.015150387436347931
+            ]
+          },
+          "bridge": {
+            "mean": 0.00020480464664553977,
+            "interval95": [
+              -0.0002968597699705609,
+              0.0007363113877017273
+            ],
+            "interval90": [
+              -0.00022654702337005663,
+              0.0006888332209498582
+            ]
+          }
+        }
+      ],
+      "values": [
+        {
+          "policy": "D0",
+          "metric": "wpa",
+          "estimates": {
+            "direct": 0.0,
+            "SNIPS": 0.0,
+            "DR": 0.0
+          },
+          "intervals95": {
+            "direct": [
+              0.0,
+              0.0
+            ],
+            "SNIPS": [
+              0.0,
+              0.0
+            ],
+            "DR": [
+              0.0,
+              0.0
+            ]
+          },
+          "anchored_policy_value": -0.018355054851754506,
+          "unanchored_DR_minus_actual_HT": {
+            "mean": -8.67962954433931e-06,
+            "interval95": [
+              -0.00010897135961500253,
+              5.516271513763334e-05
+            ],
+            "interval90": [
+              -8.177017748351299e-05,
+              5.0145950509963484e-05
+            ]
+          },
+          "caps": [
+            {
+              "cap": 10,
+              "direct": 0.0,
+              "SNIPS": 0.0,
+              "DR": 0.0
+            },
+            {
+              "cap": 20,
+              "direct": 0.0,
+              "SNIPS": 0.0,
+              "DR": 0.0
+            },
+            {
+              "cap": 50,
+              "direct": 0.0,
+              "SNIPS": 0.0,
+              "DR": 0.0
+            }
+          ],
+          "policy_weight_summary": {
+            "n": 20393,
+            "ess": 16497.055336857364,
+            "normalized_max": 1.9823044931458194
+          }
+        },
+        {
+          "policy": "D0",
+          "metric": "re24",
+          "estimates": {
+            "direct": 0.0,
+            "SNIPS": 0.0,
+            "DR": 0.0
+          },
+          "intervals95": {
+            "direct": [
+              0.0,
+              0.0
+            ],
+            "SNIPS": [
+              0.0,
+              0.0
+            ],
+            "DR": [
+              0.0,
+              0.0
+            ]
+          },
+          "anchored_policy_value": -0.021930243989136938,
+          "unanchored_DR_minus_actual_HT": {
+            "mean": 0.00020480464664553977,
+            "interval95": [
+              -0.0002968597699705609,
+              0.0007363113877017273
+            ],
+            "interval90": [
+              -0.00022654702337005663,
+              0.0006888332209498582
+            ]
+          },
+          "caps": [
+            {
+              "cap": 10,
+              "direct": 0.0,
+              "SNIPS": 0.0,
+              "DR": 0.0
+            },
+            {
+              "cap": 20,
+              "direct": 0.0,
+              "SNIPS": 0.0,
+              "DR": 0.0
+            },
+            {
+              "cap": 50,
+              "direct": 0.0,
+              "SNIPS": 0.0,
+              "DR": 0.0
+            }
+          ],
+          "policy_weight_summary": {
+            "n": 20393,
+            "ess": 16497.055336857364,
+            "normalized_max": 1.9823044931458194
+          }
+        },
+        {
+          "policy": "A",
+          "metric": "wpa",
+          "estimates": {
+            "direct": 3.0420717394741146e-06,
+            "SNIPS": -0.0009842842394033637,
+            "DR": -0.0017770562906376597
+          },
+          "intervals95": {
+            "direct": [
+              -2.8327996720670116e-06,
+              8.786446054461356e-06
+            ],
+            "SNIPS": [
+              -0.004895555380982199,
+              0.0020467181090446907
+            ],
+            "DR": [
+              -0.005868054644107136,
+              0.0015708524002569027
+            ]
+          },
+          "anchored_policy_value": -0.020132111142392165,
+          "unanchored_DR_minus_actual_HT": {
+            "mean": -0.0017857359201819984,
+            "interval95": [
+              -0.005868533014741618,
+              0.001589102647761443
+            ],
+            "interval90": [
+              -0.00501000232617534,
+              0.0011308893460827048
+            ]
+          },
+          "caps": [
+            {
+              "cap": 10,
+              "direct": 3.0420717394741146e-06,
+              "SNIPS": -0.0012243741184415832,
+              "DR": -0.0019633643274987794
+            },
+            {
+              "cap": 20,
+              "direct": 3.0420717394741146e-06,
+              "SNIPS": -0.001039214517166799,
+              "DR": -0.001828842467147021
+            },
+            {
+              "cap": 50,
+              "direct": 3.0420717394741146e-06,
+              "SNIPS": -0.0009884967863245837,
+              "DR": -0.0017826247786325523
+            }
+          ],
+          "policy_weight_summary": {
+            "n": 15155,
+            "ess": 7910.253035447865,
+            "normalized_max": 26.07805863253346
+          }
+        },
+        {
+          "policy": "A",
+          "metric": "re24",
+          "estimates": {
+            "direct": -0.003181331090836472,
+            "SNIPS": -0.007369916412422205,
+            "DR": -0.008751256732107394
+          },
+          "intervals95": {
+            "direct": [
+              -0.0037733564692685145,
+              -0.0025890822242939445
+            ],
+            "SNIPS": [
+              -0.04212445289312905,
+              0.02576027243883508
+            ],
+            "DR": [
+              -0.04634567457945145,
+              0.027244072311915737
+            ]
+          },
+          "anchored_policy_value": -0.030681500721244332,
+          "unanchored_DR_minus_actual_HT": {
+            "mean": -0.008546452085461854,
+            "interval95": [
+              -0.04608508271846052,
+              0.027475755005967894
+            ],
+            "interval90": [
+              -0.03968074538658713,
+              0.021199488464318652
+            ]
+          },
+          "caps": [
+            {
+              "cap": 10,
+              "direct": -0.003181331090836472,
+              "SNIPS": -0.008599353617121112,
+              "DR": -0.009523675989668271
+            },
+            {
+              "cap": 20,
+              "direct": -0.003181331090836472,
+              "SNIPS": -0.007526993964773625,
+              "DR": -0.008793263017220177
+            },
+            {
+              "cap": 50,
+              "direct": -0.003181331090836472,
+              "SNIPS": -0.00734620731690824,
+              "DR": -0.008705713663528677
+            }
+          ],
+          "policy_weight_summary": {
+            "n": 15155,
+            "ess": 7910.253035447865,
+            "normalized_max": 26.07805863253346
+          }
+        },
+        {
+          "policy": "B",
+          "metric": "wpa",
+          "estimates": {
+            "direct": 1.1789735935284538e-06,
+            "SNIPS": 0.0002389705124241706,
+            "DR": -0.0005429170105179586
+          },
+          "intervals95": {
+            "direct": [
+              -4.75293001110397e-06,
+              6.416957081037195e-06
+            ],
+            "SNIPS": [
+              -0.0033232904024315104,
+              0.0032874417765235155
+            ],
+            "DR": [
+              -0.004152593408562279,
+              0.002626588563184064
+            ]
+          },
+          "anchored_policy_value": -0.018897971862272465,
+          "unanchored_DR_minus_actual_HT": {
+            "mean": -0.0005515966400622976,
+            "interval95": [
+              -0.0041813864424017685,
+              0.002636925126659874
+            ],
+            "interval90": [
+              -0.003886220389135454,
+              0.0021779973314195035
+            ]
+          },
+          "caps": [
+            {
+              "cap": 10,
+              "direct": 1.1789735935284538e-06,
+              "SNIPS": -0.0002391919831625823,
+              "DR": -0.0008640242560377774
+            },
+            {
+              "cap": 20,
+              "direct": 1.1789735935284538e-06,
+              "SNIPS": 9.384134346397677e-05,
+              "DR": -0.0006572073861461921
+            },
+            {
+              "cap": 50,
+              "direct": 1.1789735935284538e-06,
+              "SNIPS": 0.0002389705124241706,
+              "DR": -0.0005429170105179586
+            }
+          ],
+          "policy_weight_summary": {
+            "n": 14790,
+            "ess": 7881.798112626251,
+            "normalized_max": 20.188943243670224
+          }
+        },
+        {
+          "policy": "B",
+          "metric": "re24",
+          "estimates": {
+            "direct": -0.003193229799692049,
+            "SNIPS": -0.00166481366904506,
+            "DR": -0.002127241491684928
+          },
+          "intervals95": {
+            "direct": [
+              -0.003790149291454384,
+              -0.002531657640009388
+            ],
+            "SNIPS": [
+              -0.031146730968470634,
+              0.0256323759383983
+            ],
+            "DR": [
+              -0.03290191767052835,
+              0.02744811673506564
+            ]
+          },
+          "anchored_policy_value": -0.024057485480821865,
+          "unanchored_DR_minus_actual_HT": {
+            "mean": -0.0019224368450393885,
+            "interval95": [
+              -0.03262899217995604,
+              0.027992737521756777
+            ],
+            "interval90": [
+              -0.027431493613288817,
+              0.024759103313348893
+            ]
+          },
+          "caps": [
+            {
+              "cap": 10,
+              "direct": -0.003193229799692049,
+              "SNIPS": -0.004951690131522853,
+              "DR": -0.004840171749848924
+            },
+            {
+              "cap": 20,
+              "direct": -0.003193229799692049,
+              "SNIPS": -0.002550940308528253,
+              "DR": -0.002906179405135452
+            },
+            {
+              "cap": 50,
+              "direct": -0.003193229799692049,
+              "SNIPS": -0.00166481366904506,
+              "DR": -0.002127241491684928
+            }
+          ],
+          "policy_weight_summary": {
+            "n": 14790,
+            "ess": 7881.798112626251,
+            "normalized_max": 20.188943243670224
+          }
+        },
+        {
+          "policy": "C",
+          "metric": "wpa",
+          "estimates": {
+            "direct": 3.606195199079454e-06,
+            "SNIPS": -0.0005359381284157777,
+            "DR": -0.001445633707180031
+          },
+          "intervals95": {
+            "direct": [
+              -2.3606581233682564e-06,
+              9.072255998487483e-06
+            ],
+            "SNIPS": [
+              -0.003673684847304897,
+              0.0023600782717488004
+            ],
+            "DR": [
+              -0.004819226620213577,
+              0.0015683215904024172
+            ]
+          },
+          "anchored_policy_value": -0.019800688558934538,
+          "unanchored_DR_minus_actual_HT": {
+            "mean": -0.0014543133367243702,
+            "interval95": [
+              -0.004827022076446233,
+              0.001590321640804086
+            ],
+            "interval90": [
+              -0.004464148632859068,
+              0.001180891866679716
+            ]
+          },
+          "caps": [
+            {
+              "cap": 10,
+              "direct": 3.606195199079454e-06,
+              "SNIPS": -0.0005468669218642898,
+              "DR": -0.0014082517038869534
+            },
+            {
+              "cap": 20,
+              "direct": 3.606195199079454e-06,
+              "SNIPS": -0.0005359381284157777,
+              "DR": -0.001445633707180031
+            },
+            {
+              "cap": 50,
+              "direct": 3.606195199079454e-06,
+              "SNIPS": -0.0005359381284157777,
+              "DR": -0.001445633707180031
+            }
+          ],
+          "policy_weight_summary": {
+            "n": 15415,
+            "ess": 8899.052756782057,
+            "normalized_max": 17.38373517784398
+          }
+        },
+        {
+          "policy": "C",
+          "metric": "re24",
+          "estimates": {
+            "direct": -0.003784768172337245,
+            "SNIPS": -0.007215146294044173,
+            "DR": -0.00813885308821019
+          },
+          "intervals95": {
+            "direct": [
+              -0.004463474210263773,
+              -0.00308025221924287
+            ],
+            "SNIPS": [
+              -0.0363617611060187,
+              0.019565941178120723
+            ],
+            "DR": [
+              -0.03883703636006112,
+              0.02161763535283255
+            ]
+          },
+          "anchored_policy_value": -0.030069097077347128,
+          "unanchored_DR_minus_actual_HT": {
+            "mean": -0.007934048441564652,
+            "interval95": [
+              -0.038470976030556464,
+              0.021731852485014188
+            ],
+            "interval90": [
+              -0.0338660743065591,
+              0.01674367343828132
+            ]
+          },
+          "caps": [
+            {
+              "cap": 10,
+              "direct": -0.003784768172337245,
+              "SNIPS": -0.007784937302042605,
+              "DR": -0.008553470032202972
+            },
+            {
+              "cap": 20,
+              "direct": -0.003784768172337245,
+              "SNIPS": -0.007215146294044173,
+              "DR": -0.00813885308821019
+            },
+            {
+              "cap": 50,
+              "direct": -0.003784768172337245,
+              "SNIPS": -0.007215146294044173,
+              "DR": -0.00813885308821019
+            }
+          ],
+          "policy_weight_summary": {
+            "n": 15415,
+            "ess": 8899.052756782057,
+            "normalized_max": 17.38373517784398
+          }
+        },
+        {
+          "policy": "D",
+          "metric": "wpa",
+          "estimates": {
+            "direct": 2.6693274481366993e-07,
+            "SNIPS": 8.611048844702623e-05,
+            "DR": 5.904648807771898e-05
+          },
+          "intervals95": {
+            "direct": [
+              -6.213979697248959e-08,
+              7.283911859175326e-07
+            ],
+            "SNIPS": [
+              -0.00013285581318695132,
+              0.00032642444080517797
+            ],
+            "DR": [
+              -0.00017799722230890221,
+              0.0002926542990256417
+            ]
+          },
+          "anchored_policy_value": -0.018296008363676786,
+          "unanchored_DR_minus_actual_HT": {
+            "mean": 5.036685853337971e-05,
+            "interval95": [
+              -0.00020194052030220305,
+              0.00030081437285677513
+            ],
+            "interval90": [
+              -0.00013165229836099764,
+              0.0002537180859456395
+            ]
+          },
+          "caps": [
+            {
+              "cap": 10,
+              "direct": 2.6693274481366993e-07,
+              "SNIPS": 8.611048844702623e-05,
+              "DR": 5.904648807771898e-05
+            },
+            {
+              "cap": 20,
+              "direct": 2.6693274481366993e-07,
+              "SNIPS": 8.611048844702623e-05,
+              "DR": 5.904648807771898e-05
+            },
+            {
+              "cap": 50,
+              "direct": 2.6693274481366993e-07,
+              "SNIPS": 8.611048844702623e-05,
+              "DR": 5.904648807771898e-05
+            }
+          ],
+          "policy_weight_summary": {
+            "n": 20393,
+            "ess": 16398.659909632675,
+            "normalized_max": 4.501566311283755
+          }
+        },
+        {
+          "policy": "D",
+          "metric": "re24",
+          "estimates": {
+            "direct": 4.284641509865873e-06,
+            "SNIPS": 0.00033300511065523924,
+            "DR": 0.0003755683310503781
+          },
+          "intervals95": {
+            "direct": [
+              -2.4878130464771996e-05,
+              3.216387692833191e-05
+            ],
+            "SNIPS": [
+              -0.0018611448299449016,
+              0.002404165033210102
+            ],
+            "DR": [
+              -0.0017814219769481257,
+              0.0024593059161010285
+            ]
+          },
+          "anchored_policy_value": -0.02155467565808656,
+          "unanchored_DR_minus_actual_HT": {
+            "mean": 0.0005803729776959176,
+            "interval95": [
+              -0.0016540651651629843,
+              0.0028571968995960845
+            ],
+            "interval90": [
+              -0.0013991008082299041,
+              0.0025017393412923293
+            ]
+          },
+          "caps": [
+            {
+              "cap": 10,
+              "direct": 4.284641509865873e-06,
+              "SNIPS": 0.00033300511065523924,
+              "DR": 0.0003755683310503781
+            },
+            {
+              "cap": 20,
+              "direct": 4.284641509865873e-06,
+              "SNIPS": 0.00033300511065523924,
+              "DR": 0.0003755683310503781
+            },
+            {
+              "cap": 50,
+              "direct": 4.284641509865873e-06,
+              "SNIPS": 0.00033300511065523924,
+              "DR": 0.0003755683310503781
+            }
+          ],
+          "policy_weight_summary": {
+            "n": 20393,
+            "ess": 16398.659909632675,
+            "normalized_max": 4.501566311283755
+          }
+        },
+        {
+          "policy": "B_core",
+          "metric": "wpa",
+          "estimates": {
+            "direct": 6.390066427357604e-07,
+            "SNIPS": 0.00042827417688239347,
+            "DR": -0.0003768921217494886
+          },
+          "intervals95": {
+            "direct": [
+              -5.517506781990967e-06,
+              6.126013688358615e-06
+            ],
+            "SNIPS": [
+              -0.0031111008202861458,
+              0.0037124984721000004
+            ],
+            "DR": [
+              -0.0038976359307477215,
+              0.002986572236002305
+            ]
+          },
+          "anchored_policy_value": -0.018731946973503995,
+          "unanchored_DR_minus_actual_HT": {
+            "mean": -0.00038557175129382774,
+            "interval95": [
+              -0.0038620653309626514,
+              0.0030246075177728263
+            ],
+            "interval90": [
+              -0.003410796019093931,
+              0.0025335309606923997
+            ]
+          },
+          "caps": [
+            {
+              "cap": 10,
+              "direct": 6.390066427357604e-07,
+              "SNIPS": 9.420607166066991e-06,
+              "DR": -0.0006326123971461434
+            },
+            {
+              "cap": 20,
+              "direct": 6.390066427357604e-07,
+              "SNIPS": 0.00031165312828011077,
+              "DR": -0.0004671399476047429
+            },
+            {
+              "cap": 50,
+              "direct": 6.390066427357604e-07,
+              "SNIPS": 0.00042827417688239347,
+              "DR": -0.0003768921217494886
+            }
+          ],
+          "policy_weight_summary": {
+            "n": 14653,
+            "ess": 7696.005950137185,
+            "normalized_max": 20.198472707939942
+          }
+        },
+        {
+          "policy": "B_core",
+          "metric": "re24",
+          "estimates": {
+            "direct": -0.003037442049760234,
+            "SNIPS": 0.0037730573168929145,
+            "DR": 0.003343229494999027
+          },
+          "intervals95": {
+            "direct": [
+              -0.0036295948265933327,
+              -0.002440780184298734
+            ],
+            "SNIPS": [
+              -0.025509764027622905,
+              0.03427928446869906
+            ],
+            "DR": [
+              -0.026362945917696598,
+              0.034771594121627
+            ]
+          },
+          "anchored_policy_value": -0.01858701449413791,
+          "unanchored_DR_minus_actual_HT": {
+            "mean": 0.003548034141644567,
+            "interval95": [
+              -0.026441863126786175,
+              0.03510431998046889
+            ],
+            "interval90": [
+              -0.0215648813430104,
+              0.031109648589814378
+            ]
+          },
+          "caps": [
+            {
+              "cap": 10,
+              "direct": -0.003037442049760234,
+              "SNIPS": 0.0005578179151559982,
+              "DR": 0.000563660219781137
+            },
+            {
+              "cap": 20,
+              "direct": -0.003037442049760234,
+              "SNIPS": 0.0028520567503885416,
+              "DR": 0.0024695109578023893
+            },
+            {
+              "cap": 50,
+              "direct": -0.003037442049760234,
+              "SNIPS": 0.0037730573168929145,
+              "DR": 0.003343229494999027
+            }
+          ],
+          "policy_weight_summary": {
+            "n": 14653,
+            "ess": 7696.005950137185,
+            "normalized_max": 20.198472707939942
+          }
+        },
+        {
+          "policy": "Q_only",
+          "metric": "wpa",
+          "estimates": {
+            "direct": 2.9978950587868332e-06,
+            "SNIPS": -0.0005225253262486663,
+            "DR": -0.0013994900111455693
+          },
+          "intervals95": {
+            "direct": [
+              -2.2709471078736938e-06,
+              7.969951247820086e-06
+            ],
+            "SNIPS": [
+              -0.00386318848351193,
+              0.0024129029620427473
+            ],
+            "DR": [
+              -0.004964032975334484,
+              0.0015622057686986905
+            ]
+          },
+          "anchored_policy_value": -0.019754544862900077,
+          "unanchored_DR_minus_actual_HT": {
+            "mean": -0.0014081696406899084,
+            "interval95": [
+              -0.005020201714663105,
+              0.0015359732273940378
+            ],
+            "interval90": [
+              -0.004396386239652292,
+              0.0011506689291134612
+            ]
+          },
+          "caps": [
+            {
+              "cap": 10,
+              "direct": 2.9978950587868332e-06,
+              "SNIPS": -0.0005517106291637978,
+              "DR": -0.0013780445124591803
+            },
+            {
+              "cap": 20,
+              "direct": 2.9978950587868332e-06,
+              "SNIPS": -0.0005225253262486663,
+              "DR": -0.0013994900111455693
+            },
+            {
+              "cap": 50,
+              "direct": 2.9978950587868332e-06,
+              "SNIPS": -0.0005225253262486663,
+              "DR": -0.0013994900111455693
+            }
+          ],
+          "policy_weight_summary": {
+            "n": 15585,
+            "ess": 9283.968451216062,
+            "normalized_max": 5.1134838541163585
+          }
+        },
+        {
+          "policy": "Q_only",
+          "metric": "re24",
+          "estimates": {
+            "direct": -0.004071256082196913,
+            "SNIPS": -0.0070253027374894104,
+            "DR": -0.008378496724996742
+          },
+          "intervals95": {
+            "direct": [
+              -0.004727436393734911,
+              -0.003369772971263926
+            ],
+            "SNIPS": [
+              -0.031539868393983435,
+              0.01577135387878208
+            ],
+            "DR": [
+              -0.03380731938247375,
+              0.017190468198920533
+            ]
+          },
+          "anchored_policy_value": -0.03030874071413368,
+          "unanchored_DR_minus_actual_HT": {
+            "mean": -0.008173692078351204,
+            "interval95": [
+              -0.0335802761856641,
+              0.017654677633117826
+            ],
+            "interval90": [
+              -0.031582206719788834,
+              0.015149141603363262
+            ]
+          },
+          "caps": [
+            {
+              "cap": 10,
+              "direct": -0.004071256082196913,
+              "SNIPS": -0.007196172347656033,
+              "DR": -0.008395153917355968
+            },
+            {
+              "cap": 20,
+              "direct": -0.004071256082196913,
+              "SNIPS": -0.0070253027374894104,
+              "DR": -0.008378496724996742
+            },
+            {
+              "cap": 50,
+              "direct": -0.004071256082196913,
+              "SNIPS": -0.0070253027374894104,
+              "DR": -0.008378496724996742
+            }
+          ],
+          "policy_weight_summary": {
+            "n": 15585,
+            "ess": 9283.968451216062,
+            "normalized_max": 5.1134838541163585
+          }
+        },
+        {
+          "policy": "pitch",
+          "metric": "wpa",
+          "estimates": {
+            "direct": -5.01499436396956e-06,
+            "SNIPS": -0.001211842238835928,
+            "DR": -0.001734078402696821
+          },
+          "intervals95": {
+            "direct": [
+              -1.1321152870687779e-05,
+              1.965009800232596e-06
+            ],
+            "SNIPS": [
+              -0.005240948167168061,
+              0.0027689718664175517
+            ],
+            "DR": [
+              -0.005872526129992783,
+              0.0026331046944139676
+            ]
+          },
+          "anchored_policy_value": -0.020089133254451327,
+          "unanchored_DR_minus_actual_HT": {
+            "mean": -0.0017427580322411605,
+            "interval95": [
+              -0.00585628231634946,
+              0.002608105653230325
+            ],
+            "interval90": [
+              -0.005584528138766275,
+              0.0020267197652419637
+            ]
+          },
+          "caps": [
+            {
+              "cap": 10,
+              "direct": -5.01499436396956e-06,
+              "SNIPS": -0.001591141108527313,
+              "DR": -0.0019534281974238044
+            },
+            {
+              "cap": 20,
+              "direct": -5.01499436396956e-06,
+              "SNIPS": -0.0013785434368197534,
+              "DR": -0.0018654512756128509
+            },
+            {
+              "cap": 50,
+              "direct": -5.01499436396956e-06,
+              "SNIPS": -0.001216145787303096,
+              "DR": -0.001739646890691714
+            }
+          ],
+          "policy_weight_summary": {
+            "n": 14562,
+            "ess": 6748.435773942031,
+            "normalized_max": 24.95502780406831
+          }
+        },
+        {
+          "policy": "pitch",
+          "metric": "re24",
+          "estimates": {
+            "direct": -0.002427892656467082,
+            "SNIPS": -0.00768256016315156,
+            "DR": -0.009295341772432407
+          },
+          "intervals95": {
+            "direct": [
+              -0.0029286317108492793,
+              -0.001937832684048177
+            ],
+            "SNIPS": [
+              -0.047258875676853135,
+              0.020954050733554243
+            ],
+            "DR": [
+              -0.04972280935340585,
+              0.020401406966176695
+            ]
+          },
+          "anchored_policy_value": -0.031225585761569342,
+          "unanchored_DR_minus_actual_HT": {
+            "mean": -0.009090537125786865,
+            "interval95": [
+              -0.049800230791972294,
+              0.020972102553894693
+            ],
+            "interval90": [
+              -0.041374070270568074,
+              0.017759504084843145
+            ]
+          },
+          "caps": [
+            {
+              "cap": 10,
+              "direct": -0.002427892656467082,
+              "SNIPS": -0.010563402369374721,
+              "DR": -0.011251379531909737
+            },
+            {
+              "cap": 20,
+              "direct": -0.002427892656467082,
+              "SNIPS": -0.008826127976488303,
+              "DR": -0.010309063030976126
+            },
+            {
+              "cap": 50,
+              "direct": -0.002427892656467082,
+              "SNIPS": -0.007659096955443225,
+              "DR": -0.00924979870385369
+            }
+          ],
+          "policy_weight_summary": {
+            "n": 14562,
+            "ess": 6748.435773942031,
+            "normalized_max": 24.95502780406831
+          }
+        },
+        {
+          "policy": "li",
+          "metric": "wpa",
+          "estimates": {
+            "direct": -1.0536840864642914e-06,
+            "SNIPS": -0.0006743387275646787,
+            "DR": -0.001292993159152107
+          },
+          "intervals95": {
+            "direct": [
+              -5.819085303241449e-06,
+              4.487811975285821e-06
+            ],
+            "SNIPS": [
+              -0.005759407880591908,
+              0.003354029724827408
+            ],
+            "DR": [
+              -0.00695525606817555,
+              0.002807942984188329
+            ]
+          },
+          "anchored_policy_value": -0.019648048010906614,
+          "unanchored_DR_minus_actual_HT": {
+            "mean": -0.0013016727886964456,
+            "interval95": [
+              -0.006961818536703751,
+              0.0028189709212464915
+            ],
+            "interval90": [
+              -0.0052004094244630554,
+              0.0022069517079053766
+            ]
+          },
+          "caps": [
+            {
+              "cap": 10,
+              "direct": -1.0536840864642914e-06,
+              "SNIPS": -0.0009023425218507228,
+              "DR": -0.0014568073872528674
+            },
+            {
+              "cap": 20,
+              "direct": -1.0536840864642914e-06,
+              "SNIPS": -0.000661763301637551,
+              "DR": -0.0012750845155253215
+            },
+            {
+              "cap": 50,
+              "direct": -1.0536840864642914e-06,
+              "SNIPS": -0.0006743387275646787,
+              "DR": -0.001292993159152107
+            }
+          ],
+          "policy_weight_summary": {
+            "n": 15196,
+            "ess": 8128.848641882424,
+            "normalized_max": 16.58924240763375
+          }
+        },
+        {
+          "policy": "li",
+          "metric": "re24",
+          "estimates": {
+            "direct": -0.0035253634295919372,
+            "SNIPS": -0.007172097901761657,
+            "DR": -0.008784707252993145
+          },
+          "intervals95": {
+            "direct": [
+              -0.004158990671128559,
+              -0.0028245693435836198
+            ],
+            "SNIPS": [
+              -0.041800041192718226,
+              0.021256004505931327
+            ],
+            "DR": [
+              -0.04550958776486915,
+              0.021588583659455842
+            ]
+          },
+          "anchored_policy_value": -0.030714951242130084,
+          "unanchored_DR_minus_actual_HT": {
+            "mean": -0.008579902606347606,
+            "interval95": [
+              -0.04552221194612192,
+              0.021787956328407364
+            ],
+            "interval90": [
+              -0.03846967521811467,
+              0.018130081687690376
+            ]
+          },
+          "caps": [
+            {
+              "cap": 10,
+              "direct": -0.0035253634295919372,
+              "SNIPS": -0.008135674771801351,
+              "DR": -0.009396920395591967
+            },
+            {
+              "cap": 20,
+              "direct": -0.0035253634295919372,
+              "SNIPS": -0.0070266854884244445,
+              "DR": -0.008605637512748383
+            },
+            {
+              "cap": 50,
+              "direct": -0.0035253634295919372,
+              "SNIPS": -0.007172097901761657,
+              "DR": -0.008784707252993145
+            }
+          ],
+          "policy_weight_summary": {
+            "n": 15196,
+            "ess": 8128.848641882424,
+            "normalized_max": 16.58924240763375
+          }
+        }
+      ],
+      "active_balance": [
+        {
+          "max_smd": 0.019453095662419095,
+          "observed": {
+            "n": 210,
+            "ess": 194.76680750321054,
+            "normalized_max": 1.4271429653292549
+          },
+          "target_weighted_rows": {
+            "n": 211,
+            "ess": 195.90757186855546,
+            "normalized_max": 1.412064238181395
+          },
+          "fields_n": 95,
+          "uncheckable": [],
+          "passed": false,
+          "top_fields": [
+            {
+              "field": "bases_x_outs=5|2",
+              "before": -0.04157476201627881,
+              "after": -0.019453095662419095
+            },
+            {
+              "field": "forecast1_nonout:observed_value",
+              "before": -0.013971261363171646,
+              "after": -0.01842319211857517
+            },
+            {
+              "field": "base_state=5",
+              "before": -0.045221425755668655,
+              "after": -0.017958795780272076
+            },
+            {
+              "field": "pool_match_nonout:observed_value",
+              "before": -0.016702769913721712,
+              "after": -0.017376624233372096
+            },
+            {
+              "field": "smooth_velocity:observed_value",
+              "before": 0.01332577004570945,
+              "after": 0.017221342126770744
+            },
+            {
+              "field": "maturity_x_pitchband=three_known|60-89",
+              "before": -0.013655216526748483,
+              "after": -0.013881838871135439
+            },
+            {
+              "field": "prior_games_pitches_5d:observed_value",
+              "before": 0.002516454129783763,
+              "after": -0.013486345403761927
+            },
+            {
+              "field": "forecast2_log_n:observed_value",
+              "before": 0.04015844933221787,
+              "after": 0.011582269453245446
+            }
+          ],
+          "kind": "reference_pool",
+          "target_points": 211
+        },
+        {
+          "max_smd": 0.6857954891250369,
+          "observed": {
+            "n": 27,
+            "ess": 24.943753956072417,
+            "normalized_max": 1.9100743072292006
+          },
+          "target_weighted_rows": {
+            "n": 861,
+            "ess": 657.1532705887819,
+            "normalized_max": 4.245923795614429
+          },
+          "fields_n": 152,
+          "uncheckable": [],
+          "passed": false,
+          "top_fields": [
+            {
+              "field": "candidate_k:observed_value",
+              "before": -0.6460016404753031,
+              "after": -0.6857954891250369
+            },
+            {
+              "field": "own_fastball_share:observed_value",
+              "before": -0.43062758150166874,
+              "after": -0.5116895964521224
+            },
+            {
+              "field": "pool_age_x_pitches:observed_value",
+              "before": -0.4225973460121345,
+              "after": -0.4899787236838811
+            },
+            {
+              "field": "smooth_contact:observed_value",
+              "before": 0.43809244117527524,
+              "after": 0.43415091620567764
+            },
+            {
+              "field": "candidate_hr:observed_value",
+              "before": 0.3449534117897868,
+              "after": 0.42563063521547245
+            },
+            {
+              "field": "pool_match_fraction:observed_value",
+              "before": -0.1996591966015954,
+              "after": -0.4246929739474271
+            },
+            {
+              "field": "pool_match_nonout:missing",
+              "before": 0.19965919660159465,
+              "after": 0.4246929739474267
+            },
+            {
+              "field": "pool_match_extra_base:missing",
+              "before": 0.19965919660159465,
+              "after": 0.4246929739474267
+            }
+          ],
+          "kind": "target_pool",
+          "target_points": 211
+        },
+        {
+          "max_smd": 0.014902626166781261,
+          "observed": {
+            "n": 778,
+            "ess": 722.76714539646,
+            "normalized_max": 1.399509465958548
+          },
+          "target_weighted_rows": {
+            "n": 786,
+            "ess": 730.8487537909856,
+            "normalized_max": 1.3846287268850195
+          },
+          "fields_n": 102,
+          "uncheckable": [],
+          "passed": true,
+          "top_fields": [
+            {
+              "field": "bases_x_outs=3|0",
+              "before": -0.0656680774587462,
+              "after": -0.014902626166781261
+            },
+            {
+              "field": "bases_x_outs=7|2",
+              "before": -0.02081646643587833,
+              "after": -0.008490946090582149
+            },
+            {
+              "field": "forecast1_nonout:observed_value",
+              "before": -0.002743554206527071,
+              "after": -0.007149453626467033
+            },
+            {
+              "field": "base_state=1",
+              "before": 0.044679812125133736,
+              "after": 0.006759021497147361
+            },
+            {
+              "field": "pool_match_nonout:observed_value",
+              "before": -0.012260369662460236,
+              "after": -0.006657444126809443
+            },
+            {
+              "field": "base_state=7",
+              "before": -0.016679713347556864,
+              "after": -0.006134353369245959
+            },
+            {
+              "field": "smooth_contact:missing",
+              "before": 0.00946215768502367,
+              "after": 0.005480717272388538
+            },
+            {
+              "field": "base_state=3",
+              "before": -0.10546501153902843,
+              "after": -0.005357996372345822
+            }
+          ],
+          "kind": "reference_continue",
+          "target_points": 786
+        },
+        {
+          "max_smd": 0.10686738008082286,
+          "observed": {
+            "n": 587,
+            "ess": 488.9374605389283,
+            "normalized_max": 2.4114235568956404
+          },
+          "target_weighted_rows": {
+            "n": 786,
+            "ess": 730.8487537909856,
+            "normalized_max": 1.3846287268850195
+          },
+          "fields_n": 102,
+          "uncheckable": [],
+          "passed": false,
+          "top_fields": [
+            {
+              "field": "prior_games_pitches_3d:observed_value",
+              "before": -0.09333485158614849,
+              "after": -0.10686738008082286
+            },
+            {
+              "field": "bases_x_outs=2|1",
+              "before": -0.09653845217074675,
+              "after": -0.08330303092172199
+            },
+            {
+              "field": "n_stuff:missing",
+              "before": -0.06324780295407031,
+              "after": -0.06324780295407031
+            },
+            {
+              "field": "n_velocity:missing",
+              "before": -0.06324780295407031,
+              "after": -0.06324780295407031
+            },
+            {
+              "field": "n_location:missing",
+              "before": -0.06324780295407031,
+              "after": -0.06324780295407031
+            },
+            {
+              "field": "n_contact:missing",
+              "before": -0.06324780295407031,
+              "after": -0.06324780295407031
+            },
+            {
+              "field": "block_age_minutes:missing",
+              "before": -0.06324780295407031,
+              "after": -0.06324780295407031
+            },
+            {
+              "field": "ability_log_n:observed_value",
+              "before": -0.018848147276969165,
+              "after": 0.056819535234110694
+            }
+          ],
+          "kind": "target_continue",
+          "target_points": 786
+        }
+      ],
+      "contributions": [
+        {
+          "metric": "wpa",
+          "direction": "pool",
+          "points": 211,
+          "contribution": {
+            "mean": -1.5646115385575446e-05,
+            "interval95": [
+              -0.00020570666701258988,
+              0.0001840773715101225
+            ],
+            "interval90": [
+              -0.00016414044645472316,
+              0.00015770074755467537
+            ]
+          }
+        },
+        {
+          "metric": "wpa",
+          "direction": "continue",
+          "points": 786,
+          "contribution": {
+            "mean": 7.46926034632944e-05,
+            "interval95": [
+              -7.28737564167642e-05,
+              0.0002482964139752053
+            ],
+            "interval90": [
+              -4.750349580942406e-05,
+              0.00022896348733046762
+            ]
+          }
+        },
+        {
+          "metric": "re24",
+          "direction": "pool",
+          "points": 211,
+          "contribution": {
+            "mean": -0.00040672175240225576,
+            "interval95": [
+              -0.0023089371643591665,
+              0.001330714683154439
+            ],
+            "interval90": [
+              -0.0021182954430736117,
+              0.0011403291238135827
+            ]
+          }
+        },
+        {
+          "metric": "re24",
+          "direction": "continue",
+          "points": 786,
+          "contribution": {
+            "mean": 0.0007822900834526337,
+            "interval95": [
+              -0.0005905900901271507,
+              0.0023402699015026
+            ],
+            "interval90": [
+              -0.00047142150326325054,
+              0.0020300635641072695
+            ]
+          }
+        }
+      ],
+      "sensitivity": [
+        {
+          "adverse_target_value": 0.005,
+          "D_DR": -2.2309646880872333e-05,
+          "interpretation": "target-vs-reference value error scenario, not formal unmeasured-confounding bound"
+        },
+        {
+          "adverse_target_value": 0.01,
+          "D_DR": -0.00010366578183946364,
+          "interpretation": "target-vs-reference value error scenario, not formal unmeasured-confounding bound"
+        }
+      ],
+      "mean_intervention_fraction": 0.016271226991718263,
+      "controls": {
+        "D0_exact_zero": true,
+        "bounded_target_ratio": true,
+        "no_new_model_fits": true
+      },
+      "entry_gates": {
+        "source_identity": true,
+        "intervention_balance": false,
+        "baseline_bridge_equivalence": true,
+        "meaningful_gain": false,
+        "positive_interval": false,
+        "estimator_direction_agreement": true,
+        "caps_stable": true,
+        "adverse005_nonnegative": false
+      },
+      "entry_screen_passed": false,
+      "test2025_outcomes_examined": false,
+      "uncertainty": "fixed nuisance/B, game*player paired bootstrap; bridge90 and marginal95"
+    },
+    {
+      "year": 2024,
+      "n": 19805,
+      "games": 2421,
+      "baselines": [
+        {
+          "metric": "wpa",
+          "known": 19744,
+          "unknown": 61,
+          "observed_only": {
+            "mean": -0.013593039667710945,
+            "interval95": [
+              -0.01842500810949096,
+              -0.008392225311074008
+            ],
+            "interval90": [
+              -0.017439967274086428,
+              -0.009245623016346427
+            ]
+          },
+          "observation_HT": {
+            "mean": -0.013613342906352105,
+            "interval95": [
+              -0.018434646194602552,
+              -0.008408206321400364
+            ],
+            "interval90": [
+              -0.017488385306977234,
+              -0.009249069557729148
+            ]
+          },
+          "observation_normalized": {
+            "mean": -0.013606141350096152,
+            "interval95": [
+              -0.018433314233168838,
+              -0.008391677000094286
+            ],
+            "interval90": [
+              -0.017466459300402346,
+              -0.009258551903189386
+            ]
+          },
+          "reference_model_direct": {
+            "mean": -0.011272901995459146,
+            "interval95": [
+              -0.011756241633788897,
+              -0.010880179579848822
+            ],
+            "interval90": [
+              -0.011717348073798081,
+              -0.010921762587129423
+            ]
+          },
+          "reference_model_augmented": {
+            "mean": -0.013584034084237962,
+            "interval95": [
+              -0.01842568143372793,
+              -0.00836232442976056
+            ],
+            "interval90": [
+              -0.01744751897826874,
+              -0.009255882893887858
+            ]
+          },
+          "bridge": {
+            "mean": 2.9308822114141813e-05,
+            "interval95": [
+              -1.8533694124428607e-05,
+              6.152113260508171e-05
+            ],
+            "interval90": [
+              -8.588317601420303e-06,
+              5.871590160911786e-05
+            ]
+          }
+        },
+        {
+          "metric": "re24",
+          "known": 19744,
+          "unknown": 61,
+          "observed_only": {
+            "mean": -0.0063736035255904135,
+            "interval95": [
+              -0.04790773646765888,
+              0.04310044682547957
+            ],
+            "interval90": [
+              -0.044246249755475045,
+              0.03441000087903872
+            ]
+          },
+          "observation_HT": {
+            "mean": -0.006417493733984286,
+            "interval95": [
+              -0.048011921552291274,
+              0.04312834964586096
+            ],
+            "interval90": [
+              -0.04435313493383089,
+              0.03441742396820078
+            ]
+          },
+          "observation_normalized": {
+            "mean": -0.006414098833667326,
+            "interval95": [
+              -0.047961235405062516,
+              0.04309431392135913
+            ],
+            "interval90": [
+              -0.044322873130982696,
+              0.034453644133229225
+            ]
+          },
+          "reference_model_direct": {
+            "mean": -0.0024478759913036546,
+            "interval95": [
+              -0.006102912716795989,
+              0.000714688673826359
+            ],
+            "interval90": [
+              -0.0054066380579746685,
+              0.00023475128849272515
+            ]
+          },
+          "reference_model_augmented": {
+            "mean": -0.0063154214123206315,
+            "interval95": [
+              -0.047930767692774046,
+              0.04352407362542527
+            ],
+            "interval90": [
+              -0.044131864596143,
+              0.034647989900595255
+            ]
+          },
+          "bridge": {
+            "mean": 0.00010207232166364942,
+            "interval95": [
+              -0.0005949373420401608,
+              0.0006461703230755218
+            ],
+            "interval90": [
+              -0.0004934428417317203,
+              0.0005844864660488206
+            ]
+          }
+        }
+      ],
+      "values": [
+        {
+          "policy": "D0",
+          "metric": "wpa",
+          "estimates": {
+            "direct": 0.0,
+            "SNIPS": 0.0,
+            "DR": 0.0
+          },
+          "intervals95": {
+            "direct": [
+              0.0,
+              0.0
+            ],
+            "SNIPS": [
+              0.0,
+              0.0
+            ],
+            "DR": [
+              0.0,
+              0.0
+            ]
+          },
+          "anchored_policy_value": -0.013606141350096152,
+          "unanchored_DR_minus_actual_HT": {
+            "mean": 2.9308822114141813e-05,
+            "interval95": [
+              -1.8533694124428607e-05,
+              6.152113260508171e-05
+            ],
+            "interval90": [
+              -8.588317601420303e-06,
+              5.871590160911786e-05
+            ]
+          },
+          "caps": [
+            {
+              "cap": 10,
+              "direct": 0.0,
+              "SNIPS": 0.0,
+              "DR": 0.0
+            },
+            {
+              "cap": 20,
+              "direct": 0.0,
+              "SNIPS": 0.0,
+              "DR": 0.0
+            },
+            {
+              "cap": 50,
+              "direct": 0.0,
+              "SNIPS": 0.0,
+              "DR": 0.0
+            }
+          ],
+          "policy_weight_summary": {
+            "n": 19744,
+            "ess": 15915.46617224705,
+            "normalized_max": 1.9139745090665607
+          }
+        },
+        {
+          "policy": "D0",
+          "metric": "re24",
+          "estimates": {
+            "direct": 0.0,
+            "SNIPS": 0.0,
+            "DR": 0.0
+          },
+          "intervals95": {
+            "direct": [
+              0.0,
+              0.0
+            ],
+            "SNIPS": [
+              0.0,
+              0.0
+            ],
+            "DR": [
+              0.0,
+              0.0
+            ]
+          },
+          "anchored_policy_value": -0.006414098833667326,
+          "unanchored_DR_minus_actual_HT": {
+            "mean": 0.00010207232166364942,
+            "interval95": [
+              -0.0005949373420401608,
+              0.0006461703230755218
+            ],
+            "interval90": [
+              -0.0004934428417317203,
+              0.0005844864660488206
+            ]
+          },
+          "caps": [
+            {
+              "cap": 10,
+              "direct": 0.0,
+              "SNIPS": 0.0,
+              "DR": 0.0
+            },
+            {
+              "cap": 20,
+              "direct": 0.0,
+              "SNIPS": 0.0,
+              "DR": 0.0
+            },
+            {
+              "cap": 50,
+              "direct": 0.0,
+              "SNIPS": 0.0,
+              "DR": 0.0
+            }
+          ],
+          "policy_weight_summary": {
+            "n": 19744,
+            "ess": 15915.46617224705,
+            "normalized_max": 1.9139745090665607
+          }
+        },
+        {
+          "policy": "A",
+          "metric": "wpa",
+          "estimates": {
+            "direct": -3.428105416284754e-05,
+            "SNIPS": 0.0016083546388917826,
+            "DR": 0.0019363312127113838
+          },
+          "intervals95": {
+            "direct": [
+              -4.965608722876346e-05,
+              -2.0650557444271648e-05
+            ],
+            "SNIPS": [
+              -0.0015353038335414772,
+              0.00460350581107295
+            ],
+            "DR": [
+              -0.0011343655507219282,
+              0.00512882725943651
+            ]
+          },
+          "anchored_policy_value": -0.011669810137384768,
+          "unanchored_DR_minus_actual_HT": {
+            "mean": 0.0019656400348255255,
+            "interval95": [
+              -0.001100280887010095,
+              0.005171410140528412
+            ],
+            "interval90": [
+              -0.00045488296062252053,
+              0.004692006724234958
+            ]
+          },
+          "caps": [
+            {
+              "cap": 10,
+              "direct": -3.428105416284754e-05,
+              "SNIPS": 0.001928339965699289,
+              "DR": 0.002062233014885984
+            },
+            {
+              "cap": 20,
+              "direct": -3.428105416284754e-05,
+              "SNIPS": 0.0017598051302729865,
+              "DR": 0.0020236920773364056
+            },
+            {
+              "cap": 50,
+              "direct": -3.428105416284754e-05,
+              "SNIPS": 0.0016083546388917826,
+              "DR": 0.0019363312127113838
+            }
+          ],
+          "policy_weight_summary": {
+            "n": 14478,
+            "ess": 7441.787618501801,
+            "normalized_max": 32.97457800628132
+          }
+        },
+        {
+          "policy": "A",
+          "metric": "re24",
+          "estimates": {
+            "direct": -0.0022211748701229236,
+            "SNIPS": -0.0018205370571925542,
+            "DR": -0.002192020768772165
+          },
+          "intervals95": {
+            "direct": [
+              -0.0031204969070684836,
+              -0.0014939588151854073
+            ],
+            "SNIPS": [
+              -0.03870791842943658,
+              0.031013029931371297
+            ],
+            "DR": [
+              -0.039499892086288325,
+              0.030756585191122336
+            ]
+          },
+          "anchored_policy_value": -0.008606119602439491,
+          "unanchored_DR_minus_actual_HT": {
+            "mean": -0.0020899484471085185,
+            "interval95": [
+              -0.03940975296914689,
+              0.031239954694210672
+            ],
+            "interval90": [
+              -0.03233101527776742,
+              0.025572704965202912
+            ]
+          },
+          "caps": [
+            {
+              "cap": 10,
+              "direct": -0.0022211748701229236,
+              "SNIPS": 0.0018549519862505973,
+              "DR": 0.0014729007185863736
+            },
+            {
+              "cap": 20,
+              "direct": -0.0022211748701229236,
+              "SNIPS": -0.0015563830316257061,
+              "DR": -0.0019639133160526587
+            },
+            {
+              "cap": 50,
+              "direct": -0.0022211748701229236,
+              "SNIPS": -0.0018205370571925542,
+              "DR": -0.002192020768772165
+            }
+          ],
+          "policy_weight_summary": {
+            "n": 14478,
+            "ess": 7441.787618501801,
+            "normalized_max": 32.97457800628132
+          }
+        },
+        {
+          "policy": "B",
+          "metric": "wpa",
+          "estimates": {
+            "direct": -3.153997977335006e-05,
+            "SNIPS": 0.001424463112563586,
+            "DR": 0.001354536940810336
+          },
+          "intervals95": {
+            "direct": [
+              -4.95010423198733e-05,
+              -1.7655759629011667e-05
+            ],
+            "SNIPS": [
+              -0.0015580643010511639,
+              0.004272658987887741
+            ],
+            "DR": [
+              -0.0016601920106394889,
+              0.004318398065088165
+            ]
+          },
+          "anchored_policy_value": -0.012251604409285816,
+          "unanchored_DR_minus_actual_HT": {
+            "mean": 0.001383845762924478,
+            "interval95": [
+              -0.0016261345473326761,
+              0.004316074616911864
+            ],
+            "interval90": [
+              -0.0011968571410856297,
+              0.003931225244441712
+            ]
+          },
+          "caps": [
+            {
+              "cap": 10,
+              "direct": -3.153997977335006e-05,
+              "SNIPS": 0.0016307301870684028,
+              "DR": 0.0015130208728218514
+            },
+            {
+              "cap": 20,
+              "direct": -3.153997977335006e-05,
+              "SNIPS": 0.0015259823902791028,
+              "DR": 0.0014273299345696686
+            },
+            {
+              "cap": 50,
+              "direct": -3.153997977335006e-05,
+              "SNIPS": 0.0014049682168971074,
+              "DR": 0.0013448776211948113
+            }
+          ],
+          "policy_weight_summary": {
+            "n": 14319,
+            "ess": 7565.051461667777,
+            "normalized_max": 27.862946825294873
+          }
+        },
+        {
+          "policy": "B",
+          "metric": "re24",
+          "estimates": {
+            "direct": -0.002230852294843297,
+            "SNIPS": 0.005141545124310931,
+            "DR": 0.004572777407766559
+          },
+          "intervals95": {
+            "direct": [
+              -0.0032004854128532038,
+              -0.0015289450708395856
+            ],
+            "SNIPS": [
+              -0.026932515761473767,
+              0.032531478109070935
+            ],
+            "DR": [
+              -0.024577593710207134,
+              0.03132636512790899
+            ]
+          },
+          "anchored_policy_value": -0.0018413214259007668,
+          "unanchored_DR_minus_actual_HT": {
+            "mean": 0.004674849729430207,
+            "interval95": [
+              -0.02453344960494126,
+              0.031814725542606594
+            ],
+            "interval90": [
+              -0.022132212745868404,
+              0.02723308653151638
+            ]
+          },
+          "caps": [
+            {
+              "cap": 10,
+              "direct": -0.002230852294843297,
+              "SNIPS": 0.004779244897023825,
+              "DR": 0.004126241472933505
+            },
+            {
+              "cap": 20,
+              "direct": -0.002230852294843297,
+              "SNIPS": 0.004053396617176792,
+              "DR": 0.0034027130967012875
+            },
+            {
+              "cap": 50,
+              "direct": -0.002230852294843297,
+              "SNIPS": 0.00486327602353505,
+              "DR": 0.004245961343912828
+            }
+          ],
+          "policy_weight_summary": {
+            "n": 14319,
+            "ess": 7565.051461667777,
+            "normalized_max": 27.862946825294873
+          }
+        },
+        {
+          "policy": "C",
+          "metric": "wpa",
+          "estimates": {
+            "direct": -4.2208521268101064e-05,
+            "SNIPS": 0.0010322280752302973,
+            "DR": 0.0008887012037181551
+          },
+          "intervals95": {
+            "direct": [
+              -6.011343526828665e-05,
+              -2.6545445587304543e-05
+            ],
+            "SNIPS": [
+              -0.0017312037515363856,
+              0.0036226523954667918
+            ],
+            "DR": [
+              -0.001723718078740747,
+              0.0035645241764594333
+            ]
+          },
+          "anchored_policy_value": -0.012717440146377997,
+          "unanchored_DR_minus_actual_HT": {
+            "mean": 0.0009180100258322973,
+            "interval95": [
+              -0.0016896606154339349,
+              0.0035795486888212137
+            ],
+            "interval90": [
+              -0.0015053761645696685,
+              0.003017146392713539
+            ]
+          },
+          "caps": [
+            {
+              "cap": 10,
+              "direct": -4.2208521268101064e-05,
+              "SNIPS": 0.0014008475235066688,
+              "DR": 0.0011850433877832445
+            },
+            {
+              "cap": 20,
+              "direct": -4.2208521268101064e-05,
+              "SNIPS": 0.00117922733932415,
+              "DR": 0.0009925315147898215
+            },
+            {
+              "cap": 50,
+              "direct": -4.2208521268101064e-05,
+              "SNIPS": 0.0010322280752302973,
+              "DR": 0.0008887012037181551
+            }
+          ],
+          "policy_weight_summary": {
+            "n": 14808,
+            "ess": 8632.802481636294,
+            "normalized_max": 20.346272966306028
+          }
+        },
+        {
+          "policy": "C",
+          "metric": "re24",
+          "estimates": {
+            "direct": -0.0028030527135419984,
+            "SNIPS": -0.00014832620463612126,
+            "DR": -0.0010618750290960302
+          },
+          "intervals95": {
+            "direct": [
+              -0.003831160496016224,
+              -0.001993502924341599
+            ],
+            "SNIPS": [
+              -0.028109195902161977,
+              0.026511672359990645
+            ],
+            "DR": [
+              -0.02897588340738327,
+              0.025873291311403982
+            ]
+          },
+          "anchored_policy_value": -0.007475973862763356,
+          "unanchored_DR_minus_actual_HT": {
+            "mean": -0.0009598027074323801,
+            "interval95": [
+              -0.028694730983384948,
+              0.025329163845625932
+            ],
+            "interval90": [
+              -0.025728470853479395,
+              0.019155641521095258
+            ]
+          },
+          "caps": [
+            {
+              "cap": 10,
+              "direct": -0.0028030527135419984,
+              "SNIPS": 0.0022167766599197093,
+              "DR": 0.0013568810536418719
+            },
+            {
+              "cap": 20,
+              "direct": -0.0028030527135419984,
+              "SNIPS": -0.00023149721169794628,
+              "DR": -0.0011284550545717746
+            },
+            {
+              "cap": 50,
+              "direct": -0.0028030527135419984,
+              "SNIPS": -0.00014832620463612126,
+              "DR": -0.0010618750290960302
+            }
+          ],
+          "policy_weight_summary": {
+            "n": 14808,
+            "ess": 8632.802481636294,
+            "normalized_max": 20.346272966306028
+          }
+        },
+        {
+          "policy": "D",
+          "metric": "wpa",
+          "estimates": {
+            "direct": 5.228074154221262e-07,
+            "SNIPS": 0.00014377432636690675,
+            "DR": 0.00014073664754430518
+          },
+          "intervals95": {
+            "direct": [
+              -4.233681079586675e-08,
+              1.0219865619497865e-06
+            ],
+            "SNIPS": [
+              -7.928308685119816e-05,
+              0.0003632471197515919
+            ],
+            "DR": [
+              -7.749477236591199e-05,
+              0.0003407749856487166
+            ]
+          },
+          "anchored_policy_value": -0.013465404702551847,
+          "unanchored_DR_minus_actual_HT": {
+            "mean": 0.000170045469658447,
+            "interval95": [
+              -6.728372151090091e-05,
+              0.0003761476713283523
+            ],
+            "interval90": [
+              -3.850325577215726e-05,
+              0.0003422679738536195
+            ]
+          },
+          "caps": [
+            {
+              "cap": 10,
+              "direct": 5.228074154221262e-07,
+              "SNIPS": 0.00014377432636690675,
+              "DR": 0.00014073664754430518
+            },
+            {
+              "cap": 20,
+              "direct": 5.228074154221262e-07,
+              "SNIPS": 0.00014377432636690675,
+              "DR": 0.00014073664754430518
+            },
+            {
+              "cap": 50,
+              "direct": 5.228074154221262e-07,
+              "SNIPS": 0.00014377432636690675,
+              "DR": 0.00014073664754430518
+            }
+          ],
+          "policy_weight_summary": {
+            "n": 19744,
+            "ess": 15781.62310955221,
+            "normalized_max": 4.091110468767264
+          }
+        },
+        {
+          "policy": "D",
+          "metric": "re24",
+          "estimates": {
+            "direct": 2.354559463637362e-05,
+            "SNIPS": 0.00023940472149449991,
+            "DR": 0.00020591488067811916
+          },
+          "intervals95": {
+            "direct": [
+              -6.397281429029432e-06,
+              5.706401528982094e-05
+            ],
+            "SNIPS": [
+              -0.002699908516891169,
+              0.0027516047830577553
+            ],
+            "DR": [
+              -0.0026579198734235547,
+              0.0027529433565694626
+            ]
+          },
+          "anchored_policy_value": -0.0062081839529892074,
+          "unanchored_DR_minus_actual_HT": {
+            "mean": 0.0003079872023417684,
+            "interval95": [
+              -0.002732106670789629,
+              0.0029144785584316163
+            ],
+            "interval90": [
+              -0.0023937310571528446,
+              0.0025277172436845687
+            ]
+          },
+          "caps": [
+            {
+              "cap": 10,
+              "direct": 2.354559463637362e-05,
+              "SNIPS": 0.00023940472149449991,
+              "DR": 0.00020591488067811916
+            },
+            {
+              "cap": 20,
+              "direct": 2.354559463637362e-05,
+              "SNIPS": 0.00023940472149449991,
+              "DR": 0.00020591488067811916
+            },
+            {
+              "cap": 50,
+              "direct": 2.354559463637362e-05,
+              "SNIPS": 0.00023940472149449991,
+              "DR": 0.00020591488067811916
+            }
+          ],
+          "policy_weight_summary": {
+            "n": 19744,
+            "ess": 15781.62310955221,
+            "normalized_max": 4.091110468767264
+          }
+        },
+        {
+          "policy": "B_core",
+          "metric": "wpa",
+          "estimates": {
+            "direct": -3.19752261816399e-05,
+            "SNIPS": 0.0011551417838120068,
+            "DR": 0.00099691753796653
+          },
+          "intervals95": {
+            "direct": [
+              -4.990169989115446e-05,
+              -1.6536317170906782e-05
+            ],
+            "SNIPS": [
+              -0.0017927377727065617,
+              0.0038409154712978
+            ],
+            "DR": [
+              -0.0018591495769672976,
+              0.0035739515838900484
+            ]
+          },
+          "anchored_policy_value": -0.012609223812129621,
+          "unanchored_DR_minus_actual_HT": {
+            "mean": 0.0010262263600806722,
+            "interval95": [
+              -0.0018283482529643106,
+              0.0036288435982547874
+            ],
+            "interval90": [
+              -0.0016192220809259287,
+              0.0031864726374298056
+            ]
+          },
+          "caps": [
+            {
+              "cap": 10,
+              "direct": -3.19752261816399e-05,
+              "SNIPS": 0.0013784978855386678,
+              "DR": 0.0012092169614938651
+            },
+            {
+              "cap": 20,
+              "direct": -3.19752261816399e-05,
+              "SNIPS": 0.0012555866631626493,
+              "DR": 0.001092626868096178
+            },
+            {
+              "cap": 50,
+              "direct": -3.19752261816399e-05,
+              "SNIPS": 0.0011407488053546463,
+              "DR": 0.000998570097688325
+            }
+          ],
+          "policy_weight_summary": {
+            "n": 14361,
+            "ess": 7306.959587270067,
+            "normalized_max": 27.80618199882988
+          }
+        },
+        {
+          "policy": "B_core",
+          "metric": "re24",
+          "estimates": {
+            "direct": -0.002223562025316655,
+            "SNIPS": 0.010982233921008314,
+            "DR": 0.010455899736899664
+          },
+          "intervals95": {
+            "direct": [
+              -0.0031905393869756686,
+              -0.001511612410039591
+            ],
+            "SNIPS": [
+              -0.017293342736836675,
+              0.034539640597304896
+            ],
+            "DR": [
+              -0.016748059467996432,
+              0.0331447699241261
+            ]
+          },
+          "anchored_policy_value": 0.004041800903232338,
+          "unanchored_DR_minus_actual_HT": {
+            "mean": 0.010557972058563318,
+            "interval95": [
+              -0.016762502500487657,
+              0.03322059352931333
+            ],
+            "interval90": [
+              -0.01368452457346601,
+              0.029280405982088434
+            ]
+          },
+          "caps": [
+            {
+              "cap": 10,
+              "direct": -0.002223562025316655,
+              "SNIPS": 0.007230618929593858,
+              "DR": 0.006475219290433931
+            },
+            {
+              "cap": 20,
+              "direct": -0.002223562025316655,
+              "SNIPS": 0.008882696314712002,
+              "DR": 0.008185299745495781
+            },
+            {
+              "cap": 50,
+              "direct": -0.002223562025316655,
+              "SNIPS": 0.010485958968762355,
+              "DR": 0.009885253710735127
+            }
+          ],
+          "policy_weight_summary": {
+            "n": 14361,
+            "ess": 7306.959587270067,
+            "normalized_max": 27.80618199882988
+          }
+        },
+        {
+          "policy": "Q_only",
+          "metric": "wpa",
+          "estimates": {
+            "direct": -4.5274374234105816e-05,
+            "SNIPS": 0.000937682899455991,
+            "DR": 0.0006665728423176732
+          },
+          "intervals95": {
+            "direct": [
+              -6.423496865555843e-05,
+              -2.8826169119437067e-05
+            ],
+            "SNIPS": [
+              -0.001695031687196547,
+              0.003239106741386193
+            ],
+            "DR": [
+              -0.0018158919344218429,
+              0.00300311956203843
+            ]
+          },
+          "anchored_policy_value": -0.01293956850777848,
+          "unanchored_DR_minus_actual_HT": {
+            "mean": 0.0006958816644318155,
+            "interval95": [
+              -0.0017880039733853283,
+              0.0030386863965298524
+            ],
+            "interval90": [
+              -0.0014843977075176939,
+              0.0026153179598518124
+            ]
+          },
+          "caps": [
+            {
+              "cap": 10,
+              "direct": -4.5274374234105816e-05,
+              "SNIPS": 0.001028974538198956,
+              "DR": 0.0007673883092176626
+            },
+            {
+              "cap": 20,
+              "direct": -4.5274374234105816e-05,
+              "SNIPS": 0.000937682899455991,
+              "DR": 0.0006665728423176732
+            },
+            {
+              "cap": 50,
+              "direct": -4.5274374234105816e-05,
+              "SNIPS": 0.000937682899455991,
+              "DR": 0.0006665728423176732
+            }
+          ],
+          "policy_weight_summary": {
+            "n": 14903,
+            "ess": 9073.924219683277,
+            "normalized_max": 5.401298921311463
+          }
+        },
+        {
+          "policy": "Q_only",
+          "metric": "re24",
+          "estimates": {
+            "direct": -0.003006206474571219,
+            "SNIPS": 0.0017268675755528796,
+            "DR": 0.0006680491726254006
+          },
+          "intervals95": {
+            "direct": [
+              -0.004033327524303467,
+              -0.0021465022913514766
+            ],
+            "SNIPS": [
+              -0.020373443283516854,
+              0.025314489765856908
+            ],
+            "DR": [
+              -0.020555040610266084,
+              0.02440653147179825
+            ]
+          },
+          "anchored_policy_value": -0.005746049661041926,
+          "unanchored_DR_minus_actual_HT": {
+            "mean": 0.0007701214942890471,
+            "interval95": [
+              -0.020468298236833955,
+              0.024176612056290864
+            ],
+            "interval90": [
+              -0.018602899859126543,
+              0.01994833805923067
+            ]
+          },
+          "caps": [
+            {
+              "cap": 10,
+              "direct": -0.003006206474571219,
+              "SNIPS": 0.002177156213055716,
+              "DR": 0.0011485955716991937
+            },
+            {
+              "cap": 20,
+              "direct": -0.003006206474571219,
+              "SNIPS": 0.0017268675755528796,
+              "DR": 0.0006680491726254006
+            },
+            {
+              "cap": 50,
+              "direct": -0.003006206474571219,
+              "SNIPS": 0.0017268675755528796,
+              "DR": 0.0006680491726254006
+            }
+          ],
+          "policy_weight_summary": {
+            "n": 14903,
+            "ess": 9073.924219683277,
+            "normalized_max": 5.401298921311463
+          }
+        },
+        {
+          "policy": "pitch",
+          "metric": "wpa",
+          "estimates": {
+            "direct": -2.0960434995810645e-05,
+            "SNIPS": 0.0015376191337514982,
+            "DR": 0.0016703918537280104
+          },
+          "intervals95": {
+            "direct": [
+              -3.3348961494295064e-05,
+              -9.920523898765346e-06
+            ],
+            "SNIPS": [
+              -0.002073281580122373,
+              0.004806970979776223
+            ],
+            "DR": [
+              -0.0019978222750634653,
+              0.0051073808894383935
+            ]
+          },
+          "anchored_policy_value": -0.011935749496368142,
+          "unanchored_DR_minus_actual_HT": {
+            "mean": 0.0016997006758421524,
+            "interval95": [
+              -0.001957876926711939,
+              0.005148604132228545
+            ],
+            "interval90": [
+              -0.0015661856556140419,
+              0.004828424518411871
+            ]
+          },
+          "caps": [
+            {
+              "cap": 10,
+              "direct": -2.0960434995810645e-05,
+              "SNIPS": 0.0011330589234734428,
+              "DR": 0.0011778327641396831
+            },
+            {
+              "cap": 20,
+              "direct": -2.0960434995810645e-05,
+              "SNIPS": 0.001264122171220152,
+              "DR": 0.0013557655123722393
+            },
+            {
+              "cap": 50,
+              "direct": -2.0960434995810645e-05,
+              "SNIPS": 0.0015387887658894674,
+              "DR": 0.0016814542974713657
+            }
+          ],
+          "policy_weight_summary": {
+            "n": 13950,
+            "ess": 6090.546148309983,
+            "normalized_max": 32.111605950913244
+          }
+        },
+        {
+          "policy": "pitch",
+          "metric": "re24",
+          "estimates": {
+            "direct": -0.0015287264800854933,
+            "SNIPS": -0.008227067520493337,
+            "DR": -0.008408929790362472
+          },
+          "intervals95": {
+            "direct": [
+              -0.0022800949298914185,
+              -0.000937034511512023
+            ],
+            "SNIPS": [
+              -0.06412657453319322,
+              0.030266804213048917
+            ],
+            "DR": [
+              -0.0644063634925132,
+              0.030649798999221104
+            ]
+          },
+          "anchored_policy_value": -0.014823028624029799,
+          "unanchored_DR_minus_actual_HT": {
+            "mean": -0.008306857468698822,
+            "interval95": [
+              -0.06449474576460605,
+              0.030192661770077376
+            ],
+            "interval90": [
+              -0.04876017697182128,
+              0.024844751042902957
+            ]
+          },
+          "caps": [
+            {
+              "cap": 10,
+              "direct": -0.0015287264800854933,
+              "SNIPS": -0.010035882316479238,
+              "DR": -0.010025022488972787
+            },
+            {
+              "cap": 20,
+              "direct": -0.0015287264800854933,
+              "SNIPS": -0.010578636671710641,
+              "DR": -0.010712500827221038
+            },
+            {
+              "cap": 50,
+              "direct": -0.0015287264800854933,
+              "SNIPS": -0.00857023515390596,
+              "DR": -0.008750656251230098
+            }
+          ],
+          "policy_weight_summary": {
+            "n": 13950,
+            "ess": 6090.546148309983,
+            "normalized_max": 32.111605950913244
+          }
+        },
+        {
+          "policy": "li",
+          "metric": "wpa",
+          "estimates": {
+            "direct": -4.0686935061818336e-05,
+            "SNIPS": 0.0009890032198628575,
+            "DR": 0.0009030703323993784
+          },
+          "intervals95": {
+            "direct": [
+              -5.76387362617455e-05,
+              -2.5453842758019832e-05
+            ],
+            "SNIPS": [
+              -0.0026935177603401744,
+              0.004218197466042104
+            ],
+            "DR": [
+              -0.002455040258529774,
+              0.0040276058786676925
+            ]
+          },
+          "anchored_policy_value": -0.012703071017696774,
+          "unanchored_DR_minus_actual_HT": {
+            "mean": 0.0009323791545135198,
+            "interval95": [
+              -0.002423391741880316,
+              0.004040814045049199
+            ],
+            "interval90": [
+              -0.002008710439547414,
+              0.0035921032627733193
+            ]
+          },
+          "caps": [
+            {
+              "cap": 10,
+              "direct": -4.0686935061818336e-05,
+              "SNIPS": 0.0013053480827531546,
+              "DR": 0.001127922017932216
+            },
+            {
+              "cap": 20,
+              "direct": -4.0686935061818336e-05,
+              "SNIPS": 0.0011299426182076622,
+              "DR": 0.0010018722239003445
+            },
+            {
+              "cap": 50,
+              "direct": -4.0686935061818336e-05,
+              "SNIPS": 0.0009890032198628575,
+              "DR": 0.0009030703323993784
+            }
+          ],
+          "policy_weight_summary": {
+            "n": 14565,
+            "ess": 8093.986965165725,
+            "normalized_max": 20.012945912941504
+          }
+        },
+        {
+          "policy": "li",
+          "metric": "re24",
+          "estimates": {
+            "direct": -0.002662062058517672,
+            "SNIPS": 0.004253430345906865,
+            "DR": 0.00375640177838538
+          },
+          "intervals95": {
+            "direct": [
+              -0.0035962402380481247,
+              -0.0018962399144140526
+            ],
+            "SNIPS": [
+              -0.0204777057922828,
+              0.027956454138297577
+            ],
+            "DR": [
+              -0.020311722599801102,
+              0.028145703051209482
+            ]
+          },
+          "anchored_policy_value": -0.0026576970552819462,
+          "unanchored_DR_minus_actual_HT": {
+            "mean": 0.003858474100049031,
+            "interval95": [
+              -0.020125150963402425,
+              0.02802195908398857
+            ],
+            "interval90": [
+              -0.016761075632054166,
+              0.025196721930459482
+            ]
+          },
+          "caps": [
+            {
+              "cap": 10,
+              "direct": -0.002662062058517672,
+              "SNIPS": 0.0036433104871118824,
+              "DR": 0.003235175049519433
+            },
+            {
+              "cap": 20,
+              "direct": -0.002662062058517672,
+              "SNIPS": 0.003860190247445749,
+              "DR": 0.0033766718243844487
+            },
+            {
+              "cap": 50,
+              "direct": -0.002662062058517672,
+              "SNIPS": 0.004253430345906865,
+              "DR": 0.00375640177838538
+            }
+          ],
+          "policy_weight_summary": {
+            "n": 14565,
+            "ess": 8093.986965165725,
+            "normalized_max": 20.012945912941504
+          }
+        }
+      ],
+      "active_balance": [
+        {
+          "max_smd": 0.0017879095360377045,
+          "observed": {
+            "n": 213,
+            "ess": 197.8584662688668,
+            "normalized_max": 1.4373566521422039
+          },
+          "target_weighted_rows": {
+            "n": 213,
+            "ess": 197.92548815423493,
+            "normalized_max": 1.4323520904220999
+          },
+          "fields_n": 102,
+          "uncheckable": [],
+          "passed": false,
+          "top_fields": [
+            {
+              "field": "base_state=3",
+              "before": -0.03237250123085435,
+              "after": 0.0017879095360377045
+            },
+            {
+              "field": "base_state=7",
+              "before": -0.028505326119395706,
+              "after": 0.0016430086051148454
+            },
+            {
+              "field": "bases_x_outs=3|2",
+              "before": 0.0009924547918578825,
+              "after": 0.0015536510216690195
+            },
+            {
+              "field": "bases_x_outs=7|2",
+              "before": -0.03134644412186176,
+              "after": 0.0012927296761143176
+            },
+            {
+              "field": "base_state=0",
+              "before": 0.08975280564306466,
+              "after": -0.0010278848858060064
+            },
+            {
+              "field": "bases_x_outs=0|2",
+              "before": 0.07266020461572585,
+              "after": -0.0009380223877198784
+            },
+            {
+              "field": "bases_x_outs=7|1",
+              "before": -0.0036192305378540545,
+              "after": 0.0009005127326391498
+            },
+            {
+              "field": "base_state=2",
+              "before": -0.00585934333624065,
+              "after": -0.0008505516801710429
+            }
+          ],
+          "kind": "reference_pool",
+          "target_points": 213
+        },
+        {
+          "max_smd": 0.5175341844154178,
+          "observed": {
+            "n": 35,
+            "ess": 32.36147218974482,
+            "normalized_max": 1.4877080729045982
+          },
+          "target_weighted_rows": {
+            "n": 857,
+            "ess": 638.4231652620887,
+            "normalized_max": 3.682208522378829
+          },
+          "fields_n": 150,
+          "uncheckable": [],
+          "passed": false,
+          "top_fields": [
+            {
+              "field": "own_recent_location:observed_value",
+              "before": 0.5071700901879512,
+              "after": 0.5175341844154178
+            },
+            {
+              "field": "own_arsenal_type=unknown",
+              "before": 0.5035725143564102,
+              "after": 0.4688588679803494
+            },
+            {
+              "field": "candidate_k:observed_value",
+              "before": -0.4541874866830966,
+              "after": -0.45595149711749955
+            },
+            {
+              "field": "own_arsenal_type=R:fastball:95plus",
+              "before": -0.41640795008527426,
+              "after": -0.41640795008527426
+            },
+            {
+              "field": "base_state=5",
+              "before": -0.40580965805515007,
+              "after": -0.40580965805515007
+            },
+            {
+              "field": "outs=1",
+              "before": 0.3010095541451769,
+              "after": 0.38132054850969727
+            },
+            {
+              "field": "bases_x_outs=5|2",
+              "before": -0.37531971465798325,
+              "after": -0.37531971465798325
+            },
+            {
+              "field": "prior_games_pitches_5d:observed_value",
+              "before": 0.3185154797016131,
+              "after": 0.37283376232243937
+            }
+          ],
+          "kind": "target_pool",
+          "target_points": 213
+        },
+        {
+          "max_smd": 0.0032801713347086555,
+          "observed": {
+            "n": 990,
+            "ess": 930.9428477323621,
+            "normalized_max": 1.3646201489074927
+          },
+          "target_weighted_rows": {
+            "n": 992,
+            "ess": 933.2344905334435,
+            "normalized_max": 1.3447722821801307
+          },
+          "fields_n": 110,
+          "uncheckable": [],
+          "passed": true,
+          "top_fields": [
+            {
+              "field": "bases_x_outs=1|1",
+              "before": -0.00234804647953746,
+              "after": -0.0032801713347086555
+            },
+            {
+              "field": "defense_lead:observed_value",
+              "before": -0.016983174386403267,
+              "after": -0.0025264684244596354
+            },
+            {
+              "field": "base_state=1",
+              "before": 0.0450433680937959,
+              "after": -0.002374613700525072
+            },
+            {
+              "field": "pitcher_hand=R",
+              "before": -0.0014732148486229855,
+              "after": -0.0020771428867013258
+            },
+            {
+              "field": "pitcher_hand=L",
+              "before": 0.001026721942775612,
+              "after": 0.0020736213272659143
+            },
+            {
+              "field": "base_state=3",
+              "before": -0.06721771469384918,
+              "after": 0.0019997255694377543
+            },
+            {
+              "field": "pool_same_hand_fraction:observed_value",
+              "before": 0.007720029262815832,
+              "after": -0.0019862813645421876
+            },
+            {
+              "field": "smooth_contact:observed_value",
+              "before": 0.005634499529531574,
+              "after": 0.0018393820173138026
+            }
+          ],
+          "kind": "reference_continue",
+          "target_points": 992
+        },
+        {
+          "max_smd": 0.0723725431686446,
+          "observed": {
+            "n": 715,
+            "ess": 609.5400873696614,
+            "normalized_max": 2.3225580060277307
+          },
+          "target_weighted_rows": {
+            "n": 992,
+            "ess": 933.2344905334435,
+            "normalized_max": 1.3447722821801307
+          },
+          "fields_n": 110,
+          "uncheckable": [],
+          "passed": true,
+          "top_fields": [
+            {
+              "field": "pitcher_hand=unknown",
+              "before": -0.0723725431686446,
+              "after": -0.0723725431686446
+            },
+            {
+              "field": "forecast1_extra_base:observed_value",
+              "before": -0.05665259740471784,
+              "after": -0.07024959986007916
+            },
+            {
+              "field": "bases_x_outs=7|1",
+              "before": -0.07555474887554584,
+              "after": -0.06054058517110866
+            },
+            {
+              "field": "forecast1_log_n:observed_value",
+              "before": -0.04503866908535008,
+              "after": -0.06049242402897699
+            },
+            {
+              "field": "bases_x_outs=7|2",
+              "before": 0.01476675194334219,
+              "after": 0.0542002115379415
+            },
+            {
+              "field": "bases_x_outs=7|0",
+              "before": -0.08486676997444396,
+              "after": -0.05409562180087341
+            },
+            {
+              "field": "pool_match_extra_base:observed_value",
+              "before": -0.040204486473029606,
+              "after": -0.053930026913682545
+            },
+            {
+              "field": "load_relative:observed_value",
+              "before": 0.001955250579571159,
+              "after": 0.052970110875047875
+            }
+          ],
+          "kind": "target_continue",
+          "target_points": 992
+        }
+      ],
+      "contributions": [
+        {
+          "metric": "wpa",
+          "direction": "pool",
+          "points": 213,
+          "contribution": {
+            "mean": 0.00015748644116979002,
+            "interval95": [
+              2.1326959841536295e-05,
+              0.0003515682577899741
+            ],
+            "interval90": [
+              2.6410717269763762e-05,
+              0.00029096664369759835
+            ]
+          }
+        },
+        {
+          "metric": "wpa",
+          "direction": "continue",
+          "points": 992,
+          "contribution": {
+            "mean": -1.6749793625484874e-05,
+            "interval95": [
+              -0.00018643646877856206,
+              0.0001642890204094135
+            ],
+            "interval90": [
+              -0.00016736368055030477,
+              0.00013732724434200076
+            ]
+          }
+        },
+        {
+          "metric": "re24",
+          "direction": "pool",
+          "points": 213,
+          "contribution": {
+            "mean": 0.0002021728020178382,
+            "interval95": [
+              -0.002286742538075334,
+              0.0019665405112015027
+            ],
+            "interval90": [
+              -0.0017688597515419175,
+              0.0016860638744889207
+            ]
+          }
+        },
+        {
+          "metric": "re24",
+          "direction": "continue",
+          "points": 992,
+          "contribution": {
+            "mean": 3.7420786602807463e-06,
+            "interval95": [
+              -0.0016238325252691042,
+              0.0018967510569497064
+            ],
+            "interval90": [
+              -0.0014124249297699483,
+              0.0015783717430917846
+            ]
+          }
+        }
+      ],
+      "sensitivity": [
+        {
+          "adverse_target_value": 0.005,
+          "D_DR": 3.5476392551486e-05,
+          "interpretation": "target-vs-reference value error scenario, not formal unmeasured-confounding bound"
+        },
+        {
+          "adverse_target_value": 0.01,
+          "D_DR": -6.978386244133319e-05,
+          "interpretation": "target-vs-reference value error scenario, not formal unmeasured-confounding bound"
+        }
+      ],
+      "mean_intervention_fraction": 0.021052050998563835,
+      "controls": {
+        "D0_exact_zero": true,
+        "bounded_target_ratio": true,
+        "no_new_model_fits": true
+      },
+      "entry_gates": {
+        "source_identity": true,
+        "intervention_balance": false,
+        "baseline_bridge_equivalence": true,
+        "meaningful_gain": false,
+        "positive_interval": false,
+        "estimator_direction_agreement": true,
+        "caps_stable": true,
+        "adverse005_nonnegative": true
+      },
+      "entry_screen_passed": false,
+      "test2025_outcomes_examined": false,
+      "uncertainty": "fixed nuisance/B, game*player paired bootstrap; bridge90 and marginal95"
+    }
+  ],
+  "examples": [
+    {
+      "decision_id": "746269:68:boundary",
+      "game_pk": 746269,
+      "outgoing_pitcher_id": 663460,
+      "role": "RP",
+      "phase": "within_inning",
+      "anchor_at": 1723339963.156,
+      "B_training_cutoff": 1696198858.767,
+      "B_wpa": -0.015407685430108285,
+      "D_direction": -1,
+      "D_fraction": 0.25,
+      "D_pool_n": 1,
+      "D_pool_mass": 0.2718354851610541,
+      "e_new": 0.33062948916624874,
+      "D_change_probability": 0.24797211687468657
+    },
+    {
+      "decision_id": "747012:49:boundary",
+      "game_pk": 747012,
+      "outgoing_pitcher_id": 543037,
+      "role": "SP",
+      "phase": "within_inning",
+      "anchor_at": 1720832247.9589999,
+      "B_training_cutoff": 1696198858.767,
+      "B_wpa": -0.007935784646550363,
+      "D_direction": -1,
+      "D_fraction": 0.25,
+      "D_pool_n": 3,
+      "D_pool_mass": 0.31644496471957095,
+      "e_new": 0.22523923429970458,
+      "D_change_probability": 0.16892942572477843
+    },
+    {
+      "decision_id": "746118:76:boundary",
+      "game_pk": 746118,
+      "outgoing_pitcher_id": 681911,
+      "role": "RP",
+      "phase": "within_inning",
+      "anchor_at": 1721797192.143,
+      "B_training_cutoff": 1696198858.767,
+      "B_wpa": -0.01981555390100516,
+      "D_direction": -1,
+      "D_fraction": 0.25,
+      "D_pool_n": 6,
+      "D_pool_mass": 1.0,
+      "e_new": 0.20945308307125862,
+      "D_change_probability": 0.15708981230344396
+    },
+    {
+      "decision_id": "746026:49:boundary",
+      "game_pk": 746026,
+      "outgoing_pitcher_id": 669093,
+      "role": "RP",
+      "phase": "within_inning",
+      "anchor_at": 1723327045.0479999,
+      "B_training_cutoff": 1696198858.767,
+      "B_wpa": -0.02146072753846017,
+      "D_direction": -1,
+      "D_fraction": 0.25,
+      "D_pool_n": 2,
+      "D_pool_mass": 0.2886967437577438,
+      "e_new": 0.11624064910811334,
+      "D_change_probability": 0.08718048683108501
+    },
+    {
+      "decision_id": "744972:42:boundary",
+      "game_pk": 744972,
+      "outgoing_pitcher_id": 683004,
+      "role": "SP",
+      "phase": "within_inning",
+      "anchor_at": 1725327145.1469998,
+      "B_training_cutoff": 1696198858.767,
+      "B_wpa": -0.005407847642673998,
+      "D_direction": 0,
+      "D_fraction": 0.0,
+      "D_pool_n": 6,
+      "D_pool_mass": 0.69491044867956,
+      "e_new": 0.31060348207786714,
+      "D_change_probability": 0.31060348207786714
+    },
+    {
+      "decision_id": "746273:46:boundary",
+      "game_pk": 746273,
+      "outgoing_pitcher_id": 678394,
+      "role": "SP",
+      "phase": "within_inning",
+      "anchor_at": 1722994699.741,
+      "B_training_cutoff": 1696198858.767,
+      "B_wpa": -0.0021307263252571527,
+      "D_direction": 0,
+      "D_fraction": 0.0,
+      "D_pool_n": 3,
+      "D_pool_mass": 0.5084992191503646,
+      "e_new": 0.24805940826690856,
+      "D_change_probability": 0.24805940826690856
+    },
+    {
+      "decision_id": "745375:52:boundary",
+      "game_pk": 745375,
+      "outgoing_pitcher_id": 680573,
+      "role": "SP",
+      "phase": "within_inning",
+      "anchor_at": 1724286505.286,
+      "B_training_cutoff": 1696198858.767,
+      "B_wpa": -0.014394229556033035,
+      "D_direction": 0,
+      "D_fraction": 0.0,
+      "D_pool_n": 1,
+      "D_pool_mass": 0.18731422460604757,
+      "e_new": 0.0569369080583014,
+      "D_change_probability": 0.0569369080583014
+    },
+    {
+      "decision_id": "747037:56:boundary",
+      "game_pk": 747037,
+      "outgoing_pitcher_id": 675989,
+      "role": "RP",
+      "phase": "within_inning",
+      "anchor_at": 1715993907.761,
+      "B_training_cutoff": 1696198858.767,
+      "B_wpa": -0.0033465682759433514,
+      "D_direction": 0,
+      "D_fraction": 0.0,
+      "D_pool_n": 1,
+      "D_pool_mass": 0.24179196075722464,
+      "e_new": 0.05307326263355237,
+      "D_change_probability": 0.05307326263355237
+    },
+    {
+      "decision_id": "746167:44:boundary",
+      "game_pk": 746167,
+      "outgoing_pitcher_id": 668868,
+      "role": "SP",
+      "phase": "within_inning",
+      "anchor_at": 1711769982.7719998,
+      "B_training_cutoff": 1696198858.767,
+      "B_wpa": 0.01568129774256058,
+      "D_direction": 1,
+      "D_fraction": 0.25,
+      "D_pool_n": 5,
+      "D_pool_mass": 0.8526402941834036,
+      "e_new": 0.20374944518002555,
+      "D_change_probability": 0.40281208388501916
+    },
+    {
+      "decision_id": "745380:39:boundary",
+      "game_pk": 745380,
+      "outgoing_pitcher_id": 805673,
+      "role": "SP",
+      "phase": "within_inning",
+      "anchor_at": 1724122468.6439998,
+      "B_training_cutoff": 1696198858.767,
+      "B_wpa": 0.011371726304219515,
+      "D_direction": 1,
+      "D_fraction": 0.25,
+      "D_pool_n": 5,
+      "D_pool_mass": 0.7191990363750337,
+      "e_new": 0.1407420327289289,
+      "D_change_probability": 0.3555565245466967
+    },
+    {
+      "decision_id": "745063:48:boundary",
+      "game_pk": 745063,
+      "outgoing_pitcher_id": 676604,
+      "role": "RP",
+      "phase": "within_inning",
+      "anchor_at": 1722186618.51,
+      "B_training_cutoff": 1696198858.767,
+      "B_wpa": 0.012425324688429612,
+      "D_direction": 1,
+      "D_fraction": 0.25,
+      "D_pool_n": 3,
+      "D_pool_mass": 0.6703914196000714,
+      "e_new": 0.1321093799867579,
+      "D_change_probability": 0.3490820349900684
+    },
+    {
+      "decision_id": "746788:59:boundary",
+      "game_pk": 746788,
+      "outgoing_pitcher_id": 663878,
+      "role": "RP",
+      "phase": "within_inning",
+      "anchor_at": 1716840319.517,
+      "B_training_cutoff": 1696198858.767,
+      "B_wpa": 0.03041074685316654,
+      "D_direction": 1,
+      "D_fraction": 0.25,
+      "D_pool_n": 5,
+      "D_pool_mass": 0.8688266409306058,
+      "e_new": 0.10841903624497987,
+      "D_change_probability": 0.3313142771837349
+    }
+  ],
+  "slice17_research_entry_allowed": false,
+  "slice17_entry_allowed": false,
+  "original_confirmed_readiness_strategy_ready": false,
+  "recommendation_allowed": false,
+  "test2025_outcomes_examined": false,
+  "frozen_study_files": 103,
+  "methodNotes": [
+    "本輪主要問題是新策略相對歷史調度的增量。實際基準使用已發生事件與相同凍結研究WE／RE口徑，並非另站官方WPA或實際增加勝場。共同研究母體及h加權與16.9一致，不能外推全聯盟／整季。",
+    "分列已知結果均值、觀測HT／normalized實際回報、模型歷史均值與模型增強歷史值。bridge揭露模型增強歷史值與實際HT的差，不把它算成介入獲利。D0完全不介入的paired Direct／SNIPS／DR必須精確為0。",
+    "D保留前推估計的歷史策略機率，介入時只有25%改為目標、75%保留基準。當筆實際換投只用於評估，從未當作事前已知的基準行動；這是研究機率策略，非每次提示都一定換人。",
+    "B正值>.005偏向換人、負值<-.005偏向續投；B只作篩選，不冒稱它已預測新q_D收益。目標人選限原支持池、自身n>=100／休息24h／72h<=40球／手別已知等，q_D按既有c重新正規化，c總質量>=.5且e*m*質量>=.05，target/behavior比<=20。",
+    "支持格只用過去forward panels的行動計數，每種action至少30筆；當年不看Y／R／實際行動決定介入。B截止早於anchor；同方向兩相鄰PA、一登板一次與同隊2PA冷卻，支持不足回基準而非一律續投。",
+    "這是受基準約束的小幅策略改動，借鏡baseline fallback思想；沒有直接實作SPIBB或主張其理論保證適用本資料。仍依賴可交換性、機率估計、MAR與名義可用性假設。",
+    "active balance只檢查真的介入之分布，不拿大量fallback案例湊ESS。分別檢查參考觀測、續投目標與換人目標的原始特徵／缺失／自身候補差異，有限權重不等於有足夠對照。",
+    "主DR為相對前推歷史參考策略的paired增量；用觀測修正實際回報加上該增量產生anchored值。未錨定DR對實際HT的差另列，等於paired增量加bridge；兩者都不能當真實個別效果。",
+    "200次比賽×投手bootstrap固定nuisance與B，bridge看90%區間、收益看邊際95%；未含完整重訓與多重比較。lambda縮小會一起縮小均值／區間，不能靠少介入保證顯著。",
+    "17門檻先定：兩年active SMD<=.1、各臂ESS>=500、normalized max<=20；bridge90落在±.05pp；DR平均至少+.05pp且95%下界>0；Direct／SNIPS同方向、caps及不利.5pp介入價值情境不轉負。這是研究決策規範，不是統計自然常數，不看結果後下修。",
+    "17若通過只代表可規劃一次受限名義池保留測試，並非已贏大盤或可推薦。實際熱身／醫療確認是正式產品策略另外的門檻；研究可以揭露未知繼續，但不能宣稱實戰可用。2024已暴露診斷、2025保持封存。",
+    "A／B／C與16.8／16.9原研究完整保留，本輪沒有重訓模型或搜尋D門檻。工作done與17資格分開；畫面與操作由使用者驗收。"
+  ]
+}

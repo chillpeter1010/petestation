@@ -1,0 +1,6212 @@
+{
+  "version": "decision_formal_balance_extension_v1",
+  "sources": {
+    "data/research/decision_formal_evaluation_v1/evaluation_ledger_2022.parquet": "c09613606563e539a76091e897025385ec536990d4aef84c656afbe8f0b3b0e7",
+    "data/research/decision_formal_evaluation_v1/evaluation_ledger_2023.parquet": "7889b6f4d341426c50f9a2c331a2099e0b2c97722b071d93eed77e1f298edc67",
+    "data/research/decision_formal_evaluation_v1/evaluation_ledger_2024.parquet": "41b1345a24b2d2c4527d83439cc655096b17631dd54c83d2eb7e0041efbbe12f"
+  },
+  "reason": "16.6 inherited CORE/STATE/FULLCAT benchmark omitted added forecast inputs. This addendum includes all numeric/categorical action-propensity inputs and missingness on the same fixed evaluation rows/weights.",
+  "benchmark_numeric": [
+    "inning",
+    "defense_lead",
+    "current_pitches",
+    "current_bf",
+    "entry_rest_hours",
+    "pitch_rest_hours",
+    "prior_games_pitches_3d",
+    "prior_games_pitches_5d",
+    "load_relative",
+    "ability_log_n",
+    "pitcher_k_rate",
+    "pitcher_bb_rate",
+    "pitcher_hr_rate",
+    "pool_rp_count",
+    "pool_pitches3",
+    "pool_rest",
+    "smooth_stuff",
+    "smooth_velocity",
+    "smooth_location",
+    "smooth_contact",
+    "n_stuff",
+    "n_velocity",
+    "n_location",
+    "n_contact",
+    "block_age_minutes",
+    "pool_snapshot_age_minutes",
+    "forecast1_nonout",
+    "forecast1_extra_base",
+    "forecast1_log_n",
+    "forecast2_log_n",
+    "forecast3_log_n"
+  ],
+  "benchmark_categorical": [
+    "outs",
+    "base_state",
+    "pitcher_hand",
+    "scheduled_innings",
+    "state_support",
+    "pool_status",
+    "history_status",
+    "half",
+    "role",
+    "phase",
+    "usage_profile"
+  ],
+  "rows": [
+    {
+      "year": 2022,
+      "role": "RP",
+      "phase": "within_inning",
+      "scheme": "overlap",
+      "n": 4063,
+      "original_benchmark_max": 0.23040628079300965,
+      "extended_max": 0.23040628079300965,
+      "top_fields": [
+        {
+          "field": "base_state=0:value",
+          "before": -0.05480565177765486,
+          "after": 0.23040628079300965
+        },
+        {
+          "field": "pitcher_hand=R:value",
+          "before": -0.22885975850181806,
+          "after": -0.1961394644180605
+        },
+        {
+          "field": "pitcher_hand=L:value",
+          "before": 0.2275181695527636,
+          "after": 0.19496127463483442
+        },
+        {
+          "field": "outs=1:value",
+          "before": 0.15710023063885215,
+          "after": 0.1838826139551526
+        },
+        {
+          "field": "base_state=1:value",
+          "before": -0.10362357830200614,
+          "after": -0.16674318459248366
+        },
+        {
+          "field": "outs=2:value",
+          "before": -0.15054774999259676,
+          "after": -0.16486127264696665
+        },
+        {
+          "field": "forecast1_extra_base:value",
+          "before": 0.17928302955654787,
+          "after": 0.15470089142918667
+        },
+        {
+          "field": "smooth_velocity:value",
+          "before": -0.13126048101765356,
+          "after": -0.11817181608279016
+        },
+        {
+          "field": "pitcher_k_rate:value",
+          "before": -0.06322503485113207,
+          "after": -0.10870229754492607
+        },
+        {
+          "field": "forecast1_log_n:value",
+          "before": 0.1329890430175486,
+          "after": 0.10691939057409852
+        }
+      ],
+      "all_fields": [
+        {
+          "field": "base_state=0:value",
+          "before": -0.05480565177765486,
+          "after": 0.23040628079300965
+        },
+        {
+          "field": "pitcher_hand=R:value",
+          "before": -0.22885975850181806,
+          "after": -0.1961394644180605
+        },
+        {
+          "field": "pitcher_hand=L:value",
+          "before": 0.2275181695527636,
+          "after": 0.19496127463483442
+        },
+        {
+          "field": "outs=1:value",
+          "before": 0.15710023063885215,
+          "after": 0.1838826139551526
+        },
+        {
+          "field": "base_state=1:value",
+          "before": -0.10362357830200614,
+          "after": -0.16674318459248366
+        },
+        {
+          "field": "outs=2:value",
+          "before": -0.15054774999259676,
+          "after": -0.16486127264696665
+        },
+        {
+          "field": "forecast1_extra_base:value",
+          "before": 0.17928302955654787,
+          "after": 0.15470089142918667
+        },
+        {
+          "field": "smooth_velocity:value",
+          "before": -0.13126048101765356,
+          "after": -0.11817181608279016
+        },
+        {
+          "field": "pitcher_k_rate:value",
+          "before": -0.06322503485113207,
+          "after": -0.10870229754492607
+        },
+        {
+          "field": "forecast1_log_n:value",
+          "before": 0.1329890430175486,
+          "after": 0.10691939057409852
+        },
+        {
+          "field": "current_bf:value",
+          "before": 0.14462547751918747,
+          "after": 0.10088826284677734
+        },
+        {
+          "field": "smooth_stuff:value",
+          "before": -0.06580506418397598,
+          "after": -0.09444788877212819
+        },
+        {
+          "field": "prior_games_pitches_3d:value",
+          "before": 0.0890304888738318,
+          "after": 0.09440164131360546
+        },
+        {
+          "field": "forecast1_nonout:value",
+          "before": 0.14326430898627474,
+          "after": 0.09384426276133224
+        },
+        {
+          "field": "pitcher_bb_rate:value",
+          "before": -0.006069615814691301,
+          "after": -0.09154682648112938
+        },
+        {
+          "field": "pool_rp_count:value",
+          "before": 0.18063807011901642,
+          "after": 0.088438398840231
+        },
+        {
+          "field": "base_state=3:value",
+          "before": 0.013352879465249925,
+          "after": -0.06974594744382455
+        },
+        {
+          "field": "smooth_contact:missing",
+          "before": -0.014394442458205599,
+          "after": -0.0621807273060712
+        },
+        {
+          "field": "forecast2_log_n:value",
+          "before": 0.07601215926608959,
+          "after": 0.056202034046509405
+        },
+        {
+          "field": "n_stuff:missing",
+          "before": -0.11680225460267332,
+          "after": -0.05378283354874914
+        },
+        {
+          "field": "n_velocity:missing",
+          "before": -0.11680225460267332,
+          "after": -0.05378283354874914
+        },
+        {
+          "field": "n_location:missing",
+          "before": -0.11680225460267332,
+          "after": -0.05378283354874914
+        },
+        {
+          "field": "n_contact:missing",
+          "before": -0.11680225460267332,
+          "after": -0.05378283354874914
+        },
+        {
+          "field": "block_age_minutes:missing",
+          "before": -0.11680225460267332,
+          "after": -0.05378283354874914
+        },
+        {
+          "field": "pool_snapshot_age_minutes:value",
+          "before": 0.1126113126337582,
+          "after": -0.0513020581135864
+        },
+        {
+          "field": "smooth_location:value",
+          "before": -0.07388952356003715,
+          "after": -0.05040990740655912
+        },
+        {
+          "field": "base_state=6:value",
+          "before": 0.05162189024155978,
+          "after": 0.045543928124023525
+        },
+        {
+          "field": "n_contact:value",
+          "before": -0.02318219090787872,
+          "after": 0.04489653086765983
+        },
+        {
+          "field": "current_pitches:value",
+          "before": 0.19657206514582462,
+          "after": 0.04022022348425229
+        },
+        {
+          "field": "prior_games_pitches_5d:value",
+          "before": 0.05734683084494707,
+          "after": 0.038815017771953494
+        },
+        {
+          "field": "smooth_contact:value",
+          "before": -0.03676370783885205,
+          "after": -0.03316133739877715
+        },
+        {
+          "field": "base_state=7:value",
+          "before": 0.10377248533476698,
+          "after": -0.03133506259768282
+        },
+        {
+          "field": "forecast3_log_n:value",
+          "before": -0.01455165660177084,
+          "after": -0.03097793328334742
+        },
+        {
+          "field": "smooth_stuff:missing",
+          "before": 0.010625390082625736,
+          "after": 0.03051911997769404
+        },
+        {
+          "field": "smooth_velocity:missing",
+          "before": 0.010625390082625736,
+          "after": 0.03051911997769404
+        },
+        {
+          "field": "smooth_location:missing",
+          "before": 0.010625390082625736,
+          "after": 0.03051911997769404
+        },
+        {
+          "field": "load_relative:value",
+          "before": 0.2337252413121138,
+          "after": 0.030511636225445074
+        },
+        {
+          "field": "base_state=5:value",
+          "before": 0.025545480430936348,
+          "after": 0.026520798028831127
+        },
+        {
+          "field": "pool_rest:value",
+          "before": 0.046113250569057275,
+          "after": 0.022087129105850086
+        },
+        {
+          "field": "block_age_minutes:value",
+          "before": -0.03244764213064836,
+          "after": 0.022078597995477147
+        },
+        {
+          "field": "state_support=partial_or_unknown:value",
+          "before": 0.007728514064168689,
+          "after": -0.022076105421113528
+        },
+        {
+          "field": "state_support=three_known:value",
+          "before": -0.007728514064168689,
+          "after": 0.022076105421112838
+        },
+        {
+          "field": "pitcher_hand=unknown:value",
+          "before": 0.02256270809780493,
+          "after": 0.01976661054807069
+        },
+        {
+          "field": "pool_pitches3:value",
+          "before": -0.08174942199795801,
+          "after": -0.01921991325510188
+        },
+        {
+          "field": "half=bottom:value",
+          "before": 0.01083254483217904,
+          "after": -0.018903299939544895
+        },
+        {
+          "field": "half=top:value",
+          "before": -0.01083254483217904,
+          "after": 0.01890329993954434
+        },
+        {
+          "field": "inning:value",
+          "before": -0.04453554822497634,
+          "after": 0.018757485378304194
+        },
+        {
+          "field": "outs=0:value",
+          "before": 0.00018717398538052233,
+          "after": -0.018416408899840007
+        },
+        {
+          "field": "n_location:value",
+          "before": -0.016051556122776214,
+          "after": -0.01474637030828742
+        },
+        {
+          "field": "n_stuff:value",
+          "before": -0.015427897690364257,
+          "after": -0.014440072592364699
+        },
+        {
+          "field": "n_velocity:value",
+          "before": -0.015427897690364257,
+          "after": -0.014440072592364699
+        },
+        {
+          "field": "pitch_rest_hours:value",
+          "before": -0.02516392373698188,
+          "after": -0.01371235109021271
+        },
+        {
+          "field": "pitcher_hr_rate:value",
+          "before": -0.04957696693481066,
+          "after": 0.01321725813216234
+        },
+        {
+          "field": "defense_lead:value",
+          "before": 0.12282711287937512,
+          "after": -0.011981058254604635
+        },
+        {
+          "field": "ability_log_n:value",
+          "before": 0.030853515623191063,
+          "after": -0.0038283706746324664
+        },
+        {
+          "field": "base_state=4:value",
+          "before": 0.01646874483413269,
+          "after": 0.0032854213404503317
+        },
+        {
+          "field": "base_state=2:value",
+          "before": 0.015185123653472968,
+          "after": 0.0029325570923278378
+        },
+        {
+          "field": "entry_rest_hours:value",
+          "before": -0.02013790196231717,
+          "after": -0.0017990492273980332
+        }
+      ],
+      "smd_passed": false
+    },
+    {
+      "year": 2022,
+      "role": "RP",
+      "phase": "within_inning",
+      "scheme": "ipw",
+      "n": 4063,
+      "original_benchmark_max": 0.26551644355863957,
+      "extended_max": 0.26551644355863957,
+      "top_fields": [
+        {
+          "field": "base_state=0:value",
+          "before": -0.05480565177765486,
+          "after": 0.26551644355863957
+        },
+        {
+          "field": "outs=1:value",
+          "before": 0.15710023063885215,
+          "after": 0.21217318339113223
+        },
+        {
+          "field": "outs=2:value",
+          "before": -0.15054774999259676,
+          "after": -0.1804351866915217
+        },
+        {
+          "field": "pitcher_hand=R:value",
+          "before": -0.22885975850181806,
+          "after": -0.1799431578099253
+        },
+        {
+          "field": "pitcher_hand=L:value",
+          "before": 0.2275181695527636,
+          "after": 0.17969926114926973
+        },
+        {
+          "field": "base_state=1:value",
+          "before": -0.10362357830200614,
+          "after": -0.1542930341653882
+        },
+        {
+          "field": "forecast1_extra_base:value",
+          "before": 0.17928302955654787,
+          "after": 0.1395414760292962
+        },
+        {
+          "field": "smooth_velocity:value",
+          "before": -0.13126048101765356,
+          "after": -0.12834869042429367
+        },
+        {
+          "field": "pitcher_k_rate:value",
+          "before": -0.06322503485113207,
+          "after": -0.11324693359602334
+        },
+        {
+          "field": "pool_rp_count:value",
+          "before": 0.18063807011901642,
+          "after": 0.11018487401730638
+        }
+      ],
+      "all_fields": [
+        {
+          "field": "base_state=0:value",
+          "before": -0.05480565177765486,
+          "after": 0.26551644355863957
+        },
+        {
+          "field": "outs=1:value",
+          "before": 0.15710023063885215,
+          "after": 0.21217318339113223
+        },
+        {
+          "field": "outs=2:value",
+          "before": -0.15054774999259676,
+          "after": -0.1804351866915217
+        },
+        {
+          "field": "pitcher_hand=R:value",
+          "before": -0.22885975850181806,
+          "after": -0.1799431578099253
+        },
+        {
+          "field": "pitcher_hand=L:value",
+          "before": 0.2275181695527636,
+          "after": 0.17969926114926973
+        },
+        {
+          "field": "base_state=1:value",
+          "before": -0.10362357830200614,
+          "after": -0.1542930341653882
+        },
+        {
+          "field": "forecast1_extra_base:value",
+          "before": 0.17928302955654787,
+          "after": 0.1395414760292962
+        },
+        {
+          "field": "smooth_velocity:value",
+          "before": -0.13126048101765356,
+          "after": -0.12834869042429367
+        },
+        {
+          "field": "pitcher_k_rate:value",
+          "before": -0.06322503485113207,
+          "after": -0.11324693359602334
+        },
+        {
+          "field": "pool_rp_count:value",
+          "before": 0.18063807011901642,
+          "after": 0.11018487401730638
+        },
+        {
+          "field": "n_stuff:missing",
+          "before": -0.11680225460267332,
+          "after": -0.10910418725139426
+        },
+        {
+          "field": "n_velocity:missing",
+          "before": -0.11680225460267332,
+          "after": -0.10910418725139426
+        },
+        {
+          "field": "n_location:missing",
+          "before": -0.11680225460267332,
+          "after": -0.10910418725139426
+        },
+        {
+          "field": "n_contact:missing",
+          "before": -0.11680225460267332,
+          "after": -0.10910418725139426
+        },
+        {
+          "field": "block_age_minutes:missing",
+          "before": -0.11680225460267332,
+          "after": -0.10910418725139426
+        },
+        {
+          "field": "forecast1_log_n:value",
+          "before": 0.1329890430175486,
+          "after": 0.10735882745500425
+        },
+        {
+          "field": "prior_games_pitches_3d:value",
+          "before": 0.0890304888738318,
+          "after": 0.10622371580598441
+        },
+        {
+          "field": "smooth_stuff:value",
+          "before": -0.06580506418397598,
+          "after": -0.10611685667266976
+        },
+        {
+          "field": "base_state=3:value",
+          "before": 0.013352879465249925,
+          "after": -0.10155447771806903
+        },
+        {
+          "field": "pool_pitches3:value",
+          "before": -0.08174942199795801,
+          "after": -0.08328237750563304
+        },
+        {
+          "field": "smooth_contact:missing",
+          "before": -0.014394442458205599,
+          "after": -0.08094841609843195
+        },
+        {
+          "field": "pitcher_bb_rate:value",
+          "before": -0.006069615814691301,
+          "after": -0.0772635013310484
+        },
+        {
+          "field": "forecast1_nonout:value",
+          "before": 0.14326430898627474,
+          "after": 0.07118341267673471
+        },
+        {
+          "field": "current_bf:value",
+          "before": 0.14462547751918747,
+          "after": 0.07048916569178686
+        },
+        {
+          "field": "pool_snapshot_age_minutes:value",
+          "before": 0.1126113126337582,
+          "after": -0.06851344628152331
+        },
+        {
+          "field": "forecast2_log_n:value",
+          "before": 0.07601215926608959,
+          "after": 0.057998117685304766
+        },
+        {
+          "field": "smooth_location:value",
+          "before": -0.07388952356003715,
+          "after": -0.055330918669621074
+        },
+        {
+          "field": "n_contact:value",
+          "before": -0.02318219090787872,
+          "after": 0.0550353429908137
+        },
+        {
+          "field": "base_state=7:value",
+          "before": 0.10377248533476698,
+          "after": -0.05149112313467719
+        },
+        {
+          "field": "base_state=5:value",
+          "before": 0.025545480430936348,
+          "after": 0.040812172074005525
+        },
+        {
+          "field": "outs=0:value",
+          "before": 0.00018717398538052233,
+          "after": -0.037321716417495786
+        },
+        {
+          "field": "state_support=partial_or_unknown:value",
+          "before": 0.007728514064168689,
+          "after": -0.03664985150187665
+        },
+        {
+          "field": "state_support=three_known:value",
+          "before": -0.007728514064168689,
+          "after": 0.03664985150187631
+        },
+        {
+          "field": "prior_games_pitches_5d:value",
+          "before": 0.05734683084494707,
+          "after": 0.029658405794328765
+        },
+        {
+          "field": "entry_rest_hours:value",
+          "before": -0.02013790196231717,
+          "after": -0.029542724083434183
+        },
+        {
+          "field": "smooth_stuff:missing",
+          "before": 0.010625390082625736,
+          "after": 0.02551443916257269
+        },
+        {
+          "field": "smooth_velocity:missing",
+          "before": 0.010625390082625736,
+          "after": 0.02551443916257269
+        },
+        {
+          "field": "smooth_location:missing",
+          "before": 0.010625390082625736,
+          "after": 0.02551443916257269
+        },
+        {
+          "field": "defense_lead:value",
+          "before": 0.12282711287937512,
+          "after": 0.023295682369697878
+        },
+        {
+          "field": "ability_log_n:value",
+          "before": 0.030853515623191063,
+          "after": -0.02215786584865696
+        },
+        {
+          "field": "smooth_contact:value",
+          "before": -0.03676370783885205,
+          "after": -0.017363696587423583
+        },
+        {
+          "field": "pitch_rest_hours:value",
+          "before": -0.02516392373698188,
+          "after": -0.016969374411750348
+        },
+        {
+          "field": "inning:value",
+          "before": -0.04453554822497634,
+          "after": 0.016348771212000547
+        },
+        {
+          "field": "base_state=2:value",
+          "before": 0.015185123653472968,
+          "after": 0.012935198006065369
+        },
+        {
+          "field": "base_state=4:value",
+          "before": 0.01646874483413269,
+          "after": 0.010912963522037782
+        },
+        {
+          "field": "load_relative:value",
+          "before": 0.2337252413121138,
+          "after": 0.010044462098275057
+        },
+        {
+          "field": "base_state=6:value",
+          "before": 0.05162189024155978,
+          "after": 0.008320593834845834
+        },
+        {
+          "field": "forecast3_log_n:value",
+          "before": -0.01455165660177084,
+          "after": -0.007839329950632296
+        },
+        {
+          "field": "pitcher_hand=unknown:value",
+          "before": 0.02256270809780493,
+          "after": 0.005473902631549508
+        },
+        {
+          "field": "current_pitches:value",
+          "before": 0.19657206514582462,
+          "after": -0.004976773836124006
+        },
+        {
+          "field": "n_stuff:value",
+          "before": -0.015427897690364257,
+          "after": -0.003322976750325673
+        },
+        {
+          "field": "n_velocity:value",
+          "before": -0.015427897690364257,
+          "after": -0.003322976750325673
+        },
+        {
+          "field": "n_location:value",
+          "before": -0.016051556122776214,
+          "after": -0.0032926419682088367
+        },
+        {
+          "field": "pitcher_hr_rate:value",
+          "before": -0.04957696693481066,
+          "after": -0.0031510327020456246
+        },
+        {
+          "field": "block_age_minutes:value",
+          "before": -0.03244764213064836,
+          "after": -0.0015342741845893034
+        },
+        {
+          "field": "pool_rest:value",
+          "before": 0.046113250569057275,
+          "after": 0.0009444561848253596
+        },
+        {
+          "field": "half=bottom:value",
+          "before": 0.01083254483217904,
+          "after": -0.0004855170374525528
+        },
+        {
+          "field": "half=top:value",
+          "before": -0.01083254483217904,
+          "after": 0.00048551703745210867
+        }
+      ],
+      "smd_passed": false
+    },
+    {
+      "year": 2022,
+      "role": "SP",
+      "phase": "between_innings",
+      "scheme": "overlap",
+      "n": 7210,
+      "original_benchmark_max": 0.22460384644116602,
+      "extended_max": 0.22460384644116602,
+      "top_fields": [
+        {
+          "field": "n_location:value",
+          "before": 0.022584767900452624,
+          "after": -0.22460384644116602
+        },
+        {
+          "field": "n_stuff:value",
+          "before": 0.02288329343662596,
+          "after": -0.22423989243055473
+        },
+        {
+          "field": "n_velocity:value",
+          "before": 0.02288329343662596,
+          "after": -0.22423989243055473
+        },
+        {
+          "field": "smooth_stuff:missing",
+          "before": 0.01691329359963999,
+          "after": 0.22313348550335937
+        },
+        {
+          "field": "smooth_velocity:missing",
+          "before": 0.01691329359963999,
+          "after": 0.22313348550335937
+        },
+        {
+          "field": "smooth_location:missing",
+          "before": 0.01691329359963999,
+          "after": 0.22313348550335937
+        },
+        {
+          "field": "entry_rest_hours:value",
+          "before": 0.010721338226938592,
+          "after": 0.15752584750342657
+        },
+        {
+          "field": "pool_pitches3:value",
+          "before": -0.07846696783814967,
+          "after": -0.15285761289509725
+        },
+        {
+          "field": "pool_rp_count:value",
+          "before": 0.02262464390493476,
+          "after": 0.14296098256668363
+        },
+        {
+          "field": "state_support=partial_or_unknown:value",
+          "before": -0.019741903968398134,
+          "after": 0.13788676573427053
+        }
+      ],
+      "all_fields": [
+        {
+          "field": "n_location:value",
+          "before": 0.022584767900452624,
+          "after": -0.22460384644116602
+        },
+        {
+          "field": "n_stuff:value",
+          "before": 0.02288329343662596,
+          "after": -0.22423989243055473
+        },
+        {
+          "field": "n_velocity:value",
+          "before": 0.02288329343662596,
+          "after": -0.22423989243055473
+        },
+        {
+          "field": "smooth_stuff:missing",
+          "before": 0.01691329359963999,
+          "after": 0.22313348550335937
+        },
+        {
+          "field": "smooth_velocity:missing",
+          "before": 0.01691329359963999,
+          "after": 0.22313348550335937
+        },
+        {
+          "field": "smooth_location:missing",
+          "before": 0.01691329359963999,
+          "after": 0.22313348550335937
+        },
+        {
+          "field": "entry_rest_hours:value",
+          "before": 0.010721338226938592,
+          "after": 0.15752584750342657
+        },
+        {
+          "field": "pool_pitches3:value",
+          "before": -0.07846696783814967,
+          "after": -0.15285761289509725
+        },
+        {
+          "field": "pool_rp_count:value",
+          "before": 0.02262464390493476,
+          "after": 0.14296098256668363
+        },
+        {
+          "field": "state_support=partial_or_unknown:value",
+          "before": -0.019741903968398134,
+          "after": 0.13788676573427053
+        },
+        {
+          "field": "state_support=three_known:value",
+          "before": 0.019741903968398263,
+          "after": -0.1378867657342702
+        },
+        {
+          "field": "smooth_velocity:value",
+          "before": -0.07015598331565644,
+          "after": -0.13782002388766199
+        },
+        {
+          "field": "pool_rest:value",
+          "before": 0.026187841104439936,
+          "after": 0.13552242528719036
+        },
+        {
+          "field": "pool_snapshot_age_minutes:value",
+          "before": 0.1491025658233722,
+          "after": 0.1306526331395743
+        },
+        {
+          "field": "prior_games_pitches_3d:value",
+          "before": 0.03640881148704665,
+          "after": 0.1297102076952932
+        },
+        {
+          "field": "pitch_rest_hours:value",
+          "before": 0.13828784574198455,
+          "after": 0.12662128781748322
+        },
+        {
+          "field": "block_age_minutes:value",
+          "before": 0.10612946000629468,
+          "after": 0.10005486615465334
+        },
+        {
+          "field": "ability_log_n:value",
+          "before": 0.1007326627899452,
+          "after": -0.09409899085092925
+        },
+        {
+          "field": "forecast1_extra_base:value",
+          "before": -0.10378686419534838,
+          "after": -0.08280849116556291
+        },
+        {
+          "field": "load_relative:value",
+          "before": 0.9198625784600677,
+          "after": 0.07450715395115644
+        },
+        {
+          "field": "forecast1_log_n:value",
+          "before": -0.03209759291680363,
+          "after": -0.07158632424592545
+        },
+        {
+          "field": "prior_games_pitches_5d:value",
+          "before": -0.061545573825451685,
+          "after": -0.06381540986416379
+        },
+        {
+          "field": "n_contact:value",
+          "before": 0.08610259822366868,
+          "after": 0.0635580145006748
+        },
+        {
+          "field": "current_bf:value",
+          "before": 0.9900857275342709,
+          "after": 0.06307488378037181
+        },
+        {
+          "field": "pitcher_bb_rate:value",
+          "before": -0.013512236666001471,
+          "after": 0.05642234836906682
+        },
+        {
+          "field": "current_pitches:value",
+          "before": 1.086263115730122,
+          "after": 0.05530470613314394
+        },
+        {
+          "field": "smooth_stuff:value",
+          "before": -0.06384753315948487,
+          "after": -0.050522369322875675
+        },
+        {
+          "field": "half=bottom:value",
+          "before": 0.018431491813521928,
+          "after": 0.04529278206895124
+        },
+        {
+          "field": "half=top:value",
+          "before": -0.018431491813521928,
+          "after": -0.045292782068950904
+        },
+        {
+          "field": "n_stuff:missing",
+          "before": -0.046296170054917464,
+          "after": -0.03937426335985287
+        },
+        {
+          "field": "n_velocity:missing",
+          "before": -0.046296170054917464,
+          "after": -0.03937426335985287
+        },
+        {
+          "field": "n_location:missing",
+          "before": -0.046296170054917464,
+          "after": -0.03937426335985287
+        },
+        {
+          "field": "n_contact:missing",
+          "before": -0.046296170054917464,
+          "after": -0.03937426335985287
+        },
+        {
+          "field": "block_age_minutes:missing",
+          "before": -0.046296170054917464,
+          "after": -0.03937426335985287
+        },
+        {
+          "field": "smooth_contact:missing",
+          "before": -0.056491080175747235,
+          "after": -0.03737708217158509
+        },
+        {
+          "field": "smooth_location:value",
+          "before": -0.009335864627199243,
+          "after": -0.03721555260820716
+        },
+        {
+          "field": "pitcher_hand=unknown:value",
+          "before": -0.030202453495347944,
+          "after": -0.034603397804810504
+        },
+        {
+          "field": "inning:value",
+          "before": 0.804413313045181,
+          "after": 0.03136326094082817
+        },
+        {
+          "field": "entry_rest_hours:missing",
+          "before": -0.1171753610750801,
+          "after": -0.030232900234222797
+        },
+        {
+          "field": "defense_lead:value",
+          "before": 0.10422454501557071,
+          "after": 0.025072325039173834
+        },
+        {
+          "field": "pitcher_hr_rate:value",
+          "before": 0.004880022939668113,
+          "after": 0.024963153947224877
+        },
+        {
+          "field": "forecast3_log_n:value",
+          "before": -0.029093788709011473,
+          "after": 0.024630745144852074
+        },
+        {
+          "field": "load_relative:missing",
+          "before": -0.10381360519088094,
+          "after": 0.019379854408468653
+        },
+        {
+          "field": "pitcher_hand=L:value",
+          "before": -0.013536193426337524,
+          "after": 0.015298579435892473
+        },
+        {
+          "field": "forecast2_log_n:value",
+          "before": -0.023873578552711334,
+          "after": -0.01447996042377258
+        },
+        {
+          "field": "forecast1_nonout:value",
+          "before": -0.07831014996777357,
+          "after": 0.014189664862567637
+        },
+        {
+          "field": "pitcher_hand=R:value",
+          "before": 0.016491195981944397,
+          "after": -0.011846931477732274
+        },
+        {
+          "field": "pitcher_k_rate:value",
+          "before": 0.06191870865486041,
+          "after": 0.011746134475637124
+        },
+        {
+          "field": "smooth_contact:value",
+          "before": -0.029848798144202788,
+          "after": -0.01078249831993098
+        }
+      ],
+      "smd_passed": false
+    },
+    {
+      "year": 2022,
+      "role": "SP",
+      "phase": "between_innings",
+      "scheme": "ipw",
+      "n": 7210,
+      "original_benchmark_max": 0.2199428371217432,
+      "extended_max": 0.2199428371217432,
+      "top_fields": [
+        {
+          "field": "smooth_stuff:missing",
+          "before": 0.01691329359963999,
+          "after": 0.2199428371217432
+        },
+        {
+          "field": "smooth_velocity:missing",
+          "before": 0.01691329359963999,
+          "after": 0.2199428371217432
+        },
+        {
+          "field": "smooth_location:missing",
+          "before": 0.01691329359963999,
+          "after": 0.2199428371217432
+        },
+        {
+          "field": "n_location:value",
+          "before": 0.022584767900452624,
+          "after": -0.21336155174206486
+        },
+        {
+          "field": "n_stuff:value",
+          "before": 0.02288329343662596,
+          "after": -0.2131550874939365
+        },
+        {
+          "field": "n_velocity:value",
+          "before": 0.02288329343662596,
+          "after": -0.2131550874939365
+        },
+        {
+          "field": "prior_games_pitches_3d:value",
+          "before": 0.03640881148704665,
+          "after": 0.17443510682560281
+        },
+        {
+          "field": "smooth_velocity:value",
+          "before": -0.07015598331565644,
+          "after": -0.15387669016948677
+        },
+        {
+          "field": "entry_rest_hours:value",
+          "before": 0.010721338226938592,
+          "after": 0.1526881351984948
+        },
+        {
+          "field": "pool_snapshot_age_minutes:value",
+          "before": 0.1491025658233722,
+          "after": 0.14610160609869932
+        }
+      ],
+      "all_fields": [
+        {
+          "field": "smooth_stuff:missing",
+          "before": 0.01691329359963999,
+          "after": 0.2199428371217432
+        },
+        {
+          "field": "smooth_velocity:missing",
+          "before": 0.01691329359963999,
+          "after": 0.2199428371217432
+        },
+        {
+          "field": "smooth_location:missing",
+          "before": 0.01691329359963999,
+          "after": 0.2199428371217432
+        },
+        {
+          "field": "n_location:value",
+          "before": 0.022584767900452624,
+          "after": -0.21336155174206486
+        },
+        {
+          "field": "n_stuff:value",
+          "before": 0.02288329343662596,
+          "after": -0.2131550874939365
+        },
+        {
+          "field": "n_velocity:value",
+          "before": 0.02288329343662596,
+          "after": -0.2131550874939365
+        },
+        {
+          "field": "prior_games_pitches_3d:value",
+          "before": 0.03640881148704665,
+          "after": 0.17443510682560281
+        },
+        {
+          "field": "smooth_velocity:value",
+          "before": -0.07015598331565644,
+          "after": -0.15387669016948677
+        },
+        {
+          "field": "entry_rest_hours:value",
+          "before": 0.010721338226938592,
+          "after": 0.1526881351984948
+        },
+        {
+          "field": "pool_snapshot_age_minutes:value",
+          "before": 0.1491025658233722,
+          "after": 0.14610160609869932
+        },
+        {
+          "field": "pitch_rest_hours:value",
+          "before": 0.13828784574198455,
+          "after": 0.14184748280945453
+        },
+        {
+          "field": "pool_pitches3:value",
+          "before": -0.07846696783814967,
+          "after": -0.14083940724821845
+        },
+        {
+          "field": "state_support=partial_or_unknown:value",
+          "before": -0.019741903968398134,
+          "after": 0.13808130149585846
+        },
+        {
+          "field": "state_support=three_known:value",
+          "before": 0.019741903968398263,
+          "after": -0.13808130149585812
+        },
+        {
+          "field": "pool_rest:value",
+          "before": 0.026187841104439936,
+          "after": 0.117754944721394
+        },
+        {
+          "field": "pool_rp_count:value",
+          "before": 0.02262464390493476,
+          "after": 0.11463916301547647
+        },
+        {
+          "field": "current_bf:value",
+          "before": 0.9900857275342709,
+          "after": 0.1063070751528131
+        },
+        {
+          "field": "block_age_minutes:value",
+          "before": 0.10612946000629468,
+          "after": 0.10475150753738333
+        },
+        {
+          "field": "forecast1_extra_base:value",
+          "before": -0.10378686419534838,
+          "after": -0.10305913918728576
+        },
+        {
+          "field": "load_relative:value",
+          "before": 0.9198625784600677,
+          "after": 0.08943209384976453
+        },
+        {
+          "field": "prior_games_pitches_5d:value",
+          "before": -0.061545573825451685,
+          "after": -0.08621810623429896
+        },
+        {
+          "field": "entry_rest_hours:missing",
+          "before": -0.1171753610750801,
+          "after": -0.08227316345222047
+        },
+        {
+          "field": "current_pitches:value",
+          "before": 1.086263115730122,
+          "after": 0.07404930506106565
+        },
+        {
+          "field": "ability_log_n:value",
+          "before": 0.1007326627899452,
+          "after": -0.07183771217848535
+        },
+        {
+          "field": "forecast1_log_n:value",
+          "before": -0.03209759291680363,
+          "after": -0.07179525429810471
+        },
+        {
+          "field": "n_contact:value",
+          "before": 0.08610259822366868,
+          "after": 0.056702077812469456
+        },
+        {
+          "field": "inning:value",
+          "before": 0.804413313045181,
+          "after": 0.05140301768797559
+        },
+        {
+          "field": "n_stuff:missing",
+          "before": -0.046296170054917464,
+          "after": -0.04711564724487861
+        },
+        {
+          "field": "n_velocity:missing",
+          "before": -0.046296170054917464,
+          "after": -0.04711564724487861
+        },
+        {
+          "field": "n_location:missing",
+          "before": -0.046296170054917464,
+          "after": -0.04711564724487861
+        },
+        {
+          "field": "n_contact:missing",
+          "before": -0.046296170054917464,
+          "after": -0.04711564724487861
+        },
+        {
+          "field": "block_age_minutes:missing",
+          "before": -0.046296170054917464,
+          "after": -0.04711564724487861
+        },
+        {
+          "field": "smooth_location:value",
+          "before": -0.009335864627199243,
+          "after": -0.04429327783071286
+        },
+        {
+          "field": "smooth_stuff:value",
+          "before": -0.06384753315948487,
+          "after": -0.042638994778274646
+        },
+        {
+          "field": "load_relative:missing",
+          "before": -0.10381360519088094,
+          "after": -0.04115929001193907
+        },
+        {
+          "field": "forecast2_log_n:value",
+          "before": -0.023873578552711334,
+          "after": -0.04086090634330531
+        },
+        {
+          "field": "half=bottom:value",
+          "before": 0.018431491813521928,
+          "after": 0.03638238325038033
+        },
+        {
+          "field": "half=top:value",
+          "before": -0.018431491813521928,
+          "after": -0.03638238325037989
+        },
+        {
+          "field": "pitcher_hand=unknown:value",
+          "before": -0.030202453495347944,
+          "after": -0.03626128401702988
+        },
+        {
+          "field": "pitcher_bb_rate:value",
+          "before": -0.013512236666001471,
+          "after": 0.03558504978856212
+        },
+        {
+          "field": "pitcher_k_rate:value",
+          "before": 0.06191870865486041,
+          "after": -0.033517474767350425
+        },
+        {
+          "field": "smooth_contact:missing",
+          "before": -0.056491080175747235,
+          "after": -0.031349886424235175
+        },
+        {
+          "field": "pitcher_hr_rate:value",
+          "before": 0.004880022939668113,
+          "after": 0.030128467420771715
+        },
+        {
+          "field": "forecast3_log_n:value",
+          "before": -0.029093788709011473,
+          "after": 0.019595573784333464
+        },
+        {
+          "field": "defense_lead:value",
+          "before": 0.10422454501557071,
+          "after": 0.009013168317516121
+        },
+        {
+          "field": "forecast1_nonout:value",
+          "before": -0.07831014996777357,
+          "after": 0.005157358106742319
+        },
+        {
+          "field": "pitcher_hand=R:value",
+          "before": 0.016491195981944397,
+          "after": 0.004887707118324642
+        },
+        {
+          "field": "pitcher_hand=L:value",
+          "before": -0.013536193426337524,
+          "after": -0.00130786672762851
+        },
+        {
+          "field": "smooth_contact:value",
+          "before": -0.029848798144202788,
+          "after": 0.0011119100840601371
+        }
+      ],
+      "smd_passed": false
+    },
+    {
+      "year": 2022,
+      "role": "SP",
+      "phase": "within_inning",
+      "scheme": "overlap",
+      "n": 8520,
+      "original_benchmark_max": 0.18331149610832081,
+      "extended_max": 0.18331149610832081,
+      "top_fields": [
+        {
+          "field": "pool_pitches3:value",
+          "before": -0.1432872365438068,
+          "after": -0.18331149610832081
+        },
+        {
+          "field": "smooth_velocity:value",
+          "before": -0.14864049865934145,
+          "after": -0.1639057333197909
+        },
+        {
+          "field": "smooth_location:missing",
+          "before": 0.1048040629364339,
+          "after": 0.15380634425273246
+        },
+        {
+          "field": "smooth_stuff:missing",
+          "before": 0.10401772510099996,
+          "after": 0.1531319010064725
+        },
+        {
+          "field": "smooth_velocity:missing",
+          "before": 0.10401772510099996,
+          "after": 0.1531319010064725
+        },
+        {
+          "field": "pool_rp_count:value",
+          "before": 0.11586718752371353,
+          "after": 0.1519451083289973
+        },
+        {
+          "field": "state_support=partial_or_unknown:value",
+          "before": 0.1393035404912799,
+          "after": 0.15155174894255752
+        },
+        {
+          "field": "state_support=three_known:value",
+          "before": -0.1393035404912798,
+          "after": -0.15155174894255738
+        },
+        {
+          "field": "n_location:value",
+          "before": -0.044458999954783605,
+          "after": -0.12335352357246049
+        },
+        {
+          "field": "n_stuff:value",
+          "before": -0.04404510818960682,
+          "after": -0.12327029735486793
+        }
+      ],
+      "all_fields": [
+        {
+          "field": "pool_pitches3:value",
+          "before": -0.1432872365438068,
+          "after": -0.18331149610832081
+        },
+        {
+          "field": "smooth_velocity:value",
+          "before": -0.14864049865934145,
+          "after": -0.1639057333197909
+        },
+        {
+          "field": "smooth_location:missing",
+          "before": 0.1048040629364339,
+          "after": 0.15380634425273246
+        },
+        {
+          "field": "smooth_stuff:missing",
+          "before": 0.10401772510099996,
+          "after": 0.1531319010064725
+        },
+        {
+          "field": "smooth_velocity:missing",
+          "before": 0.10401772510099996,
+          "after": 0.1531319010064725
+        },
+        {
+          "field": "pool_rp_count:value",
+          "before": 0.11586718752371353,
+          "after": 0.1519451083289973
+        },
+        {
+          "field": "state_support=partial_or_unknown:value",
+          "before": 0.1393035404912799,
+          "after": 0.15155174894255752
+        },
+        {
+          "field": "state_support=three_known:value",
+          "before": -0.1393035404912798,
+          "after": -0.15155174894255738
+        },
+        {
+          "field": "n_location:value",
+          "before": -0.044458999954783605,
+          "after": -0.12335352357246049
+        },
+        {
+          "field": "n_stuff:value",
+          "before": -0.04404510818960682,
+          "after": -0.12327029735486793
+        },
+        {
+          "field": "n_velocity:value",
+          "before": -0.04404510818960682,
+          "after": -0.12327029735486793
+        },
+        {
+          "field": "current_pitches:value",
+          "before": 0.4586029340982859,
+          "after": 0.1151612945889487
+        },
+        {
+          "field": "outs=2:value",
+          "before": -0.05979655587843534,
+          "after": -0.11216023078371959
+        },
+        {
+          "field": "defense_lead:value",
+          "before": -0.07585434542599545,
+          "after": -0.11209031130252968
+        },
+        {
+          "field": "pool_rest:value",
+          "before": 0.07803597756507001,
+          "after": 0.1115179456893537
+        },
+        {
+          "field": "current_bf:value",
+          "before": 0.3901921099815097,
+          "after": 0.10796693482732983
+        },
+        {
+          "field": "entry_rest_hours:value",
+          "before": 0.08055065719826232,
+          "after": 0.10706321846051979
+        },
+        {
+          "field": "outs=1:value",
+          "before": 0.05678811839130153,
+          "after": 0.10686621724387825
+        },
+        {
+          "field": "base_state=4:value",
+          "before": -0.057983735072244184,
+          "after": -0.10601749750380585
+        },
+        {
+          "field": "smooth_location:value",
+          "before": -0.13707373165709827,
+          "after": -0.09957226760675282
+        },
+        {
+          "field": "smooth_contact:missing",
+          "before": 0.1155746659608303,
+          "after": 0.0921604327577753
+        },
+        {
+          "field": "base_state=7:value",
+          "before": 0.18543556235624267,
+          "after": 0.0904124059215692
+        },
+        {
+          "field": "forecast1_extra_base:value",
+          "before": 0.03787182101855626,
+          "after": 0.0797959038045283
+        },
+        {
+          "field": "forecast1_nonout:value",
+          "before": 0.034397013861617504,
+          "after": 0.0734454453786735
+        },
+        {
+          "field": "pitch_rest_hours:value",
+          "before": -0.03002124023136697,
+          "after": -0.0654889585826835
+        },
+        {
+          "field": "smooth_stuff:value",
+          "before": -0.07611996558120697,
+          "after": -0.06166005868266193
+        },
+        {
+          "field": "half=bottom:value",
+          "before": 0.03415835074811802,
+          "after": 0.05800504335896029
+        },
+        {
+          "field": "half=top:value",
+          "before": -0.034158350748118134,
+          "after": -0.05800504335896007
+        },
+        {
+          "field": "base_state=2:value",
+          "before": -0.017104416386723473,
+          "after": -0.05337876968441498
+        },
+        {
+          "field": "n_contact:value",
+          "before": -0.08249049115134235,
+          "after": -0.05206439499162167
+        },
+        {
+          "field": "base_state=6:value",
+          "before": 0.10407839703619534,
+          "after": 0.05184356238797978
+        },
+        {
+          "field": "pitcher_hand=unknown:value",
+          "before": 0.052350627969831136,
+          "after": 0.04988749487064535
+        },
+        {
+          "field": "base_state=0:value",
+          "before": -0.275083157574115,
+          "after": 0.047414453553437715
+        },
+        {
+          "field": "entry_rest_hours:missing",
+          "before": -0.10387466628725156,
+          "after": -0.045803199661412594
+        },
+        {
+          "field": "prior_games_pitches_3d:value",
+          "before": 0.015021745703034538,
+          "after": 0.04167967494695582
+        },
+        {
+          "field": "pitcher_hand=R:value",
+          "before": -0.02192116886972484,
+          "after": -0.03680210672520875
+        },
+        {
+          "field": "n_stuff:missing",
+          "before": 0.03941342487563614,
+          "after": 0.03223537278007499
+        },
+        {
+          "field": "n_velocity:missing",
+          "before": 0.03941342487563614,
+          "after": 0.03223537278007499
+        },
+        {
+          "field": "n_location:missing",
+          "before": 0.03941342487563614,
+          "after": 0.03223537278007499
+        },
+        {
+          "field": "n_contact:missing",
+          "before": 0.03941342487563614,
+          "after": 0.03223537278007499
+        },
+        {
+          "field": "block_age_minutes:missing",
+          "before": 0.03941342487563614,
+          "after": 0.03223537278007499
+        },
+        {
+          "field": "pitcher_hand=L:value",
+          "before": 0.014892249082640955,
+          "after": 0.030164262728934004
+        },
+        {
+          "field": "base_state=1:value",
+          "before": -0.11902947136602134,
+          "after": -0.029190040038134135
+        },
+        {
+          "field": "pitcher_bb_rate:value",
+          "before": 0.011011430482229318,
+          "after": 0.026351414855688354
+        },
+        {
+          "field": "load_relative:missing",
+          "before": -0.10630379222648104,
+          "after": -0.01989207412492874
+        },
+        {
+          "field": "block_age_minutes:value",
+          "before": -0.09482833193556092,
+          "after": -0.014625929466285784
+        },
+        {
+          "field": "pitcher_hr_rate:value",
+          "before": 0.015567758861792916,
+          "after": 0.014256257209438529
+        },
+        {
+          "field": "prior_games_pitches_5d:value",
+          "before": -0.025444214833093094,
+          "after": -0.013673726413780141
+        },
+        {
+          "field": "base_state=3:value",
+          "before": 0.19888407956294785,
+          "after": 0.012734172539949693
+        },
+        {
+          "field": "outs=0:value",
+          "before": 0.006471047872451989,
+          "after": 0.011685241072220073
+        },
+        {
+          "field": "smooth_contact:value",
+          "before": 0.005291160992081961,
+          "after": 0.007021514562563762
+        },
+        {
+          "field": "pitcher_k_rate:value",
+          "before": -0.028142436380735124,
+          "after": -0.006544495363417867
+        },
+        {
+          "field": "forecast3_log_n:value",
+          "before": 0.0030002810567606618,
+          "after": -0.006058987120956675
+        },
+        {
+          "field": "base_state=5:value",
+          "before": 0.1006950539557621,
+          "after": -0.005933400130682435
+        },
+        {
+          "field": "load_relative:value",
+          "before": 0.27562644843137385,
+          "after": 0.0025088828271819575
+        },
+        {
+          "field": "forecast1_log_n:value",
+          "before": 0.007236928812610256,
+          "after": -0.0024862347200656208
+        },
+        {
+          "field": "forecast2_log_n:value",
+          "before": 0.0008638711881342068,
+          "after": -0.002396348753815033
+        },
+        {
+          "field": "inning:value",
+          "before": 0.15777672217262154,
+          "after": -0.002391359418639595
+        },
+        {
+          "field": "ability_log_n:value",
+          "before": 0.03940341583544756,
+          "after": -0.0016405196187260112
+        },
+        {
+          "field": "pool_snapshot_age_minutes:value",
+          "before": 0.15408092639173385,
+          "after": 0.0004761666160903172
+        }
+      ],
+      "smd_passed": false
+    },
+    {
+      "year": 2022,
+      "role": "SP",
+      "phase": "within_inning",
+      "scheme": "ipw",
+      "n": 8520,
+      "original_benchmark_max": 0.2085740961322706,
+      "extended_max": 0.2085740961322706,
+      "top_fields": [
+        {
+          "field": "pool_pitches3:value",
+          "before": -0.1432872365438068,
+          "after": -0.2085740961322706
+        },
+        {
+          "field": "entry_rest_hours:value",
+          "before": 0.08055065719826232,
+          "after": 0.19415584427567836
+        },
+        {
+          "field": "pool_rp_count:value",
+          "before": 0.11586718752371353,
+          "after": 0.18289180324209256
+        },
+        {
+          "field": "n_location:value",
+          "before": -0.044458999954783605,
+          "after": -0.18088198198382827
+        },
+        {
+          "field": "smooth_location:missing",
+          "before": 0.1048040629364339,
+          "after": 0.18078892475127573
+        },
+        {
+          "field": "n_stuff:value",
+          "before": -0.04404510818960682,
+          "after": -0.18067659755270865
+        },
+        {
+          "field": "n_velocity:value",
+          "before": -0.04404510818960682,
+          "after": -0.18067659755270865
+        },
+        {
+          "field": "smooth_stuff:missing",
+          "before": 0.10401772510099996,
+          "after": 0.1800093317302833
+        },
+        {
+          "field": "smooth_velocity:missing",
+          "before": 0.10401772510099996,
+          "after": 0.1800093317302833
+        },
+        {
+          "field": "smooth_velocity:value",
+          "before": -0.14864049865934145,
+          "after": -0.17415386484551934
+        }
+      ],
+      "all_fields": [
+        {
+          "field": "pool_pitches3:value",
+          "before": -0.1432872365438068,
+          "after": -0.2085740961322706
+        },
+        {
+          "field": "entry_rest_hours:value",
+          "before": 0.08055065719826232,
+          "after": 0.19415584427567836
+        },
+        {
+          "field": "pool_rp_count:value",
+          "before": 0.11586718752371353,
+          "after": 0.18289180324209256
+        },
+        {
+          "field": "n_location:value",
+          "before": -0.044458999954783605,
+          "after": -0.18088198198382827
+        },
+        {
+          "field": "smooth_location:missing",
+          "before": 0.1048040629364339,
+          "after": 0.18078892475127573
+        },
+        {
+          "field": "n_stuff:value",
+          "before": -0.04404510818960682,
+          "after": -0.18067659755270865
+        },
+        {
+          "field": "n_velocity:value",
+          "before": -0.04404510818960682,
+          "after": -0.18067659755270865
+        },
+        {
+          "field": "smooth_stuff:missing",
+          "before": 0.10401772510099996,
+          "after": 0.1800093317302833
+        },
+        {
+          "field": "smooth_velocity:missing",
+          "before": 0.10401772510099996,
+          "after": 0.1800093317302833
+        },
+        {
+          "field": "smooth_velocity:value",
+          "before": -0.14864049865934145,
+          "after": -0.17415386484551934
+        },
+        {
+          "field": "pool_rest:value",
+          "before": 0.07803597756507001,
+          "after": 0.1707242372072136
+        },
+        {
+          "field": "state_support=three_known:value",
+          "before": -0.1393035404912798,
+          "after": -0.15167945047329764
+        },
+        {
+          "field": "state_support=partial_or_unknown:value",
+          "before": 0.1393035404912799,
+          "after": 0.1516794504732975
+        },
+        {
+          "field": "defense_lead:value",
+          "before": -0.07585434542599545,
+          "after": -0.14421203549322334
+        },
+        {
+          "field": "outs=2:value",
+          "before": -0.05979655587843534,
+          "after": -0.12853978588067994
+        },
+        {
+          "field": "outs=1:value",
+          "before": 0.05678811839130153,
+          "after": 0.11914929185546745
+        },
+        {
+          "field": "smooth_location:value",
+          "before": -0.13707373165709827,
+          "after": -0.10608258237712903
+        },
+        {
+          "field": "forecast1_extra_base:value",
+          "before": 0.03787182101855626,
+          "after": 0.10563077410762768
+        },
+        {
+          "field": "current_bf:value",
+          "before": 0.3901921099815097,
+          "after": 0.09909685168972893
+        },
+        {
+          "field": "base_state=7:value",
+          "before": 0.18543556235624267,
+          "after": 0.09123849880052348
+        },
+        {
+          "field": "forecast1_nonout:value",
+          "before": 0.034397013861617504,
+          "after": 0.08918442943939132
+        },
+        {
+          "field": "entry_rest_hours:missing",
+          "before": -0.10387466628725156,
+          "after": -0.08585398233112251
+        },
+        {
+          "field": "smooth_stuff:value",
+          "before": -0.07611996558120697,
+          "after": -0.08189597997832733
+        },
+        {
+          "field": "base_state=4:value",
+          "before": -0.057983735072244184,
+          "after": -0.07676365368577964
+        },
+        {
+          "field": "current_pitches:value",
+          "before": 0.4586029340982859,
+          "after": 0.07017681279904026
+        },
+        {
+          "field": "prior_games_pitches_3d:value",
+          "before": 0.015021745703034538,
+          "after": 0.06836735257787732
+        },
+        {
+          "field": "smooth_contact:missing",
+          "before": 0.1155746659608303,
+          "after": 0.06774916364578602
+        },
+        {
+          "field": "n_contact:value",
+          "before": -0.08249049115134235,
+          "after": -0.06643233128812329
+        },
+        {
+          "field": "pitcher_hand=R:value",
+          "before": -0.02192116886972484,
+          "after": -0.06583176063871042
+        },
+        {
+          "field": "pitcher_hand=L:value",
+          "before": 0.014892249082640955,
+          "after": 0.061648996632660685
+        },
+        {
+          "field": "base_state=2:value",
+          "before": -0.017104416386723473,
+          "after": -0.05590191933865813
+        },
+        {
+          "field": "pitch_rest_hours:value",
+          "before": -0.03002124023136697,
+          "after": -0.05382450023269451
+        },
+        {
+          "field": "pitcher_hr_rate:value",
+          "before": 0.015567758861792916,
+          "after": 0.05372384681270505
+        },
+        {
+          "field": "pitcher_bb_rate:value",
+          "before": 0.011011430482229318,
+          "after": 0.05181151694394734
+        },
+        {
+          "field": "pitcher_k_rate:value",
+          "before": -0.028142436380735124,
+          "after": -0.045114448095842405
+        },
+        {
+          "field": "base_state=1:value",
+          "before": -0.11902947136602134,
+          "after": -0.044229664477509166
+        },
+        {
+          "field": "inning:value",
+          "before": 0.15777672217262154,
+          "after": -0.04336993513055562
+        },
+        {
+          "field": "half=bottom:value",
+          "before": 0.03415835074811802,
+          "after": 0.041481387860400315
+        },
+        {
+          "field": "half=top:value",
+          "before": -0.034158350748118134,
+          "after": -0.041481387860400315
+        },
+        {
+          "field": "base_state=6:value",
+          "before": 0.10407839703619534,
+          "after": 0.041476430621864936
+        },
+        {
+          "field": "load_relative:missing",
+          "before": -0.10630379222648104,
+          "after": -0.040530077129300915
+        },
+        {
+          "field": "ability_log_n:value",
+          "before": 0.03940341583544756,
+          "after": -0.03346709672788144
+        },
+        {
+          "field": "pitcher_hand=unknown:value",
+          "before": 0.052350627969831136,
+          "after": 0.03262667383376446
+        },
+        {
+          "field": "smooth_contact:value",
+          "before": 0.005291160992081961,
+          "after": 0.031649091369054014
+        },
+        {
+          "field": "load_relative:value",
+          "before": 0.27562644843137385,
+          "after": -0.03160364213792332
+        },
+        {
+          "field": "base_state=0:value",
+          "before": -0.275083157574115,
+          "after": 0.03008895656009213
+        },
+        {
+          "field": "forecast3_log_n:value",
+          "before": 0.0030002810567606618,
+          "after": -0.02850060700482905
+        },
+        {
+          "field": "forecast1_log_n:value",
+          "before": 0.007236928812610256,
+          "after": 0.02525206183819158
+        },
+        {
+          "field": "base_state=5:value",
+          "before": 0.1006950539557621,
+          "after": 0.024339033441100943
+        },
+        {
+          "field": "prior_games_pitches_5d:value",
+          "before": -0.025444214833093094,
+          "after": -0.02046189062441587
+        },
+        {
+          "field": "outs=0:value",
+          "before": 0.006471047872451989,
+          "after": 0.01770170038823309
+        },
+        {
+          "field": "base_state=3:value",
+          "before": 0.19888407956294785,
+          "after": 0.017477512605227133
+        },
+        {
+          "field": "n_stuff:missing",
+          "before": 0.03941342487563614,
+          "after": 0.008005418564081752
+        },
+        {
+          "field": "n_velocity:missing",
+          "before": 0.03941342487563614,
+          "after": 0.008005418564081752
+        },
+        {
+          "field": "n_location:missing",
+          "before": 0.03941342487563614,
+          "after": 0.008005418564081752
+        },
+        {
+          "field": "n_contact:missing",
+          "before": 0.03941342487563614,
+          "after": 0.008005418564081752
+        },
+        {
+          "field": "block_age_minutes:missing",
+          "before": 0.03941342487563614,
+          "after": 0.008005418564081752
+        },
+        {
+          "field": "pool_snapshot_age_minutes:value",
+          "before": 0.15408092639173385,
+          "after": 0.0011249872616518645
+        },
+        {
+          "field": "block_age_minutes:value",
+          "before": -0.09482833193556092,
+          "after": 0.0003878056604199755
+        },
+        {
+          "field": "forecast2_log_n:value",
+          "before": 0.0008638711881342068,
+          "after": 0.00018038378165128956
+        }
+      ],
+      "smd_passed": false
+    },
+    {
+      "year": 2023,
+      "role": "RP",
+      "phase": "within_inning",
+      "scheme": "overlap",
+      "n": 5403,
+      "original_benchmark_max": 0.1849688424338291,
+      "extended_max": 0.1849688424338291,
+      "top_fields": [
+        {
+          "field": "base_state=0:value",
+          "before": -0.07622779517881968,
+          "after": 0.1849688424338291
+        },
+        {
+          "field": "pitcher_hand=R:value",
+          "before": -0.2664062163228467,
+          "after": -0.16511406132532688
+        },
+        {
+          "field": "pitcher_hand=L:value",
+          "before": 0.2664062163228467,
+          "after": 0.16511406132532677
+        },
+        {
+          "field": "forecast1_extra_base:value",
+          "before": 0.16912775917841308,
+          "after": 0.1464259441961585
+        },
+        {
+          "field": "n_contact:value",
+          "before": -0.1604846260550241,
+          "after": -0.13449286879500463
+        },
+        {
+          "field": "smooth_contact:missing",
+          "before": 0.12198894578832536,
+          "after": 0.13090111286214245
+        },
+        {
+          "field": "forecast1_log_n:value",
+          "before": 0.12148431706671038,
+          "after": 0.11712612548115788
+        },
+        {
+          "field": "pool_pitches3:value",
+          "before": -0.13185897625270718,
+          "after": -0.1044362858452842
+        },
+        {
+          "field": "pitcher_hr_rate:value",
+          "before": 0.05194743641178024,
+          "after": 0.09737878573517249
+        },
+        {
+          "field": "outs=2:value",
+          "before": -0.10519601066363907,
+          "after": -0.09686635988921465
+        }
+      ],
+      "all_fields": [
+        {
+          "field": "base_state=0:value",
+          "before": -0.07622779517881968,
+          "after": 0.1849688424338291
+        },
+        {
+          "field": "pitcher_hand=R:value",
+          "before": -0.2664062163228467,
+          "after": -0.16511406132532688
+        },
+        {
+          "field": "pitcher_hand=L:value",
+          "before": 0.2664062163228467,
+          "after": 0.16511406132532677
+        },
+        {
+          "field": "forecast1_extra_base:value",
+          "before": 0.16912775917841308,
+          "after": 0.1464259441961585
+        },
+        {
+          "field": "n_contact:value",
+          "before": -0.1604846260550241,
+          "after": -0.13449286879500463
+        },
+        {
+          "field": "smooth_contact:missing",
+          "before": 0.12198894578832536,
+          "after": 0.13090111286214245
+        },
+        {
+          "field": "forecast1_log_n:value",
+          "before": 0.12148431706671038,
+          "after": 0.11712612548115788
+        },
+        {
+          "field": "pool_pitches3:value",
+          "before": -0.13185897625270718,
+          "after": -0.1044362858452842
+        },
+        {
+          "field": "pitcher_hr_rate:value",
+          "before": 0.05194743641178024,
+          "after": 0.09737878573517249
+        },
+        {
+          "field": "outs=2:value",
+          "before": -0.10519601066363907,
+          "after": -0.09686635988921465
+        },
+        {
+          "field": "base_state=6:value",
+          "before": -0.06820229373418711,
+          "after": -0.0926960780864707
+        },
+        {
+          "field": "outs=1:value",
+          "before": 0.08125227648390963,
+          "after": 0.09170766458597858
+        },
+        {
+          "field": "prior_games_pitches_5d:value",
+          "before": 0.0904239895460057,
+          "after": 0.07939486403219408
+        },
+        {
+          "field": "n_location:value",
+          "before": 0.04755690630583005,
+          "after": 0.0703264551464177
+        },
+        {
+          "field": "n_stuff:value",
+          "before": 0.04740443115246931,
+          "after": 0.07022524229528129
+        },
+        {
+          "field": "n_velocity:value",
+          "before": 0.04740443115246931,
+          "after": 0.07022524229528129
+        },
+        {
+          "field": "prior_games_pitches_3d:value",
+          "before": 0.08360802806661478,
+          "after": 0.06719286365996398
+        },
+        {
+          "field": "pitcher_k_rate:value",
+          "before": -0.04727750106089624,
+          "after": -0.0663284345270718
+        },
+        {
+          "field": "pitch_rest_hours:value",
+          "before": -0.05099072619868201,
+          "after": -0.06346750159955446
+        },
+        {
+          "field": "entry_rest_hours:value",
+          "before": -0.06775022815695694,
+          "after": -0.06210708238571323
+        },
+        {
+          "field": "state_support=partial_or_unknown:value",
+          "before": 0.06538432847146865,
+          "after": 0.05989332898568693
+        },
+        {
+          "field": "state_support=three_known:value",
+          "before": -0.06538432847146865,
+          "after": -0.05989332898568671
+        },
+        {
+          "field": "base_state=1:value",
+          "before": -0.00874622028885492,
+          "after": -0.056938396798533825
+        },
+        {
+          "field": "base_state=4:value",
+          "before": -0.038106651033154734,
+          "after": -0.05479105321646122
+        },
+        {
+          "field": "ability_log_n:value",
+          "before": 0.07291186499345721,
+          "after": 0.05440195452829629
+        },
+        {
+          "field": "smooth_stuff:missing",
+          "before": -0.04272096796784492,
+          "after": -0.049225630974338845
+        },
+        {
+          "field": "smooth_velocity:missing",
+          "before": -0.04272096796784492,
+          "after": -0.049225630974338845
+        },
+        {
+          "field": "smooth_location:missing",
+          "before": -0.04272096796784492,
+          "after": -0.049225630974338845
+        },
+        {
+          "field": "forecast2_log_n:value",
+          "before": 0.0577773698961133,
+          "after": 0.0483952269319627
+        },
+        {
+          "field": "smooth_contact:value",
+          "before": 0.021319328145090157,
+          "after": 0.048241267156576825
+        },
+        {
+          "field": "half=top:value",
+          "before": -0.002480274389476843,
+          "after": 0.048095861051142025
+        },
+        {
+          "field": "half=bottom:value",
+          "before": 0.002480274389476843,
+          "after": -0.048095861051141914
+        },
+        {
+          "field": "forecast3_log_n:value",
+          "before": 0.049775114672614855,
+          "after": 0.04758038794445513
+        },
+        {
+          "field": "base_state=2:value",
+          "before": -0.023214827684362064,
+          "after": -0.044253505882713644
+        },
+        {
+          "field": "defense_lead:value",
+          "before": 0.051236748152376346,
+          "after": -0.042780831872752605
+        },
+        {
+          "field": "base_state=7:value",
+          "before": 0.08584215502063319,
+          "after": -0.04152106364845926
+        },
+        {
+          "field": "load_relative:value",
+          "before": 0.15174854122555978,
+          "after": -0.04016318906707834
+        },
+        {
+          "field": "n_stuff:missing",
+          "before": -0.026736246069390828,
+          "after": 0.03851812986881154
+        },
+        {
+          "field": "n_velocity:missing",
+          "before": -0.026736246069390828,
+          "after": 0.03851812986881154
+        },
+        {
+          "field": "n_location:missing",
+          "before": -0.026736246069390828,
+          "after": 0.03851812986881154
+        },
+        {
+          "field": "n_contact:missing",
+          "before": -0.026736246069390828,
+          "after": 0.03851812986881154
+        },
+        {
+          "field": "block_age_minutes:missing",
+          "before": -0.026736246069390828,
+          "after": 0.03851812986881154
+        },
+        {
+          "field": "current_bf:value",
+          "before": 0.03088454404978596,
+          "after": -0.03642259367845144
+        },
+        {
+          "field": "current_pitches:value",
+          "before": 0.12748842470375046,
+          "after": -0.03410941721823629
+        },
+        {
+          "field": "block_age_minutes:value",
+          "before": -0.03183502567459899,
+          "after": 0.03320944266620584
+        },
+        {
+          "field": "pool_snapshot_age_minutes:value",
+          "before": 0.16728065698650674,
+          "after": 0.029138934524699695
+        },
+        {
+          "field": "forecast1_nonout:value",
+          "before": 0.10067747455968798,
+          "after": 0.028340328357859452
+        },
+        {
+          "field": "inning:value",
+          "before": -0.13367484734152552,
+          "after": -0.026516108316405745
+        },
+        {
+          "field": "pool_rest:value",
+          "before": 0.018006821187560904,
+          "after": 0.025628611366789424
+        },
+        {
+          "field": "pitcher_bb_rate:value",
+          "before": 0.05820914921300526,
+          "after": 0.02463894369107482
+        },
+        {
+          "field": "smooth_location:value",
+          "before": -0.05354934171894092,
+          "after": -0.017581558295948214
+        },
+        {
+          "field": "pool_rp_count:value",
+          "before": 0.16478477921200352,
+          "after": 0.015564006363933222
+        },
+        {
+          "field": "outs=0:value",
+          "before": 0.0443310015767733,
+          "after": 0.013676643661335386
+        },
+        {
+          "field": "base_state=5:value",
+          "before": 0.03448850698679339,
+          "after": -0.009676896337091024
+        },
+        {
+          "field": "smooth_stuff:value",
+          "before": 0.027674149771298548,
+          "after": 0.0094503104038832
+        },
+        {
+          "field": "base_state=3:value",
+          "before": 0.06001935278201364,
+          "after": 0.006770538779405891
+        },
+        {
+          "field": "smooth_velocity:value",
+          "before": -0.0013660217180076772,
+          "after": -0.006328721957370698
+        }
+      ],
+      "smd_passed": false
+    },
+    {
+      "year": 2023,
+      "role": "RP",
+      "phase": "within_inning",
+      "scheme": "ipw",
+      "n": 5403,
+      "original_benchmark_max": 0.21215531997449988,
+      "extended_max": 0.21215531997449988,
+      "top_fields": [
+        {
+          "field": "base_state=0:value",
+          "before": -0.07622779517881968,
+          "after": 0.21215531997449988
+        },
+        {
+          "field": "pitcher_hand=L:value",
+          "before": 0.2664062163228467,
+          "after": 0.16383607773817377
+        },
+        {
+          "field": "pitcher_hand=R:value",
+          "before": -0.2664062163228467,
+          "after": -0.16383607773817355
+        },
+        {
+          "field": "forecast1_extra_base:value",
+          "before": 0.16912775917841308,
+          "after": 0.15695622839358864
+        },
+        {
+          "field": "outs=2:value",
+          "before": -0.10519601066363907,
+          "after": -0.12143914223913692
+        },
+        {
+          "field": "outs=1:value",
+          "before": 0.08125227648390963,
+          "after": 0.12021678976005575
+        },
+        {
+          "field": "pool_pitches3:value",
+          "before": -0.13185897625270718,
+          "after": -0.11906031017287445
+        },
+        {
+          "field": "n_contact:value",
+          "before": -0.1604846260550241,
+          "after": -0.11822652538686029
+        },
+        {
+          "field": "smooth_contact:missing",
+          "before": 0.12198894578832536,
+          "after": 0.11584936804221825
+        },
+        {
+          "field": "n_stuff:missing",
+          "before": -0.026736246069390828,
+          "after": 0.10132089681863606
+        }
+      ],
+      "all_fields": [
+        {
+          "field": "base_state=0:value",
+          "before": -0.07622779517881968,
+          "after": 0.21215531997449988
+        },
+        {
+          "field": "pitcher_hand=L:value",
+          "before": 0.2664062163228467,
+          "after": 0.16383607773817377
+        },
+        {
+          "field": "pitcher_hand=R:value",
+          "before": -0.2664062163228467,
+          "after": -0.16383607773817355
+        },
+        {
+          "field": "forecast1_extra_base:value",
+          "before": 0.16912775917841308,
+          "after": 0.15695622839358864
+        },
+        {
+          "field": "outs=2:value",
+          "before": -0.10519601066363907,
+          "after": -0.12143914223913692
+        },
+        {
+          "field": "outs=1:value",
+          "before": 0.08125227648390963,
+          "after": 0.12021678976005575
+        },
+        {
+          "field": "pool_pitches3:value",
+          "before": -0.13185897625270718,
+          "after": -0.11906031017287445
+        },
+        {
+          "field": "n_contact:value",
+          "before": -0.1604846260550241,
+          "after": -0.11822652538686029
+        },
+        {
+          "field": "smooth_contact:missing",
+          "before": 0.12198894578832536,
+          "after": 0.11584936804221825
+        },
+        {
+          "field": "n_stuff:missing",
+          "before": -0.026736246069390828,
+          "after": 0.10132089681863606
+        },
+        {
+          "field": "n_velocity:missing",
+          "before": -0.026736246069390828,
+          "after": 0.10132089681863606
+        },
+        {
+          "field": "n_location:missing",
+          "before": -0.026736246069390828,
+          "after": 0.10132089681863606
+        },
+        {
+          "field": "n_contact:missing",
+          "before": -0.026736246069390828,
+          "after": 0.10132089681863606
+        },
+        {
+          "field": "block_age_minutes:missing",
+          "before": -0.026736246069390828,
+          "after": 0.10132089681863606
+        },
+        {
+          "field": "base_state=6:value",
+          "before": -0.06820229373418711,
+          "after": -0.10042251336122059
+        },
+        {
+          "field": "defense_lead:value",
+          "before": 0.051236748152376346,
+          "after": -0.09621101333332925
+        },
+        {
+          "field": "pitcher_hr_rate:value",
+          "before": 0.05194743641178024,
+          "after": 0.0940846272957426
+        },
+        {
+          "field": "ability_log_n:value",
+          "before": 0.07291186499345721,
+          "after": 0.08728758070397213
+        },
+        {
+          "field": "prior_games_pitches_5d:value",
+          "before": 0.0904239895460057,
+          "after": 0.08005018845212848
+        },
+        {
+          "field": "forecast1_log_n:value",
+          "before": 0.12148431706671038,
+          "after": 0.07671166738940209
+        },
+        {
+          "field": "pool_rest:value",
+          "before": 0.018006821187560904,
+          "after": 0.07297992315510322
+        },
+        {
+          "field": "forecast1_nonout:value",
+          "before": 0.10067747455968798,
+          "after": 0.06608162464579995
+        },
+        {
+          "field": "state_support=partial_or_unknown:value",
+          "before": 0.06538432847146865,
+          "after": 0.06533694053516625
+        },
+        {
+          "field": "state_support=three_known:value",
+          "before": -0.06538432847146865,
+          "after": -0.06533694053516614
+        },
+        {
+          "field": "n_location:value",
+          "before": 0.04755690630583005,
+          "after": 0.064862657317001
+        },
+        {
+          "field": "n_stuff:value",
+          "before": 0.04740443115246931,
+          "after": 0.06472134943823142
+        },
+        {
+          "field": "n_velocity:value",
+          "before": 0.04740443115246931,
+          "after": 0.06472134943823142
+        },
+        {
+          "field": "base_state=4:value",
+          "before": -0.038106651033154734,
+          "after": -0.06354578907821913
+        },
+        {
+          "field": "load_relative:value",
+          "before": 0.15174854122555978,
+          "after": -0.06017576807117298
+        },
+        {
+          "field": "pitch_rest_hours:value",
+          "before": -0.05099072619868201,
+          "after": -0.05748749127931285
+        },
+        {
+          "field": "prior_games_pitches_3d:value",
+          "before": 0.08360802806661478,
+          "after": 0.054189027899196905
+        },
+        {
+          "field": "base_state=7:value",
+          "before": 0.08584215502063319,
+          "after": -0.05357526881493089
+        },
+        {
+          "field": "pitcher_k_rate:value",
+          "before": -0.04727750106089624,
+          "after": -0.052690201711967276
+        },
+        {
+          "field": "current_pitches:value",
+          "before": 0.12748842470375046,
+          "after": -0.050359587539939805
+        },
+        {
+          "field": "block_age_minutes:value",
+          "before": -0.03183502567459899,
+          "after": 0.04966178088910875
+        },
+        {
+          "field": "inning:value",
+          "before": -0.13367484734152552,
+          "after": -0.049572192010719635
+        },
+        {
+          "field": "smooth_contact:value",
+          "before": 0.021319328145090157,
+          "after": 0.04536573332511598
+        },
+        {
+          "field": "forecast3_log_n:value",
+          "before": 0.049775114672614855,
+          "after": 0.042068512709852075
+        },
+        {
+          "field": "forecast2_log_n:value",
+          "before": 0.0577773698961133,
+          "after": 0.041914457205158975
+        },
+        {
+          "field": "base_state=3:value",
+          "before": 0.06001935278201364,
+          "after": -0.03841473155265562
+        },
+        {
+          "field": "current_bf:value",
+          "before": 0.03088454404978596,
+          "after": -0.03798442116350354
+        },
+        {
+          "field": "entry_rest_hours:value",
+          "before": -0.06775022815695694,
+          "after": -0.035182782191701935
+        },
+        {
+          "field": "pitcher_bb_rate:value",
+          "before": 0.05820914921300526,
+          "after": 0.03463762703875339
+        },
+        {
+          "field": "pool_rp_count:value",
+          "before": 0.16478477921200352,
+          "after": 0.03175498285098496
+        },
+        {
+          "field": "base_state=1:value",
+          "before": -0.00874622028885492,
+          "after": -0.030838509160932243
+        },
+        {
+          "field": "base_state=2:value",
+          "before": -0.023214827684362064,
+          "after": -0.027294419970033502
+        },
+        {
+          "field": "smooth_stuff:missing",
+          "before": -0.04272096796784492,
+          "after": -0.02571804172227656
+        },
+        {
+          "field": "smooth_velocity:missing",
+          "before": -0.04272096796784492,
+          "after": -0.02571804172227656
+        },
+        {
+          "field": "smooth_location:missing",
+          "before": -0.04272096796784492,
+          "after": -0.02571804172227656
+        },
+        {
+          "field": "half=bottom:value",
+          "before": 0.002480274389476843,
+          "after": -0.025625461669811375
+        },
+        {
+          "field": "half=top:value",
+          "before": -0.002480274389476843,
+          "after": 0.025625461669811375
+        },
+        {
+          "field": "base_state=5:value",
+          "before": 0.03448850698679339,
+          "after": -0.019044943209280626
+        },
+        {
+          "field": "smooth_stuff:value",
+          "before": 0.027674149771298548,
+          "after": 0.018900552610706084
+        },
+        {
+          "field": "pool_snapshot_age_minutes:value",
+          "before": 0.16728065698650674,
+          "after": 0.010321866505762927
+        },
+        {
+          "field": "outs=0:value",
+          "before": 0.0443310015767733,
+          "after": 0.008716374145287928
+        },
+        {
+          "field": "smooth_location:value",
+          "before": -0.05354934171894092,
+          "after": -0.007863000435735842
+        },
+        {
+          "field": "smooth_velocity:value",
+          "before": -0.0013660217180076772,
+          "after": 0.007196341991321699
+        }
+      ],
+      "smd_passed": false
+    },
+    {
+      "year": 2023,
+      "role": "SP",
+      "phase": "between_innings",
+      "scheme": "overlap",
+      "n": 7193,
+      "original_benchmark_max": 0.1739584880782053,
+      "extended_max": 0.1739584880782053,
+      "top_fields": [
+        {
+          "field": "prior_games_pitches_3d:value",
+          "before": 0.08133836954769828,
+          "after": 0.1739584880782053
+        },
+        {
+          "field": "entry_rest_hours:value",
+          "before": -0.04881100004673157,
+          "after": -0.15606168813445742
+        },
+        {
+          "field": "pool_snapshot_age_minutes:value",
+          "before": 0.07690677335499692,
+          "after": 0.12832122747435404
+        },
+        {
+          "field": "block_age_minutes:value",
+          "before": 0.07235456460402208,
+          "after": 0.12780942913830934
+        },
+        {
+          "field": "pitch_rest_hours:value",
+          "before": 0.07251574520505795,
+          "after": 0.1250282418977842
+        },
+        {
+          "field": "n_stuff:value",
+          "before": 0.10226203845745793,
+          "after": 0.12204102384253482
+        },
+        {
+          "field": "n_velocity:value",
+          "before": 0.10226203845745793,
+          "after": 0.12204102384253482
+        },
+        {
+          "field": "n_location:value",
+          "before": 0.10183508210054945,
+          "after": 0.12174926174649915
+        },
+        {
+          "field": "pool_pitches3:value",
+          "before": -0.07777490220283606,
+          "after": -0.11569170359563673
+        },
+        {
+          "field": "forecast1_log_n:value",
+          "before": -0.06321695458167292,
+          "after": -0.11218634235081616
+        }
+      ],
+      "all_fields": [
+        {
+          "field": "prior_games_pitches_3d:value",
+          "before": 0.08133836954769828,
+          "after": 0.1739584880782053
+        },
+        {
+          "field": "entry_rest_hours:value",
+          "before": -0.04881100004673157,
+          "after": -0.15606168813445742
+        },
+        {
+          "field": "pool_snapshot_age_minutes:value",
+          "before": 0.07690677335499692,
+          "after": 0.12832122747435404
+        },
+        {
+          "field": "block_age_minutes:value",
+          "before": 0.07235456460402208,
+          "after": 0.12780942913830934
+        },
+        {
+          "field": "pitch_rest_hours:value",
+          "before": 0.07251574520505795,
+          "after": 0.1250282418977842
+        },
+        {
+          "field": "n_stuff:value",
+          "before": 0.10226203845745793,
+          "after": 0.12204102384253482
+        },
+        {
+          "field": "n_velocity:value",
+          "before": 0.10226203845745793,
+          "after": 0.12204102384253482
+        },
+        {
+          "field": "n_location:value",
+          "before": 0.10183508210054945,
+          "after": 0.12174926174649915
+        },
+        {
+          "field": "pool_pitches3:value",
+          "before": -0.07777490220283606,
+          "after": -0.11569170359563673
+        },
+        {
+          "field": "forecast1_log_n:value",
+          "before": -0.06321695458167292,
+          "after": -0.11218634235081616
+        },
+        {
+          "field": "forecast1_nonout:value",
+          "before": -0.17998799786455763,
+          "after": -0.084079934551268
+        },
+        {
+          "field": "pool_rest:value",
+          "before": -0.002481346836839442,
+          "after": -0.08392353287705745
+        },
+        {
+          "field": "smooth_stuff:missing",
+          "before": -0.04388440004431563,
+          "after": -0.08257068316880811
+        },
+        {
+          "field": "smooth_velocity:missing",
+          "before": -0.04388440004431563,
+          "after": -0.08257068316880811
+        },
+        {
+          "field": "smooth_location:missing",
+          "before": -0.04388440004431563,
+          "after": -0.08257068316880811
+        },
+        {
+          "field": "pool_rp_count:value",
+          "before": 0.0019935021547452378,
+          "after": 0.07748629512245875
+        },
+        {
+          "field": "forecast2_log_n:value",
+          "before": -0.09341431173321443,
+          "after": -0.07070482458396447
+        },
+        {
+          "field": "half=top:value",
+          "before": -0.022052641098324246,
+          "after": -0.06866585016119892
+        },
+        {
+          "field": "half=bottom:value",
+          "before": 0.02205264109832436,
+          "after": 0.06866585016119836
+        },
+        {
+          "field": "entry_rest_hours:missing",
+          "before": -0.18199192914397827,
+          "after": -0.06746145142964122
+        },
+        {
+          "field": "load_relative:missing",
+          "before": -0.18792385182688295,
+          "after": -0.06660815220858457
+        },
+        {
+          "field": "prior_games_pitches_5d:value",
+          "before": 0.007844509596226174,
+          "after": 0.06479675773322316
+        },
+        {
+          "field": "smooth_stuff:value",
+          "before": -0.04507979792830505,
+          "after": -0.057778853734678504
+        },
+        {
+          "field": "forecast3_log_n:value",
+          "before": -0.04643962453646401,
+          "after": -0.05617743712090659
+        },
+        {
+          "field": "smooth_contact:missing",
+          "before": 0.00022190729989659673,
+          "after": 0.05394243333336719
+        },
+        {
+          "field": "current_bf:value",
+          "before": 0.8432514578548407,
+          "after": 0.048031826432479226
+        },
+        {
+          "field": "state_support=partial_or_unknown:value",
+          "before": -0.03938648676999005,
+          "after": -0.04676123817938451
+        },
+        {
+          "field": "state_support=three_known:value",
+          "before": 0.03938648676998993,
+          "after": 0.04676123817938427
+        },
+        {
+          "field": "smooth_contact:value",
+          "before": 0.015976781930444883,
+          "after": 0.03162284226478892
+        },
+        {
+          "field": "n_stuff:missing",
+          "before": -0.003528771785086946,
+          "after": 0.029676824401595542
+        },
+        {
+          "field": "n_velocity:missing",
+          "before": -0.003528771785086946,
+          "after": 0.029676824401595542
+        },
+        {
+          "field": "n_location:missing",
+          "before": -0.003528771785086946,
+          "after": 0.029676824401595542
+        },
+        {
+          "field": "n_contact:missing",
+          "before": -0.003528771785086946,
+          "after": 0.029676824401595542
+        },
+        {
+          "field": "block_age_minutes:missing",
+          "before": -0.003528771785086946,
+          "after": 0.029676824401595542
+        },
+        {
+          "field": "load_relative:value",
+          "before": 0.9878644159496478,
+          "after": 0.027603171234932743
+        },
+        {
+          "field": "pitcher_hand=R:value",
+          "before": 0.01585001897293031,
+          "after": -0.027028184973261083
+        },
+        {
+          "field": "pitcher_hand=unknown:value",
+          "before": 0.00014379738518915426,
+          "after": 0.025832677410177796
+        },
+        {
+          "field": "current_pitches:value",
+          "before": 0.9365702967057636,
+          "after": 0.025494641724628935
+        },
+        {
+          "field": "pitcher_hand=L:value",
+          "before": -0.015936330670152064,
+          "after": 0.02364375959503394
+        },
+        {
+          "field": "smooth_location:value",
+          "before": 0.016813865947993747,
+          "after": 0.022202972355782568
+        },
+        {
+          "field": "pitcher_hr_rate:value",
+          "before": -0.011051152028757547,
+          "after": 0.019965905914565096
+        },
+        {
+          "field": "smooth_velocity:value",
+          "before": -0.031046889120496447,
+          "after": 0.01845984110279811
+        },
+        {
+          "field": "defense_lead:value",
+          "before": 0.06995682494437265,
+          "after": -0.017311739886263437
+        },
+        {
+          "field": "ability_log_n:value",
+          "before": 0.1353339289205172,
+          "after": -0.011858171339684852
+        },
+        {
+          "field": "forecast1_extra_base:value",
+          "before": -0.09700485431424409,
+          "after": 0.008910168893941346
+        },
+        {
+          "field": "n_contact:value",
+          "before": 0.02337782776031448,
+          "after": 0.008467027657500169
+        },
+        {
+          "field": "inning:value",
+          "before": 0.6684022165203202,
+          "after": -0.005667031602120173
+        },
+        {
+          "field": "pitcher_bb_rate:value",
+          "before": -0.03509961050421585,
+          "after": -0.0056428387067314545
+        },
+        {
+          "field": "pitcher_k_rate:value",
+          "before": 0.061008927402745244,
+          "after": 0.00421273939129539
+        }
+      ],
+      "smd_passed": false
+    },
+    {
+      "year": 2023,
+      "role": "SP",
+      "phase": "between_innings",
+      "scheme": "ipw",
+      "n": 7193,
+      "original_benchmark_max": 0.22686147632776413,
+      "extended_max": 0.22686147632776413,
+      "top_fields": [
+        {
+          "field": "prior_games_pitches_3d:value",
+          "before": 0.08133836954769828,
+          "after": 0.22686147632776413
+        },
+        {
+          "field": "pool_snapshot_age_minutes:value",
+          "before": 0.07690677335499692,
+          "after": 0.17470822723096982
+        },
+        {
+          "field": "block_age_minutes:value",
+          "before": 0.07235456460402208,
+          "after": 0.17249997534426834
+        },
+        {
+          "field": "pitch_rest_hours:value",
+          "before": 0.07251574520505795,
+          "after": 0.1706367385278923
+        },
+        {
+          "field": "entry_rest_hours:value",
+          "before": -0.04881100004673157,
+          "after": -0.1148350238085969
+        },
+        {
+          "field": "pool_pitches3:value",
+          "before": -0.07777490220283606,
+          "after": -0.10629123440811523
+        },
+        {
+          "field": "entry_rest_hours:missing",
+          "before": -0.18199192914397827,
+          "after": -0.10417879954255123
+        },
+        {
+          "field": "forecast1_log_n:value",
+          "before": -0.06321695458167292,
+          "after": -0.10175503999999211
+        },
+        {
+          "field": "load_relative:missing",
+          "before": -0.18792385182688295,
+          "after": -0.09660996668686954
+        },
+        {
+          "field": "current_bf:value",
+          "before": 0.8432514578548407,
+          "after": 0.08890869463261941
+        }
+      ],
+      "all_fields": [
+        {
+          "field": "prior_games_pitches_3d:value",
+          "before": 0.08133836954769828,
+          "after": 0.22686147632776413
+        },
+        {
+          "field": "pool_snapshot_age_minutes:value",
+          "before": 0.07690677335499692,
+          "after": 0.17470822723096982
+        },
+        {
+          "field": "block_age_minutes:value",
+          "before": 0.07235456460402208,
+          "after": 0.17249997534426834
+        },
+        {
+          "field": "pitch_rest_hours:value",
+          "before": 0.07251574520505795,
+          "after": 0.1706367385278923
+        },
+        {
+          "field": "entry_rest_hours:value",
+          "before": -0.04881100004673157,
+          "after": -0.1148350238085969
+        },
+        {
+          "field": "pool_pitches3:value",
+          "before": -0.07777490220283606,
+          "after": -0.10629123440811523
+        },
+        {
+          "field": "entry_rest_hours:missing",
+          "before": -0.18199192914397827,
+          "after": -0.10417879954255123
+        },
+        {
+          "field": "forecast1_log_n:value",
+          "before": -0.06321695458167292,
+          "after": -0.10175503999999211
+        },
+        {
+          "field": "load_relative:missing",
+          "before": -0.18792385182688295,
+          "after": -0.09660996668686954
+        },
+        {
+          "field": "current_bf:value",
+          "before": 0.8432514578548407,
+          "after": 0.08890869463261941
+        },
+        {
+          "field": "pool_rp_count:value",
+          "before": 0.0019935021547452378,
+          "after": 0.0847144527496985
+        },
+        {
+          "field": "n_stuff:value",
+          "before": 0.10226203845745793,
+          "after": 0.08351594107185532
+        },
+        {
+          "field": "n_velocity:value",
+          "before": 0.10226203845745793,
+          "after": 0.08351594107185532
+        },
+        {
+          "field": "n_location:value",
+          "before": 0.10183508210054945,
+          "after": 0.08329021439115664
+        },
+        {
+          "field": "forecast1_nonout:value",
+          "before": -0.17998799786455763,
+          "after": -0.07966261700611423
+        },
+        {
+          "field": "defense_lead:value",
+          "before": 0.06995682494437265,
+          "after": -0.07051766476581474
+        },
+        {
+          "field": "current_pitches:value",
+          "before": 0.9365702967057636,
+          "after": 0.06994745013236371
+        },
+        {
+          "field": "forecast2_log_n:value",
+          "before": -0.09341431173321443,
+          "after": -0.06843855921154744
+        },
+        {
+          "field": "smooth_stuff:value",
+          "before": -0.04507979792830505,
+          "after": -0.061628141898024937
+        },
+        {
+          "field": "load_relative:value",
+          "before": 0.9878644159496478,
+          "after": 0.06028084986119651
+        },
+        {
+          "field": "prior_games_pitches_5d:value",
+          "before": 0.007844509596226174,
+          "after": 0.05573030344433429
+        },
+        {
+          "field": "pool_rest:value",
+          "before": -0.002481346836839442,
+          "after": -0.05525201091234135
+        },
+        {
+          "field": "pitcher_hr_rate:value",
+          "before": -0.011051152028757547,
+          "after": 0.05300247297690755
+        },
+        {
+          "field": "smooth_stuff:missing",
+          "before": -0.04388440004431563,
+          "after": -0.05141605291761906
+        },
+        {
+          "field": "smooth_velocity:missing",
+          "before": -0.04388440004431563,
+          "after": -0.05141605291761906
+        },
+        {
+          "field": "smooth_location:missing",
+          "before": -0.04388440004431563,
+          "after": -0.05141605291761906
+        },
+        {
+          "field": "smooth_contact:missing",
+          "before": 0.00022190729989659673,
+          "after": 0.050578074202629685
+        },
+        {
+          "field": "smooth_contact:value",
+          "before": 0.015976781930444883,
+          "after": 0.050064053823204537
+        },
+        {
+          "field": "half=bottom:value",
+          "before": 0.02205264109832436,
+          "after": 0.04825463824715203
+        },
+        {
+          "field": "half=top:value",
+          "before": -0.022052641098324246,
+          "after": -0.0482546382471518
+        },
+        {
+          "field": "pitcher_k_rate:value",
+          "before": 0.061008927402745244,
+          "after": -0.04424683701707376
+        },
+        {
+          "field": "smooth_velocity:value",
+          "before": -0.031046889120496447,
+          "after": -0.03954048672223342
+        },
+        {
+          "field": "pitcher_hand=R:value",
+          "before": 0.01585001897293031,
+          "after": -0.03534328921857523
+        },
+        {
+          "field": "pitcher_hand=L:value",
+          "before": -0.015936330670152064,
+          "after": 0.03265780142802412
+        },
+        {
+          "field": "forecast3_log_n:value",
+          "before": -0.04643962453646401,
+          "after": -0.03188637306886267
+        },
+        {
+          "field": "state_support=three_known:value",
+          "before": 0.03938648676998993,
+          "after": 0.023637257649582036
+        },
+        {
+          "field": "state_support=partial_or_unknown:value",
+          "before": -0.03938648676999005,
+          "after": -0.023637257649581796
+        },
+        {
+          "field": "pitcher_hand=unknown:value",
+          "before": 0.00014379738518915426,
+          "after": 0.02093054157675258
+        },
+        {
+          "field": "smooth_location:value",
+          "before": 0.016813865947993747,
+          "after": -0.0179415734445632
+        },
+        {
+          "field": "inning:value",
+          "before": 0.6684022165203202,
+          "after": -0.01728236441024431
+        },
+        {
+          "field": "n_stuff:missing",
+          "before": -0.003528771785086946,
+          "after": 0.015794881394717162
+        },
+        {
+          "field": "n_velocity:missing",
+          "before": -0.003528771785086946,
+          "after": 0.015794881394717162
+        },
+        {
+          "field": "n_location:missing",
+          "before": -0.003528771785086946,
+          "after": 0.015794881394717162
+        },
+        {
+          "field": "n_contact:missing",
+          "before": -0.003528771785086946,
+          "after": 0.015794881394717162
+        },
+        {
+          "field": "block_age_minutes:missing",
+          "before": -0.003528771785086946,
+          "after": 0.015794881394717162
+        },
+        {
+          "field": "ability_log_n:value",
+          "before": 0.1353339289205172,
+          "after": -0.010938196850720424
+        },
+        {
+          "field": "n_contact:value",
+          "before": 0.02337782776031448,
+          "after": 0.006449297273206714
+        },
+        {
+          "field": "pitcher_bb_rate:value",
+          "before": -0.03509961050421585,
+          "after": 0.0049371860440911
+        },
+        {
+          "field": "forecast1_extra_base:value",
+          "before": -0.09700485431424409,
+          "after": 0.00015202185266470258
+        }
+      ],
+      "smd_passed": false
+    },
+    {
+      "year": 2023,
+      "role": "SP",
+      "phase": "within_inning",
+      "scheme": "overlap",
+      "n": 7897,
+      "original_benchmark_max": 0.11629534777474791,
+      "extended_max": 0.11629534777474791,
+      "top_fields": [
+        {
+          "field": "base_state=0:value",
+          "before": -0.18112591368912867,
+          "after": 0.11629534777474791
+        },
+        {
+          "field": "pool_pitches3:value",
+          "before": -0.06716838338882447,
+          "after": -0.11226408989254376
+        },
+        {
+          "field": "prior_games_pitches_3d:value",
+          "before": 0.06239474896461688,
+          "after": 0.1078464242417706
+        },
+        {
+          "field": "base_state=2:value",
+          "before": -0.06530408123004651,
+          "after": -0.10159229211185863
+        },
+        {
+          "field": "pitcher_hr_rate:value",
+          "before": 0.04175168512266938,
+          "after": 0.09372540352445394
+        },
+        {
+          "field": "base_state=4:value",
+          "before": -0.05841274096924797,
+          "after": -0.08912003558274768
+        },
+        {
+          "field": "defense_lead:value",
+          "before": -0.06038842185944586,
+          "after": -0.08705460877857117
+        },
+        {
+          "field": "pitch_rest_hours:value",
+          "before": -0.046719380831884476,
+          "after": -0.08645538510570978
+        },
+        {
+          "field": "outs=0:value",
+          "before": 0.052875336858274086,
+          "after": 0.08446347319600087
+        },
+        {
+          "field": "ability_log_n:value",
+          "before": -0.030921760484554146,
+          "after": -0.08215396063191124
+        }
+      ],
+      "all_fields": [
+        {
+          "field": "base_state=0:value",
+          "before": -0.18112591368912867,
+          "after": 0.11629534777474791
+        },
+        {
+          "field": "pool_pitches3:value",
+          "before": -0.06716838338882447,
+          "after": -0.11226408989254376
+        },
+        {
+          "field": "prior_games_pitches_3d:value",
+          "before": 0.06239474896461688,
+          "after": 0.1078464242417706
+        },
+        {
+          "field": "base_state=2:value",
+          "before": -0.06530408123004651,
+          "after": -0.10159229211185863
+        },
+        {
+          "field": "pitcher_hr_rate:value",
+          "before": 0.04175168512266938,
+          "after": 0.09372540352445394
+        },
+        {
+          "field": "base_state=4:value",
+          "before": -0.05841274096924797,
+          "after": -0.08912003558274768
+        },
+        {
+          "field": "defense_lead:value",
+          "before": -0.06038842185944586,
+          "after": -0.08705460877857117
+        },
+        {
+          "field": "pitch_rest_hours:value",
+          "before": -0.046719380831884476,
+          "after": -0.08645538510570978
+        },
+        {
+          "field": "outs=0:value",
+          "before": 0.052875336858274086,
+          "after": 0.08446347319600087
+        },
+        {
+          "field": "ability_log_n:value",
+          "before": -0.030921760484554146,
+          "after": -0.08215396063191124
+        },
+        {
+          "field": "pool_snapshot_age_minutes:value",
+          "before": 0.18355651740950163,
+          "after": 0.07965151363318974
+        },
+        {
+          "field": "outs=2:value",
+          "before": -0.03360769481328052,
+          "after": -0.0766415163881414
+        },
+        {
+          "field": "half=top:value",
+          "before": -0.04558614509153202,
+          "after": -0.07554772252839566
+        },
+        {
+          "field": "half=bottom:value",
+          "before": 0.04558614509153213,
+          "after": 0.07554772252839499
+        },
+        {
+          "field": "inning:value",
+          "before": 0.10550437771600656,
+          "after": -0.07519802780348069
+        },
+        {
+          "field": "smooth_velocity:value",
+          "before": -0.10503474432912505,
+          "after": -0.06643187801862709
+        },
+        {
+          "field": "smooth_contact:value",
+          "before": 0.07458922725389049,
+          "after": 0.06340279031089807
+        },
+        {
+          "field": "smooth_location:value",
+          "before": -0.0009989849462503767,
+          "after": 0.05986048336366623
+        },
+        {
+          "field": "forecast1_log_n:value",
+          "before": -0.04012611032729181,
+          "after": -0.05853962802282716
+        },
+        {
+          "field": "base_state=7:value",
+          "before": 0.1617103941044953,
+          "after": 0.058125908860571764
+        },
+        {
+          "field": "pitcher_k_rate:value",
+          "before": -0.05362235874850648,
+          "after": -0.05371744548948623
+        },
+        {
+          "field": "load_relative:missing",
+          "before": -0.04084164958316576,
+          "after": 0.053265473479100815
+        },
+        {
+          "field": "pitcher_bb_rate:value",
+          "before": 0.06219833977438827,
+          "after": 0.05316534309756312
+        },
+        {
+          "field": "smooth_contact:missing",
+          "before": 0.06674380015163406,
+          "after": 0.0519513279829416
+        },
+        {
+          "field": "n_contact:value",
+          "before": -0.0713365409348269,
+          "after": -0.04561793250628775
+        },
+        {
+          "field": "pool_rp_count:value",
+          "before": 0.056071660458889803,
+          "after": 0.04540147325408023
+        },
+        {
+          "field": "prior_games_pitches_5d:value",
+          "before": 0.005434319067225434,
+          "after": 0.04527753064522261
+        },
+        {
+          "field": "pitcher_hand=L:value",
+          "before": -0.03992961717011913,
+          "after": -0.04363345441322597
+        },
+        {
+          "field": "pitcher_hand=unknown:value",
+          "before": 0.032674493996679155,
+          "after": 0.03924704472941733
+        },
+        {
+          "field": "pitcher_hand=R:value",
+          "before": 0.03553192517261407,
+          "after": 0.038367701731171634
+        },
+        {
+          "field": "state_support=partial_or_unknown:value",
+          "before": 0.04413654583903774,
+          "after": 0.03398687781673933
+        },
+        {
+          "field": "state_support=three_known:value",
+          "before": -0.04413654583903751,
+          "after": -0.03398687781673921
+        },
+        {
+          "field": "forecast2_log_n:value",
+          "before": -0.030087968661651768,
+          "after": -0.03272980967809282
+        },
+        {
+          "field": "entry_rest_hours:value",
+          "before": 0.012118872294021114,
+          "after": 0.02882316582009619
+        },
+        {
+          "field": "current_bf:value",
+          "before": 0.2796125687877429,
+          "after": -0.02585868324598999
+        },
+        {
+          "field": "base_state=5:value",
+          "before": 0.1012059015582233,
+          "after": 0.025556210062471885
+        },
+        {
+          "field": "n_location:value",
+          "before": 0.015306788122137503,
+          "after": -0.024419540912490052
+        },
+        {
+          "field": "n_stuff:value",
+          "before": 0.015412321555234886,
+          "after": -0.024267823374486082
+        },
+        {
+          "field": "n_velocity:value",
+          "before": 0.015412321555234886,
+          "after": -0.024267823374486082
+        },
+        {
+          "field": "pool_rest:value",
+          "before": 0.005929273935085186,
+          "after": 0.024044516349561982
+        },
+        {
+          "field": "forecast1_nonout:value",
+          "before": -0.035481813508373275,
+          "after": 0.01940256058053927
+        },
+        {
+          "field": "smooth_stuff:missing",
+          "before": -0.020740349278978866,
+          "after": -0.018515760893431838
+        },
+        {
+          "field": "smooth_velocity:missing",
+          "before": -0.020740349278978866,
+          "after": -0.018515760893431838
+        },
+        {
+          "field": "smooth_location:missing",
+          "before": -0.020740349278978866,
+          "after": -0.018515760893431838
+        },
+        {
+          "field": "forecast1_extra_base:value",
+          "before": -0.025472711256615703,
+          "after": 0.016281109983665477
+        },
+        {
+          "field": "base_state=3:value",
+          "before": 0.1631785178475769,
+          "after": -0.014750702258975273
+        },
+        {
+          "field": "forecast3_log_n:value",
+          "before": 0.004051427021152442,
+          "after": -0.014358950062345301
+        },
+        {
+          "field": "outs=1:value",
+          "before": -0.007147961070197871,
+          "after": 0.01260216539673906
+        },
+        {
+          "field": "load_relative:value",
+          "before": 0.3675302745326291,
+          "after": -0.012412841259646236
+        },
+        {
+          "field": "block_age_minutes:value",
+          "before": -0.08989067287733554,
+          "after": -0.009994545666470409
+        },
+        {
+          "field": "current_pitches:value",
+          "before": 0.3694448204725467,
+          "after": 0.008645329553212828
+        },
+        {
+          "field": "smooth_stuff:value",
+          "before": -0.02534970803853103,
+          "after": -0.007562466244764981
+        },
+        {
+          "field": "n_stuff:missing",
+          "before": 0.009754987314479198,
+          "after": 0.006185264871553498
+        },
+        {
+          "field": "n_velocity:missing",
+          "before": 0.009754987314479198,
+          "after": 0.006185264871553498
+        },
+        {
+          "field": "n_location:missing",
+          "before": 0.009754987314479198,
+          "after": 0.006185264871553498
+        },
+        {
+          "field": "n_contact:missing",
+          "before": 0.009754987314479198,
+          "after": 0.006185264871553498
+        },
+        {
+          "field": "block_age_minutes:missing",
+          "before": 0.009754987314479198,
+          "after": 0.006185264871553498
+        },
+        {
+          "field": "entry_rest_hours:missing",
+          "before": -0.06275804230917228,
+          "after": 0.005038632965646267
+        },
+        {
+          "field": "base_state=6:value",
+          "before": 0.04903557471763842,
+          "after": -0.004459494594894615
+        },
+        {
+          "field": "base_state=1:value",
+          "before": -0.10315157109300278,
+          "after": -0.001101043082314941
+        }
+      ],
+      "smd_passed": false
+    },
+    {
+      "year": 2023,
+      "role": "SP",
+      "phase": "within_inning",
+      "scheme": "ipw",
+      "n": 7897,
+      "original_benchmark_max": 0.1720741500157967,
+      "extended_max": 0.1720741500157967,
+      "top_fields": [
+        {
+          "field": "prior_games_pitches_3d:value",
+          "before": 0.06239474896461688,
+          "after": 0.1720741500157967
+        },
+        {
+          "field": "ability_log_n:value",
+          "before": -0.030921760484554146,
+          "after": -0.1270062256837259
+        },
+        {
+          "field": "base_state=0:value",
+          "before": -0.18112591368912867,
+          "after": 0.12385084673746204
+        },
+        {
+          "field": "pitcher_hr_rate:value",
+          "before": 0.04175168512266938,
+          "after": 0.11669456920012566
+        },
+        {
+          "field": "base_state=2:value",
+          "before": -0.06530408123004651,
+          "after": -0.10886667050907277
+        },
+        {
+          "field": "pool_pitches3:value",
+          "before": -0.06716838338882447,
+          "after": -0.1078341005585016
+        },
+        {
+          "field": "defense_lead:value",
+          "before": -0.06038842185944586,
+          "after": -0.1004412829765338
+        },
+        {
+          "field": "pool_snapshot_age_minutes:value",
+          "before": 0.18355651740950163,
+          "after": 0.10042900715534053
+        },
+        {
+          "field": "smooth_velocity:value",
+          "before": -0.10503474432912505,
+          "after": -0.09640966243856124
+        },
+        {
+          "field": "smooth_location:value",
+          "before": -0.0009989849462503767,
+          "after": 0.09176462507870882
+        }
+      ],
+      "all_fields": [
+        {
+          "field": "prior_games_pitches_3d:value",
+          "before": 0.06239474896461688,
+          "after": 0.1720741500157967
+        },
+        {
+          "field": "ability_log_n:value",
+          "before": -0.030921760484554146,
+          "after": -0.1270062256837259
+        },
+        {
+          "field": "base_state=0:value",
+          "before": -0.18112591368912867,
+          "after": 0.12385084673746204
+        },
+        {
+          "field": "pitcher_hr_rate:value",
+          "before": 0.04175168512266938,
+          "after": 0.11669456920012566
+        },
+        {
+          "field": "base_state=2:value",
+          "before": -0.06530408123004651,
+          "after": -0.10886667050907277
+        },
+        {
+          "field": "pool_pitches3:value",
+          "before": -0.06716838338882447,
+          "after": -0.1078341005585016
+        },
+        {
+          "field": "defense_lead:value",
+          "before": -0.06038842185944586,
+          "after": -0.1004412829765338
+        },
+        {
+          "field": "pool_snapshot_age_minutes:value",
+          "before": 0.18355651740950163,
+          "after": 0.10042900715534053
+        },
+        {
+          "field": "smooth_velocity:value",
+          "before": -0.10503474432912505,
+          "after": -0.09640966243856124
+        },
+        {
+          "field": "smooth_location:value",
+          "before": -0.0009989849462503767,
+          "after": 0.09176462507870882
+        },
+        {
+          "field": "half=bottom:value",
+          "before": 0.04558614509153213,
+          "after": 0.08153015555503684
+        },
+        {
+          "field": "half=top:value",
+          "before": -0.04558614509153202,
+          "after": -0.08153015555503662
+        },
+        {
+          "field": "inning:value",
+          "before": 0.10550437771600656,
+          "after": -0.08060703093406889
+        },
+        {
+          "field": "outs=0:value",
+          "before": 0.052875336858274086,
+          "after": 0.07699241886552582
+        },
+        {
+          "field": "pitcher_k_rate:value",
+          "before": -0.05362235874850648,
+          "after": -0.06867456789924656
+        },
+        {
+          "field": "pitch_rest_hours:value",
+          "before": -0.046719380831884476,
+          "after": -0.06653172579472481
+        },
+        {
+          "field": "prior_games_pitches_5d:value",
+          "before": 0.005434319067225434,
+          "after": 0.0596354170403289
+        },
+        {
+          "field": "load_relative:missing",
+          "before": -0.04084164958316576,
+          "after": 0.05924460697079462
+        },
+        {
+          "field": "forecast1_log_n:value",
+          "before": -0.04012611032729181,
+          "after": -0.05424281849282903
+        },
+        {
+          "field": "load_relative:value",
+          "before": 0.3675302745326291,
+          "after": 0.05355542976606413
+        },
+        {
+          "field": "block_age_minutes:value",
+          "before": -0.08989067287733554,
+          "after": -0.05225107429153275
+        },
+        {
+          "field": "forecast2_log_n:value",
+          "before": -0.030087968661651768,
+          "after": -0.050724042303538025
+        },
+        {
+          "field": "base_state=4:value",
+          "before": -0.05841274096924797,
+          "after": -0.04977959685700688
+        },
+        {
+          "field": "outs=2:value",
+          "before": -0.03360769481328052,
+          "after": -0.049300935052839286
+        },
+        {
+          "field": "pool_rp_count:value",
+          "before": 0.056071660458889803,
+          "after": 0.048521729142899477
+        },
+        {
+          "field": "smooth_contact:value",
+          "before": 0.07458922725389049,
+          "after": 0.045259797491211964
+        },
+        {
+          "field": "current_bf:value",
+          "before": 0.2796125687877429,
+          "after": -0.04052629489287103
+        },
+        {
+          "field": "pitcher_hand=L:value",
+          "before": -0.03992961717011913,
+          "after": -0.035803201445953656
+        },
+        {
+          "field": "base_state=5:value",
+          "before": 0.1012059015582233,
+          "after": 0.03549118853182062
+        },
+        {
+          "field": "state_support=partial_or_unknown:value",
+          "before": 0.04413654583903774,
+          "after": 0.034107474764300934
+        },
+        {
+          "field": "state_support=three_known:value",
+          "before": -0.04413654583903751,
+          "after": -0.0341074747643007
+        },
+        {
+          "field": "pitcher_hand=R:value",
+          "before": 0.03553192517261407,
+          "after": 0.034018655064947556
+        },
+        {
+          "field": "n_stuff:value",
+          "before": 0.015412321555234886,
+          "after": -0.03332329618661775
+        },
+        {
+          "field": "n_velocity:value",
+          "before": 0.015412321555234886,
+          "after": -0.03332329618661775
+        },
+        {
+          "field": "n_location:value",
+          "before": 0.015306788122137503,
+          "after": -0.03321101905444171
+        },
+        {
+          "field": "smooth_contact:missing",
+          "before": 0.06674380015163406,
+          "after": 0.03242503210805439
+        },
+        {
+          "field": "forecast3_log_n:value",
+          "before": 0.004051427021152442,
+          "after": -0.03227301627587339
+        },
+        {
+          "field": "base_state=7:value",
+          "before": 0.1617103941044953,
+          "after": 0.03180565689133812
+        },
+        {
+          "field": "base_state=3:value",
+          "before": 0.1631785178475769,
+          "after": -0.027506676295893873
+        },
+        {
+          "field": "n_contact:value",
+          "before": -0.0713365409348269,
+          "after": -0.026024615659192764
+        },
+        {
+          "field": "n_stuff:missing",
+          "before": 0.009754987314479198,
+          "after": -0.020906299064687422
+        },
+        {
+          "field": "n_velocity:missing",
+          "before": 0.009754987314479198,
+          "after": -0.020906299064687422
+        },
+        {
+          "field": "n_location:missing",
+          "before": 0.009754987314479198,
+          "after": -0.020906299064687422
+        },
+        {
+          "field": "n_contact:missing",
+          "before": 0.009754987314479198,
+          "after": -0.020906299064687422
+        },
+        {
+          "field": "block_age_minutes:missing",
+          "before": 0.009754987314479198,
+          "after": -0.020906299064687422
+        },
+        {
+          "field": "pitcher_bb_rate:value",
+          "before": 0.06219833977438827,
+          "after": 0.018322083232419725
+        },
+        {
+          "field": "pool_rest:value",
+          "before": 0.005929273935085186,
+          "after": -0.015039883351559025
+        },
+        {
+          "field": "current_pitches:value",
+          "before": 0.3694448204725467,
+          "after": -0.01354135811886679
+        },
+        {
+          "field": "pitcher_hand=unknown:value",
+          "before": 0.032674493996679155,
+          "after": 0.012682317882504448
+        },
+        {
+          "field": "outs=1:value",
+          "before": -0.007147961070197871,
+          "after": -0.010026980827865626
+        },
+        {
+          "field": "entry_rest_hours:missing",
+          "before": -0.06275804230917228,
+          "after": -0.009588545247469637
+        },
+        {
+          "field": "forecast1_extra_base:value",
+          "before": -0.025472711256615703,
+          "after": 0.009353643902884566
+        },
+        {
+          "field": "smooth_stuff:value",
+          "before": -0.02534970803853103,
+          "after": 0.0071776417396219195
+        },
+        {
+          "field": "forecast1_nonout:value",
+          "before": -0.035481813508373275,
+          "after": 0.005522517925276992
+        },
+        {
+          "field": "entry_rest_hours:value",
+          "before": 0.012118872294021114,
+          "after": 0.005146473140328254
+        },
+        {
+          "field": "smooth_stuff:missing",
+          "before": -0.020740349278978866,
+          "after": 0.0007274955698703885
+        },
+        {
+          "field": "smooth_velocity:missing",
+          "before": -0.020740349278978866,
+          "after": 0.0007274955698703885
+        },
+        {
+          "field": "smooth_location:missing",
+          "before": -0.020740349278978866,
+          "after": 0.0007274955698703885
+        },
+        {
+          "field": "base_state=1:value",
+          "before": -0.10315157109300278,
+          "after": -5.874159692511071e-05
+        },
+        {
+          "field": "base_state=6:value",
+          "before": 0.04903557471763842,
+          "after": 5.2091333086825476e-05
+        }
+      ],
+      "smd_passed": false
+    },
+    {
+      "year": 2024,
+      "role": "RP",
+      "phase": "within_inning",
+      "scheme": "overlap",
+      "n": 5178,
+      "original_benchmark_max": 0.12106464358145684,
+      "extended_max": 0.17691328446868065,
+      "top_fields": [
+        {
+          "field": "forecast1_nonout:value",
+          "before": 0.1995073265024728,
+          "after": 0.17691328446868065
+        },
+        {
+          "field": "forecast1_log_n:value",
+          "before": 0.1851082352465083,
+          "after": 0.17113807551978044
+        },
+        {
+          "field": "forecast1_extra_base:value",
+          "before": 0.16661951402099776,
+          "after": 0.14700069062023594
+        },
+        {
+          "field": "n_stuff:missing",
+          "before": 0.04564026416763365,
+          "after": 0.12106464358145684
+        },
+        {
+          "field": "n_velocity:missing",
+          "before": 0.04564026416763365,
+          "after": 0.12106464358145684
+        },
+        {
+          "field": "n_location:missing",
+          "before": 0.04564026416763365,
+          "after": 0.12106464358145684
+        },
+        {
+          "field": "n_contact:missing",
+          "before": 0.04564026416763365,
+          "after": 0.12106464358145684
+        },
+        {
+          "field": "block_age_minutes:missing",
+          "before": 0.04564026416763365,
+          "after": 0.12106464358145684
+        },
+        {
+          "field": "pool_rp_count:value",
+          "before": 0.20597539594166642,
+          "after": 0.10888613095269191
+        },
+        {
+          "field": "base_state=0:value",
+          "before": -0.16500258987127137,
+          "after": 0.09482709763300985
+        }
+      ],
+      "all_fields": [
+        {
+          "field": "forecast1_nonout:value",
+          "before": 0.1995073265024728,
+          "after": 0.17691328446868065
+        },
+        {
+          "field": "forecast1_log_n:value",
+          "before": 0.1851082352465083,
+          "after": 0.17113807551978044
+        },
+        {
+          "field": "forecast1_extra_base:value",
+          "before": 0.16661951402099776,
+          "after": 0.14700069062023594
+        },
+        {
+          "field": "n_stuff:missing",
+          "before": 0.04564026416763365,
+          "after": 0.12106464358145684
+        },
+        {
+          "field": "n_velocity:missing",
+          "before": 0.04564026416763365,
+          "after": 0.12106464358145684
+        },
+        {
+          "field": "n_location:missing",
+          "before": 0.04564026416763365,
+          "after": 0.12106464358145684
+        },
+        {
+          "field": "n_contact:missing",
+          "before": 0.04564026416763365,
+          "after": 0.12106464358145684
+        },
+        {
+          "field": "block_age_minutes:missing",
+          "before": 0.04564026416763365,
+          "after": 0.12106464358145684
+        },
+        {
+          "field": "pool_rp_count:value",
+          "before": 0.20597539594166642,
+          "after": 0.10888613095269191
+        },
+        {
+          "field": "base_state=0:value",
+          "before": -0.16500258987127137,
+          "after": 0.09482709763300985
+        },
+        {
+          "field": "pool_pitches3:value",
+          "before": -0.14732693194314417,
+          "after": -0.08771771164376631
+        },
+        {
+          "field": "base_state=7:value",
+          "before": 0.06551789473999466,
+          "after": -0.0874245593352748
+        },
+        {
+          "field": "pitcher_hand=R:value",
+          "before": -0.23638194893009293,
+          "after": -0.07722059347155287
+        },
+        {
+          "field": "outs=2:value",
+          "before": -0.08060330741890531,
+          "after": -0.0771126859268542
+        },
+        {
+          "field": "pitcher_hand=L:value",
+          "before": 0.23727094564006745,
+          "after": 0.07698423876213654
+        },
+        {
+          "field": "half=bottom:value",
+          "before": 0.08330954439036492,
+          "after": 0.0766983195120587
+        },
+        {
+          "field": "half=top:value",
+          "before": -0.08330954439036492,
+          "after": -0.07669831951205815
+        },
+        {
+          "field": "forecast2_log_n:value",
+          "before": 0.08908529873585037,
+          "after": 0.07183391706057857
+        },
+        {
+          "field": "smooth_stuff:value",
+          "before": -0.06407668911023365,
+          "after": -0.07041232229750656
+        },
+        {
+          "field": "outs=1:value",
+          "before": 0.061688769248106866,
+          "after": 0.07019868119131528
+        },
+        {
+          "field": "pool_snapshot_age_minutes:value",
+          "before": 0.19286137038347936,
+          "after": 0.06836226413428385
+        },
+        {
+          "field": "smooth_contact:missing",
+          "before": 0.10141958372974352,
+          "after": 0.06660587112454511
+        },
+        {
+          "field": "pitch_rest_hours:value",
+          "before": -0.06328861981247798,
+          "after": -0.0646873573155266
+        },
+        {
+          "field": "pool_rest:value",
+          "before": 0.05515924176682407,
+          "after": 0.06195798906029212
+        },
+        {
+          "field": "state_support=partial_or_unknown:value",
+          "before": 0.058262307925516635,
+          "after": 0.06178176056074975
+        },
+        {
+          "field": "state_support=three_known:value",
+          "before": -0.058262307925516746,
+          "after": -0.06178176056074941
+        },
+        {
+          "field": "smooth_contact:value",
+          "before": -0.08074534712979836,
+          "after": -0.061559054869978806
+        },
+        {
+          "field": "smooth_stuff:missing",
+          "before": -0.013434162464863932,
+          "after": 0.057886094181798145
+        },
+        {
+          "field": "smooth_velocity:missing",
+          "before": -0.013434162464863932,
+          "after": 0.057886094181798145
+        },
+        {
+          "field": "smooth_location:missing",
+          "before": -0.015853543277139944,
+          "after": 0.05613343873881684
+        },
+        {
+          "field": "pitcher_hr_rate:value",
+          "before": 0.03268643494580137,
+          "after": 0.053995148826423874
+        },
+        {
+          "field": "defense_lead:value",
+          "before": 0.07281743045797866,
+          "after": -0.05011719869653016
+        },
+        {
+          "field": "pitcher_k_rate:value",
+          "before": -0.04879801066219805,
+          "after": -0.04775730897263319
+        },
+        {
+          "field": "smooth_location:value",
+          "before": -0.10861475213449877,
+          "after": -0.04009899566568269
+        },
+        {
+          "field": "n_contact:value",
+          "before": -0.07643524511313064,
+          "after": -0.031578878160639735
+        },
+        {
+          "field": "ability_log_n:value",
+          "before": 0.04404879510188443,
+          "after": 0.03133292206259478
+        },
+        {
+          "field": "forecast3_log_n:value",
+          "before": 0.026978848584439847,
+          "after": 0.029100752013831083
+        },
+        {
+          "field": "base_state=4:value",
+          "before": -0.036895660555560185,
+          "after": -0.02819249752015451
+        },
+        {
+          "field": "prior_games_pitches_5d:value",
+          "before": 0.08040872438265076,
+          "after": 0.027901651292618426
+        },
+        {
+          "field": "block_age_minutes:value",
+          "before": -0.09712403066968073,
+          "after": -0.027150934218791
+        },
+        {
+          "field": "pitcher_bb_rate:value",
+          "before": 0.01678941050062741,
+          "after": 0.025229900989565745
+        },
+        {
+          "field": "base_state=3:value",
+          "before": 0.08600369856613975,
+          "after": -0.024852792653609016
+        },
+        {
+          "field": "prior_games_pitches_3d:value",
+          "before": 0.06965798752393634,
+          "after": 0.024458058378865336
+        },
+        {
+          "field": "entry_rest_hours:value",
+          "before": -0.060179771398663526,
+          "after": -0.020801978744126298
+        },
+        {
+          "field": "base_state=6:value",
+          "before": -0.019011569320424134,
+          "after": -0.018055721057248692
+        },
+        {
+          "field": "current_bf:value",
+          "before": 0.018611816590992956,
+          "after": 0.017113885653073785
+        },
+        {
+          "field": "base_state=5:value",
+          "before": 0.056544183366187224,
+          "after": 0.0161776847487442
+        },
+        {
+          "field": "load_relative:value",
+          "before": 0.16580325786724176,
+          "after": -0.016100286355022666
+        },
+        {
+          "field": "outs=0:value",
+          "before": 0.03559582991515063,
+          "after": 0.015812500459428964
+        },
+        {
+          "field": "inning:value",
+          "before": -0.10922584658740525,
+          "after": 0.015394260555510828
+        },
+        {
+          "field": "smooth_velocity:value",
+          "before": -0.002442303798136775,
+          "after": -0.013941264434007422
+        },
+        {
+          "field": "base_state=2:value",
+          "before": 0.005445004901463377,
+          "after": -0.013203128680910257
+        },
+        {
+          "field": "base_state=1:value",
+          "before": 0.01915522846392279,
+          "after": 0.011825790429872725
+        },
+        {
+          "field": "current_pitches:value",
+          "before": 0.13690539487584974,
+          "after": 0.007932117509627183
+        },
+        {
+          "field": "pitcher_hand=unknown:value",
+          "before": -0.010345717809258512,
+          "after": 0.003896459526020677
+        },
+        {
+          "field": "n_location:value",
+          "before": 0.054968239488429806,
+          "after": 0.002732665497055475
+        },
+        {
+          "field": "n_stuff:value",
+          "before": 0.05451071177288244,
+          "after": 0.0024394995640061264
+        },
+        {
+          "field": "n_velocity:value",
+          "before": 0.05451071177288244,
+          "after": 0.0024394995640061264
+        }
+      ],
+      "smd_passed": false
+    },
+    {
+      "year": 2024,
+      "role": "RP",
+      "phase": "within_inning",
+      "scheme": "ipw",
+      "n": 5178,
+      "original_benchmark_max": 0.1449449286539208,
+      "extended_max": 0.18285774057743032,
+      "top_fields": [
+        {
+          "field": "forecast1_nonout:value",
+          "before": 0.1995073265024728,
+          "after": 0.18285774057743032
+        },
+        {
+          "field": "forecast1_log_n:value",
+          "before": 0.1851082352465083,
+          "after": 0.16239023815795084
+        },
+        {
+          "field": "forecast1_extra_base:value",
+          "before": 0.16661951402099776,
+          "after": 0.1481803049652178
+        },
+        {
+          "field": "n_stuff:missing",
+          "before": 0.04564026416763365,
+          "after": 0.1449449286539208
+        },
+        {
+          "field": "n_velocity:missing",
+          "before": 0.04564026416763365,
+          "after": 0.1449449286539208
+        },
+        {
+          "field": "n_location:missing",
+          "before": 0.04564026416763365,
+          "after": 0.1449449286539208
+        },
+        {
+          "field": "n_contact:missing",
+          "before": 0.04564026416763365,
+          "after": 0.1449449286539208
+        },
+        {
+          "field": "block_age_minutes:missing",
+          "before": 0.04564026416763365,
+          "after": 0.1449449286539208
+        },
+        {
+          "field": "outs=2:value",
+          "before": -0.08060330741890531,
+          "after": -0.1338043137870851
+        },
+        {
+          "field": "pool_rp_count:value",
+          "before": 0.20597539594166642,
+          "after": 0.118890464413332
+        }
+      ],
+      "all_fields": [
+        {
+          "field": "forecast1_nonout:value",
+          "before": 0.1995073265024728,
+          "after": 0.18285774057743032
+        },
+        {
+          "field": "forecast1_log_n:value",
+          "before": 0.1851082352465083,
+          "after": 0.16239023815795084
+        },
+        {
+          "field": "forecast1_extra_base:value",
+          "before": 0.16661951402099776,
+          "after": 0.1481803049652178
+        },
+        {
+          "field": "n_stuff:missing",
+          "before": 0.04564026416763365,
+          "after": 0.1449449286539208
+        },
+        {
+          "field": "n_velocity:missing",
+          "before": 0.04564026416763365,
+          "after": 0.1449449286539208
+        },
+        {
+          "field": "n_location:missing",
+          "before": 0.04564026416763365,
+          "after": 0.1449449286539208
+        },
+        {
+          "field": "n_contact:missing",
+          "before": 0.04564026416763365,
+          "after": 0.1449449286539208
+        },
+        {
+          "field": "block_age_minutes:missing",
+          "before": 0.04564026416763365,
+          "after": 0.1449449286539208
+        },
+        {
+          "field": "outs=2:value",
+          "before": -0.08060330741890531,
+          "after": -0.1338043137870851
+        },
+        {
+          "field": "pool_rp_count:value",
+          "before": 0.20597539594166642,
+          "after": 0.118890464413332
+        },
+        {
+          "field": "outs=1:value",
+          "before": 0.061688769248106866,
+          "after": 0.11766551785050076
+        },
+        {
+          "field": "pool_pitches3:value",
+          "before": -0.14732693194314417,
+          "after": -0.10158757658408549
+        },
+        {
+          "field": "defense_lead:value",
+          "before": 0.07281743045797866,
+          "after": -0.08545522276125679
+        },
+        {
+          "field": "pitcher_hand=L:value",
+          "before": 0.23727094564006745,
+          "after": 0.08214562320769281
+        },
+        {
+          "field": "base_state=0:value",
+          "before": -0.16500258987127137,
+          "after": 0.08170526684351061
+        },
+        {
+          "field": "pitcher_hand=R:value",
+          "before": -0.23638194893009293,
+          "after": -0.08094801351483043
+        },
+        {
+          "field": "forecast2_log_n:value",
+          "before": 0.08908529873585037,
+          "after": 0.08029016921016653
+        },
+        {
+          "field": "base_state=7:value",
+          "before": 0.06551789473999466,
+          "after": -0.07811497512851644
+        },
+        {
+          "field": "pool_rest:value",
+          "before": 0.05515924176682407,
+          "after": 0.070728736578071
+        },
+        {
+          "field": "pitch_rest_hours:value",
+          "before": -0.06328861981247798,
+          "after": -0.06631267187509819
+        },
+        {
+          "field": "smooth_contact:value",
+          "before": -0.08074534712979836,
+          "after": -0.06616263265100711
+        },
+        {
+          "field": "ability_log_n:value",
+          "before": 0.04404879510188443,
+          "after": 0.0656545322106201
+        },
+        {
+          "field": "half=top:value",
+          "before": -0.08330954439036492,
+          "after": -0.06301074340700034
+        },
+        {
+          "field": "half=bottom:value",
+          "before": 0.08330954439036492,
+          "after": 0.06301074340700023
+        },
+        {
+          "field": "pitcher_k_rate:value",
+          "before": -0.04879801066219805,
+          "after": -0.0599213141980181
+        },
+        {
+          "field": "pool_snapshot_age_minutes:value",
+          "before": 0.19286137038347936,
+          "after": 0.05967295600258684
+        },
+        {
+          "field": "smooth_stuff:value",
+          "before": -0.06407668911023365,
+          "after": -0.05875078601405863
+        },
+        {
+          "field": "smooth_contact:missing",
+          "before": 0.10141958372974352,
+          "after": 0.0578788427775243
+        },
+        {
+          "field": "smooth_stuff:missing",
+          "before": -0.013434162464863932,
+          "after": 0.050370603055630465
+        },
+        {
+          "field": "smooth_velocity:missing",
+          "before": -0.013434162464863932,
+          "after": 0.050370603055630465
+        },
+        {
+          "field": "block_age_minutes:value",
+          "before": -0.09712403066968073,
+          "after": -0.049649276031724844
+        },
+        {
+          "field": "smooth_location:missing",
+          "before": -0.015853543277139944,
+          "after": 0.0480628597015155
+        },
+        {
+          "field": "entry_rest_hours:value",
+          "before": -0.060179771398663526,
+          "after": -0.04469492824768479
+        },
+        {
+          "field": "prior_games_pitches_5d:value",
+          "before": 0.08040872438265076,
+          "after": 0.04454902559727771
+        },
+        {
+          "field": "smooth_location:value",
+          "before": -0.10861475213449877,
+          "after": -0.04438603210636231
+        },
+        {
+          "field": "state_support=partial_or_unknown:value",
+          "before": 0.058262307925516635,
+          "after": 0.04316154349655126
+        },
+        {
+          "field": "state_support=three_known:value",
+          "before": -0.058262307925516746,
+          "after": -0.043161543496551144
+        },
+        {
+          "field": "load_relative:value",
+          "before": 0.16580325786724176,
+          "after": -0.0407897198340559
+        },
+        {
+          "field": "prior_games_pitches_3d:value",
+          "before": 0.06965798752393634,
+          "after": 0.03714343035084909
+        },
+        {
+          "field": "outs=0:value",
+          "before": 0.03559582991515063,
+          "after": 0.03419455151992933
+        },
+        {
+          "field": "forecast3_log_n:value",
+          "before": 0.026978848584439847,
+          "after": 0.031806615927757936
+        },
+        {
+          "field": "pitcher_hr_rate:value",
+          "before": 0.03268643494580137,
+          "after": 0.0247682104623794
+        },
+        {
+          "field": "base_state=5:value",
+          "before": 0.056544183366187224,
+          "after": 0.02414613483733306
+        },
+        {
+          "field": "current_pitches:value",
+          "before": 0.13690539487584974,
+          "after": -0.023542218707027978
+        },
+        {
+          "field": "smooth_velocity:value",
+          "before": -0.002442303798136775,
+          "after": -0.023489539546388865
+        },
+        {
+          "field": "current_bf:value",
+          "before": 0.018611816590992956,
+          "after": -0.023053675858168737
+        },
+        {
+          "field": "base_state=3:value",
+          "before": 0.08600369856613975,
+          "after": -0.021293804450631226
+        },
+        {
+          "field": "base_state=4:value",
+          "before": -0.036895660555560185,
+          "after": -0.020319910955098497
+        },
+        {
+          "field": "n_contact:value",
+          "before": -0.07643524511313064,
+          "after": -0.019587445581922026
+        },
+        {
+          "field": "n_location:value",
+          "before": 0.054968239488429806,
+          "after": 0.017073040109576304
+        },
+        {
+          "field": "n_stuff:value",
+          "before": 0.05451071177288244,
+          "after": 0.016431658201121357
+        },
+        {
+          "field": "n_velocity:value",
+          "before": 0.05451071177288244,
+          "after": 0.016431658201121357
+        },
+        {
+          "field": "pitcher_hand=unknown:value",
+          "before": -0.010345717809258512,
+          "after": -0.01588012547270971
+        },
+        {
+          "field": "base_state=2:value",
+          "before": 0.005445004901463377,
+          "after": -0.013847321274251118
+        },
+        {
+          "field": "base_state=6:value",
+          "before": -0.019011569320424134,
+          "after": 0.010823020546492047
+        },
+        {
+          "field": "base_state=1:value",
+          "before": 0.01915522846392279,
+          "after": -0.007676017159422161
+        },
+        {
+          "field": "inning:value",
+          "before": -0.10922584658740525,
+          "after": -0.0010309892813971282
+        },
+        {
+          "field": "pitcher_bb_rate:value",
+          "before": 0.01678941050062741,
+          "after": -0.0006701022488730027
+        }
+      ],
+      "smd_passed": false
+    },
+    {
+      "year": 2024,
+      "role": "SP",
+      "phase": "between_innings",
+      "scheme": "overlap",
+      "n": 6810,
+      "original_benchmark_max": 0.15427541094516742,
+      "extended_max": 0.15427541094516742,
+      "top_fields": [
+        {
+          "field": "smooth_location:value",
+          "before": -0.10226323453954786,
+          "after": -0.15427541094516742
+        },
+        {
+          "field": "pool_snapshot_age_minutes:value",
+          "before": 0.09298145374319762,
+          "after": 0.14482371375597383
+        },
+        {
+          "field": "pitch_rest_hours:value",
+          "before": 0.08608764347564311,
+          "after": 0.14023670495087254
+        },
+        {
+          "field": "smooth_velocity:value",
+          "before": -0.08118531780639619,
+          "after": -0.12372437899175909
+        },
+        {
+          "field": "block_age_minutes:value",
+          "before": 0.07782753123826658,
+          "after": 0.11622079073499385
+        },
+        {
+          "field": "prior_games_pitches_3d:value",
+          "before": 0.05189695857350015,
+          "after": 0.10738296996415465
+        },
+        {
+          "field": "pool_pitches3:value",
+          "before": -0.05615964092435121,
+          "after": -0.10721000552037832
+        },
+        {
+          "field": "load_relative:value",
+          "before": 1.1431138106473002,
+          "after": 0.09315968588070395
+        },
+        {
+          "field": "pool_rp_count:value",
+          "before": 0.0337749039903609,
+          "after": 0.08652267537963257
+        },
+        {
+          "field": "half=bottom:value",
+          "before": 0.04448017118727432,
+          "after": 0.08067601136600863
+        }
+      ],
+      "all_fields": [
+        {
+          "field": "smooth_location:value",
+          "before": -0.10226323453954786,
+          "after": -0.15427541094516742
+        },
+        {
+          "field": "pool_snapshot_age_minutes:value",
+          "before": 0.09298145374319762,
+          "after": 0.14482371375597383
+        },
+        {
+          "field": "pitch_rest_hours:value",
+          "before": 0.08608764347564311,
+          "after": 0.14023670495087254
+        },
+        {
+          "field": "smooth_velocity:value",
+          "before": -0.08118531780639619,
+          "after": -0.12372437899175909
+        },
+        {
+          "field": "block_age_minutes:value",
+          "before": 0.07782753123826658,
+          "after": 0.11622079073499385
+        },
+        {
+          "field": "prior_games_pitches_3d:value",
+          "before": 0.05189695857350015,
+          "after": 0.10738296996415465
+        },
+        {
+          "field": "pool_pitches3:value",
+          "before": -0.05615964092435121,
+          "after": -0.10721000552037832
+        },
+        {
+          "field": "load_relative:value",
+          "before": 1.1431138106473002,
+          "after": 0.09315968588070395
+        },
+        {
+          "field": "pool_rp_count:value",
+          "before": 0.0337749039903609,
+          "after": 0.08652267537963257
+        },
+        {
+          "field": "half=bottom:value",
+          "before": 0.04448017118727432,
+          "after": 0.08067601136600863
+        },
+        {
+          "field": "half=top:value",
+          "before": -0.04448017118727432,
+          "after": -0.08067601136600852
+        },
+        {
+          "field": "smooth_contact:missing",
+          "before": -0.016694270431217788,
+          "after": 0.07420824453956819
+        },
+        {
+          "field": "forecast1_extra_base:value",
+          "before": -0.07628803246721934,
+          "after": 0.07294758298388808
+        },
+        {
+          "field": "current_pitches:value",
+          "before": 0.9954463458062202,
+          "after": 0.06946635128642542
+        },
+        {
+          "field": "ability_log_n:value",
+          "before": 0.12354646886859187,
+          "after": -0.06753692966243732
+        },
+        {
+          "field": "n_contact:value",
+          "before": -0.0030117545721288735,
+          "after": -0.06375587997857418
+        },
+        {
+          "field": "state_support=partial_or_unknown:value",
+          "before": -0.04627667419226866,
+          "after": 0.06292802745502697
+        },
+        {
+          "field": "state_support=three_known:value",
+          "before": 0.046276674192268906,
+          "after": -0.06292802745502697
+        },
+        {
+          "field": "pitcher_hand=R:value",
+          "before": 0.031236041305370884,
+          "after": 0.052398999598684
+        },
+        {
+          "field": "pitcher_hr_rate:value",
+          "before": -0.009945318901872018,
+          "after": 0.051008850472625586
+        },
+        {
+          "field": "pitcher_hand=L:value",
+          "before": -0.028643994874554605,
+          "after": -0.05086480785718069
+        },
+        {
+          "field": "entry_rest_hours:value",
+          "before": -0.03331977631429503,
+          "after": -0.04702869584770579
+        },
+        {
+          "field": "smooth_contact:value",
+          "before": 0.013697157667970849,
+          "after": 0.0468762890243399
+        },
+        {
+          "field": "smooth_stuff:value",
+          "before": -0.02378154178992128,
+          "after": -0.0467304123560216
+        },
+        {
+          "field": "current_bf:value",
+          "before": 0.8621003359204509,
+          "after": 0.045118353820668713
+        },
+        {
+          "field": "pitcher_bb_rate:value",
+          "before": 0.025617476275143873,
+          "after": 0.04475982737334338
+        },
+        {
+          "field": "defense_lead:value",
+          "before": 0.054992321589592164,
+          "after": -0.0427343863081074
+        },
+        {
+          "field": "prior_games_pitches_5d:value",
+          "before": 0.005031866796476923,
+          "after": 0.03661935757396891
+        },
+        {
+          "field": "smooth_stuff:missing",
+          "before": -0.0895759788739696,
+          "after": 0.0359029398135735
+        },
+        {
+          "field": "smooth_velocity:missing",
+          "before": -0.0895759788739696,
+          "after": 0.0359029398135735
+        },
+        {
+          "field": "smooth_location:missing",
+          "before": -0.0895759788739696,
+          "after": 0.0359029398135735
+        },
+        {
+          "field": "n_stuff:missing",
+          "before": -0.012845955901093007,
+          "after": 0.03438259019167579
+        },
+        {
+          "field": "n_velocity:missing",
+          "before": -0.012845955901093007,
+          "after": 0.03438259019167579
+        },
+        {
+          "field": "n_location:missing",
+          "before": -0.012845955901093007,
+          "after": 0.03438259019167579
+        },
+        {
+          "field": "n_contact:missing",
+          "before": -0.012845955901093007,
+          "after": 0.03438259019167579
+        },
+        {
+          "field": "block_age_minutes:missing",
+          "before": -0.012845955901093007,
+          "after": 0.03438259019167579
+        },
+        {
+          "field": "forecast2_log_n:value",
+          "before": -0.038206369465609305,
+          "after": 0.02540631810229179
+        },
+        {
+          "field": "forecast3_log_n:value",
+          "before": -0.03955458183190146,
+          "after": 0.022805767137459857
+        },
+        {
+          "field": "pitcher_k_rate:value",
+          "before": 0.07332639651901189,
+          "after": -0.020845688362444798
+        },
+        {
+          "field": "entry_rest_hours:missing",
+          "before": -0.1424709296382086,
+          "after": 0.01716948062871792
+        },
+        {
+          "field": "forecast1_log_n:value",
+          "before": 0.022170058525267346,
+          "after": -0.016778797464970557
+        },
+        {
+          "field": "pool_rest:value",
+          "before": 0.020824037037171436,
+          "after": 0.016250306546466142
+        },
+        {
+          "field": "pitcher_hand=unknown:value",
+          "before": -0.01619549113337591,
+          "after": -0.010980121751189242
+        },
+        {
+          "field": "inning:value",
+          "before": 0.6841948657968923,
+          "after": 0.0040701460356351565
+        },
+        {
+          "field": "n_stuff:value",
+          "before": 0.12181018212222622,
+          "after": 0.0037794642232738163
+        },
+        {
+          "field": "n_velocity:value",
+          "before": 0.12181018212222622,
+          "after": 0.0037794642232738163
+        },
+        {
+          "field": "load_relative:missing",
+          "before": -0.15690505939096153,
+          "after": 0.0037611661450949866
+        },
+        {
+          "field": "n_location:value",
+          "before": 0.12170320349492679,
+          "after": 0.003722519418732357
+        },
+        {
+          "field": "forecast1_nonout:value",
+          "before": -0.13943624622108516,
+          "after": -0.003070873828478067
+        }
+      ],
+      "smd_passed": false
+    },
+    {
+      "year": 2024,
+      "role": "SP",
+      "phase": "between_innings",
+      "scheme": "ipw",
+      "n": 6810,
+      "original_benchmark_max": 0.17487786068240105,
+      "extended_max": 0.17487786068240105,
+      "top_fields": [
+        {
+          "field": "pool_snapshot_age_minutes:value",
+          "before": 0.09298145374319762,
+          "after": 0.17487786068240105
+        },
+        {
+          "field": "pitch_rest_hours:value",
+          "before": 0.08608764347564311,
+          "after": 0.16807577662924844
+        },
+        {
+          "field": "current_pitches:value",
+          "before": 0.9954463458062202,
+          "after": 0.1656054595954181
+        },
+        {
+          "field": "current_bf:value",
+          "before": 0.8621003359204509,
+          "after": 0.16056231192506853
+        },
+        {
+          "field": "smooth_velocity:value",
+          "before": -0.08118531780639619,
+          "after": -0.1528865141098557
+        },
+        {
+          "field": "load_relative:value",
+          "before": 1.1431138106473002,
+          "after": 0.15118468907494886
+        },
+        {
+          "field": "block_age_minutes:value",
+          "before": 0.07782753123826658,
+          "after": 0.14315929855246648
+        },
+        {
+          "field": "smooth_location:value",
+          "before": -0.10226323453954786,
+          "after": -0.1317582154448197
+        },
+        {
+          "field": "pool_pitches3:value",
+          "before": -0.05615964092435121,
+          "after": -0.11933963837585532
+        },
+        {
+          "field": "prior_games_pitches_3d:value",
+          "before": 0.05189695857350015,
+          "after": 0.1173398525075958
+        }
+      ],
+      "all_fields": [
+        {
+          "field": "pool_snapshot_age_minutes:value",
+          "before": 0.09298145374319762,
+          "after": 0.17487786068240105
+        },
+        {
+          "field": "pitch_rest_hours:value",
+          "before": 0.08608764347564311,
+          "after": 0.16807577662924844
+        },
+        {
+          "field": "current_pitches:value",
+          "before": 0.9954463458062202,
+          "after": 0.1656054595954181
+        },
+        {
+          "field": "current_bf:value",
+          "before": 0.8621003359204509,
+          "after": 0.16056231192506853
+        },
+        {
+          "field": "smooth_velocity:value",
+          "before": -0.08118531780639619,
+          "after": -0.1528865141098557
+        },
+        {
+          "field": "load_relative:value",
+          "before": 1.1431138106473002,
+          "after": 0.15118468907494886
+        },
+        {
+          "field": "block_age_minutes:value",
+          "before": 0.07782753123826658,
+          "after": 0.14315929855246648
+        },
+        {
+          "field": "smooth_location:value",
+          "before": -0.10226323453954786,
+          "after": -0.1317582154448197
+        },
+        {
+          "field": "pool_pitches3:value",
+          "before": -0.05615964092435121,
+          "after": -0.11933963837585532
+        },
+        {
+          "field": "prior_games_pitches_3d:value",
+          "before": 0.05189695857350015,
+          "after": 0.1173398525075958
+        },
+        {
+          "field": "pool_rp_count:value",
+          "before": 0.0337749039903609,
+          "after": 0.07632601877616187
+        },
+        {
+          "field": "defense_lead:value",
+          "before": 0.054992321589592164,
+          "after": -0.07485952306490547
+        },
+        {
+          "field": "pitcher_hand=R:value",
+          "before": 0.031236041305370884,
+          "after": 0.06871412857706614
+        },
+        {
+          "field": "pitcher_hand=L:value",
+          "before": -0.028643994874554605,
+          "after": -0.06739309791685502
+        },
+        {
+          "field": "pitcher_hr_rate:value",
+          "before": -0.009945318901872018,
+          "after": 0.06728607590807698
+        },
+        {
+          "field": "forecast1_extra_base:value",
+          "before": -0.07628803246721934,
+          "after": 0.06593294280934793
+        },
+        {
+          "field": "smooth_stuff:value",
+          "before": -0.02378154178992128,
+          "after": -0.05709757297468108
+        },
+        {
+          "field": "inning:value",
+          "before": 0.6841948657968923,
+          "after": 0.055940216736409094
+        },
+        {
+          "field": "half=top:value",
+          "before": -0.04448017118727432,
+          "after": -0.04946129842973251
+        },
+        {
+          "field": "half=bottom:value",
+          "before": 0.04448017118727432,
+          "after": 0.049461298429732396
+        },
+        {
+          "field": "load_relative:missing",
+          "before": -0.15690505939096153,
+          "after": -0.04847122904302505
+        },
+        {
+          "field": "smooth_contact:value",
+          "before": 0.013697157667970849,
+          "after": 0.04693261188980451
+        },
+        {
+          "field": "n_stuff:value",
+          "before": 0.12181018212222622,
+          "after": 0.04401651345555018
+        },
+        {
+          "field": "n_velocity:value",
+          "before": 0.12181018212222622,
+          "after": 0.04401651345555018
+        },
+        {
+          "field": "n_location:value",
+          "before": 0.12170320349492679,
+          "after": 0.04399415619724193
+        },
+        {
+          "field": "entry_rest_hours:value",
+          "before": -0.03331977631429503,
+          "after": -0.04339673830878038
+        },
+        {
+          "field": "prior_games_pitches_5d:value",
+          "before": 0.005031866796476923,
+          "after": 0.03634158185310236
+        },
+        {
+          "field": "entry_rest_hours:missing",
+          "before": -0.1424709296382086,
+          "after": -0.03556236203693622
+        },
+        {
+          "field": "n_contact:value",
+          "before": -0.0030117545721288735,
+          "after": -0.03359787435720188
+        },
+        {
+          "field": "pitcher_bb_rate:value",
+          "before": 0.025617476275143873,
+          "after": 0.0246247148717322
+        },
+        {
+          "field": "forecast3_log_n:value",
+          "before": -0.03955458183190146,
+          "after": 0.024304539764211167
+        },
+        {
+          "field": "smooth_contact:missing",
+          "before": -0.016694270431217788,
+          "after": 0.022594832921027874
+        },
+        {
+          "field": "n_stuff:missing",
+          "before": -0.012845955901093007,
+          "after": 0.021998368426257617
+        },
+        {
+          "field": "n_velocity:missing",
+          "before": -0.012845955901093007,
+          "after": 0.021998368426257617
+        },
+        {
+          "field": "n_location:missing",
+          "before": -0.012845955901093007,
+          "after": 0.021998368426257617
+        },
+        {
+          "field": "n_contact:missing",
+          "before": -0.012845955901093007,
+          "after": 0.021998368426257617
+        },
+        {
+          "field": "block_age_minutes:missing",
+          "before": -0.012845955901093007,
+          "after": 0.021998368426257617
+        },
+        {
+          "field": "forecast1_log_n:value",
+          "before": 0.022170058525267346,
+          "after": 0.01755486612083138
+        },
+        {
+          "field": "pitcher_k_rate:value",
+          "before": 0.07332639651901189,
+          "after": -0.017351500915794106
+        },
+        {
+          "field": "forecast2_log_n:value",
+          "before": -0.038206369465609305,
+          "after": 0.016990918308512033
+        },
+        {
+          "field": "pitcher_hand=unknown:value",
+          "before": -0.01619549113337591,
+          "after": -0.01042468030674348
+        },
+        {
+          "field": "smooth_stuff:missing",
+          "before": -0.0895759788739696,
+          "after": -0.009286946191204811
+        },
+        {
+          "field": "smooth_velocity:missing",
+          "before": -0.0895759788739696,
+          "after": -0.009286946191204811
+        },
+        {
+          "field": "smooth_location:missing",
+          "before": -0.0895759788739696,
+          "after": -0.009286946191204811
+        },
+        {
+          "field": "ability_log_n:value",
+          "before": 0.12354646886859187,
+          "after": -0.008901843345811455
+        },
+        {
+          "field": "pool_rest:value",
+          "before": 0.020824037037171436,
+          "after": 0.006410787429245387
+        },
+        {
+          "field": "state_support=three_known:value",
+          "before": 0.046276674192268906,
+          "after": -0.0025781410529053623
+        },
+        {
+          "field": "state_support=partial_or_unknown:value",
+          "before": -0.04627667419226866,
+          "after": 0.002578141052905362
+        },
+        {
+          "field": "forecast1_nonout:value",
+          "before": -0.13943624622108516,
+          "after": -0.001583487184609543
+        }
+      ],
+      "smd_passed": false
+    },
+    {
+      "year": 2024,
+      "role": "SP",
+      "phase": "within_inning",
+      "scheme": "overlap",
+      "n": 7817,
+      "original_benchmark_max": 0.15269280189112772,
+      "extended_max": 0.15269280189112772,
+      "top_fields": [
+        {
+          "field": "base_state=4:value",
+          "before": -0.102239862175698,
+          "after": -0.15269280189112772
+        },
+        {
+          "field": "pool_pitches3:value",
+          "before": -0.0919255864287564,
+          "after": -0.13526815239154694
+        },
+        {
+          "field": "base_state=0:value",
+          "before": -0.13011649021314742,
+          "after": 0.13374500319696594
+        },
+        {
+          "field": "outs=2:value",
+          "before": -0.052195873856665964,
+          "after": -0.11204161472650973
+        },
+        {
+          "field": "pitcher_k_rate:value",
+          "before": -0.07746085233444926,
+          "after": -0.0946910319902128
+        },
+        {
+          "field": "forecast1_log_n:value",
+          "before": 0.08315260159315309,
+          "after": 0.08913592031847961
+        },
+        {
+          "field": "pitcher_bb_rate:value",
+          "before": 0.06788033567009953,
+          "after": 0.08204948875351038
+        },
+        {
+          "field": "smooth_velocity:value",
+          "before": -0.07684374545988377,
+          "after": -0.07879400763510121
+        },
+        {
+          "field": "forecast1_extra_base:value",
+          "before": 0.02575467726446562,
+          "after": 0.07780306007090654
+        },
+        {
+          "field": "defense_lead:value",
+          "before": -0.07865515845469563,
+          "after": -0.07767109282774294
+        }
+      ],
+      "all_fields": [
+        {
+          "field": "base_state=4:value",
+          "before": -0.102239862175698,
+          "after": -0.15269280189112772
+        },
+        {
+          "field": "pool_pitches3:value",
+          "before": -0.0919255864287564,
+          "after": -0.13526815239154694
+        },
+        {
+          "field": "base_state=0:value",
+          "before": -0.13011649021314742,
+          "after": 0.13374500319696594
+        },
+        {
+          "field": "outs=2:value",
+          "before": -0.052195873856665964,
+          "after": -0.11204161472650973
+        },
+        {
+          "field": "pitcher_k_rate:value",
+          "before": -0.07746085233444926,
+          "after": -0.0946910319902128
+        },
+        {
+          "field": "forecast1_log_n:value",
+          "before": 0.08315260159315309,
+          "after": 0.08913592031847961
+        },
+        {
+          "field": "pitcher_bb_rate:value",
+          "before": 0.06788033567009953,
+          "after": 0.08204948875351038
+        },
+        {
+          "field": "smooth_velocity:value",
+          "before": -0.07684374545988377,
+          "after": -0.07879400763510121
+        },
+        {
+          "field": "forecast1_extra_base:value",
+          "before": 0.02575467726446562,
+          "after": 0.07780306007090654
+        },
+        {
+          "field": "defense_lead:value",
+          "before": -0.07865515845469563,
+          "after": -0.07767109282774294
+        },
+        {
+          "field": "outs=1:value",
+          "before": 0.045689170901949044,
+          "after": 0.07356494469765652
+        },
+        {
+          "field": "current_pitches:value",
+          "before": 0.4447926554567508,
+          "after": 0.06114233262104676
+        },
+        {
+          "field": "pitcher_hr_rate:value",
+          "before": 0.03811275800494408,
+          "after": 0.06037744181434205
+        },
+        {
+          "field": "smooth_stuff:missing",
+          "before": 0.016867517663324706,
+          "after": 0.05940455889530888
+        },
+        {
+          "field": "smooth_velocity:missing",
+          "before": 0.016867517663324706,
+          "after": 0.05940455889530888
+        },
+        {
+          "field": "smooth_location:missing",
+          "before": 0.016867517663324706,
+          "after": 0.05940455889530888
+        },
+        {
+          "field": "current_bf:value",
+          "before": 0.37501007364989786,
+          "after": 0.05885852872951445
+        },
+        {
+          "field": "pool_rp_count:value",
+          "before": 0.03651090335506275,
+          "after": 0.05674878443450273
+        },
+        {
+          "field": "pool_snapshot_age_minutes:value",
+          "before": 0.1771619679313137,
+          "after": 0.05672972211647482
+        },
+        {
+          "field": "outs=0:value",
+          "before": 0.011166882418231315,
+          "after": 0.055985526411081364
+        },
+        {
+          "field": "half=bottom:value",
+          "before": 0.0114181653164834,
+          "after": 0.054395339320442375
+        },
+        {
+          "field": "half=top:value",
+          "before": -0.011418165316483512,
+          "after": -0.05439533932044194
+        },
+        {
+          "field": "base_state=7:value",
+          "before": 0.12993563625452656,
+          "after": 0.05298042747501127
+        },
+        {
+          "field": "smooth_contact:missing",
+          "before": 0.07418473625461772,
+          "after": 0.052918688155418475
+        },
+        {
+          "field": "pitcher_hand=L:value",
+          "before": 0.03795037963649213,
+          "after": 0.05201785716899681
+        },
+        {
+          "field": "ability_log_n:value",
+          "before": 0.02056732877217138,
+          "after": -0.05091064891525994
+        },
+        {
+          "field": "pitcher_hand=R:value",
+          "before": -0.03553757832040931,
+          "after": -0.04951891745899298
+        },
+        {
+          "field": "base_state=1:value",
+          "before": -0.12290509113086363,
+          "after": -0.048655581674497975
+        },
+        {
+          "field": "state_support=partial_or_unknown:value",
+          "before": 0.044714549790799515,
+          "after": 0.04814594669540183
+        },
+        {
+          "field": "state_support=three_known:value",
+          "before": -0.044714549790799515,
+          "after": -0.04814594669540159
+        },
+        {
+          "field": "prior_games_pitches_5d:value",
+          "before": 0.02474592325466159,
+          "after": 0.0478684766736644
+        },
+        {
+          "field": "smooth_contact:value",
+          "before": 0.05223918649615119,
+          "after": 0.045456668995793134
+        },
+        {
+          "field": "entry_rest_hours:value",
+          "before": -0.04525610226496218,
+          "after": -0.04518493809411282
+        },
+        {
+          "field": "n_contact:value",
+          "before": -0.06664406545172306,
+          "after": -0.04487968258815412
+        },
+        {
+          "field": "load_relative:value",
+          "before": 0.40668871548920776,
+          "after": 0.04402221351326574
+        },
+        {
+          "field": "n_stuff:missing",
+          "before": 0.016096801568800837,
+          "after": 0.04230879691164491
+        },
+        {
+          "field": "n_velocity:missing",
+          "before": 0.016096801568800837,
+          "after": 0.04230879691164491
+        },
+        {
+          "field": "n_location:missing",
+          "before": 0.016096801568800837,
+          "after": 0.04230879691164491
+        },
+        {
+          "field": "n_contact:missing",
+          "before": 0.016096801568800837,
+          "after": 0.04230879691164491
+        },
+        {
+          "field": "block_age_minutes:missing",
+          "before": 0.016096801568800837,
+          "after": 0.04230879691164491
+        },
+        {
+          "field": "block_age_minutes:value",
+          "before": -0.042587848067424786,
+          "after": 0.03855079299933252
+        },
+        {
+          "field": "pool_rest:value",
+          "before": -0.03119275163605185,
+          "after": -0.037687841612591755
+        },
+        {
+          "field": "smooth_stuff:value",
+          "before": -0.028020123285123284,
+          "after": -0.037003735162315046
+        },
+        {
+          "field": "base_state=2:value",
+          "before": -0.014315385419932653,
+          "after": -0.032780583569395214
+        },
+        {
+          "field": "load_relative:missing",
+          "before": -0.046957047707435286,
+          "after": 0.02880788749933804
+        },
+        {
+          "field": "pitch_rest_hours:value",
+          "before": 0.0390879420995479,
+          "after": 0.025923508943526376
+        },
+        {
+          "field": "forecast2_log_n:value",
+          "before": -0.036843032709457865,
+          "after": -0.02416437248516693
+        },
+        {
+          "field": "forecast3_log_n:value",
+          "before": -0.029183498550630026,
+          "after": -0.02115380053430215
+        },
+        {
+          "field": "prior_games_pitches_3d:value",
+          "before": 0.0049301216389513475,
+          "after": 0.020333331274670404
+        },
+        {
+          "field": "forecast1_nonout:value",
+          "before": -0.032321888444206505,
+          "after": 0.020050788464768335
+        },
+        {
+          "field": "entry_rest_hours:missing",
+          "before": -0.029437462574102295,
+          "after": 0.019555783875683144
+        },
+        {
+          "field": "smooth_location:value",
+          "before": -0.0027948793651944256,
+          "after": 0.01728331738391615
+        },
+        {
+          "field": "base_state=6:value",
+          "before": 0.0673270201504673,
+          "after": 0.015518071135789537
+        },
+        {
+          "field": "pitcher_hand=unknown:value",
+          "before": -0.012359689124830332,
+          "after": -0.012294318569931238
+        },
+        {
+          "field": "inning:value",
+          "before": 0.15981727332769807,
+          "after": -0.011622725368191741
+        },
+        {
+          "field": "n_stuff:value",
+          "before": 0.027663597116864003,
+          "after": -0.010804435036966585
+        },
+        {
+          "field": "n_velocity:value",
+          "before": 0.027663597116864003,
+          "after": -0.010804435036966585
+        },
+        {
+          "field": "n_location:value",
+          "before": 0.028150691371574246,
+          "after": -0.010383097026748608
+        },
+        {
+          "field": "base_state=5:value",
+          "before": 0.07917775659290253,
+          "after": 0.00950519043276307
+        },
+        {
+          "field": "base_state=3:value",
+          "before": 0.14775680478390785,
+          "after": 0.00672950046971019
+        }
+      ],
+      "smd_passed": false
+    },
+    {
+      "year": 2024,
+      "role": "SP",
+      "phase": "within_inning",
+      "scheme": "ipw",
+      "n": 7817,
+      "original_benchmark_max": 0.18139103091203337,
+      "extended_max": 0.18139103091203337,
+      "top_fields": [
+        {
+          "field": "base_state=0:value",
+          "before": -0.13011649021314742,
+          "after": 0.18139103091203337
+        },
+        {
+          "field": "base_state=4:value",
+          "before": -0.102239862175698,
+          "after": -0.14690196774411865
+        },
+        {
+          "field": "smooth_velocity:value",
+          "before": -0.07684374545988377,
+          "after": -0.1227374488262588
+        },
+        {
+          "field": "pool_pitches3:value",
+          "before": -0.0919255864287564,
+          "after": -0.12041544438157159
+        },
+        {
+          "field": "outs=2:value",
+          "before": -0.052195873856665964,
+          "after": -0.1095369914289776
+        },
+        {
+          "field": "defense_lead:value",
+          "before": -0.07865515845469563,
+          "after": -0.10135598576380095
+        },
+        {
+          "field": "current_bf:value",
+          "before": 0.37501007364989786,
+          "after": 0.09460732737294397
+        },
+        {
+          "field": "outs=1:value",
+          "before": 0.045689170901949044,
+          "after": 0.09009198676719413
+        },
+        {
+          "field": "pitcher_k_rate:value",
+          "before": -0.07746085233444926,
+          "after": -0.08886391588051604
+        },
+        {
+          "field": "forecast1_log_n:value",
+          "before": 0.08315260159315309,
+          "after": 0.08683930639935661
+        }
+      ],
+      "all_fields": [
+        {
+          "field": "base_state=0:value",
+          "before": -0.13011649021314742,
+          "after": 0.18139103091203337
+        },
+        {
+          "field": "base_state=4:value",
+          "before": -0.102239862175698,
+          "after": -0.14690196774411865
+        },
+        {
+          "field": "smooth_velocity:value",
+          "before": -0.07684374545988377,
+          "after": -0.1227374488262588
+        },
+        {
+          "field": "pool_pitches3:value",
+          "before": -0.0919255864287564,
+          "after": -0.12041544438157159
+        },
+        {
+          "field": "outs=2:value",
+          "before": -0.052195873856665964,
+          "after": -0.1095369914289776
+        },
+        {
+          "field": "defense_lead:value",
+          "before": -0.07865515845469563,
+          "after": -0.10135598576380095
+        },
+        {
+          "field": "current_bf:value",
+          "before": 0.37501007364989786,
+          "after": 0.09460732737294397
+        },
+        {
+          "field": "outs=1:value",
+          "before": 0.045689170901949044,
+          "after": 0.09009198676719413
+        },
+        {
+          "field": "pitcher_k_rate:value",
+          "before": -0.07746085233444926,
+          "after": -0.08886391588051604
+        },
+        {
+          "field": "forecast1_log_n:value",
+          "before": 0.08315260159315309,
+          "after": 0.08683930639935661
+        },
+        {
+          "field": "pitcher_hand=L:value",
+          "before": 0.03795037963649213,
+          "after": 0.08283979114873012
+        },
+        {
+          "field": "pitcher_hand=R:value",
+          "before": -0.03553757832040931,
+          "after": -0.07532952425230142
+        },
+        {
+          "field": "prior_games_pitches_5d:value",
+          "before": 0.02474592325466159,
+          "after": 0.07041922152692828
+        },
+        {
+          "field": "current_pitches:value",
+          "before": 0.4447926554567508,
+          "after": 0.06632087981385784
+        },
+        {
+          "field": "half=top:value",
+          "before": -0.011418165316483512,
+          "after": -0.06568724038790523
+        },
+        {
+          "field": "half=bottom:value",
+          "before": 0.0114181653164834,
+          "after": 0.06568724038790488
+        },
+        {
+          "field": "pitcher_hr_rate:value",
+          "before": 0.03811275800494408,
+          "after": 0.06144205588361398
+        },
+        {
+          "field": "pool_snapshot_age_minutes:value",
+          "before": 0.1771619679313137,
+          "after": 0.06071111706287342
+        },
+        {
+          "field": "forecast1_extra_base:value",
+          "before": 0.02575467726446562,
+          "after": 0.05939408263443892
+        },
+        {
+          "field": "pitcher_bb_rate:value",
+          "before": 0.06788033567009953,
+          "after": 0.05802490101237863
+        },
+        {
+          "field": "smooth_contact:value",
+          "before": 0.05223918649615119,
+          "after": 0.05619280691029839
+        },
+        {
+          "field": "entry_rest_hours:value",
+          "before": -0.04525610226496218,
+          "after": -0.05614100166469458
+        },
+        {
+          "field": "pool_rp_count:value",
+          "before": 0.03651090335506275,
+          "after": 0.054863352956773526
+        },
+        {
+          "field": "smooth_stuff:value",
+          "before": -0.028020123285123284,
+          "after": -0.052185066611034024
+        },
+        {
+          "field": "base_state=2:value",
+          "before": -0.014315385419932653,
+          "after": -0.05043670107212266
+        },
+        {
+          "field": "base_state=7:value",
+          "before": 0.12993563625452656,
+          "after": 0.04939794661338239
+        },
+        {
+          "field": "base_state=1:value",
+          "before": -0.12290509113086363,
+          "after": -0.04593132103182222
+        },
+        {
+          "field": "pitcher_hand=unknown:value",
+          "before": -0.012359689124830332,
+          "after": -0.03987795826528534
+        },
+        {
+          "field": "block_age_minutes:value",
+          "before": -0.042587848067424786,
+          "after": 0.037388424560528405
+        },
+        {
+          "field": "forecast3_log_n:value",
+          "before": -0.029183498550630026,
+          "after": -0.037247709597766764
+        },
+        {
+          "field": "forecast2_log_n:value",
+          "before": -0.036843032709457865,
+          "after": -0.03504385741611508
+        },
+        {
+          "field": "pitch_rest_hours:value",
+          "before": 0.0390879420995479,
+          "after": 0.034783419325525866
+        },
+        {
+          "field": "outs=0:value",
+          "before": 0.011166882418231315,
+          "after": 0.030997854888026418
+        },
+        {
+          "field": "base_state=6:value",
+          "before": 0.0673270201504673,
+          "after": 0.03021863305413266
+        },
+        {
+          "field": "pool_rest:value",
+          "before": -0.03119275163605185,
+          "after": -0.027949188068175927
+        },
+        {
+          "field": "base_state=3:value",
+          "before": 0.14775680478390785,
+          "after": -0.021914133718855575
+        },
+        {
+          "field": "n_contact:value",
+          "before": -0.06664406545172306,
+          "after": -0.01982972652096111
+        },
+        {
+          "field": "n_location:value",
+          "before": 0.028150691371574246,
+          "after": 0.015279079428986422
+        },
+        {
+          "field": "prior_games_pitches_3d:value",
+          "before": 0.0049301216389513475,
+          "after": 0.014939595392097507
+        },
+        {
+          "field": "n_stuff:value",
+          "before": 0.027663597116864003,
+          "after": 0.014810041047088638
+        },
+        {
+          "field": "n_velocity:value",
+          "before": 0.027663597116864003,
+          "after": 0.014810041047088638
+        },
+        {
+          "field": "ability_log_n:value",
+          "before": 0.02056732877217138,
+          "after": -0.013642230383049044
+        },
+        {
+          "field": "inning:value",
+          "before": 0.15981727332769807,
+          "after": 0.013318343918203237
+        },
+        {
+          "field": "n_stuff:missing",
+          "before": 0.016096801568800837,
+          "after": 0.012909548375730846
+        },
+        {
+          "field": "n_velocity:missing",
+          "before": 0.016096801568800837,
+          "after": 0.012909548375730846
+        },
+        {
+          "field": "n_location:missing",
+          "before": 0.016096801568800837,
+          "after": 0.012909548375730846
+        },
+        {
+          "field": "n_contact:missing",
+          "before": 0.016096801568800837,
+          "after": 0.012909548375730846
+        },
+        {
+          "field": "block_age_minutes:missing",
+          "before": 0.016096801568800837,
+          "after": 0.012909548375730846
+        },
+        {
+          "field": "smooth_contact:missing",
+          "before": 0.07418473625461772,
+          "after": 0.012470548007112173
+        },
+        {
+          "field": "load_relative:missing",
+          "before": -0.046957047707435286,
+          "after": 0.01119246704816976
+        },
+        {
+          "field": "smooth_stuff:missing",
+          "before": 0.016867517663324706,
+          "after": 0.00878533509681043
+        },
+        {
+          "field": "smooth_velocity:missing",
+          "before": 0.016867517663324706,
+          "after": 0.00878533509681043
+        },
+        {
+          "field": "smooth_location:missing",
+          "before": 0.016867517663324706,
+          "after": 0.00878533509681043
+        },
+        {
+          "field": "smooth_location:value",
+          "before": -0.0027948793651944256,
+          "after": 0.005152680718909756
+        },
+        {
+          "field": "load_relative:value",
+          "before": 0.40668871548920776,
+          "after": -0.00303742710738536
+        },
+        {
+          "field": "state_support=partial_or_unknown:value",
+          "before": 0.044714549790799515,
+          "after": -0.0019223279416727673
+        },
+        {
+          "field": "state_support=three_known:value",
+          "before": -0.044714549790799515,
+          "after": 0.0019223279416722958
+        },
+        {
+          "field": "entry_rest_hours:missing",
+          "before": -0.029437462574102295,
+          "after": 0.001453357716836163
+        },
+        {
+          "field": "base_state=5:value",
+          "before": 0.07917775659290253,
+          "after": -0.0010554551317605483
+        },
+        {
+          "field": "forecast1_nonout:value",
+          "before": -0.032321888444206505,
+          "after": -0.0007135065470329638
+        }
+      ],
+      "smd_passed": false
+    }
+  ],
+  "estimates_recomputed": false,
+  "original_frozen_artifacts_changed": false,
+  "formal_efficacy_passed": false
+}

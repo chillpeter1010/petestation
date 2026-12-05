@@ -21,6 +21,10 @@ from app.core.config import settings
 from app.repositories.pitch_repository import get_season_duckdb_path, resolve_pitch_table
 from app.services.batter_service import list_batter_leaderboard
 from app.services.pitch_stuff_cache_service import cache_path
+from app.services.batter_metric_contract import (
+    IN_PLAY_DESCRIPTIONS, SWING_DESCRIPTIONS, WHIFF_DESCRIPTIONS,
+    add_competitive_swing_flag, bunt_mask,
+)
 
 PITCH_GROUPS = {
     "fastballs": ("FF", "SI"),
@@ -72,11 +76,6 @@ STUFF_BINS = {
     "115_plus": (115.0, None, ">= 115"),
 }
 STUFF_BIN_OPTIONS = [{"value": key, "label": values[2]} for key, values in STUFF_BINS.items()]
-SWING_DESCRIPTIONS = {
-    "swinging_strike", "swinging_strike_blocked", "foul", "foul_tip",
-    "hit_into_play", "foul_bunt", "missed_bunt",
-}
-WHIFF_DESCRIPTIONS = {"swinging_strike", "swinging_strike_blocked", "missed_bunt"}
 CONTEXT_COLUMNS = ["pitch_type", "balls", "strikes", "stand", "p_throws", "_x_region", "_z_region"]
 AXIS_OPTIONS = [
     {"key": "adjusted_swing_pct", "label": "Adjusted Swing%", "unit": "%", "population": "Pitches seen", "description": "Swing rate recentered for pitch context."},
@@ -168,6 +167,8 @@ def build_stuff_attack_response(
     selected_pitch_types = _resolve_pitch_types(group_key, pitch_types)
     selected_hand = _resolve_pitcher_hand(pitcher_hand)
     bin_key = stuff_bin if stuff_bin in STUFF_BINS else "115_plus"
+    if "_competitive_swing" not in data:
+        data = _add_competitive_swing_flag(data)
     family = data[data["pitch_type"].isin(selected_pitch_types)].copy()
     if selected_hand != "All":
         family = family[family["p_throws"].fillna("").astype(str).str.upper().eq(selected_hand)].copy()
@@ -230,12 +231,14 @@ def _load_joined_rows(year: int, _db_mtime: int, _score_mtime: int) -> pd.DataFr
     with duckdb.connect(str(db_path), read_only=True) as connection:
         tables = {row[0] for row in connection.execute("SHOW TABLES").fetchall()}
         table = resolve_pitch_table(tables)
+        columns = {row[0] for row in connection.execute(f"DESCRIBE {table}").fetchall()}
+        bunt_fields = ", ".join(key if key in columns else f"NULL AS {key}" for key in ("events", "des"))
         pitches = connection.execute(
             f"""
             SELECT game_pk, at_bat_number, pitch_number, pitcher, batter, game_date,
                    pitch_type, description, balls, strikes, plate_x, plate_z,
                    sz_top, sz_bot, stand, p_throws, launch_speed, launch_angle,
-                   launch_speed_angle, estimated_woba_using_speedangle, delta_run_exp,
+                   launch_speed_angle, estimated_woba_using_speedangle, delta_run_exp, {bunt_fields},
                    bat_speed, swing_length, attack_angle, attack_direction,
                    swing_path_tilt, intercept_ball_minus_batter_pos_x_inches,
                    intercept_ball_minus_batter_pos_y_inches, hyper_speed, miss_distance
@@ -300,15 +303,17 @@ def _add_metric_flags(data: pd.DataFrame, include_expected: bool = True) -> pd.D
     result["_swing"] = description.isin(SWING_DESCRIPTIONS)
     result["_whiff"] = description.isin(WHIFF_DESCRIPTIONS)
     result["_contact"] = result["_swing"] & ~result["_whiff"]
-    result["_bbe"] = description.eq("hit_into_play")
-    result["_hard_hit"] = result["_bbe"] & pd.to_numeric(result["launch_speed"], errors="coerce").ge(95)
-    result["_barrel"] = result["_bbe"] & pd.to_numeric(result["launch_speed_angle"], errors="coerce").eq(6)
+    result["_bbe"] = description.isin(IN_PLAY_DESCRIPTIONS)
+    result["_bunt"] = bunt_mask(result)
+    result["_hard_hit"] = result["_bbe"] & pd.to_numeric(result["launch_speed"], errors="coerce").ge(95).fillna(False)
+    result["_barrel"] = result["_bbe"] & pd.to_numeric(result["launch_speed_angle"], errors="coerce").eq(6).fillna(False)
     top = pd.to_numeric(result["sz_top"], errors="coerce")
     bottom = pd.to_numeric(result["sz_bot"], errors="coerce")
     plate_x = pd.to_numeric(result["plate_x"], errors="coerce")
     plate_z = pd.to_numeric(result["plate_z"], errors="coerce")
     valid_height = top.gt(bottom)
     result["_zone"] = plate_x.between(-0.83, 0.83) & plate_z.ge(bottom.where(valid_height, 1.5)) & plate_z.le(top.where(valid_height, 3.5))
+    result["_located"] = plate_x.notna() & plate_z.notna()
     normalized_z = (plate_z - bottom.where(valid_height, 1.5)) / (top.where(valid_height, 3.5) - bottom.where(valid_height, 1.5))
     result["_x_region"] = pd.cut(plate_x, [-np.inf, -0.83, 0.83, np.inf], labels=False).fillna(-1)
     result["_z_region"] = pd.cut(normalized_z, [-np.inf, 0, 1, np.inf], labels=False).fillna(-1)
@@ -320,8 +325,8 @@ def _add_metric_flags(data: pd.DataFrame, include_expected: bool = True) -> pd.D
         result = _add_competitive_swing_flag(result)
     result["_competitive_bat_speed"] = result["bat_speed"].where(result["_competitive_swing"])
     result["_fast_swing"] = result["_competitive_swing"] & result["bat_speed"].ge(75)
-    result["_ideal_attack_angle"] = result["attack_angle"].between(5, 20).where(result["attack_angle"].notna())
-    result["_miss_distance"] = result["miss_distance"].where(result["_whiff"])
+    result["_ideal_attack_angle"] = result["attack_angle"].between(5, 20).where(result["attack_angle"].notna() & ~result["_bunt"])
+    result["_miss_distance"] = result["miss_distance"].where(result["_whiff"] & ~result["_bunt"])
     if include_expected:
         for column in CONTEXT_COLUMNS:
             result[column] = result[column].fillna("-")
@@ -334,18 +339,7 @@ def _add_metric_flags(data: pd.DataFrame, include_expected: bool = True) -> pd.D
 
 
 def _add_competitive_swing_flag(data: pd.DataFrame) -> pd.DataFrame:
-    result = data.copy()
-    if result.empty:
-        result["_competitive_swing"] = pd.Series(dtype=bool)
-        return result
-    description = result["description"].fillna("").astype(str).str.lower()
-    swing = description.isin(SWING_DESCRIPTIONS)
-    bat_speed = pd.to_numeric(result["bat_speed"], errors="coerce") if "bat_speed" in result else pd.Series(np.nan, index=result.index)
-    exit_velocity = pd.to_numeric(result["launch_speed"], errors="coerce") if "launch_speed" in result else pd.Series(np.nan, index=result.index)
-    tracked = bat_speed.where(swing)
-    threshold = tracked.groupby(result["batter"]).transform(lambda values: values.quantile(0.10))
-    result["_competitive_swing"] = swing & bat_speed.notna() & (bat_speed.ge(threshold) | (bat_speed.ge(60) & exit_velocity.ge(90)))
-    return result
+    return add_competitive_swing_flag(data)
 
 
 def _aggregate_batters(data: pd.DataFrame, identities: dict[int, tuple[str, str]]) -> list[StuffAttackLeaderboardRow]:
@@ -439,7 +433,7 @@ def _metric_set(data: pd.DataFrame) -> StuffAttackMetricSet:
     swings = data[data["_swing"]]
     bbe = data[data["_bbe"]]
     zone = data[data["_zone"]]
-    chase = data[~data["_zone"]]
+    chase = data[~data["_zone"] & data["_located"]]
     return StuffAttackMetricSet(
         pitches_seen=len(data),
         swings=len(swings),
@@ -449,8 +443,8 @@ def _metric_set(data: pd.DataFrame) -> StuffAttackMetricSet:
         chase_pct=_rate(chase["_swing"]),
         contact_pct=_rate(swings["_contact"]),
         whiff_pct=_rate(swings["_whiff"]),
-        hard_hit_pct=_rate(bbe["_hard_hit"]),
-        barrel_pct=_rate(bbe["_barrel"]),
+        hard_hit_pct=_bbe_rate(bbe, "_hard_hit", "launch_speed"),
+        barrel_pct=_bbe_rate(bbe, "_barrel", "launch_speed_angle"),
         xwoba_contact=_mean(bbe["_xwoba_contact"]),
         rv_per_100_seen=_mean(data["_rv"], 100),
         rv_per_100_swings=_mean(swings["_rv"], 100),
@@ -458,7 +452,7 @@ def _metric_set(data: pd.DataFrame) -> StuffAttackMetricSet:
 
 
 def _axis_metrics(data: pd.DataFrame, metrics: StuffAttackMetricSet) -> dict[str, float | None]:
-    swings = data[data["_swing"]]
+    swings = data[data["_swing"] & ~data["_bunt"]]
     competitive = data[data["_competitive_swing"]]
     bbe = data[data["_bbe"]]
     whiffs = data[data["_whiff"]]
@@ -477,11 +471,11 @@ def _axis_metrics(data: pd.DataFrame, metrics: StuffAttackMetricSet) -> dict[str
         "avg_attack_angle": _mean(swings["attack_angle"]),
         "ideal_attack_angle_pct": _rate(swings["_ideal_attack_angle"].dropna()),
         "avg_swing_path_tilt": _mean(swings["swing_path_tilt"]),
-        "avg_exit_velocity": _mean(bbe["launch_speed"]),
+        "avg_exit_velocity": _mean(bbe.loc[~bbe["_bunt"], "launch_speed"]),
         "hard_hit_pct": metrics.hard_hit_pct,
         "barrel_pct": metrics.barrel_pct,
         "xwoba_contact": metrics.xwoba_contact,
-        "avg_launch_angle": _mean(bbe["launch_angle"]),
+        "avg_launch_angle": _mean(bbe.loc[~bbe["_bunt"], "launch_angle"]),
         "avg_miss_distance": _mean(whiffs["_miss_distance"]),
     }
     return values
@@ -494,18 +488,20 @@ def _axis_samples(data: pd.DataFrame) -> dict[str, int]:
     whiffs = data[data["_whiff"]]
     return {
         "adjusted_swing_pct": len(data), "swing_pct": len(data),
-        "chase_pct": int((~data["_zone"]).sum()),
+        "chase_pct": int((~data["_zone"] & data["_located"]).sum()),
         "adjusted_contact_pct": len(swings), "contact_pct": len(swings), "whiff_pct": len(swings),
         "adjusted_rv_per_100_swings": len(swings), "rv_per_100_swings": len(swings),
         "avg_bat_speed": int(competitive["bat_speed"].notna().sum()), "fast_swing_pct": len(competitive),
-        "avg_swing_length": int(swings["swing_length"].notna().sum()),
-        "avg_attack_angle": int(swings["attack_angle"].notna().sum()),
-        "ideal_attack_angle_pct": int(swings["attack_angle"].notna().sum()),
-        "avg_swing_path_tilt": int(swings["swing_path_tilt"].notna().sum()),
-        "avg_exit_velocity": int(bbe["launch_speed"].notna().sum()),
+        "avg_swing_length": int(swings.loc[~swings["_bunt"], "swing_length"].notna().sum()),
+        "avg_attack_angle": int(swings.loc[~swings["_bunt"], "attack_angle"].notna().sum()),
+        "ideal_attack_angle_pct": int(swings.loc[~swings["_bunt"], "attack_angle"].notna().sum()),
+        "avg_swing_path_tilt": int(swings.loc[~swings["_bunt"], "swing_path_tilt"].notna().sum()),
+        "avg_exit_velocity": int(bbe.loc[~bbe["_bunt"], "launch_speed"].notna().sum()),
         "hard_hit_pct": len(bbe), "barrel_pct": len(bbe),
         "xwoba_contact": int(bbe["_xwoba_contact"].notna().sum()),
-        "avg_launch_angle": int(bbe["launch_angle"].notna().sum()),
+        "hard_hit_tracked_bbe": int(bbe["launch_speed"].notna().sum()),
+        "barrel_tracked_bbe": int(bbe["launch_speed_angle"].notna().sum()),
+        "avg_launch_angle": int(bbe.loc[~bbe["_bunt"], "launch_angle"].notna().sum()),
         "avg_miss_distance": int(whiffs["_miss_distance"].notna().sum()),
     }
 
@@ -533,6 +529,13 @@ def _build_response_curve(data: pd.DataFrame, batter_id: int) -> list[StuffAttac
 
 def _rate(values: pd.Series) -> float | None:
     return _mean(values.astype(float), 100)
+
+
+def _bbe_rate(bbe: pd.DataFrame, flag: str, source: str) -> float | None:
+    # All BBE denominator, with tracked support exposed separately. No source => null.
+    if bbe.empty or not bbe[source].notna().any():
+        return None
+    return round(float(bbe[flag].sum()) / len(bbe) * 100, 3)
 
 
 def _mean(values: pd.Series, multiplier: float = 1) -> float | None:

@@ -1,0 +1,1520 @@
+{
+  "version": "pitcher_battery_integration_v1",
+  "date": "2026-11-23",
+  "completed_slices": [
+    "19.1",
+    "19.2",
+    "19.3",
+    "19.4",
+    "19.5",
+    "19.6"
+  ],
+  "decisions": [
+    {
+      "role": "SP",
+      "development_gates": {
+        "R2": false,
+        "R1": false
+      },
+      "selected": "R0",
+      "selection_uses_2024": false,
+      "diagnostic_direction_ok": true,
+      "adopted": "R0",
+      "battery_increment_passed": false,
+      "reason": "Keep frozen original predictor; battery remains descriptive"
+    },
+    {
+      "role": "RP",
+      "development_gates": {
+        "R2": false,
+        "R1": false
+      },
+      "selected": "R0",
+      "selection_uses_2024": false,
+      "diagnostic_direction_ok": true,
+      "adopted": "R0",
+      "battery_increment_passed": false,
+      "reason": "Keep frozen original predictor; battery remains descriptive"
+    }
+  ],
+  "coverage": [
+    {
+      "year": 2021,
+      "role": "RP",
+      "n": 39515,
+      "observed": 31365,
+      "primary_n": 11607,
+      "primary_observed": 10209,
+      "known": 28154,
+      "primary_observed_known": 9039,
+      "statuses": {
+        "supported": 28154,
+        "warmup_unknown": 11361
+      }
+    },
+    {
+      "year": 2021,
+      "role": "SP",
+      "n": 92403,
+      "observed": 88556,
+      "primary_n": 92403,
+      "primary_observed": 88556,
+      "known": 71378,
+      "primary_observed_known": 68434,
+      "statuses": {
+        "supported": 71378,
+        "warmup_unknown": 21025
+      }
+    },
+    {
+      "year": 2022,
+      "role": "RP",
+      "n": 40972,
+      "observed": 30638,
+      "primary_n": 12601,
+      "primary_observed": 11035,
+      "known": 37679,
+      "primary_observed_known": 10868,
+      "statuses": {
+        "supported": 37679,
+        "warmup_unknown": 3293
+      }
+    },
+    {
+      "year": 2022,
+      "role": "SP",
+      "n": 96351,
+      "observed": 91683,
+      "primary_n": 96351,
+      "primary_observed": 91683,
+      "known": 92245,
+      "primary_observed_known": 87797,
+      "statuses": {
+        "supported": 92245,
+        "warmup_unknown": 4106
+      }
+    },
+    {
+      "year": 2023,
+      "role": "RP",
+      "n": 43700,
+      "observed": 33684,
+      "primary_n": 12301,
+      "primary_observed": 10760,
+      "known": 40674,
+      "primary_observed_known": 10628,
+      "statuses": {
+        "supported": 40674,
+        "warmup_unknown": 3026
+      }
+    },
+    {
+      "year": 2023,
+      "role": "SP",
+      "n": 95865,
+      "observed": 91313,
+      "primary_n": 95865,
+      "primary_observed": 91313,
+      "known": 91345,
+      "primary_observed_known": 87027,
+      "statuses": {
+        "supported": 91345,
+        "warmup_unknown": 4520
+      }
+    },
+    {
+      "year": 2024,
+      "role": "RP",
+      "n": 41447,
+      "observed": 31369,
+      "primary_n": 12134,
+      "primary_observed": 10534,
+      "known": 39054,
+      "primary_observed_known": 10396,
+      "statuses": {
+        "supported": 39054,
+        "warmup_unknown": 2393
+      }
+    },
+    {
+      "year": 2024,
+      "role": "SP",
+      "n": 96627,
+      "observed": 92010,
+      "primary_n": 96627,
+      "primary_observed": 92010,
+      "known": 92734,
+      "primary_observed_known": 88327,
+      "statuses": {
+        "supported": 92734,
+        "warmup_unknown": 3893
+      }
+    }
+  ],
+  "folds": [
+    {
+      "year": 2022,
+      "role": "SP",
+      "n": 96351,
+      "primary_n": 96351,
+      "observed_n": 91683,
+      "support": true,
+      "metrics": {
+        "R0": {
+          "n": 91683,
+          "positive": 8003,
+          "brier": 0.06693964457832796,
+          "ece": 0.011333607670318518,
+          "mean_risk": 0.09075018083656065,
+          "rate": 0.08728990107217259,
+          "log_loss": 0.24175096252983289
+        },
+        "R1": {
+          "n": 91683,
+          "positive": 8003,
+          "brier": 0.06693964457832796,
+          "ece": 0.011333607670318518,
+          "mean_risk": 0.09075018083656065,
+          "rate": 0.08728990107217259,
+          "log_loss": 0.24175096252983289
+        },
+        "Rcap": {
+          "n": 91683,
+          "positive": 8003,
+          "brier": 0.06694643226311454,
+          "ece": 0.011335285238343314,
+          "mean_risk": 0.09074074277680955,
+          "rate": 0.08728990107217259,
+          "log_loss": 0.2417489627857563
+        },
+        "R2": {
+          "n": 91683,
+          "positive": 8003,
+          "brier": 0.06693898743951181,
+          "ece": 0.011426800621444374,
+          "mean_risk": 0.09077927672307323,
+          "rate": 0.08728990107217259,
+          "log_loss": 0.24173811082288987
+        }
+      },
+      "contrasts": [
+        {
+          "new": "R1",
+          "base": "R0",
+          "relative_brier_delta": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "confidence": 0.975,
+          "n": 91683,
+          "games": 2430,
+          "pitchers": 361,
+          "fixed_models": true
+        },
+        {
+          "new": "Rcap",
+          "base": "R1",
+          "relative_brier_delta": 0.00010140007209979984,
+          "interval": [
+            -0.00014234429712416645,
+            0.00034072421557146713
+          ],
+          "confidence": 0.95,
+          "n": 91683,
+          "games": 2430,
+          "pitchers": 361,
+          "fixed_models": true
+        },
+        {
+          "new": "R2",
+          "base": "Rcap",
+          "relative_brier_delta": -0.00011120568118516694,
+          "interval": [
+            -0.00025757560178540337,
+            4.610283827999823e-05
+          ],
+          "confidence": 0.95,
+          "n": 91683,
+          "games": 2430,
+          "pitchers": 361,
+          "fixed_models": true
+        },
+        {
+          "new": "R2",
+          "base": "R1",
+          "relative_brier_delta": -9.816885349400728e-06,
+          "interval": [
+            -0.00035971964406104965,
+            0.00031216519346103706
+          ],
+          "confidence": 0.975,
+          "n": 91683,
+          "games": 2430,
+          "pitchers": 361,
+          "fixed_models": true
+        }
+      ],
+      "test2025_outcomes_examined": false
+    },
+    {
+      "year": 2022,
+      "role": "RP",
+      "n": 40972,
+      "primary_n": 12601,
+      "observed_n": 11035,
+      "support": true,
+      "metrics": {
+        "R0": {
+          "n": 11035,
+          "positive": 1697,
+          "brier": 0.11041401618219063,
+          "ece": 0.015605402478161948,
+          "mean_risk": 0.139242327710259,
+          "rate": 0.15378341640235613,
+          "log_loss": 0.3588779387626883
+        },
+        "R1": {
+          "n": 11035,
+          "positive": 1697,
+          "brier": 0.11034792385360938,
+          "ece": 0.015560567269205615,
+          "mean_risk": 0.13923213946161941,
+          "rate": 0.15378341640235613,
+          "log_loss": 0.3587625600581196
+        },
+        "Rcap": {
+          "n": 11035,
+          "positive": 1697,
+          "brier": 0.11034958041952805,
+          "ece": 0.015561643263375367,
+          "mean_risk": 0.13932851546165664,
+          "rate": 0.15378341640235613,
+          "log_loss": 0.3587574542348782
+        },
+        "R2": {
+          "n": 11035,
+          "positive": 1697,
+          "brier": 0.11035962211867345,
+          "ece": 0.015332649654992309,
+          "mean_risk": 0.13975226057189202,
+          "rate": 0.15378341640235613,
+          "log_loss": 0.3587348219205856
+        }
+      },
+      "contrasts": [
+        {
+          "new": "R1",
+          "base": "R0",
+          "relative_brier_delta": -0.0005985864011339714,
+          "interval": [
+            -0.002042222366644135,
+            0.0008011044378836146
+          ],
+          "confidence": 0.975,
+          "n": 11035,
+          "games": 2178,
+          "pitchers": 380,
+          "fixed_models": true
+        },
+        {
+          "new": "Rcap",
+          "base": "R1",
+          "relative_brier_delta": 1.5012207396525312e-05,
+          "interval": [
+            -0.000549570940584951,
+            0.0006137774715141525
+          ],
+          "confidence": 0.95,
+          "n": 11035,
+          "games": 2178,
+          "pitchers": 380,
+          "fixed_models": true
+        },
+        {
+          "new": "R2",
+          "base": "Rcap",
+          "relative_brier_delta": 9.09989789468213e-05,
+          "interval": [
+            -0.0007260333164808369,
+            0.0009377646928142763
+          ],
+          "confidence": 0.95,
+          "n": 11035,
+          "games": 2178,
+          "pitchers": 380,
+          "fixed_models": true
+        },
+        {
+          "new": "R2",
+          "base": "R1",
+          "relative_brier_delta": 0.00010601255243902763,
+          "interval": [
+            -0.0010377126625772982,
+            0.0012279851301378697
+          ],
+          "confidence": 0.975,
+          "n": 11035,
+          "games": 2178,
+          "pitchers": 380,
+          "fixed_models": true
+        }
+      ],
+      "test2025_outcomes_examined": false
+    },
+    {
+      "year": 2023,
+      "role": "SP",
+      "n": 95865,
+      "primary_n": 95865,
+      "observed_n": 91313,
+      "support": true,
+      "metrics": {
+        "R0": {
+          "n": 91313,
+          "positive": 8551,
+          "brier": 0.0720384787972317,
+          "ece": 0.0072025674673690905,
+          "mean_risk": 0.08644236808397629,
+          "rate": 0.09364493555134537,
+          "log_loss": 0.2576876702936228
+        },
+        "R1": {
+          "n": 91313,
+          "positive": 8551,
+          "brier": 0.07202774960233817,
+          "ece": 0.0071714348379207865,
+          "mean_risk": 0.08647350071342459,
+          "rate": 0.09364493555134537,
+          "log_loss": 0.25765350092161593
+        },
+        "Rcap": {
+          "n": 91313,
+          "positive": 8551,
+          "brier": 0.07203514457252412,
+          "ece": 0.007082544090007439,
+          "mean_risk": 0.08656239146133793,
+          "rate": 0.09364493555134537,
+          "log_loss": 0.25767830050360324
+        },
+        "R2": {
+          "n": 91313,
+          "positive": 8551,
+          "brier": 0.07202536672816155,
+          "ece": 0.007248402381346337,
+          "mean_risk": 0.08639653316999904,
+          "rate": 0.09364493555134537,
+          "log_loss": 0.2576608706124447
+        }
+      },
+      "contrasts": [
+        {
+          "new": "R1",
+          "base": "R0",
+          "relative_brier_delta": -0.00014893699967943874,
+          "interval": [
+            -0.00034935572498159194,
+            3.849975765650266e-05
+          ],
+          "confidence": 0.975,
+          "n": 91313,
+          "games": 2429,
+          "pitchers": 377,
+          "fixed_models": true
+        },
+        {
+          "new": "Rcap",
+          "base": "R1",
+          "relative_brier_delta": 0.0001026683497231673,
+          "interval": [
+            -8.253834285373451e-05,
+            0.0003158259045800662
+          ],
+          "confidence": 0.95,
+          "n": 91313,
+          "games": 2429,
+          "pitchers": 377,
+          "fixed_models": true
+        },
+        {
+          "new": "R2",
+          "base": "Rcap",
+          "relative_brier_delta": -0.00013573713803993748,
+          "interval": [
+            -0.0004672657840716189,
+            0.00016860437915540197
+          ],
+          "confidence": 0.95,
+          "n": 91313,
+          "games": 2429,
+          "pitchers": 377,
+          "fixed_models": true
+        },
+        {
+          "new": "R2",
+          "base": "R1",
+          "relative_brier_delta": -3.308272422464231e-05,
+          "interval": [
+            -0.0003116093037009987,
+            0.00026535664390320393
+          ],
+          "confidence": 0.975,
+          "n": 91313,
+          "games": 2429,
+          "pitchers": 377,
+          "fixed_models": true
+        }
+      ],
+      "test2025_outcomes_examined": false
+    },
+    {
+      "year": 2023,
+      "role": "RP",
+      "n": 43700,
+      "primary_n": 12301,
+      "observed_n": 10760,
+      "support": true,
+      "metrics": {
+        "R0": {
+          "n": 10760,
+          "positive": 1616,
+          "brier": 0.10852362272737966,
+          "ece": 0.008902232624382021,
+          "mean_risk": 0.14128364098156593,
+          "rate": 0.15018587360594796,
+          "log_loss": 0.355971766630905
+        },
+        "R1": {
+          "n": 10760,
+          "positive": 1616,
+          "brier": 0.10852581757828103,
+          "ece": 0.00889860336675781,
+          "mean_risk": 0.14128727023919016,
+          "rate": 0.15018587360594796,
+          "log_loss": 0.35597358037161536
+        },
+        "Rcap": {
+          "n": 10760,
+          "positive": 1616,
+          "brier": 0.10852581757828103,
+          "ece": 0.00889860336675781,
+          "mean_risk": 0.14128727023919016,
+          "rate": 0.15018587360594796,
+          "log_loss": 0.35597358037161536
+        },
+        "R2": {
+          "n": 10760,
+          "positive": 1616,
+          "brier": 0.10853500799760168,
+          "ece": 0.009023288906795756,
+          "mean_risk": 0.1411625846991522,
+          "rate": 0.15018587360594796,
+          "log_loss": 0.35603615582258424
+        }
+      },
+      "contrasts": [
+        {
+          "new": "R1",
+          "base": "R0",
+          "relative_brier_delta": 2.0224637237609144e-05,
+          "interval": [
+            -0.00040285738574867075,
+            0.00047066944018313333
+          ],
+          "confidence": 0.975,
+          "n": 10760,
+          "games": 2154,
+          "pitchers": 366,
+          "fixed_models": true
+        },
+        {
+          "new": "Rcap",
+          "base": "R1",
+          "relative_brier_delta": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "confidence": 0.95,
+          "n": 10760,
+          "games": 2154,
+          "pitchers": 366,
+          "fixed_models": true
+        },
+        {
+          "new": "R2",
+          "base": "Rcap",
+          "relative_brier_delta": 8.468417493401326e-05,
+          "interval": [
+            -0.0007107215357857365,
+            0.0008179776261920688
+          ],
+          "confidence": 0.95,
+          "n": 10760,
+          "games": 2154,
+          "pitchers": 366,
+          "fixed_models": true
+        },
+        {
+          "new": "R2",
+          "base": "R1",
+          "relative_brier_delta": 8.468417493401326e-05,
+          "interval": [
+            -0.0008915703347521718,
+            0.000881370348853542
+          ],
+          "confidence": 0.975,
+          "n": 10760,
+          "games": 2154,
+          "pitchers": 366,
+          "fixed_models": true
+        }
+      ],
+      "test2025_outcomes_examined": false
+    },
+    {
+      "year": 2024,
+      "role": "SP",
+      "n": 96627,
+      "primary_n": 96627,
+      "observed_n": 92010,
+      "support": true,
+      "metrics": {
+        "R0": {
+          "n": 92010,
+          "positive": 8230,
+          "brier": 0.06854244182627589,
+          "ece": 0.007205080997971118,
+          "mean_risk": 0.09050307264508295,
+          "rate": 0.0894467992609499,
+          "log_loss": 0.24605145239614987
+        },
+        "R1": {
+          "n": 92010,
+          "positive": 8230,
+          "brier": 0.06855969549749771,
+          "ece": 0.007575043815500577,
+          "mean_risk": 0.09065832893640534,
+          "rate": 0.0894467992609499,
+          "log_loss": 0.24610706317045103
+        },
+        "Rcap": {
+          "n": 92010,
+          "positive": 8230,
+          "brier": 0.06857265928955995,
+          "ece": 0.00771660629789111,
+          "mean_risk": 0.09070785463868287,
+          "rate": 0.0894467992609499,
+          "log_loss": 0.2461305664214346
+        },
+        "R2": {
+          "n": 92010,
+          "positive": 8230,
+          "brier": 0.06856730978082848,
+          "ece": 0.007859397609653544,
+          "mean_risk": 0.09087791230314501,
+          "rate": 0.0894467992609499,
+          "log_loss": 0.2461208877660849
+        }
+      },
+      "contrasts": [
+        {
+          "new": "R1",
+          "base": "R0",
+          "relative_brier_delta": 0.0002517224476121793,
+          "interval": [
+            -0.00018185863117992857,
+            0.0007264781600734119
+          ],
+          "confidence": 0.975,
+          "n": 92010,
+          "games": 2427,
+          "pitchers": 366,
+          "fixed_models": true
+        },
+        {
+          "new": "Rcap",
+          "base": "R1",
+          "relative_brier_delta": 0.00018908765519110027,
+          "interval": [
+            -0.00010005606176382777,
+            0.0004557107515877532
+          ],
+          "confidence": 0.95,
+          "n": 92010,
+          "games": 2427,
+          "pitchers": 366,
+          "fixed_models": true
+        },
+        {
+          "new": "R2",
+          "base": "Rcap",
+          "relative_brier_delta": -7.801226883863421e-05,
+          "interval": [
+            -0.00033611534663147824,
+            0.00020876750081704796
+          ],
+          "confidence": 0.95,
+          "n": 92010,
+          "games": 2427,
+          "pitchers": 366,
+          "fixed_models": true
+        },
+        {
+          "new": "R2",
+          "base": "R1",
+          "relative_brier_delta": 0.00011106063519550347,
+          "interval": [
+            -0.00029853759878166686,
+            0.0005248762895315231
+          ],
+          "confidence": 0.975,
+          "n": 92010,
+          "games": 2427,
+          "pitchers": 366,
+          "fixed_models": true
+        }
+      ],
+      "test2025_outcomes_examined": false
+    },
+    {
+      "year": 2024,
+      "role": "RP",
+      "n": 41447,
+      "primary_n": 12134,
+      "observed_n": 10534,
+      "support": true,
+      "metrics": {
+        "R0": {
+          "n": 10534,
+          "positive": 1581,
+          "brier": 0.10556421182654054,
+          "ece": 0.012670172537754425,
+          "mean_risk": 0.14976159437587497,
+          "rate": 0.1500854376305297,
+          "log_loss": 0.3467970324070769
+        },
+        "R1": {
+          "n": 10534,
+          "positive": 1581,
+          "brier": 0.10558193693171801,
+          "ece": 0.012933174716627435,
+          "mean_risk": 0.14982392779021103,
+          "rate": 0.1500854376305297,
+          "log_loss": 0.3468258701903281
+        },
+        "Rcap": {
+          "n": 10534,
+          "positive": 1581,
+          "brier": 0.10559533466633172,
+          "ece": 0.01302980518830672,
+          "mean_risk": 0.14968518178934517,
+          "rate": 0.1500854376305297,
+          "log_loss": 0.3468610264852699
+        },
+        "R2": {
+          "n": 10534,
+          "positive": 1581,
+          "brier": 0.10558281055584365,
+          "ece": 0.012839848122516382,
+          "mean_risk": 0.1496283894455118,
+          "rate": 0.1500854376305297,
+          "log_loss": 0.3468315600176226
+        }
+      },
+      "contrasts": [
+        {
+          "new": "R1",
+          "base": "R0",
+          "relative_brier_delta": 0.00016790827943280462,
+          "interval": [
+            -0.0004806233181892886,
+            0.0007819018319984169
+          ],
+          "confidence": 0.975,
+          "n": 10534,
+          "games": 2181,
+          "pitchers": 364,
+          "fixed_models": true
+        },
+        {
+          "new": "Rcap",
+          "base": "R1",
+          "relative_brier_delta": 0.00012689419235023536,
+          "interval": [
+            -0.0002830271974834108,
+            0.000552699604832115
+          ],
+          "confidence": 0.95,
+          "n": 10534,
+          "games": 2181,
+          "pitchers": 364,
+          "fixed_models": true
+        },
+        {
+          "new": "R2",
+          "base": "Rcap",
+          "relative_brier_delta": -0.00011860477101244271,
+          "interval": [
+            -0.0005604095570745682,
+            0.0003543107058531029
+          ],
+          "confidence": 0.95,
+          "n": 10534,
+          "games": 2181,
+          "pitchers": 364,
+          "fixed_models": true
+        },
+        {
+          "new": "R2",
+          "base": "R1",
+          "relative_brier_delta": 8.274371081196108e-06,
+          "interval": [
+            -0.0005335885040761505,
+            0.000581206384722058
+          ],
+          "confidence": 0.975,
+          "n": 10534,
+          "games": 2181,
+          "pitchers": 364,
+          "fixed_models": true
+        }
+      ],
+      "test2025_outcomes_examined": false
+    }
+  ],
+  "warnings": [
+    {
+      "year": 2022,
+      "role": "SP",
+      "variant": "R0",
+      "threshold": 0.21270021349906934,
+      "n": 96351,
+      "appearances": 4847,
+      "alerts": 1799,
+      "alerts_per100": 37.115741695894364,
+      "early_alerts": 1117,
+      "unknown_alerts": 87,
+      "observed_alerts": 1712,
+      "true_observed": 673,
+      "precision_observed": 0.39310747663551404,
+      "events_observed": 8003,
+      "captured_events": 673,
+      "missed_observed_events": 7330,
+      "first_alert_pitch_count": 46.0,
+      "limits": "Same calibration10% high-risk boundary budget, not forced equal persistent alerts. PPV/event recall only immediate next-PA observed labels, not physiological truth; missed events not onset detection. Role streams separate."
+    },
+    {
+      "year": 2022,
+      "role": "SP",
+      "variant": "R1",
+      "threshold": 0.21270021349906934,
+      "n": 96351,
+      "appearances": 4847,
+      "alerts": 1799,
+      "alerts_per100": 37.115741695894364,
+      "early_alerts": 1117,
+      "unknown_alerts": 87,
+      "observed_alerts": 1712,
+      "true_observed": 673,
+      "precision_observed": 0.39310747663551404,
+      "events_observed": 8003,
+      "captured_events": 673,
+      "missed_observed_events": 7330,
+      "first_alert_pitch_count": 46.0,
+      "limits": "Same calibration10% high-risk boundary budget, not forced equal persistent alerts. PPV/event recall only immediate next-PA observed labels, not physiological truth; missed events not onset detection. Role streams separate."
+    },
+    {
+      "year": 2022,
+      "role": "SP",
+      "variant": "Rcap",
+      "threshold": 0.21108727563986282,
+      "n": 96351,
+      "appearances": 4847,
+      "alerts": 1834,
+      "alerts_per100": 37.83783783783784,
+      "early_alerts": 1144,
+      "unknown_alerts": 90,
+      "observed_alerts": 1744,
+      "true_observed": 680,
+      "precision_observed": 0.38990825688073394,
+      "events_observed": 8003,
+      "captured_events": 680,
+      "missed_observed_events": 7323,
+      "first_alert_pitch_count": 46.0,
+      "limits": "Same calibration10% high-risk boundary budget, not forced equal persistent alerts. PPV/event recall only immediate next-PA observed labels, not physiological truth; missed events not onset detection. Role streams separate."
+    },
+    {
+      "year": 2022,
+      "role": "SP",
+      "variant": "R2",
+      "threshold": 0.2118163815565214,
+      "n": 96351,
+      "appearances": 4847,
+      "alerts": 1856,
+      "alerts_per100": 38.29172684134516,
+      "early_alerts": 1154,
+      "unknown_alerts": 94,
+      "observed_alerts": 1762,
+      "true_observed": 688,
+      "precision_observed": 0.3904653802497162,
+      "events_observed": 8003,
+      "captured_events": 688,
+      "missed_observed_events": 7315,
+      "first_alert_pitch_count": 46.0,
+      "limits": "Same calibration10% high-risk boundary budget, not forced equal persistent alerts. PPV/event recall only immediate next-PA observed labels, not physiological truth; missed events not onset detection. Role streams separate."
+    },
+    {
+      "year": 2022,
+      "role": "RP",
+      "variant": "R0",
+      "threshold": 0.2354641369810363,
+      "n": 12601,
+      "appearances": 6053,
+      "alerts": 382,
+      "alerts_per100": 6.310920204857096,
+      "early_alerts": 2,
+      "unknown_alerts": 93,
+      "observed_alerts": 289,
+      "true_observed": 129,
+      "precision_observed": 0.4463667820069204,
+      "events_observed": 1697,
+      "captured_events": 129,
+      "missed_observed_events": 1568,
+      "first_alert_pitch_count": 18.0,
+      "limits": "Same calibration10% high-risk boundary budget, not forced equal persistent alerts. PPV/event recall only immediate next-PA observed labels, not physiological truth; missed events not onset detection. Role streams separate."
+    },
+    {
+      "year": 2022,
+      "role": "RP",
+      "variant": "R1",
+      "threshold": 0.23596201883895085,
+      "n": 12601,
+      "appearances": 6053,
+      "alerts": 386,
+      "alerts_per100": 6.377003138939369,
+      "early_alerts": 2,
+      "unknown_alerts": 94,
+      "observed_alerts": 292,
+      "true_observed": 128,
+      "precision_observed": 0.4383561643835616,
+      "events_observed": 1697,
+      "captured_events": 128,
+      "missed_observed_events": 1569,
+      "first_alert_pitch_count": 18.0,
+      "limits": "Same calibration10% high-risk boundary budget, not forced equal persistent alerts. PPV/event recall only immediate next-PA observed labels, not physiological truth; missed events not onset detection. Role streams separate."
+    },
+    {
+      "year": 2022,
+      "role": "RP",
+      "variant": "Rcap",
+      "threshold": 0.23537778275210808,
+      "n": 12601,
+      "appearances": 6053,
+      "alerts": 383,
+      "alerts_per100": 6.327440938377664,
+      "early_alerts": 2,
+      "unknown_alerts": 94,
+      "observed_alerts": 289,
+      "true_observed": 128,
+      "precision_observed": 0.4429065743944637,
+      "events_observed": 1697,
+      "captured_events": 128,
+      "missed_observed_events": 1569,
+      "first_alert_pitch_count": 18.0,
+      "limits": "Same calibration10% high-risk boundary budget, not forced equal persistent alerts. PPV/event recall only immediate next-PA observed labels, not physiological truth; missed events not onset detection. Role streams separate."
+    },
+    {
+      "year": 2022,
+      "role": "RP",
+      "variant": "R2",
+      "threshold": 0.2367924334107244,
+      "n": 12601,
+      "appearances": 6053,
+      "alerts": 387,
+      "alerts_per100": 6.393523872459937,
+      "early_alerts": 2,
+      "unknown_alerts": 95,
+      "observed_alerts": 292,
+      "true_observed": 129,
+      "precision_observed": 0.4417808219178082,
+      "events_observed": 1697,
+      "captured_events": 129,
+      "missed_observed_events": 1568,
+      "first_alert_pitch_count": 18.0,
+      "limits": "Same calibration10% high-risk boundary budget, not forced equal persistent alerts. PPV/event recall only immediate next-PA observed labels, not physiological truth; missed events not onset detection. Role streams separate."
+    },
+    {
+      "year": 2023,
+      "role": "SP",
+      "variant": "R0",
+      "threshold": 0.19446441847513485,
+      "n": 95865,
+      "appearances": 4854,
+      "alerts": 2045,
+      "alerts_per100": 42.130201895344044,
+      "early_alerts": 1279,
+      "unknown_alerts": 92,
+      "observed_alerts": 1953,
+      "true_observed": 701,
+      "precision_observed": 0.35893497183819767,
+      "events_observed": 8551,
+      "captured_events": 701,
+      "missed_observed_events": 7850,
+      "first_alert_pitch_count": 46.0,
+      "limits": "Same calibration10% high-risk boundary budget, not forced equal persistent alerts. PPV/event recall only immediate next-PA observed labels, not physiological truth; missed events not onset detection. Role streams separate."
+    },
+    {
+      "year": 2023,
+      "role": "SP",
+      "variant": "R1",
+      "threshold": 0.19431904563654384,
+      "n": 95865,
+      "appearances": 4854,
+      "alerts": 2050,
+      "alerts_per100": 42.23320972393902,
+      "early_alerts": 1285,
+      "unknown_alerts": 95,
+      "observed_alerts": 1955,
+      "true_observed": 704,
+      "precision_observed": 0.36010230179028135,
+      "events_observed": 8551,
+      "captured_events": 704,
+      "missed_observed_events": 7847,
+      "first_alert_pitch_count": 46.0,
+      "limits": "Same calibration10% high-risk boundary budget, not forced equal persistent alerts. PPV/event recall only immediate next-PA observed labels, not physiological truth; missed events not onset detection. Role streams separate."
+    },
+    {
+      "year": 2023,
+      "role": "SP",
+      "variant": "Rcap",
+      "threshold": 0.1946721112589029,
+      "n": 95865,
+      "appearances": 4854,
+      "alerts": 2065,
+      "alerts_per100": 42.54223320972394,
+      "early_alerts": 1288,
+      "unknown_alerts": 97,
+      "observed_alerts": 1968,
+      "true_observed": 711,
+      "precision_observed": 0.36128048780487804,
+      "events_observed": 8551,
+      "captured_events": 711,
+      "missed_observed_events": 7840,
+      "first_alert_pitch_count": 46.0,
+      "limits": "Same calibration10% high-risk boundary budget, not forced equal persistent alerts. PPV/event recall only immediate next-PA observed labels, not physiological truth; missed events not onset detection. Role streams separate."
+    },
+    {
+      "year": 2023,
+      "role": "SP",
+      "variant": "R2",
+      "threshold": 0.19352725574600355,
+      "n": 95865,
+      "appearances": 4854,
+      "alerts": 2044,
+      "alerts_per100": 42.10960032962505,
+      "early_alerts": 1280,
+      "unknown_alerts": 94,
+      "observed_alerts": 1950,
+      "true_observed": 710,
+      "precision_observed": 0.3641025641025641,
+      "events_observed": 8551,
+      "captured_events": 710,
+      "missed_observed_events": 7841,
+      "first_alert_pitch_count": 46.0,
+      "limits": "Same calibration10% high-risk boundary budget, not forced equal persistent alerts. PPV/event recall only immediate next-PA observed labels, not physiological truth; missed events not onset detection. Role streams separate."
+    },
+    {
+      "year": 2023,
+      "role": "RP",
+      "variant": "R0",
+      "threshold": 0.2320527765147789,
+      "n": 12301,
+      "appearances": 5881,
+      "alerts": 418,
+      "alerts_per100": 7.107634755993878,
+      "early_alerts": 4,
+      "unknown_alerts": 82,
+      "observed_alerts": 336,
+      "true_observed": 147,
+      "precision_observed": 0.4375,
+      "events_observed": 1616,
+      "captured_events": 147,
+      "missed_observed_events": 1469,
+      "first_alert_pitch_count": 18.0,
+      "limits": "Same calibration10% high-risk boundary budget, not forced equal persistent alerts. PPV/event recall only immediate next-PA observed labels, not physiological truth; missed events not onset detection. Role streams separate."
+    },
+    {
+      "year": 2023,
+      "role": "RP",
+      "variant": "R1",
+      "threshold": 0.23177762242108488,
+      "n": 12301,
+      "appearances": 5881,
+      "alerts": 416,
+      "alerts_per100": 7.0736269341948645,
+      "early_alerts": 4,
+      "unknown_alerts": 81,
+      "observed_alerts": 335,
+      "true_observed": 148,
+      "precision_observed": 0.4417910447761194,
+      "events_observed": 1616,
+      "captured_events": 148,
+      "missed_observed_events": 1468,
+      "first_alert_pitch_count": 18.0,
+      "limits": "Same calibration10% high-risk boundary budget, not forced equal persistent alerts. PPV/event recall only immediate next-PA observed labels, not physiological truth; missed events not onset detection. Role streams separate."
+    },
+    {
+      "year": 2023,
+      "role": "RP",
+      "variant": "Rcap",
+      "threshold": 0.23177762242108488,
+      "n": 12301,
+      "appearances": 5881,
+      "alerts": 416,
+      "alerts_per100": 7.0736269341948645,
+      "early_alerts": 4,
+      "unknown_alerts": 81,
+      "observed_alerts": 335,
+      "true_observed": 148,
+      "precision_observed": 0.4417910447761194,
+      "events_observed": 1616,
+      "captured_events": 148,
+      "missed_observed_events": 1468,
+      "first_alert_pitch_count": 18.0,
+      "limits": "Same calibration10% high-risk boundary budget, not forced equal persistent alerts. PPV/event recall only immediate next-PA observed labels, not physiological truth; missed events not onset detection. Role streams separate."
+    },
+    {
+      "year": 2023,
+      "role": "RP",
+      "variant": "R2",
+      "threshold": 0.23152756576792977,
+      "n": 12301,
+      "appearances": 5881,
+      "alerts": 420,
+      "alerts_per100": 7.141642577792893,
+      "early_alerts": 4,
+      "unknown_alerts": 81,
+      "observed_alerts": 339,
+      "true_observed": 147,
+      "precision_observed": 0.4336283185840708,
+      "events_observed": 1616,
+      "captured_events": 147,
+      "missed_observed_events": 1469,
+      "first_alert_pitch_count": 18.0,
+      "limits": "Same calibration10% high-risk boundary budget, not forced equal persistent alerts. PPV/event recall only immediate next-PA observed labels, not physiological truth; missed events not onset detection. Role streams separate."
+    },
+    {
+      "year": 2024,
+      "role": "SP",
+      "variant": "R0",
+      "threshold": 0.2010042149624587,
+      "n": 96627,
+      "appearances": 4848,
+      "alerts": 1939,
+      "alerts_per100": 39.995874587458744,
+      "early_alerts": 1152,
+      "unknown_alerts": 102,
+      "observed_alerts": 1837,
+      "true_observed": 677,
+      "precision_observed": 0.3685356559608057,
+      "events_observed": 8230,
+      "captured_events": 677,
+      "missed_observed_events": 7553,
+      "first_alert_pitch_count": 48.0,
+      "limits": "Same calibration10% high-risk boundary budget, not forced equal persistent alerts. PPV/event recall only immediate next-PA observed labels, not physiological truth; missed events not onset detection. Role streams separate."
+    },
+    {
+      "year": 2024,
+      "role": "SP",
+      "variant": "R1",
+      "threshold": 0.2003584306583598,
+      "n": 96627,
+      "appearances": 4848,
+      "alerts": 1927,
+      "alerts_per100": 39.7483498349835,
+      "early_alerts": 1152,
+      "unknown_alerts": 94,
+      "observed_alerts": 1833,
+      "true_observed": 687,
+      "precision_observed": 0.37479541734860883,
+      "events_observed": 8230,
+      "captured_events": 687,
+      "missed_observed_events": 7543,
+      "first_alert_pitch_count": 48.0,
+      "limits": "Same calibration10% high-risk boundary budget, not forced equal persistent alerts. PPV/event recall only immediate next-PA observed labels, not physiological truth; missed events not onset detection. Role streams separate."
+    },
+    {
+      "year": 2024,
+      "role": "SP",
+      "variant": "Rcap",
+      "threshold": 0.20122921584711256,
+      "n": 96627,
+      "appearances": 4848,
+      "alerts": 1952,
+      "alerts_per100": 40.26402640264026,
+      "early_alerts": 1151,
+      "unknown_alerts": 99,
+      "observed_alerts": 1853,
+      "true_observed": 703,
+      "precision_observed": 0.37938478143550997,
+      "events_observed": 8230,
+      "captured_events": 703,
+      "missed_observed_events": 7527,
+      "first_alert_pitch_count": 48.0,
+      "limits": "Same calibration10% high-risk boundary budget, not forced equal persistent alerts. PPV/event recall only immediate next-PA observed labels, not physiological truth; missed events not onset detection. Role streams separate."
+    },
+    {
+      "year": 2024,
+      "role": "SP",
+      "variant": "R2",
+      "threshold": 0.20119923633345965,
+      "n": 96627,
+      "appearances": 4848,
+      "alerts": 1975,
+      "alerts_per100": 40.73844884488449,
+      "early_alerts": 1161,
+      "unknown_alerts": 98,
+      "observed_alerts": 1877,
+      "true_observed": 691,
+      "precision_observed": 0.36814064997336177,
+      "events_observed": 8230,
+      "captured_events": 691,
+      "missed_observed_events": 7539,
+      "first_alert_pitch_count": 48.0,
+      "limits": "Same calibration10% high-risk boundary budget, not forced equal persistent alerts. PPV/event recall only immediate next-PA observed labels, not physiological truth; missed events not onset detection. Role streams separate."
+    },
+    {
+      "year": 2024,
+      "role": "RP",
+      "variant": "R0",
+      "threshold": 0.2553723386071741,
+      "n": 12134,
+      "appearances": 5954,
+      "alerts": 375,
+      "alerts_per100": 6.298286865972456,
+      "early_alerts": 3,
+      "unknown_alerts": 78,
+      "observed_alerts": 297,
+      "true_observed": 138,
+      "precision_observed": 0.46464646464646464,
+      "events_observed": 1581,
+      "captured_events": 138,
+      "missed_observed_events": 1443,
+      "first_alert_pitch_count": 18.0,
+      "limits": "Same calibration10% high-risk boundary budget, not forced equal persistent alerts. PPV/event recall only immediate next-PA observed labels, not physiological truth; missed events not onset detection. Role streams separate."
+    },
+    {
+      "year": 2024,
+      "role": "RP",
+      "variant": "R1",
+      "threshold": 0.2564504410274778,
+      "n": 12134,
+      "appearances": 5954,
+      "alerts": 382,
+      "alerts_per100": 6.415854887470608,
+      "early_alerts": 3,
+      "unknown_alerts": 78,
+      "observed_alerts": 304,
+      "true_observed": 141,
+      "precision_observed": 0.46381578947368424,
+      "events_observed": 1581,
+      "captured_events": 141,
+      "missed_observed_events": 1440,
+      "first_alert_pitch_count": 18.0,
+      "limits": "Same calibration10% high-risk boundary budget, not forced equal persistent alerts. PPV/event recall only immediate next-PA observed labels, not physiological truth; missed events not onset detection. Role streams separate."
+    },
+    {
+      "year": 2024,
+      "role": "RP",
+      "variant": "Rcap",
+      "threshold": 0.2556497254206617,
+      "n": 12134,
+      "appearances": 5954,
+      "alerts": 380,
+      "alerts_per100": 6.382264024185422,
+      "early_alerts": 3,
+      "unknown_alerts": 79,
+      "observed_alerts": 301,
+      "true_observed": 141,
+      "precision_observed": 0.4684385382059801,
+      "events_observed": 1581,
+      "captured_events": 141,
+      "missed_observed_events": 1440,
+      "first_alert_pitch_count": 18.0,
+      "limits": "Same calibration10% high-risk boundary budget, not forced equal persistent alerts. PPV/event recall only immediate next-PA observed labels, not physiological truth; missed events not onset detection. Role streams separate."
+    },
+    {
+      "year": 2024,
+      "role": "RP",
+      "variant": "R2",
+      "threshold": 0.2561911440149005,
+      "n": 12134,
+      "appearances": 5954,
+      "alerts": 382,
+      "alerts_per100": 6.415854887470608,
+      "early_alerts": 3,
+      "unknown_alerts": 79,
+      "observed_alerts": 303,
+      "true_observed": 142,
+      "precision_observed": 0.46864686468646866,
+      "events_observed": 1581,
+      "captured_events": 142,
+      "missed_observed_events": 1439,
+      "first_alert_pitch_count": 18.0,
+      "limits": "Same calibration10% high-risk boundary budget, not forced equal persistent alerts. PPV/event recall only immediate next-PA observed labels, not physiological truth; missed events not onset detection. Role streams separate."
+    }
+  ],
+  "model_fits": 18,
+  "old_prediction_reproductions": 24,
+  "structural_feature_usage": [
+    {
+      "year": 2022,
+      "role": "SP",
+      "variant": "R1",
+      "split_counts": {
+        "old": 173,
+        "raw": 0,
+        "capacity": 0,
+        "state": 0,
+        "categorical": 187
+      },
+      "meaning": "Structural split counts only; not importance or causal attribution"
+    },
+    {
+      "year": 2022,
+      "role": "SP",
+      "variant": "Rcap",
+      "split_counts": {
+        "old": 169,
+        "raw": 2,
+        "capacity": 3,
+        "state": 0,
+        "categorical": 186
+      },
+      "meaning": "Structural split counts only; not importance or causal attribution"
+    },
+    {
+      "year": 2022,
+      "role": "SP",
+      "variant": "R2",
+      "split_counts": {
+        "old": 166,
+        "raw": 2,
+        "capacity": 4,
+        "state": 2,
+        "categorical": 186
+      },
+      "meaning": "Structural split counts only; not importance or causal attribution"
+    },
+    {
+      "year": 2022,
+      "role": "RP",
+      "variant": "R1",
+      "split_counts": {
+        "old": 134,
+        "raw": 13,
+        "capacity": 0,
+        "state": 0,
+        "categorical": 213
+      },
+      "meaning": "Structural split counts only; not importance or causal attribution"
+    },
+    {
+      "year": 2022,
+      "role": "RP",
+      "variant": "Rcap",
+      "split_counts": {
+        "old": 130,
+        "raw": 12,
+        "capacity": 4,
+        "state": 0,
+        "categorical": 214
+      },
+      "meaning": "Structural split counts only; not importance or causal attribution"
+    },
+    {
+      "year": 2022,
+      "role": "RP",
+      "variant": "R2",
+      "split_counts": {
+        "old": 123,
+        "raw": 8,
+        "capacity": 4,
+        "state": 14,
+        "categorical": 211
+      },
+      "meaning": "Structural split counts only; not importance or causal attribution"
+    },
+    {
+      "year": 2023,
+      "role": "SP",
+      "variant": "R1",
+      "split_counts": {
+        "old": 163,
+        "raw": 3,
+        "capacity": 0,
+        "state": 0,
+        "categorical": 194
+      },
+      "meaning": "Structural split counts only; not importance or causal attribution"
+    },
+    {
+      "year": 2023,
+      "role": "SP",
+      "variant": "Rcap",
+      "split_counts": {
+        "old": 161,
+        "raw": 3,
+        "capacity": 4,
+        "state": 0,
+        "categorical": 192
+      },
+      "meaning": "Structural split counts only; not importance or causal attribution"
+    },
+    {
+      "year": 2023,
+      "role": "SP",
+      "variant": "R2",
+      "split_counts": {
+        "old": 155,
+        "raw": 4,
+        "capacity": 2,
+        "state": 4,
+        "categorical": 195
+      },
+      "meaning": "Structural split counts only; not importance or causal attribution"
+    },
+    {
+      "year": 2023,
+      "role": "RP",
+      "variant": "R1",
+      "split_counts": {
+        "old": 108,
+        "raw": 1,
+        "capacity": 0,
+        "state": 0,
+        "categorical": 251
+      },
+      "meaning": "Structural split counts only; not importance or causal attribution"
+    },
+    {
+      "year": 2023,
+      "role": "RP",
+      "variant": "Rcap",
+      "split_counts": {
+        "old": 108,
+        "raw": 1,
+        "capacity": 0,
+        "state": 0,
+        "categorical": 251
+      },
+      "meaning": "Structural split counts only; not importance or causal attribution"
+    },
+    {
+      "year": 2023,
+      "role": "RP",
+      "variant": "R2",
+      "split_counts": {
+        "old": 96,
+        "raw": 0,
+        "capacity": 0,
+        "state": 16,
+        "categorical": 248
+      },
+      "meaning": "Structural split counts only; not importance or causal attribution"
+    },
+    {
+      "year": 2024,
+      "role": "SP",
+      "variant": "R1",
+      "split_counts": {
+        "old": 149,
+        "raw": 18,
+        "capacity": 0,
+        "state": 0,
+        "categorical": 193
+      },
+      "meaning": "Structural split counts only; not importance or causal attribution"
+    },
+    {
+      "year": 2024,
+      "role": "SP",
+      "variant": "Rcap",
+      "split_counts": {
+        "old": 146,
+        "raw": 18,
+        "capacity": 5,
+        "state": 0,
+        "categorical": 191
+      },
+      "meaning": "Structural split counts only; not importance or causal attribution"
+    },
+    {
+      "year": 2024,
+      "role": "SP",
+      "variant": "R2",
+      "split_counts": {
+        "old": 144,
+        "raw": 13,
+        "capacity": 7,
+        "state": 6,
+        "categorical": 190
+      },
+      "meaning": "Structural split counts only; not importance or causal attribution"
+    },
+    {
+      "year": 2024,
+      "role": "RP",
+      "variant": "R1",
+      "split_counts": {
+        "old": 107,
+        "raw": 9,
+        "capacity": 0,
+        "state": 0,
+        "categorical": 244
+      },
+      "meaning": "Structural split counts only; not importance or causal attribution"
+    },
+    {
+      "year": 2024,
+      "role": "RP",
+      "variant": "Rcap",
+      "split_counts": {
+        "old": 102,
+        "raw": 8,
+        "capacity": 6,
+        "state": 0,
+        "categorical": 244
+      },
+      "meaning": "Structural split counts only; not importance or causal attribution"
+    },
+    {
+      "year": 2024,
+      "role": "RP",
+      "variant": "R2",
+      "split_counts": {
+        "old": 100,
+        "raw": 3,
+        "capacity": 3,
+        "state": 10,
+        "categorical": 244
+      },
+      "meaning": "Structural split counts only; not importance or causal attribution"
+    }
+  ],
+  "next_step": "20 research display may use adopted predictor, battery explanatory only unless its separate gate passed.21 efficacy remains separate and not started.",
+  "predictive_battery_passed": false,
+  "independent_holdout_passed": false,
+  "recommendation_allowed": false,
+  "causal_efficacy_passed": false,
+  "test2025_outcomes_examined": false,
+  "ui_acceptance": "pending_user",
+  "limitations": [
+    "Conditional observed continuation; removed-pitcher outcomes unknown",
+    "2024 reused diagnosis; no fresh confirmation",
+    "Fixed-model cluster intervals exclude refit uncertainty",
+    "Rule battery not physiological truth; history/health/warmup incomplete",
+    "No SMD/ESS or actual bullpen-availability qualification gained"
+  ]
+}

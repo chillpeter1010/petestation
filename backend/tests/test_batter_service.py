@@ -242,6 +242,29 @@ def test_batter_game_log_exposes_batter_wpa_and_woba(monkeypatch):
     assert row["wOBA"] == 0.8
 
 
+def test_batter_competitive_speed_excludes_in_play_bunts_and_counts_foul_tips(tmp_path, monkeypatch):
+    mlb_dir = tmp_path / 'MLB2026'
+    mlb_dir.mkdir()
+    rows = []
+    for i in range(10):
+        rows.append({**_test_batter_pitch(1, i + 1, 'single', 'hit_into_play', 100.0, 6, .5, .8, .6, .9, 1),
+                     'bat_speed': 70.0 + i, 'des': 'Singles on a line drive.'})
+    rows += [
+        {**_test_batter_pitch(1, 11, 'single', 'hit_into_play', 25.0, 1, .5, .5, .5, .9, 1), 'bat_speed': 10.0, 'des': 'Singles on a bunt ground ball.'},
+        {**_test_batter_pitch(1, 12, 'strikeout', 'foul_tip', None, None, None, None, None, 0, 1), 'bat_speed': 75.0, 'des': 'Strikes out.'},
+    ]
+    with duckdb.connect(str(mlb_dir / 'mlb_2026.duckdb')) as conn:
+        conn.register('frame', pd.DataFrame(rows))
+        conn.execute('CREATE TABLE pitches AS SELECT * FROM frame')
+    monkeypatch.setattr(batter_service.settings, 'data_dir', tmp_path)
+    row = batter_service.list_batter_leaderboard(2026)[0]
+    assert row['avg_ev'] == 100
+    assert 74 <= row['avg_bat_speed'] <= 76
+    assert row['whiff_rate'] == 1 / 12
+    assert batter_service.get_batter_seasons(1) == {'available_years': [2026], 'catcher_years': []}
+    assert batter_service.get_batter_seasons(999) == {'available_years': [], 'catcher_years': []}
+
+
 def _test_batter_pitch(
     game_pk: int,
     at_bat_number: int,

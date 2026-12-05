@@ -1,0 +1,2860 @@
+{
+  "version": "decision_revision_v1",
+  "protocol": {
+    "version": "decision_revision_v1",
+    "slices": [
+      "16.8.1",
+      "16.8.2",
+      "16.8.3",
+      "16.8.4"
+    ],
+    "sources": {
+      "backend/scripts/build_decision_formal_evaluation.py": "247ebb030a919c074c24d577764bbaf9a098774ec8107f06446d2d5584bec3ae",
+      "backend/scripts/build_decision_revision.py": "6e30fbe4833916ff3fabb461d83070dfb9306f3a5b9a094f5fd263470e9c8a75",
+      "data/research/decision_formal_evaluation_v1/protocol.json": "adb8dda1820cee21c00cbc621c2484a4c9718afc0d5e77ee9af7d45c1c3091b1",
+      "data/research/decision_formal_evaluation_v1/boundaries_2021.parquet": "a48cdb906db22a4f32280a32bc249745975b4e2b197ab29407c6c00769f64a99",
+      "data/research/decision_formal_evaluation_v1/candidates_2021.parquet": "8adff2d4b01605ce6a6284b81cf170bc42c4445479bbe52df2fcb25462490165",
+      "data/research/decision_formal_evaluation_v1/boundaries_2022.parquet": "2e2eb4ca994af908941dac2e7597a027fa1734538c5b11b9e27d010a498816ed",
+      "data/research/decision_formal_evaluation_v1/candidates_2022.parquet": "e22ceea81aee53b16e3442f17aad88f77676fb9729e4b3b2e61ea35504a077c0",
+      "data/research/decision_formal_evaluation_v1/boundaries_2023.parquet": "17e216f2044252ba3f41ae7e5008038fb8e06fd41eecbd5db6886981c1dc6797",
+      "data/research/decision_formal_evaluation_v1/candidates_2023.parquet": "d872acb2c64940acb0fe19400a7ad0027c5063cf32b4f7e512ff7474638cd24d",
+      "data/research/decision_formal_evaluation_v1/boundaries_2024.parquet": "ad0b4e1ed0c230e884416772699d36c717ee1f2a5b9e95497c3d932b76dad064",
+      "data/research/decision_formal_evaluation_v1/candidates_2024.parquet": "133c743bc178041cdf657eac9d530f0d4f6b74ff0f62774b08f81940bdf7060d",
+      "data/research/decision_formal_evaluation_v1/evaluation_ledger_2022.parquet": "c09613606563e539a76091e897025385ec536990d4aef84c656afbe8f0b3b0e7",
+      "data/research/decision_formal_evaluation_v1/evaluation_ledger_2023.parquet": "7889b6f4d341426c50f9a2c331a2099e0b2c97722b071d93eed77e1f298edc67",
+      "data/research/decision_formal_evaluation_v1/evaluation_ledger_2024.parquet": "41b1345a24b2d2c4527d83439cc655096b17631dd54c83d2eb7e0041efbbe12f",
+      "data/research/decision_batter_matchup_v1/arsenal_history.parquet": "0d014fb3e19f492df48ff8dda0e7890a5f7f49fe59fc0c8193b20a87af820b90",
+      "data/research/decision_batter_matchup_v1/type_history.parquet": "5be44be8bf1a09b3f421c81b1c46c3055381127f6b093bce6cf30e8c94bc3446",
+      "data/research/decision_batter_matchup_v1/pair_history.parquet": "c582b36fe905e15a380a17e29cd607ee502ee2ef3e3e2a8c282333b8404d70dd",
+      "data/research/decision_role_observation_v2/recent_history.parquet": "4a3b815abb2ac5341992a727b3381f43482dc483ad243b8c6a4fb77ba3605eb8",
+      "data/research/decision_preparation_v1/ability_history.parquet": "a23817b2ac9e2ff87b20d1e38e2cce02226071194141ab9c549f0c6a325b0b2d"
+    },
+    "panel": "Exact ordered v1 evaluation-ledger decision IDs for each2022/23/24 fold; no new filtering by model results, labels or calibration success. This is the previously learned-selected nominal-support panel, not all legal boundaries.",
+    "benchmark": "All v1 NUM/CAT values and missing indicators, plus numeric measurement-known indicators and predeclared base_state x outs, state_support x pitch_band, load x block-age and pool-age x pitch-count interactions; no deletion of failing fields.",
+    "actors": "Every nominal candidate and incumbent plus observed outside-pool actor. Extras belong to that actor, same-role rolling3 closed-appearance relative Stuff/Location/velocity within Plus model. Strict available_at < anchor. No candidate current-game measurements or inferred readiness.",
+    "matchup": "First forecast lineup slot only, identity from previously completed slots, never actual next batter. Past pitcher hand/3-appearance arsenal; batter-hand All fallback, type strength50 then pair strength20. Unknown identity stays unknown, own N/age retained. Broad descriptive arsenal is not validated optimal matchup.",
+    "ablation": "Same v1 fit game IDs and fixed natural100000 sample, same outcome labels, shallow HGB60/7leaves/minleaf200/L2=10/lr.05. base vs own recent quality vs quality+hand/repertoire/batter matchup. Every fitted preprocessing only past fit. Development2022/23 equal-fold mean WPA-MSE selects lowest; no2024 selection. RE24 companion, no hyperparameter search.",
+    "balance": "Compare original IPW, overlap and entropy-tilted overlap on identical IDs/full benchmark. Each arm targets the SAME normalized overlap-pooled feature mean. Ridge [.1,.01,.001] chosen on2022/23 worst SMD subject ESS>=500/arm and normalized maximum weight<=20. Evaluation calibration uses current-year historical A/X only, no Y: retrospective/transductive balance diagnostic, NOT deployable propensity or new OPE weights. Target is an overlap-weighted measured-covariate population; higher moments/full distributions not guaranteed.",
+    "interactions": "One-hot base_state x outs and state_support x pitch_band; load_relative x block_age_minutes/60 and pool_snapshot_age_minutes/60 x current_pitches. Include value missingness. No outcome-dependent interactions.",
+    "uncertainty": "200 paired game x outgoing-pitcher fixed-model bootstrap for MSE differences. No full refit uncertainty, multiplicity or hidden-confounding guarantee. Case values are conditional Q contrasts, no individual intervals or recommendation.",
+    "shadow": "Historical shadow ledger includes prediction version, anchor, support, own-history coverage, candidate readiness=unknown, research Q contrast and risk alert separately. Retrospective labels in separate columns; append-only actual prospective capture deferred to21.",
+    "stop": "16.8.4; no17/2025 outcomes; preserve original OPE/estimates; no recommendations",
+    "test2025_outcomes_examined": false,
+    "recommendation_allowed": false
+  },
+  "selection": {
+    "development_years": [
+      2022,
+      2023
+    ],
+    "ridge_trials": [
+      {
+        "ridge": 0.1,
+        "feasible": true,
+        "worst_smd": 0.03278267435196631
+      },
+      {
+        "ridge": 0.01,
+        "feasible": true,
+        "worst_smd": 0.027889365576448256
+      },
+      {
+        "ridge": 0.001,
+        "feasible": true,
+        "worst_smd": 0.027924054890516418
+      }
+    ],
+    "selected_ridge": 0.01,
+    "feasible_weight_candidate": true,
+    "q_development_wpa_mse": {
+      "base": 0.011999313328371492,
+      "quality": 0.012003890451276774,
+      "matchup": 0.012005796714123962
+    },
+    "selected_q": "base",
+    "selection2024": false
+  },
+  "completed_slices": [
+    "16.8.1",
+    "16.8.2",
+    "16.8.3",
+    "16.8.4"
+  ],
+  "coverage": [
+    {
+      "year": 2021,
+      "nominal_rows": 920785,
+      "actor_rows": 1055586,
+      "clock_violations": 0,
+      "fields": {
+        "own_recent_stuff": 343459,
+        "own_recent_location": 343459,
+        "own_recent_velocity": 920785,
+        "own_recent_n": 920785,
+        "own_recent_age_hours": 920785,
+        "own_fastball_share": 920785,
+        "own_breaking_share": 920785,
+        "own_offspeed_share": 920785,
+        "own_fast_velocity": 920469,
+        "own_arsenal_n": 920785,
+        "own_arsenal_age_hours": 920785,
+        "match_nonout": 717101,
+        "match_extra_base": 717101,
+        "match_k": 717101,
+        "match_bb": 717101,
+        "match_type_n": 717101,
+        "match_pair_n": 717101,
+        "match_batter_n": 711862
+      },
+      "known_hand": 920453,
+      "known_type": 486148,
+      "own_type_history": 329970,
+      "own_pair_history": 257290,
+      "candidate_live_borrowed": 0,
+      "readiness": "unknown"
+    },
+    {
+      "year": 2022,
+      "nominal_rows": 966436,
+      "actor_rows": 1107265,
+      "clock_violations": 0,
+      "fields": {
+        "own_recent_stuff": 814254,
+        "own_recent_location": 814145,
+        "own_recent_velocity": 966178,
+        "own_recent_n": 966436,
+        "own_recent_age_hours": 966436,
+        "own_fastball_share": 966436,
+        "own_breaking_share": 966436,
+        "own_offspeed_share": 966436,
+        "own_fast_velocity": 966259,
+        "own_arsenal_n": 966436,
+        "own_arsenal_age_hours": 966436,
+        "match_nonout": 761057,
+        "match_extra_base": 761057,
+        "match_k": 761057,
+        "match_bb": 761057,
+        "match_type_n": 761057,
+        "match_pair_n": 761057,
+        "match_batter_n": 759279
+      },
+      "known_hand": 966009,
+      "known_type": 527814,
+      "own_type_history": 399184,
+      "own_pair_history": 383089,
+      "candidate_live_borrowed": 0,
+      "readiness": "unknown"
+    },
+    {
+      "year": 2023,
+      "nominal_rows": 932870,
+      "actor_rows": 1075848,
+      "clock_violations": 0,
+      "fields": {
+        "own_recent_stuff": 777866,
+        "own_recent_location": 777866,
+        "own_recent_velocity": 932555,
+        "own_recent_n": 932870,
+        "own_recent_age_hours": 932870,
+        "own_fastball_share": 932870,
+        "own_breaking_share": 932870,
+        "own_offspeed_share": 932870,
+        "own_fast_velocity": 932678,
+        "own_arsenal_n": 932870,
+        "own_arsenal_age_hours": 932870,
+        "match_nonout": 739513,
+        "match_extra_base": 739513,
+        "match_k": 739513,
+        "match_bb": 739513,
+        "match_type_n": 739513,
+        "match_pair_n": 739513,
+        "match_batter_n": 738177
+      },
+      "known_hand": 932452,
+      "known_type": 537351,
+      "own_type_history": 413216,
+      "own_pair_history": 370529,
+      "candidate_live_borrowed": 0,
+      "readiness": "unknown"
+    },
+    {
+      "year": 2024,
+      "nominal_rows": 928422,
+      "actor_rows": 1069851,
+      "clock_violations": 0,
+      "fields": {
+        "own_recent_stuff": 779320,
+        "own_recent_location": 779416,
+        "own_recent_velocity": 928347,
+        "own_recent_n": 928422,
+        "own_recent_age_hours": 928422,
+        "own_fastball_share": 928422,
+        "own_breaking_share": 928422,
+        "own_offspeed_share": 928422,
+        "own_fast_velocity": 928087,
+        "own_arsenal_n": 928422,
+        "own_arsenal_age_hours": 928422,
+        "match_nonout": 732915,
+        "match_extra_base": 732915,
+        "match_k": 732915,
+        "match_bb": 732915,
+        "match_type_n": 732915,
+        "match_pair_n": 732915,
+        "match_batter_n": 731986
+      },
+      "known_hand": 928324,
+      "known_type": 505149,
+      "own_type_history": 390604,
+      "own_pair_history": 399395,
+      "candidate_live_borrowed": 0,
+      "readiness": "unknown"
+    }
+  ],
+  "folds": [
+    {
+      "year": 2022,
+      "n": 19793,
+      "q_comparison": [
+        {
+          "variant": "quality",
+          "metric": "wpa",
+          "scope": "all_known",
+          "base_mse": 0.010723061417273106,
+          "mse": 0.010729827898632084,
+          "paired_delta": {
+            "n": 136814,
+            "delta": 6.766481358978522e-06,
+            "interval": [
+              -7.325470967306467e-07,
+              1.48015953842887e-05
+            ],
+            "games": 2430,
+            "pitchers": 857
+          }
+        },
+        {
+          "variant": "matchup",
+          "metric": "wpa",
+          "scope": "all_known",
+          "base_mse": 0.010723061417273106,
+          "mse": 0.01073241082171853,
+          "paired_delta": {
+            "n": 136814,
+            "delta": 9.34940444542433e-06,
+            "interval": [
+              1.435169243303376e-06,
+              1.8973301127836692e-05
+            ],
+            "games": 2430,
+            "pitchers": 857
+          }
+        },
+        {
+          "variant": "quality",
+          "metric": "wpa",
+          "scope": "observed_nominal_change",
+          "base_mse": 0.014907486007942908,
+          "mse": 0.014929302998637196,
+          "paired_delta": {
+            "n": 11090,
+            "delta": 2.181699069428783e-05,
+            "interval": [
+              -1.1966545530695558e-05,
+              5.789979157999221e-05
+            ],
+            "games": 2425,
+            "pitchers": 773
+          }
+        },
+        {
+          "variant": "matchup",
+          "metric": "wpa",
+          "scope": "observed_nominal_change",
+          "base_mse": 0.014907486007942908,
+          "mse": 0.014921294358301314,
+          "paired_delta": {
+            "n": 11090,
+            "delta": 1.3808350358404742e-05,
+            "interval": [
+              -1.9989686309163185e-05,
+              5.0860717848121295e-05
+            ],
+            "games": 2425,
+            "pitchers": 773
+          }
+        },
+        {
+          "variant": "quality",
+          "metric": "wpa",
+          "scope": "fixed_panel_known",
+          "base_mse": 0.012543111155305861,
+          "mse": 0.012559119860703797,
+          "paired_delta": {
+            "n": 19686,
+            "delta": 1.600870539793862e-05,
+            "interval": [
+              -1.0691069780797875e-05,
+              4.4851328927205665e-05
+            ],
+            "games": 2359,
+            "pitchers": 600
+          }
+        },
+        {
+          "variant": "matchup",
+          "metric": "wpa",
+          "scope": "fixed_panel_known",
+          "base_mse": 0.012543111155305861,
+          "mse": 0.012555511483256204,
+          "paired_delta": {
+            "n": 19686,
+            "delta": 1.2400327950346692e-05,
+            "interval": [
+              -1.393260323494874e-05,
+              3.91129311232248e-05
+            ],
+            "games": 2359,
+            "pitchers": 600
+          }
+        },
+        {
+          "variant": "quality",
+          "metric": "re24",
+          "scope": "all_known",
+          "base_mse": 0.9085884146549577,
+          "mse": 0.9089271303207356,
+          "paired_delta": {
+            "n": 136814,
+            "delta": 0.0003387156657779089,
+            "interval": [
+              -0.0005340491963746881,
+              0.0012211015446407637
+            ],
+            "games": 2430,
+            "pitchers": 857
+          }
+        },
+        {
+          "variant": "matchup",
+          "metric": "re24",
+          "scope": "all_known",
+          "base_mse": 0.9085884146549577,
+          "mse": 0.9091959834796981,
+          "paired_delta": {
+            "n": 136814,
+            "delta": 0.0006075688247403867,
+            "interval": [
+              -0.0004892835262455205,
+              0.0017889045353256148
+            ],
+            "games": 2430,
+            "pitchers": 857
+          }
+        },
+        {
+          "variant": "quality",
+          "metric": "re24",
+          "scope": "observed_nominal_change",
+          "base_mse": 1.0391613338921828,
+          "mse": 1.0382943524190458,
+          "paired_delta": {
+            "n": 11090,
+            "delta": -0.0008669814731368142,
+            "interval": [
+              -0.003225770490689454,
+              0.001314088328340604
+            ],
+            "games": 2425,
+            "pitchers": 773
+          }
+        },
+        {
+          "variant": "matchup",
+          "metric": "re24",
+          "scope": "observed_nominal_change",
+          "base_mse": 1.0391613338921828,
+          "mse": 1.037306899641944,
+          "paired_delta": {
+            "n": 11090,
+            "delta": -0.0018544342502385366,
+            "interval": [
+              -0.004512207293043915,
+              0.0014404184077787163
+            ],
+            "games": 2425,
+            "pitchers": 773
+          }
+        },
+        {
+          "variant": "quality",
+          "metric": "re24",
+          "scope": "fixed_panel_known",
+          "base_mse": 1.0507240851293296,
+          "mse": 1.0505855318503405,
+          "paired_delta": {
+            "n": 19686,
+            "delta": -0.00013855327898912168,
+            "interval": [
+              -0.0030913009843125793,
+              0.0022848871110646277
+            ],
+            "games": 2359,
+            "pitchers": 600
+          }
+        },
+        {
+          "variant": "matchup",
+          "metric": "re24",
+          "scope": "fixed_panel_known",
+          "base_mse": 1.0507240851293296,
+          "mse": 1.0507284721769097,
+          "paired_delta": {
+            "n": 19686,
+            "delta": 4.387047579908257e-06,
+            "interval": [
+              -0.002770590247739265,
+              0.0026881825763898715
+            ],
+            "games": 2359,
+            "pitchers": 600
+          }
+        }
+      ],
+      "balance": [
+        {
+          "year": 2022,
+          "role": "RP",
+          "phase": "within_inning",
+          "scheme": "ipw",
+          "ridge": 0.01,
+          "n": 4063,
+          "benchmark_n": 124,
+          "max_smd": 0.2727840610200628,
+          "change": {
+            "n": 767,
+            "ess": 559.7087154079011,
+            "normalized_max": 2.8728679312772867
+          },
+          "continue": {
+            "n": 3296,
+            "ess": 3242.3109252814,
+            "normalized_max": 1.8085006817858473
+          },
+          "converged": true,
+          "measured_balance_passed": false,
+          "top_fields": [
+            {
+              "field": "base_statexouts=0|1:value",
+              "before": 0.02794368970413859,
+              "after": 0.2727840610200628
+            },
+            {
+              "field": "base_state=0:value",
+              "before": -0.05480565177765486,
+              "after": 0.26551644355863957
+            },
+            {
+              "field": "outs=1:value",
+              "before": 0.15710023063885215,
+              "after": 0.21217318339113211
+            },
+            {
+              "field": "outs=2:value",
+              "before": -0.15054774999259676,
+              "after": -0.1804351866915227
+            },
+            {
+              "field": "pitcher_hand=R:value",
+              "before": -0.22885975850181806,
+              "after": -0.17994315780992792
+            },
+            {
+              "field": "pitcher_hand=L:value",
+              "before": 0.2275181695527636,
+              "after": 0.17969926114927082
+            },
+            {
+              "field": "base_state=1:value",
+              "before": -0.10362357830200614,
+              "after": -0.1542930341653884
+            },
+            {
+              "field": "forecast1_extra_base:value",
+              "before": 0.17928302955654715,
+              "after": 0.13954147602929984
+            }
+          ]
+        },
+        {
+          "year": 2022,
+          "role": "RP",
+          "phase": "within_inning",
+          "scheme": "overlap",
+          "ridge": 0.01,
+          "n": 4063,
+          "benchmark_n": 124,
+          "max_smd": 0.23040628079300984,
+          "change": {
+            "n": 767,
+            "ess": 751.1602548540894,
+            "normalized_max": 1.192707481572697
+          },
+          "continue": {
+            "n": 3296,
+            "ess": 2378.8804346070924,
+            "normalized_max": 3.6464568846308065
+          },
+          "converged": true,
+          "measured_balance_passed": false,
+          "top_fields": [
+            {
+              "field": "base_state=0:value",
+              "before": -0.05480565177765486,
+              "after": 0.23040628079300984
+            },
+            {
+              "field": "base_statexouts=0|1:value",
+              "before": 0.02794368970413859,
+              "after": 0.21372973363912184
+            },
+            {
+              "field": "pitcher_hand=R:value",
+              "before": -0.22885975850181806,
+              "after": -0.19613946441805905
+            },
+            {
+              "field": "pitcher_hand=L:value",
+              "before": 0.2275181695527636,
+              "after": 0.1949612746348349
+            },
+            {
+              "field": "outs=1:value",
+              "before": 0.15710023063885215,
+              "after": 0.18388261395515165
+            },
+            {
+              "field": "base_state=1:value",
+              "before": -0.10362357830200614,
+              "after": -0.16674318459248424
+            },
+            {
+              "field": "outs=2:value",
+              "before": -0.15054774999259676,
+              "after": -0.1648612726469689
+            },
+            {
+              "field": "forecast1_extra_base:observed_value",
+              "before": 0.17928302955654787,
+              "after": 0.15470089142918667
+            }
+          ]
+        },
+        {
+          "year": 2022,
+          "role": "RP",
+          "phase": "within_inning",
+          "scheme": "calibrated_overlap",
+          "ridge": 0.01,
+          "n": 4063,
+          "benchmark_n": 124,
+          "max_smd": 0.027889365576448256,
+          "change": {
+            "n": 767,
+            "ess": 701.1314692897195,
+            "normalized_max": 2.38185569273893
+          },
+          "continue": {
+            "n": 3296,
+            "ess": 2284.478155571723,
+            "normalized_max": 5.24003806130023
+          },
+          "converged": true,
+          "measured_balance_passed": true,
+          "top_fields": [
+            {
+              "field": "state_supportxpitch_band=three_known|60-89:value",
+              "before": 0.0510976130307596,
+              "after": 0.027889365576448256
+            },
+            {
+              "field": "state_supportxpitch_band=partial_or_unknown|60-89:value",
+              "before": -0.03484722489928777,
+              "after": -0.016372538142197413
+            },
+            {
+              "field": "pool_age_x_pitches:value",
+              "before": 0.19465610425489596,
+              "after": 0.003362816398306117
+            },
+            {
+              "field": "pool_age_x_pitches:observed_value",
+              "before": 0.1946561042548982,
+              "after": 0.0033628163983056214
+            },
+            {
+              "field": "pool_snapshot_age_minutes:value",
+              "before": 0.11261131263375601,
+              "after": -0.0027528432539937796
+            },
+            {
+              "field": "pool_snapshot_age_minutes:observed_value",
+              "before": 0.1126113126337582,
+              "after": -0.0027528432539920245
+            },
+            {
+              "field": "current_bf:observed_value",
+              "before": 0.14462547751918747,
+              "after": 0.0023322238987835754
+            },
+            {
+              "field": "current_bf:value",
+              "before": 0.14462547751918747,
+              "after": 0.0023322238987830263
+            }
+          ]
+        },
+        {
+          "year": 2022,
+          "role": "SP",
+          "phase": "between_innings",
+          "scheme": "ipw",
+          "ridge": 0.01,
+          "n": 7210,
+          "benchmark_n": 92,
+          "max_smd": 0.2476510048915413,
+          "change": {
+            "n": 2298,
+            "ess": 1012.5346822506963,
+            "normalized_max": 7.2998276187142555
+          },
+          "continue": {
+            "n": 4912,
+            "ess": 3483.7508771249477,
+            "normalized_max": 6.709087100121305
+          },
+          "converged": true,
+          "measured_balance_passed": false,
+          "top_fields": [
+            {
+              "field": "state_supportxpitch_band=three_known|60-89:value",
+              "before": -0.6823493629487037,
+              "after": -0.2476510048915413
+            },
+            {
+              "field": "smooth_stuff:missing",
+              "before": 0.01691329359963999,
+              "after": 0.21994283712174373
+            },
+            {
+              "field": "smooth_velocity:missing",
+              "before": 0.01691329359963999,
+              "after": 0.21994283712174373
+            },
+            {
+              "field": "smooth_location:missing",
+              "before": 0.01691329359963999,
+              "after": 0.21994283712174373
+            },
+            {
+              "field": "n_location:value",
+              "before": 0.021456355957317597,
+              "after": -0.21436215011944845
+            },
+            {
+              "field": "n_stuff:value",
+              "before": 0.02175518086800635,
+              "after": -0.2141554550637761
+            },
+            {
+              "field": "n_velocity:value",
+              "before": 0.02175518086800635,
+              "after": -0.2141554550637761
+            },
+            {
+              "field": "n_location:observed_value",
+              "before": 0.022584767900452624,
+              "after": -0.21336155174206486
+            }
+          ]
+        },
+        {
+          "year": 2022,
+          "role": "SP",
+          "phase": "between_innings",
+          "scheme": "overlap",
+          "ridge": 0.01,
+          "n": 7210,
+          "benchmark_n": 92,
+          "max_smd": 0.24156791861836935,
+          "change": {
+            "n": 2298,
+            "ess": 1571.5934069320688,
+            "normalized_max": 2.3869516198022622
+          },
+          "continue": {
+            "n": 4912,
+            "ess": 2841.3827829517504,
+            "normalized_max": 4.061752584302653
+          },
+          "converged": true,
+          "measured_balance_passed": false,
+          "top_fields": [
+            {
+              "field": "state_supportxpitch_band=three_known|60-89:value",
+              "before": -0.6823493629487037,
+              "after": -0.24156791861836935
+            },
+            {
+              "field": "n_location:value",
+              "before": 0.021456355957317597,
+              "after": -0.2252738136442822
+            },
+            {
+              "field": "n_stuff:value",
+              "before": 0.02175518086800635,
+              "after": -0.22491009490119723
+            },
+            {
+              "field": "n_velocity:value",
+              "before": 0.02175518086800635,
+              "after": -0.22491009490119723
+            },
+            {
+              "field": "n_location:observed_value",
+              "before": 0.022584767900452624,
+              "after": -0.22460384644116602
+            },
+            {
+              "field": "n_stuff:observed_value",
+              "before": 0.02288329343662596,
+              "after": -0.22423989243055473
+            },
+            {
+              "field": "n_velocity:observed_value",
+              "before": 0.02288329343662596,
+              "after": -0.22423989243055473
+            },
+            {
+              "field": "smooth_stuff:missing",
+              "before": 0.01691329359963999,
+              "after": 0.22313348550335968
+            }
+          ]
+        },
+        {
+          "year": 2022,
+          "role": "SP",
+          "phase": "between_innings",
+          "scheme": "calibrated_overlap",
+          "ridge": 0.01,
+          "n": 7210,
+          "benchmark_n": 92,
+          "max_smd": 0.00242299117386904,
+          "change": {
+            "n": 2298,
+            "ess": 1397.685885912428,
+            "normalized_max": 4.40332454635763
+          },
+          "continue": {
+            "n": 4912,
+            "ess": 2411.9386936151145,
+            "normalized_max": 9.607807997093843
+          },
+          "converged": true,
+          "measured_balance_passed": true,
+          "top_fields": [
+            {
+              "field": "smooth_contact:missing",
+              "before": -0.056491080175747235,
+              "after": -0.00242299117386904
+            },
+            {
+              "field": "current_bf:value",
+              "before": 0.9900857275342709,
+              "after": 0.001933754861957227
+            },
+            {
+              "field": "current_bf:observed_value",
+              "before": 0.9900857275342709,
+              "after": 0.0019337548619471458
+            },
+            {
+              "field": "state_supportxpitch_band=partial_or_unknown|90+:value",
+              "before": 0.4294893538580432,
+              "after": 0.0018775226559342845
+            },
+            {
+              "field": "ability_log_n:observed_value",
+              "before": 0.1007326627899452,
+              "after": -0.0014434427258615292
+            },
+            {
+              "field": "ability_log_n:value",
+              "before": 0.1007326627899452,
+              "after": -0.0014434427258591303
+            },
+            {
+              "field": "pool_pitches3:observed_value",
+              "before": -0.07846696783814967,
+              "after": -0.0014083655645767842
+            },
+            {
+              "field": "pool_pitches3:value",
+              "before": -0.07846696783814967,
+              "after": -0.0014083655645736634
+            }
+          ]
+        },
+        {
+          "year": 2022,
+          "role": "SP",
+          "phase": "within_inning",
+          "scheme": "ipw",
+          "ridge": 0.01,
+          "n": 8520,
+          "benchmark_n": 127,
+          "max_smd": 0.20857409613227199,
+          "change": {
+            "n": 1286,
+            "ess": 833.4499155661373,
+            "normalized_max": 3.320390703966269
+          },
+          "continue": {
+            "n": 7234,
+            "ess": 7029.862241760315,
+            "normalized_max": 2.1900108110565646
+          },
+          "converged": true,
+          "measured_balance_passed": false,
+          "top_fields": [
+            {
+              "field": "pool_pitches3:value",
+              "before": -0.1432872365438068,
+              "after": -0.20857409613227199
+            },
+            {
+              "field": "pool_pitches3:observed_value",
+              "before": -0.1432872365438068,
+              "after": -0.2085740961322706
+            },
+            {
+              "field": "entry_rest_hours:value",
+              "before": 0.08250658985449598,
+              "after": 0.19520238691565608
+            },
+            {
+              "field": "entry_rest_hours:observed_value",
+              "before": 0.08055065719826232,
+              "after": 0.19415584427567836
+            },
+            {
+              "field": "pool_rp_count:observed_value",
+              "before": 0.11586718752371353,
+              "after": 0.18289180324209256
+            },
+            {
+              "field": "pool_rp_count:value",
+              "before": 0.11586718752371353,
+              "after": 0.18289180324207335
+            },
+            {
+              "field": "state_supportxpitch_band=partial_or_unknown|60-89:value",
+              "before": 0.046037624634310985,
+              "after": 0.18248571915091902
+            },
+            {
+              "field": "n_location:observed_value",
+              "before": -0.044458999954783605,
+              "after": -0.18088198198382827
+            }
+          ]
+        },
+        {
+          "year": 2022,
+          "role": "SP",
+          "phase": "within_inning",
+          "scheme": "overlap",
+          "ridge": 0.01,
+          "n": 8520,
+          "benchmark_n": 127,
+          "max_smd": 0.18331149610832104,
+          "change": {
+            "n": 1286,
+            "ess": 1235.6488867060045,
+            "normalized_max": 1.2808419649207172
+          },
+          "continue": {
+            "n": 7234,
+            "ess": 4760.863420819065,
+            "normalized_max": 4.078128139745136
+          },
+          "converged": true,
+          "measured_balance_passed": false,
+          "top_fields": [
+            {
+              "field": "pool_pitches3:value",
+              "before": -0.1432872365438068,
+              "after": -0.18331149610832104
+            },
+            {
+              "field": "pool_pitches3:observed_value",
+              "before": -0.1432872365438068,
+              "after": -0.18331149610832081
+            },
+            {
+              "field": "smooth_velocity:observed_value",
+              "before": -0.14864049865934145,
+              "after": -0.1639057333197909
+            },
+            {
+              "field": "smooth_location:missing",
+              "before": 0.1048040629364339,
+              "after": 0.15380634425273282
+            },
+            {
+              "field": "smooth_stuff:missing",
+              "before": 0.10401772510099996,
+              "after": 0.1531319010064728
+            },
+            {
+              "field": "smooth_velocity:missing",
+              "before": 0.10401772510099996,
+              "after": 0.1531319010064728
+            },
+            {
+              "field": "pool_rp_count:observed_value",
+              "before": 0.11586718752371353,
+              "after": 0.1519451083289973
+            },
+            {
+              "field": "pool_rp_count:value",
+              "before": 0.11586718752371353,
+              "after": 0.1519451083289704
+            }
+          ]
+        },
+        {
+          "year": 2022,
+          "role": "SP",
+          "phase": "within_inning",
+          "scheme": "calibrated_overlap",
+          "ridge": 0.01,
+          "n": 8520,
+          "benchmark_n": 127,
+          "max_smd": 0.004273061932358378,
+          "change": {
+            "n": 1286,
+            "ess": 1120.1828822961293,
+            "normalized_max": 2.560428817263221
+          },
+          "continue": {
+            "n": 7234,
+            "ess": 4139.617467964534,
+            "normalized_max": 7.082793535985027
+          },
+          "converged": true,
+          "measured_balance_passed": true,
+          "top_fields": [
+            {
+              "field": "current_pitches:observed_value",
+              "before": 0.4586029340982859,
+              "after": 0.004273061932358378
+            },
+            {
+              "field": "current_pitches:value",
+              "before": 0.4586029340982859,
+              "after": 0.004273061932355094
+            },
+            {
+              "field": "current_bf:value",
+              "before": 0.3901921099815097,
+              "after": 0.002831350573215381
+            },
+            {
+              "field": "current_bf:observed_value",
+              "before": 0.3901921099815097,
+              "after": 0.00283135057320972
+            },
+            {
+              "field": "inning:observed_value",
+              "before": 0.15777672217262154,
+              "after": -0.002564612403065299
+            },
+            {
+              "field": "inning:value",
+              "before": 0.15777672217262154,
+              "after": -0.002564612403064605
+            },
+            {
+              "field": "pool_pitches3:observed_value",
+              "before": -0.1432872365438068,
+              "after": -0.0017736141955130478
+            },
+            {
+              "field": "pool_pitches3:value",
+              "before": -0.1432872365438068,
+              "after": -0.001773614195511685
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2023,
+      "n": 20493,
+      "q_comparison": [
+        {
+          "variant": "quality",
+          "metric": "wpa",
+          "scope": "all_known",
+          "base_mse": 0.01327556523946988,
+          "mse": 0.013277953003921464,
+          "paired_delta": {
+            "n": 139054,
+            "delta": 2.387764451583844e-06,
+            "interval": [
+              -2.762374500932e-06,
+              7.172211981061188e-06
+            ],
+            "games": 2429,
+            "pitchers": 852
+          }
+        },
+        {
+          "variant": "matchup",
+          "metric": "wpa",
+          "scope": "all_known",
+          "base_mse": 0.01327556523946988,
+          "mse": 0.013279182606529395,
+          "paired_delta": {
+            "n": 139054,
+            "delta": 3.61736705951394e-06,
+            "interval": [
+              -3.943926215367118e-06,
+              1.0620735844850891e-05
+            ],
+            "games": 2429,
+            "pitchers": 852
+          }
+        },
+        {
+          "variant": "quality",
+          "metric": "wpa",
+          "scope": "observed_nominal_change",
+          "base_mse": 0.01876190058584185,
+          "mse": 0.01876140318955521,
+          "paired_delta": {
+            "n": 10759,
+            "delta": -4.973962866430916e-07,
+            "interval": [
+              -2.4779814618765128e-05,
+              2.297228962765688e-05
+            ],
+            "games": 2425,
+            "pitchers": 767
+          }
+        },
+        {
+          "variant": "matchup",
+          "metric": "wpa",
+          "scope": "observed_nominal_change",
+          "base_mse": 0.01876190058584185,
+          "mse": 0.018752542062716353,
+          "paired_delta": {
+            "n": 10759,
+            "delta": -9.35852312549856e-06,
+            "interval": [
+              -4.115113286361305e-05,
+              2.4664728072239362e-05
+            ],
+            "games": 2425,
+            "pitchers": 767
+          }
+        },
+        {
+          "variant": "quality",
+          "metric": "wpa",
+          "scope": "fixed_panel_known",
+          "base_mse": 0.016665748079462646,
+          "mse": 0.016679180820579325,
+          "paired_delta": {
+            "n": 20393,
+            "delta": 1.3432741116677294e-05,
+            "interval": [
+              -1.6771964498726226e-06,
+              3.247163833180426e-05
+            ],
+            "games": 2423,
+            "pitchers": 639
+          }
+        },
+        {
+          "variant": "matchup",
+          "metric": "wpa",
+          "scope": "fixed_panel_known",
+          "base_mse": 0.016665748079462646,
+          "mse": 0.01668033375534211,
+          "paired_delta": {
+            "n": 20393,
+            "delta": 1.4585675879464934e-05,
+            "interval": [
+              -5.8306444627622766e-06,
+              3.824521787802043e-05
+            ],
+            "games": 2423,
+            "pitchers": 639
+          }
+        },
+        {
+          "variant": "quality",
+          "metric": "re24",
+          "scope": "all_known",
+          "base_mse": 0.9844637817181591,
+          "mse": 0.9842303612614033,
+          "paired_delta": {
+            "n": 139054,
+            "delta": -0.00023342045675587368,
+            "interval": [
+              -0.0010497310234531274,
+              0.0003436620768629197
+            ],
+            "games": 2429,
+            "pitchers": 852
+          }
+        },
+        {
+          "variant": "matchup",
+          "metric": "re24",
+          "scope": "all_known",
+          "base_mse": 0.9844637817181591,
+          "mse": 0.9842111158715071,
+          "paired_delta": {
+            "n": 139054,
+            "delta": -0.0002526658466520905,
+            "interval": [
+              -0.0012897349761004995,
+              0.00039439994674566876
+            ],
+            "games": 2429,
+            "pitchers": 852
+          }
+        },
+        {
+          "variant": "quality",
+          "metric": "re24",
+          "scope": "observed_nominal_change",
+          "base_mse": 1.0724189466636507,
+          "mse": 1.071887357318271,
+          "paired_delta": {
+            "n": 10759,
+            "delta": -0.000531589345379677,
+            "interval": [
+              -0.0021336852328289477,
+              0.0009460033455405458
+            ],
+            "games": 2425,
+            "pitchers": 767
+          }
+        },
+        {
+          "variant": "matchup",
+          "metric": "re24",
+          "scope": "observed_nominal_change",
+          "base_mse": 1.0724189466636507,
+          "mse": 1.072193633584977,
+          "paired_delta": {
+            "n": 10759,
+            "delta": -0.00022531307867356304,
+            "interval": [
+              -0.0019204616021673536,
+              0.0013228310357438573
+            ],
+            "games": 2425,
+            "pitchers": 767
+          }
+        },
+        {
+          "variant": "quality",
+          "metric": "re24",
+          "scope": "fixed_panel_known",
+          "base_mse": 1.1510405419475223,
+          "mse": 1.150834984581987,
+          "paired_delta": {
+            "n": 20393,
+            "delta": -0.0002055573655352121,
+            "interval": [
+              -0.0017051707817051648,
+              0.0011912393389377392
+            ],
+            "games": 2423,
+            "pitchers": 639
+          }
+        },
+        {
+          "variant": "matchup",
+          "metric": "re24",
+          "scope": "fixed_panel_known",
+          "base_mse": 1.1510405419475223,
+          "mse": 1.1508881820655739,
+          "paired_delta": {
+            "n": 20393,
+            "delta": -0.00015235988194813258,
+            "interval": [
+              -0.0017611102188517123,
+              0.0015706665707626536
+            ],
+            "games": 2423,
+            "pitchers": 639
+          }
+        }
+      ],
+      "balance": [
+        {
+          "year": 2023,
+          "role": "RP",
+          "phase": "within_inning",
+          "scheme": "ipw",
+          "ridge": 0.01,
+          "n": 5403,
+          "benchmark_n": 122,
+          "max_smd": 0.21667467864728254,
+          "change": {
+            "n": 968,
+            "ess": 689.5114867137121,
+            "normalized_max": 3.136576725556681
+          },
+          "continue": {
+            "n": 4435,
+            "ess": 4339.054333412402,
+            "normalized_max": 2.146919246744062
+          },
+          "converged": true,
+          "measured_balance_passed": false,
+          "top_fields": [
+            {
+              "field": "base_statexouts=0|1:value",
+              "before": 0.002805002219331942,
+              "after": 0.21667467864728254
+            },
+            {
+              "field": "base_state=0:value",
+              "before": -0.07622779517881968,
+              "after": 0.21215531997449955
+            },
+            {
+              "field": "pitcher_hand=L:value",
+              "before": 0.2664062163228467,
+              "after": 0.16383607773817493
+            },
+            {
+              "field": "pitcher_hand=R:value",
+              "before": -0.2664062163228467,
+              "after": -0.16383607773817283
+            },
+            {
+              "field": "forecast1_extra_base:value",
+              "before": 0.16912775917842252,
+              "after": 0.15695622839358864
+            },
+            {
+              "field": "forecast1_extra_base:observed_value",
+              "before": 0.16912775917841308,
+              "after": 0.15695622839358864
+            },
+            {
+              "field": "outs=2:value",
+              "before": -0.10519601066363907,
+              "after": -0.1214391422391357
+            },
+            {
+              "field": "outs=1:value",
+              "before": 0.08125227648390963,
+              "after": 0.1202167897600562
+            }
+          ]
+        },
+        {
+          "year": 2023,
+          "role": "RP",
+          "phase": "within_inning",
+          "scheme": "overlap",
+          "ridge": 0.01,
+          "n": 5403,
+          "benchmark_n": 122,
+          "max_smd": 0.1849688424338283,
+          "change": {
+            "n": 968,
+            "ess": 942.5139418871549,
+            "normalized_max": 1.2263610803434841
+          },
+          "continue": {
+            "n": 4435,
+            "ess": 3149.671484787565,
+            "normalized_max": 3.8984822707510673
+          },
+          "converged": true,
+          "measured_balance_passed": false,
+          "top_fields": [
+            {
+              "field": "base_state=0:value",
+              "before": -0.07622779517881968,
+              "after": 0.1849688424338283
+            },
+            {
+              "field": "base_statexouts=0|1:value",
+              "before": 0.002805002219331942,
+              "after": 0.17290605272796042
+            },
+            {
+              "field": "pitcher_hand=R:value",
+              "before": -0.2664062163228467,
+              "after": -0.16511406132533013
+            },
+            {
+              "field": "pitcher_hand=L:value",
+              "before": 0.2664062163228467,
+              "after": 0.1651140613253248
+            },
+            {
+              "field": "forecast1_extra_base:observed_value",
+              "before": 0.16912775917841308,
+              "after": 0.1464259441961585
+            },
+            {
+              "field": "forecast1_extra_base:value",
+              "before": 0.16912775917842252,
+              "after": 0.14642594419615537
+            },
+            {
+              "field": "n_contact:observed_value",
+              "before": -0.1604846260550241,
+              "after": -0.13449286879500463
+            },
+            {
+              "field": "n_contact:value",
+              "before": -0.16034509908764918,
+              "after": -0.13170662140823058
+            }
+          ]
+        },
+        {
+          "year": 2023,
+          "role": "RP",
+          "phase": "within_inning",
+          "scheme": "calibrated_overlap",
+          "ridge": 0.01,
+          "n": 5403,
+          "benchmark_n": 122,
+          "max_smd": 0.004697206616635373,
+          "change": {
+            "n": 968,
+            "ess": 883.7068102671418,
+            "normalized_max": 2.506268394352785
+          },
+          "continue": {
+            "n": 4435,
+            "ess": 3004.6661482755208,
+            "normalized_max": 6.082047513605253
+          },
+          "converged": true,
+          "measured_balance_passed": true,
+          "top_fields": [
+            {
+              "field": "pool_age_x_pitches:value",
+              "before": 0.2267289717923209,
+              "after": 0.004697206616635373
+            },
+            {
+              "field": "pool_age_x_pitches:observed_value",
+              "before": 0.22672897179231813,
+              "after": 0.004697206616630988
+            },
+            {
+              "field": "load_x_block_age:observed_value",
+              "before": -0.049425796947927696,
+              "after": -0.004050634602036384
+            },
+            {
+              "field": "load_x_block_age:value",
+              "before": -0.04799571085587461,
+              "after": -0.004022940561685333
+            },
+            {
+              "field": "block_age_minutes:observed_value",
+              "before": -0.03183502567459899,
+              "after": 0.0035677686482828283
+            },
+            {
+              "field": "block_age_minutes:value",
+              "before": -0.03059972938423537,
+              "after": 0.0035439776843968086
+            },
+            {
+              "field": "pool_snapshot_age_minutes:value",
+              "before": 0.16728065698650701,
+              "after": -0.002786467871980284
+            },
+            {
+              "field": "pool_snapshot_age_minutes:observed_value",
+              "before": 0.16728065698650674,
+              "after": -0.002786467871978349
+            }
+          ]
+        },
+        {
+          "year": 2023,
+          "role": "SP",
+          "phase": "between_innings",
+          "scheme": "ipw",
+          "ridge": 0.01,
+          "n": 7193,
+          "benchmark_n": 92,
+          "max_smd": 0.22686147632776424,
+          "change": {
+            "n": 2486,
+            "ess": 1188.4468136131463,
+            "normalized_max": 8.530793525447447
+          },
+          "continue": {
+            "n": 4707,
+            "ess": 2533.4301193366605,
+            "normalized_max": 10.102137877957501
+          },
+          "converged": true,
+          "measured_balance_passed": false,
+          "top_fields": [
+            {
+              "field": "prior_games_pitches_3d:value",
+              "before": 0.08133836954769828,
+              "after": 0.22686147632776424
+            },
+            {
+              "field": "prior_games_pitches_3d:observed_value",
+              "before": 0.08133836954769828,
+              "after": 0.22686147632776413
+            },
+            {
+              "field": "load_x_block_age:observed_value",
+              "before": 0.15471805730734667,
+              "after": 0.18145250018705741
+            },
+            {
+              "field": "load_x_block_age:value",
+              "before": 0.15357482361820887,
+              "after": 0.17885535401479782
+            },
+            {
+              "field": "pool_snapshot_age_minutes:value",
+              "before": 0.07690677335499714,
+              "after": 0.17470822723097118
+            },
+            {
+              "field": "pool_snapshot_age_minutes:observed_value",
+              "before": 0.07690677335499692,
+              "after": 0.17470822723096982
+            },
+            {
+              "field": "block_age_minutes:observed_value",
+              "before": 0.07235456460402208,
+              "after": 0.17249997534426834
+            },
+            {
+              "field": "block_age_minutes:value",
+              "before": 0.07221788853492855,
+              "after": 0.17205750670795444
+            }
+          ]
+        },
+        {
+          "year": 2023,
+          "role": "SP",
+          "phase": "between_innings",
+          "scheme": "overlap",
+          "ridge": 0.01,
+          "n": 7193,
+          "benchmark_n": 92,
+          "max_smd": 0.17397358847200498,
+          "change": {
+            "n": 2486,
+            "ess": 1533.440301240063,
+            "normalized_max": 2.7365338781572506
+          },
+          "continue": {
+            "n": 4707,
+            "ess": 2739.1551010345256,
+            "normalized_max": 3.8352369329559877
+          },
+          "converged": true,
+          "measured_balance_passed": false,
+          "top_fields": [
+            {
+              "field": "state_supportxpitch_band=partial_or_unknown|0-29:value",
+              "before": 0.022723956955077836,
+              "after": 0.17397358847200498
+            },
+            {
+              "field": "prior_games_pitches_3d:observed_value",
+              "before": 0.08133836954769828,
+              "after": 0.1739584880782053
+            },
+            {
+              "field": "prior_games_pitches_3d:value",
+              "before": 0.08133836954769828,
+              "after": 0.17395848807820524
+            },
+            {
+              "field": "entry_rest_hours:observed_value",
+              "before": -0.04881100004673157,
+              "after": -0.15606168813445742
+            },
+            {
+              "field": "entry_rest_hours:value",
+              "before": -0.04273360040087061,
+              "after": -0.15231332385459365
+            },
+            {
+              "field": "load_x_block_age:observed_value",
+              "before": 0.15471805730734667,
+              "after": 0.13602050036625582
+            },
+            {
+              "field": "load_x_block_age:value",
+              "before": 0.15357482361820887,
+              "after": 0.13328514039338396
+            },
+            {
+              "field": "state_supportxpitch_band=partial_or_unknown|60-89:value",
+              "before": -0.27461103922038915,
+              "after": -0.12854601317200645
+            }
+          ]
+        },
+        {
+          "year": 2023,
+          "role": "SP",
+          "phase": "between_innings",
+          "scheme": "calibrated_overlap",
+          "ridge": 0.01,
+          "n": 7193,
+          "benchmark_n": 92,
+          "max_smd": 0.008326804817590535,
+          "change": {
+            "n": 2486,
+            "ess": 1413.2280809764359,
+            "normalized_max": 4.850236040087333
+          },
+          "continue": {
+            "n": 4707,
+            "ess": 2173.352012088385,
+            "normalized_max": 11.16396105432124
+          },
+          "converged": true,
+          "measured_balance_passed": true,
+          "top_fields": [
+            {
+              "field": "pool_snapshot_age_minutes:observed_value",
+              "before": 0.07690677335499692,
+              "after": 0.008326804817590535
+            },
+            {
+              "field": "pool_snapshot_age_minutes:value",
+              "before": 0.07690677335499714,
+              "after": 0.008326804817590312
+            },
+            {
+              "field": "pitch_rest_hours:observed_value",
+              "before": 0.07251574520505795,
+              "after": 0.006589306768538228
+            },
+            {
+              "field": "pitch_rest_hours:value",
+              "before": 0.0725157452050583,
+              "after": 0.006589306768538158
+            },
+            {
+              "field": "state_supportxpitch_band=partial_or_unknown|0-29:value",
+              "before": 0.022723956955077836,
+              "after": 0.00465293378622281
+            },
+            {
+              "field": "pool_age_x_pitches:observed_value",
+              "before": 0.15533296781504596,
+              "after": 0.004173053751869567
+            },
+            {
+              "field": "pool_age_x_pitches:value",
+              "before": 0.15533296781504743,
+              "after": 0.00417305375186951
+            },
+            {
+              "field": "current_pitches:value",
+              "before": 0.9365702967057636,
+              "after": 0.0032958145410413426
+            }
+          ]
+        },
+        {
+          "year": 2023,
+          "role": "SP",
+          "phase": "within_inning",
+          "scheme": "ipw",
+          "ridge": 0.01,
+          "n": 7897,
+          "benchmark_n": 127,
+          "max_smd": 0.2617745347432335,
+          "change": {
+            "n": 1377,
+            "ess": 900.5830918854111,
+            "normalized_max": 3.285040201397566
+          },
+          "continue": {
+            "n": 6520,
+            "ess": 6310.3342943447815,
+            "normalized_max": 2.5537597610006473
+          },
+          "converged": true,
+          "measured_balance_passed": false,
+          "top_fields": [
+            {
+              "field": "base_statexouts=0|0:value",
+              "before": 0.10136042342281697,
+              "after": 0.2617745347432335
+            },
+            {
+              "field": "prior_games_pitches_3d:value",
+              "before": 0.06239474896461688,
+              "after": 0.17207415001579676
+            },
+            {
+              "field": "prior_games_pitches_3d:observed_value",
+              "before": 0.06239474896461688,
+              "after": 0.1720741500157967
+            },
+            {
+              "field": "ability_log_n:value",
+              "before": -0.030921760484557786,
+              "after": -0.12700622568373246
+            },
+            {
+              "field": "ability_log_n:observed_value",
+              "before": -0.030921760484554146,
+              "after": -0.1270062256837259
+            },
+            {
+              "field": "base_state=0:value",
+              "before": -0.18112591368912867,
+              "after": 0.12385084673746245
+            },
+            {
+              "field": "base_statexouts=2|2:value",
+              "before": -0.07853839677526467,
+              "after": -0.12018571477402289
+            },
+            {
+              "field": "pitcher_hr_rate:observed_value",
+              "before": 0.04175168512266938,
+              "after": 0.11669456920012566
+            }
+          ]
+        },
+        {
+          "year": 2023,
+          "role": "SP",
+          "phase": "within_inning",
+          "scheme": "overlap",
+          "ridge": 0.01,
+          "n": 7897,
+          "benchmark_n": 127,
+          "max_smd": 0.1709308695048421,
+          "change": {
+            "n": 1377,
+            "ess": 1318.6071264306413,
+            "normalized_max": 1.2808600638823675
+          },
+          "continue": {
+            "n": 6520,
+            "ess": 4237.539633419334,
+            "normalized_max": 4.386070004383738
+          },
+          "converged": true,
+          "measured_balance_passed": false,
+          "top_fields": [
+            {
+              "field": "base_statexouts=0|0:value",
+              "before": 0.10136042342281697,
+              "after": 0.1709308695048421
+            },
+            {
+              "field": "base_statexouts=2|2:value",
+              "before": -0.07853839677526467,
+              "after": -0.13039861440587924
+            },
+            {
+              "field": "base_state=0:value",
+              "before": -0.18112591368912867,
+              "after": 0.116295347774748
+            },
+            {
+              "field": "pool_pitches3:observed_value",
+              "before": -0.06716838338882447,
+              "after": -0.11226408989254376
+            },
+            {
+              "field": "pool_pitches3:value",
+              "before": -0.06716838338882447,
+              "after": -0.11226408989254268
+            },
+            {
+              "field": "prior_games_pitches_3d:value",
+              "before": 0.06239474896461688,
+              "after": 0.10784642424177066
+            },
+            {
+              "field": "prior_games_pitches_3d:observed_value",
+              "before": 0.06239474896461688,
+              "after": 0.1078464242417706
+            },
+            {
+              "field": "state_supportxpitch_band=partial_or_unknown|90+:value",
+              "before": 0.2917639517020269,
+              "after": 0.10190578979363055
+            }
+          ]
+        },
+        {
+          "year": 2023,
+          "role": "SP",
+          "phase": "within_inning",
+          "scheme": "calibrated_overlap",
+          "ridge": 0.01,
+          "n": 7897,
+          "benchmark_n": 127,
+          "max_smd": 0.0017065035046298508,
+          "change": {
+            "n": 1377,
+            "ess": 1255.0637062363928,
+            "normalized_max": 3.618788160827528
+          },
+          "continue": {
+            "n": 6520,
+            "ess": 4012.9560969545014,
+            "normalized_max": 7.3380337219995555
+          },
+          "converged": true,
+          "measured_balance_passed": true,
+          "top_fields": [
+            {
+              "field": "base_statexouts=0|0:value",
+              "before": 0.10136042342281697,
+              "after": 0.0017065035046298508
+            },
+            {
+              "field": "current_pitches:observed_value",
+              "before": 0.3694448204725467,
+              "after": 0.001659318360242353
+            },
+            {
+              "field": "current_pitches:value",
+              "before": 0.3694448204725467,
+              "after": 0.0016593183602314936
+            },
+            {
+              "field": "ability_log_n:value",
+              "before": -0.030921760484557786,
+              "after": -0.0015019355428824016
+            },
+            {
+              "field": "ability_log_n:observed_value",
+              "before": -0.030921760484554146,
+              "after": -0.0015019355428642148
+            },
+            {
+              "field": "pool_pitches3:value",
+              "before": -0.06716838338882447,
+              "after": -0.0012827556231762257
+            },
+            {
+              "field": "pool_pitches3:observed_value",
+              "before": -0.06716838338882447,
+              "after": -0.0012827556231740584
+            },
+            {
+              "field": "prior_games_pitches_3d:observed_value",
+              "before": 0.06239474896461688,
+              "after": 0.0012632510480521315
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2024,
+      "n": 19805,
+      "q_comparison": [
+        {
+          "variant": "quality",
+          "metric": "wpa",
+          "scope": "all_known",
+          "base_mse": 0.010959902837620413,
+          "mse": 0.01096127816030715,
+          "paired_delta": {
+            "n": 137715,
+            "delta": 1.3753226867367227e-06,
+            "interval": [
+              -2.598584952095603e-06,
+              5.37025102672038e-06
+            ],
+            "games": 2427,
+            "pitchers": 841
+          }
+        },
+        {
+          "variant": "matchup",
+          "metric": "wpa",
+          "scope": "all_known",
+          "base_mse": 0.010959902837620413,
+          "mse": 0.010960197331018053,
+          "paired_delta": {
+            "n": 137715,
+            "delta": 2.94493397641493e-07,
+            "interval": [
+              -4.079923515784453e-06,
+              4.470195153729995e-06
+            ],
+            "games": 2427,
+            "pitchers": 841
+          }
+        },
+        {
+          "variant": "quality",
+          "metric": "wpa",
+          "scope": "observed_nominal_change",
+          "base_mse": 0.01646448725121709,
+          "mse": 0.016466949218739077,
+          "paired_delta": {
+            "n": 10937,
+            "delta": 2.4619675219848034e-06,
+            "interval": [
+              -1.4242887765268377e-05,
+              1.6705865157275803e-05
+            ],
+            "games": 2424,
+            "pitchers": 761
+          }
+        },
+        {
+          "variant": "matchup",
+          "metric": "wpa",
+          "scope": "observed_nominal_change",
+          "base_mse": 0.01646448725121709,
+          "mse": 0.016466047383206662,
+          "paired_delta": {
+            "n": 10937,
+            "delta": 1.5601319895715094e-06,
+            "interval": [
+              -1.7651543532046784e-05,
+              1.5713535257689453e-05
+            ],
+            "games": 2424,
+            "pitchers": 761
+          }
+        },
+        {
+          "variant": "quality",
+          "metric": "wpa",
+          "scope": "fixed_panel_known",
+          "base_mse": 0.013590157275133177,
+          "mse": 0.013592347504988155,
+          "paired_delta": {
+            "n": 19744,
+            "delta": 2.190229854977101e-06,
+            "interval": [
+              -8.291030268867202e-06,
+              1.3625656376848018e-05
+            ],
+            "games": 2421,
+            "pitchers": 655
+          }
+        },
+        {
+          "variant": "matchup",
+          "metric": "wpa",
+          "scope": "fixed_panel_known",
+          "base_mse": 0.013590157275133177,
+          "mse": 0.013588803645890383,
+          "paired_delta": {
+            "n": 19744,
+            "delta": -1.3536292427955916e-06,
+            "interval": [
+              -1.2813186519760648e-05,
+              1.0169768156174088e-05
+            ],
+            "games": 2421,
+            "pitchers": 655
+          }
+        },
+        {
+          "variant": "quality",
+          "metric": "re24",
+          "scope": "all_known",
+          "base_mse": 0.9551952703036555,
+          "mse": 0.95503764788726,
+          "paired_delta": {
+            "n": 137715,
+            "delta": -0.00015762241639537863,
+            "interval": [
+              -0.0005604708836887547,
+              0.0002737330458375246
+            ],
+            "games": 2427,
+            "pitchers": 841
+          }
+        },
+        {
+          "variant": "matchup",
+          "metric": "re24",
+          "scope": "all_known",
+          "base_mse": 0.9551952703036555,
+          "mse": 0.9550257767560223,
+          "paired_delta": {
+            "n": 137715,
+            "delta": -0.00016949354763324742,
+            "interval": [
+              -0.0007383236624748511,
+              0.00034175695488298277
+            ],
+            "games": 2427,
+            "pitchers": 841
+          }
+        },
+        {
+          "variant": "quality",
+          "metric": "re24",
+          "scope": "observed_nominal_change",
+          "base_mse": 1.0875791711611014,
+          "mse": 1.0877064062477018,
+          "paired_delta": {
+            "n": 10937,
+            "delta": 0.00012723508660025088,
+            "interval": [
+              -0.0008666097048406049,
+              0.0012147150741187566
+            ],
+            "games": 2424,
+            "pitchers": 761
+          }
+        },
+        {
+          "variant": "matchup",
+          "metric": "re24",
+          "scope": "observed_nominal_change",
+          "base_mse": 1.0875791711611014,
+          "mse": 1.087515401759883,
+          "paired_delta": {
+            "n": 10937,
+            "delta": -6.376940121853034e-05,
+            "interval": [
+              -0.001068951504871728,
+              0.0010928974951809889
+            ],
+            "games": 2424,
+            "pitchers": 761
+          }
+        },
+        {
+          "variant": "quality",
+          "metric": "re24",
+          "scope": "fixed_panel_known",
+          "base_mse": 1.1172996293183566,
+          "mse": 1.116885837791492,
+          "paired_delta": {
+            "n": 19744,
+            "delta": -0.00041379152686455274,
+            "interval": [
+              -0.0014218069796145527,
+              0.0007559451095946393
+            ],
+            "games": 2421,
+            "pitchers": 655
+          }
+        },
+        {
+          "variant": "matchup",
+          "metric": "re24",
+          "scope": "fixed_panel_known",
+          "base_mse": 1.1172996293183566,
+          "mse": 1.1171088948479588,
+          "paired_delta": {
+            "n": 19744,
+            "delta": -0.00019073447039777723,
+            "interval": [
+              -0.0015379974201298761,
+              0.000979373847839324
+            ],
+            "games": 2421,
+            "pitchers": 655
+          }
+        }
+      ],
+      "balance": [
+        {
+          "year": 2024,
+          "role": "RP",
+          "phase": "within_inning",
+          "scheme": "ipw",
+          "ridge": 0.01,
+          "n": 5178,
+          "benchmark_n": 123,
+          "max_smd": 0.18285774057743404,
+          "change": {
+            "n": 948,
+            "ess": 658.5088427607569,
+            "normalized_max": 3.3134491668730575
+          },
+          "continue": {
+            "n": 4230,
+            "ess": 4133.3050407218725,
+            "normalized_max": 2.105116769362484
+          },
+          "converged": true,
+          "measured_balance_passed": false,
+          "top_fields": [
+            {
+              "field": "forecast1_nonout:value",
+              "before": 0.1995073265024654,
+              "after": 0.18285774057743404
+            },
+            {
+              "field": "forecast1_nonout:observed_value",
+              "before": 0.1995073265024728,
+              "after": 0.18285774057743032
+            },
+            {
+              "field": "base_statexouts=0|1:value",
+              "before": -0.025177491110108953,
+              "after": 0.16998516596594473
+            },
+            {
+              "field": "forecast1_log_n:observed_value",
+              "before": 0.1851082352465083,
+              "after": 0.16239023815795084
+            },
+            {
+              "field": "forecast1_log_n:value",
+              "before": 0.18510823524651765,
+              "after": 0.1623902381579381
+            },
+            {
+              "field": "forecast1_extra_base:observed_value",
+              "before": 0.16661951402099776,
+              "after": 0.1481803049652178
+            },
+            {
+              "field": "forecast1_extra_base:value",
+              "before": 0.16661951402100325,
+              "after": 0.14818030496521153
+            },
+            {
+              "field": "n_stuff:missing",
+              "before": 0.04564026416763365,
+              "after": 0.14494492865392083
+            }
+          ]
+        },
+        {
+          "year": 2024,
+          "role": "RP",
+          "phase": "within_inning",
+          "scheme": "overlap",
+          "ridge": 0.01,
+          "n": 5178,
+          "benchmark_n": 123,
+          "max_smd": 0.17691328446870844,
+          "change": {
+            "n": 948,
+            "ess": 921.1698123596512,
+            "normalized_max": 1.2470853197473617
+          },
+          "continue": {
+            "n": 4230,
+            "ess": 2991.1019079435805,
+            "normalized_max": 3.815227154150469
+          },
+          "converged": true,
+          "measured_balance_passed": false,
+          "top_fields": [
+            {
+              "field": "forecast1_nonout:value",
+              "before": 0.1995073265024654,
+              "after": 0.17691328446870844
+            },
+            {
+              "field": "forecast1_nonout:observed_value",
+              "before": 0.1995073265024728,
+              "after": 0.17691328446868065
+            },
+            {
+              "field": "forecast1_log_n:observed_value",
+              "before": 0.1851082352465083,
+              "after": 0.17113807551978044
+            },
+            {
+              "field": "forecast1_log_n:value",
+              "before": 0.18510823524651765,
+              "after": 0.171138075519766
+            },
+            {
+              "field": "forecast1_extra_base:observed_value",
+              "before": 0.16661951402099776,
+              "after": 0.14700069062023594
+            },
+            {
+              "field": "forecast1_extra_base:value",
+              "before": 0.16661951402100325,
+              "after": 0.14700069062023122
+            },
+            {
+              "field": "base_statexouts=0|1:value",
+              "before": -0.025177491110108953,
+              "after": 0.1379623086139992
+            },
+            {
+              "field": "n_stuff:missing",
+              "before": 0.04564026416763365,
+              "after": 0.12106464358145688
+            }
+          ]
+        },
+        {
+          "year": 2024,
+          "role": "RP",
+          "phase": "within_inning",
+          "scheme": "calibrated_overlap",
+          "ridge": 0.01,
+          "n": 5178,
+          "benchmark_n": 123,
+          "max_smd": 0.004084655857590805,
+          "change": {
+            "n": 948,
+            "ess": 873.4544050552649,
+            "normalized_max": 2.1270572889532686
+          },
+          "continue": {
+            "n": 4230,
+            "ess": 2842.338439467925,
+            "normalized_max": 6.273585941620433
+          },
+          "converged": true,
+          "measured_balance_passed": true,
+          "top_fields": [
+            {
+              "field": "pool_age_x_pitches:value",
+              "before": 0.24894595337038247,
+              "after": 0.004084655857590805
+            },
+            {
+              "field": "pool_age_x_pitches:observed_value",
+              "before": 0.24894595337038067,
+              "after": 0.004084655857587898
+            },
+            {
+              "field": "current_pitches:value",
+              "before": 0.13690539487584974,
+              "after": -0.002274457599138052
+            },
+            {
+              "field": "current_pitches:observed_value",
+              "before": 0.13690539487584974,
+              "after": -0.0022744575991365964
+            },
+            {
+              "field": "pool_snapshot_age_minutes:observed_value",
+              "before": 0.19286137038347936,
+              "after": -0.0022429549114876676
+            },
+            {
+              "field": "pool_snapshot_age_minutes:value",
+              "before": 0.19286137038348056,
+              "after": -0.0022429549114800474
+            },
+            {
+              "field": "load_x_block_age:observed_value",
+              "before": -0.08508020709102826,
+              "after": -0.002218608976355696
+            },
+            {
+              "field": "load_x_block_age:value",
+              "before": -0.08623086608093176,
+              "after": -0.002193792764766474
+            }
+          ]
+        },
+        {
+          "year": 2024,
+          "role": "SP",
+          "phase": "between_innings",
+          "scheme": "ipw",
+          "ridge": 0.01,
+          "n": 6810,
+          "benchmark_n": 92,
+          "max_smd": 0.19025139210971817,
+          "change": {
+            "n": 2483,
+            "ess": 1139.630977453567,
+            "normalized_max": 8.041182283892619
+          },
+          "continue": {
+            "n": 4327,
+            "ess": 2579.003230399541,
+            "normalized_max": 10.91863623223296
+          },
+          "converged": true,
+          "measured_balance_passed": false,
+          "top_fields": [
+            {
+              "field": "pool_age_x_pitches:value",
+              "before": 0.21547601596200672,
+              "after": 0.19025139210971817
+            },
+            {
+              "field": "pool_age_x_pitches:observed_value",
+              "before": 0.21547601596200663,
+              "after": 0.19025139210971714
+            },
+            {
+              "field": "pool_snapshot_age_minutes:observed_value",
+              "before": 0.09298145374319762,
+              "after": 0.17487786068240105
+            },
+            {
+              "field": "pool_snapshot_age_minutes:value",
+              "before": 0.09298145374320017,
+              "after": 0.17487786068239863
+            },
+            {
+              "field": "pitch_rest_hours:value",
+              "before": 0.08608764347564252,
+              "after": 0.16807577662924916
+            },
+            {
+              "field": "pitch_rest_hours:observed_value",
+              "before": 0.08608764347564311,
+              "after": 0.16807577662924844
+            },
+            {
+              "field": "current_pitches:observed_value",
+              "before": 0.9954463458062202,
+              "after": 0.1656054595954181
+            },
+            {
+              "field": "current_pitches:value",
+              "before": 0.9954463458062202,
+              "after": 0.1656054595954118
+            }
+          ]
+        },
+        {
+          "year": 2024,
+          "role": "SP",
+          "phase": "between_innings",
+          "scheme": "overlap",
+          "ridge": 0.01,
+          "n": 6810,
+          "benchmark_n": 92,
+          "max_smd": 0.15427541094516742,
+          "change": {
+            "n": 2483,
+            "ess": 1551.884809284926,
+            "normalized_max": 2.6533355941746737
+          },
+          "continue": {
+            "n": 4327,
+            "ess": 2489.094527611261,
+            "normalized_max": 4.1965636128873465
+          },
+          "converged": true,
+          "measured_balance_passed": false,
+          "top_fields": [
+            {
+              "field": "smooth_location:observed_value",
+              "before": -0.10226323453954786,
+              "after": -0.15427541094516742
+            },
+            {
+              "field": "pool_age_x_pitches:value",
+              "before": 0.21547601596200672,
+              "after": 0.15169171613204582
+            },
+            {
+              "field": "pool_age_x_pitches:observed_value",
+              "before": 0.21547601596200663,
+              "after": 0.15169171613204546
+            },
+            {
+              "field": "pool_snapshot_age_minutes:observed_value",
+              "before": 0.09298145374319762,
+              "after": 0.14482371375597383
+            },
+            {
+              "field": "pool_snapshot_age_minutes:value",
+              "before": 0.09298145374320017,
+              "after": 0.1448237137559704
+            },
+            {
+              "field": "pitch_rest_hours:value",
+              "before": 0.08608764347564252,
+              "after": 0.1402367049508741
+            },
+            {
+              "field": "pitch_rest_hours:observed_value",
+              "before": 0.08608764347564311,
+              "after": 0.14023670495087254
+            },
+            {
+              "field": "smooth_location:value",
+              "before": -0.09500720591438938,
+              "after": -0.1365813499024489
+            }
+          ]
+        },
+        {
+          "year": 2024,
+          "role": "SP",
+          "phase": "between_innings",
+          "scheme": "calibrated_overlap",
+          "ridge": 0.01,
+          "n": 6810,
+          "benchmark_n": 92,
+          "max_smd": 0.004633954685796241,
+          "change": {
+            "n": 2483,
+            "ess": 1425.0871307249195,
+            "normalized_max": 4.360426452241732
+          },
+          "continue": {
+            "n": 4327,
+            "ess": 2067.4819467945563,
+            "normalized_max": 10.465118923430097
+          },
+          "converged": true,
+          "measured_balance_passed": true,
+          "top_fields": [
+            {
+              "field": "pool_snapshot_age_minutes:observed_value",
+              "before": 0.09298145374319762,
+              "after": 0.004633954685796241
+            },
+            {
+              "field": "pool_snapshot_age_minutes:value",
+              "before": 0.09298145374320017,
+              "after": 0.0046339546857953485
+            },
+            {
+              "field": "pool_age_x_pitches:value",
+              "before": 0.21547601596200672,
+              "after": 0.00405630940798307
+            },
+            {
+              "field": "pool_age_x_pitches:observed_value",
+              "before": 0.21547601596200663,
+              "after": 0.004056309407981123
+            },
+            {
+              "field": "pitch_rest_hours:value",
+              "before": 0.08608764347564252,
+              "after": 0.0026877562443340065
+            },
+            {
+              "field": "pitch_rest_hours:observed_value",
+              "before": 0.08608764347564311,
+              "after": 0.0026877562443318507
+            },
+            {
+              "field": "current_pitches:value",
+              "before": 0.9954463458062202,
+              "after": 0.0015408645790806416
+            },
+            {
+              "field": "current_pitches:observed_value",
+              "before": 0.9954463458062202,
+              "after": 0.001540864579073319
+            }
+          ]
+        },
+        {
+          "year": 2024,
+          "role": "SP",
+          "phase": "within_inning",
+          "scheme": "ipw",
+          "ridge": 0.01,
+          "n": 7817,
+          "benchmark_n": 127,
+          "max_smd": 0.2050639240626503,
+          "change": {
+            "n": 1426,
+            "ess": 921.5360548473559,
+            "normalized_max": 3.2157367851054186
+          },
+          "continue": {
+            "n": 6391,
+            "ess": 6224.315273221455,
+            "normalized_max": 2.445144019302639
+          },
+          "converged": true,
+          "measured_balance_passed": false,
+          "top_fields": [
+            {
+              "field": "base_statexouts=0|1:value",
+              "before": -0.036337939884019524,
+              "after": 0.2050639240626503
+            },
+            {
+              "field": "base_state=0:value",
+              "before": -0.13011649021314742,
+              "after": 0.18139103091203254
+            },
+            {
+              "field": "base_statexouts=4|2:value",
+              "before": -0.1036803216642789,
+              "after": -0.1545859790715895
+            },
+            {
+              "field": "base_state=4:value",
+              "before": -0.102239862175698,
+              "after": -0.1469019677441187
+            },
+            {
+              "field": "base_statexouts=0|0:value",
+              "before": 0.04960379803668082,
+              "after": 0.13672586341333653
+            },
+            {
+              "field": "smooth_velocity:observed_value",
+              "before": -0.07684374545988377,
+              "after": -0.1227374488262588
+            },
+            {
+              "field": "pool_pitches3:value",
+              "before": -0.0919255864287564,
+              "after": -0.12041544438157362
+            },
+            {
+              "field": "pool_pitches3:observed_value",
+              "before": -0.0919255864287564,
+              "after": -0.12041544438157159
+            }
+          ]
+        },
+        {
+          "year": 2024,
+          "role": "SP",
+          "phase": "within_inning",
+          "scheme": "overlap",
+          "ridge": 0.01,
+          "n": 7817,
+          "benchmark_n": 127,
+          "max_smd": 0.15501015144384223,
+          "change": {
+            "n": 1426,
+            "ess": 1368.8728026752453,
+            "normalized_max": 1.2730654114700977
+          },
+          "continue": {
+            "n": 6391,
+            "ess": 4257.385291192949,
+            "normalized_max": 4.448288999598133
+          },
+          "converged": true,
+          "measured_balance_passed": false,
+          "top_fields": [
+            {
+              "field": "base_statexouts=4|2:value",
+              "before": -0.1036803216642789,
+              "after": -0.15501015144384223
+            },
+            {
+              "field": "base_state=4:value",
+              "before": -0.102239862175698,
+              "after": -0.1526928018911275
+            },
+            {
+              "field": "pool_pitches3:observed_value",
+              "before": -0.0919255864287564,
+              "after": -0.13526815239154694
+            },
+            {
+              "field": "pool_pitches3:value",
+              "before": -0.0919255864287564,
+              "after": -0.13526815239154447
+            },
+            {
+              "field": "base_state=0:value",
+              "before": -0.13011649021314742,
+              "after": 0.13374500319696636
+            },
+            {
+              "field": "base_statexouts=0|1:value",
+              "before": -0.036337939884019524,
+              "after": 0.13341040632554652
+            },
+            {
+              "field": "outs=2:value",
+              "before": -0.052195873856665964,
+              "after": -0.11204161472651139
+            },
+            {
+              "field": "base_statexouts=0|0:value",
+              "before": 0.04960379803668082,
+              "after": 0.10018605484942979
+            }
+          ]
+        },
+        {
+          "year": 2024,
+          "role": "SP",
+          "phase": "within_inning",
+          "scheme": "calibrated_overlap",
+          "ridge": 0.01,
+          "n": 7817,
+          "benchmark_n": 127,
+          "max_smd": 0.002190087112580337,
+          "change": {
+            "n": 1426,
+            "ess": 1284.1845559795822,
+            "normalized_max": 2.948320767491936
+          },
+          "continue": {
+            "n": 6391,
+            "ess": 3908.6751741696876,
+            "normalized_max": 7.675743709146752
+          },
+          "converged": true,
+          "measured_balance_passed": true,
+          "top_fields": [
+            {
+              "field": "current_pitches:value",
+              "before": 0.4447926554567508,
+              "after": 0.002190087112580337
+            },
+            {
+              "field": "current_pitches:observed_value",
+              "before": 0.4447926554567508,
+              "after": 0.0021900871125741365
+            },
+            {
+              "field": "current_bf:value",
+              "before": 0.37501007364989786,
+              "after": 0.0021296115196886745
+            },
+            {
+              "field": "current_bf:observed_value",
+              "before": 0.37501007364989786,
+              "after": 0.002129611519687602
+            },
+            {
+              "field": "pool_pitches3:value",
+              "before": -0.0919255864287564,
+              "after": -0.0017411626325524255
+            },
+            {
+              "field": "pool_pitches3:observed_value",
+              "before": -0.0919255864287564,
+              "after": -0.0017411626325501846
+            },
+            {
+              "field": "block_age_minutes:observed_value",
+              "before": -0.042587848067424786,
+              "after": 0.001505274584258548
+            },
+            {
+              "field": "block_age_minutes:value",
+              "before": -0.04279193828834024,
+              "after": 0.0014979472149915071
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "shadow": [
+    {
+      "year": 2022,
+      "n": 19793,
+      "risk_alerts": 560,
+      "positive_q_contrasts": 1537,
+      "negative_q_contrasts": 10259,
+      "zero_q_contrasts": 7997,
+      "unknown_q_contrasts": 0,
+      "unknown_readiness": 19793,
+      "allowed_recommendations": 0
+    },
+    {
+      "year": 2023,
+      "n": 20493,
+      "risk_alerts": 665,
+      "positive_q_contrasts": 10262,
+      "negative_q_contrasts": 8943,
+      "zero_q_contrasts": 1288,
+      "unknown_q_contrasts": 0,
+      "unknown_readiness": 20493,
+      "allowed_recommendations": 0
+    },
+    {
+      "year": 2024,
+      "n": 19805,
+      "risk_alerts": 686,
+      "positive_q_contrasts": 11011,
+      "negative_q_contrasts": 6879,
+      "zero_q_contrasts": 1915,
+      "unknown_q_contrasts": 0,
+      "unknown_readiness": 19805,
+      "allowed_recommendations": 0
+    }
+  ],
+  "examples": [
+    {
+      "decision_id": "746273:46:boundary",
+      "game_pk": 746273,
+      "outgoing_pitcher_id": 678394,
+      "role": "SP",
+      "phase": "within_inning",
+      "anchor_at": 1722994699.741,
+      "alert_risk": false,
+      "hgb_full_run": 0.1783799595901834,
+      "supported_pool_n": 5.0,
+      "conditional_delta_wpa": 0.0013001271133706391,
+      "conditional_delta_re24": 0.047605120269446674,
+      "base_delta_wpa": 0.0013001271133706391,
+      "quality_delta_wpa": 0.00014397055536464944,
+      "matchup_delta_wpa": 3.2619952123231176e-05,
+      "candidate_readiness": "unknown",
+      "own_recent_quality_known_fraction": 1.0,
+      "forecast_matchup_known_fraction": 1.0
+    },
+    {
+      "decision_id": "745375:52:boundary",
+      "game_pk": 745375,
+      "outgoing_pitcher_id": 680573,
+      "role": "SP",
+      "phase": "within_inning",
+      "anchor_at": 1724286505.286,
+      "alert_risk": false,
+      "hgb_full_run": 0.030223821497628773,
+      "supported_pool_n": 4.0,
+      "conditional_delta_wpa": 0.00115921969033347,
+      "conditional_delta_re24": 0.06763676050519785,
+      "base_delta_wpa": 0.00115921969033347,
+      "quality_delta_wpa": -0.0002841740538128824,
+      "matchup_delta_wpa": -0.0006037667893217429,
+      "candidate_readiness": "unknown",
+      "own_recent_quality_known_fraction": 1.0,
+      "forecast_matchup_known_fraction": 1.0
+    },
+    {
+      "decision_id": "746269:68:boundary",
+      "game_pk": 746269,
+      "outgoing_pitcher_id": 663460,
+      "role": "RP",
+      "phase": "within_inning",
+      "anchor_at": 1723339963.156,
+      "alert_risk": false,
+      "hgb_full_run": 0.18342522941992787,
+      "supported_pool_n": 5.0,
+      "conditional_delta_wpa": -1.734723475976807e-18,
+      "conditional_delta_re24": -0.008297872097464163,
+      "base_delta_wpa": -1.734723475976807e-18,
+      "quality_delta_wpa": -0.0013012969576564962,
+      "matchup_delta_wpa": -0.001241370197901038,
+      "candidate_readiness": "unknown",
+      "own_recent_quality_known_fraction": 1.0,
+      "forecast_matchup_known_fraction": 1.0
+    },
+    {
+      "decision_id": "747037:56:boundary",
+      "game_pk": 747037,
+      "outgoing_pitcher_id": 675989,
+      "role": "RP",
+      "phase": "within_inning",
+      "anchor_at": 1715993907.761,
+      "alert_risk": false,
+      "hgb_full_run": 0.40394565970368457,
+      "supported_pool_n": 6.0,
+      "conditional_delta_wpa": 0.00032782525708906565,
+      "conditional_delta_re24": 0.02163283608421944,
+      "base_delta_wpa": 0.00032782525708906565,
+      "quality_delta_wpa": 8.263443196337289e-05,
+      "matchup_delta_wpa": 0.00014021992437184688,
+      "candidate_readiness": "unknown",
+      "own_recent_quality_known_fraction": 0.7142857142857143,
+      "forecast_matchup_known_fraction": 1.0
+    },
+    {
+      "decision_id": "745093:46:boundary",
+      "game_pk": 745093,
+      "outgoing_pitcher_id": 671737,
+      "role": "SP",
+      "phase": "within_inning",
+      "anchor_at": 1716250858.865,
+      "alert_risk": false,
+      "hgb_full_run": 0.06514313550446474,
+      "supported_pool_n": 8.0,
+      "conditional_delta_wpa": -9.403152202505801e-05,
+      "conditional_delta_re24": -0.01701549063441845,
+      "base_delta_wpa": -9.403152202505801e-05,
+      "quality_delta_wpa": -0.000296291385592619,
+      "matchup_delta_wpa": -0.0003721386966435465,
+      "candidate_readiness": "unknown",
+      "own_recent_quality_known_fraction": 1.0,
+      "forecast_matchup_known_fraction": 1.0
+    },
+    {
+      "decision_id": "745522:43:boundary",
+      "game_pk": 745522,
+      "outgoing_pitcher_id": 663559,
+      "role": "SP",
+      "phase": "within_inning",
+      "anchor_at": 1712439091.553,
+      "alert_risk": false,
+      "hgb_full_run": 0.1871628643759881,
+      "supported_pool_n": 2.0,
+      "conditional_delta_wpa": 0.0007841016414409947,
+      "conditional_delta_re24": 0.10757712842014794,
+      "base_delta_wpa": 0.0007841016414409947,
+      "quality_delta_wpa": -0.001235537208022417,
+      "matchup_delta_wpa": -0.0007425149190825424,
+      "candidate_readiness": "unknown",
+      "own_recent_quality_known_fraction": 0.0,
+      "forecast_matchup_known_fraction": 1.0
+    },
+    {
+      "decision_id": "744972:42:boundary",
+      "game_pk": 744972,
+      "outgoing_pitcher_id": 683004,
+      "role": "SP",
+      "phase": "within_inning",
+      "anchor_at": 1725327145.1469998,
+      "alert_risk": true,
+      "hgb_full_run": 0.47025577693041004,
+      "supported_pool_n": 6.0,
+      "conditional_delta_wpa": 0.0009079703500936565,
+      "conditional_delta_re24": 0.05989517148021774,
+      "base_delta_wpa": 0.0009079703500936565,
+      "quality_delta_wpa": -0.0045229541316545024,
+      "matchup_delta_wpa": -0.000942120409874167,
+      "candidate_readiness": "unknown",
+      "own_recent_quality_known_fraction": 1.0,
+      "forecast_matchup_known_fraction": 1.0
+    },
+    {
+      "decision_id": "744826:46:boundary",
+      "game_pk": 744826,
+      "outgoing_pitcher_id": 571948,
+      "role": "RP",
+      "phase": "within_inning",
+      "anchor_at": 1722798470.4919999,
+      "alert_risk": true,
+      "hgb_full_run": 0.3756600266321498,
+      "supported_pool_n": 5.0,
+      "conditional_delta_wpa": -0.0008474284755559131,
+      "conditional_delta_re24": -0.006694847115436109,
+      "base_delta_wpa": -0.0008474284755559131,
+      "quality_delta_wpa": -0.0002948979656923565,
+      "matchup_delta_wpa": -0.00017558254719891517,
+      "candidate_readiness": "unknown",
+      "own_recent_quality_known_fraction": 0.8333333333333334,
+      "forecast_matchup_known_fraction": 1.0
+    },
+    {
+      "decision_id": "746805:62:boundary",
+      "game_pk": 746805,
+      "outgoing_pitcher_id": 655889,
+      "role": "RP",
+      "phase": "within_inning",
+      "anchor_at": 1714334413.906,
+      "alert_risk": true,
+      "hgb_full_run": 0.48621901990130734,
+      "supported_pool_n": 7.0,
+      "conditional_delta_wpa": 0.0,
+      "conditional_delta_re24": 0.057706249265842856,
+      "base_delta_wpa": 0.0,
+      "quality_delta_wpa": 0.0,
+      "matchup_delta_wpa": -0.0001196159107676141,
+      "candidate_readiness": "unknown",
+      "own_recent_quality_known_fraction": 0.8571428571428571,
+      "forecast_matchup_known_fraction": 1.0
+    },
+    {
+      "decision_id": "745523:66:boundary",
+      "game_pk": 745523,
+      "outgoing_pitcher_id": 666974,
+      "role": "RP",
+      "phase": "within_inning",
+      "anchor_at": 1712519039.8869998,
+      "alert_risk": true,
+      "hgb_full_run": 0.5430130763050047,
+      "supported_pool_n": 5.0,
+      "conditional_delta_wpa": 0.0003209656990532245,
+      "conditional_delta_re24": 0.06191674607012078,
+      "base_delta_wpa": 0.0003209656990532245,
+      "quality_delta_wpa": -0.005146090270263498,
+      "matchup_delta_wpa": -0.0035062632640851382,
+      "candidate_readiness": "unknown",
+      "own_recent_quality_known_fraction": 0.16666666666666666,
+      "forecast_matchup_known_fraction": 1.0
+    },
+    {
+      "decision_id": "745665:37:boundary",
+      "game_pk": 745665,
+      "outgoing_pitcher_id": 677960,
+      "role": "SP",
+      "phase": "within_inning",
+      "anchor_at": 1714791344.329,
+      "alert_risk": true,
+      "hgb_full_run": 0.23817170485122405,
+      "supported_pool_n": 4.0,
+      "conditional_delta_wpa": 0.0010015715220871675,
+      "conditional_delta_re24": 0.03534880713051336,
+      "base_delta_wpa": 0.0010015715220871675,
+      "quality_delta_wpa": -0.0009031832795734593,
+      "matchup_delta_wpa": -0.001724524350766235,
+      "candidate_readiness": "unknown",
+      "own_recent_quality_known_fraction": 0.875,
+      "forecast_matchup_known_fraction": 1.0
+    },
+    {
+      "decision_id": "746489:91:boundary",
+      "game_pk": 746489,
+      "outgoing_pitcher_id": 656638,
+      "role": "RP",
+      "phase": "within_inning",
+      "anchor_at": 1713038640.909,
+      "alert_risk": true,
+      "hgb_full_run": 0.4935461005013682,
+      "supported_pool_n": 2.0,
+      "conditional_delta_wpa": -0.00012537536270007532,
+      "conditional_delta_re24": -0.02627649114888793,
+      "base_delta_wpa": -0.00012537536270007532,
+      "quality_delta_wpa": -0.0017505728450156882,
+      "matchup_delta_wpa": -0.0015517127473762965,
+      "candidate_readiness": "unknown",
+      "own_recent_quality_known_fraction": 0.5,
+      "forecast_matchup_known_fraction": 1.0
+    }
+  ],
+  "formal_efficacy_passed": false,
+  "slice17_entry_allowed": false,
+  "recommendation_allowed": false,
+  "test2025_outcomes_examined": false,
+  "methodNotes": [
+    "固定16.7同一批支持點，完整檢查所有傾向輸入／缺失及預定交互作用。新舊SMD只在同年同角色同情境同列比較，不與15.4不同母體的最大值比較。",
+    "平衡校準的矩用該診斷母體中位數補值並另列缺失旗標；覆核還納入原本僅量測有效者的數值SMD，避免補值稀釋失衡。不改原模型的缺失處理，新清單加入交互作用，與先前補充清單最大值仍可能不同。",
+    "熵校準只看該歷史年度的行動／截點前X，不看結果Y；它是回溯性的共同overlap目標平衡，不是可部署的前推傾向機率。SMD／ESS通過也不證明沒有未測混雜。",
+    "未把校準權重塞回原joint／觀測機率公式，原Direct／SNIPS／DR留版。新的策略效益需要與新目標相容的joint、人選和觀測權重，再作獨立評估。",
+    "候補近期球質、手別與球路／預定下一棒相性屬於候補自己。只用已閉合、anchor以前可用歷史；不借現任當場Stuff／Location，不推測已熱身或健康。",
+    "相性僅用第一個預定棒次。打者手別分割不足回既有預測率，類型強度50／BvP強度20逐層收縮；自身支持數保留，零支持不是零殺傷力。",
+    "Q消融使用相同訓練ID／標籤、架構及驗證列。2022／23平均WPA MSE選版本；2024已重用診斷。配對95%區間為200次比賽×投手重抽樣、固定模型，不含重訓及多重比較。",
+    "半局Q預測的是單次index行動後沿歷史自然調度的條件均值。替代池均值減續投均值是研究情境差，不能解讀為已識別個別換投收益或加總成整季收益。",
+    "影子帳本分開保存截點、預測版本、風險與Q差；事後半局結果另外存欄。示例按提醒／未提醒各取MD5前六，不依收益或實際換投挑案例。這是歷史影子紀錄，前瞻監測仍待21。",
+    "正式收益、推薦及17資格維持關閉，2025封存；畫面／互動由使用者驗收。"
+  ]
+}

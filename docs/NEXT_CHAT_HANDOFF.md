@@ -1,8 +1,485 @@
 # Petehub 新對話交接
 
+## 2026-12-05：球員相似度搬遷規劃，18個Slice未開始
+
+使用者要求先規劃舊站相似度功能搬運；新獨立專案`player-similarity-migration`，唯一主文件`docs/PLAYER_SIMILARITY_ROADMAP.md`，A1–A3契約／資料、B1–B4投手、C1–C3手動球路、D1–D3打者、E1–E2個人頁／Comparison、F1–F3覆核／快取／人工交接，共18個planned。下一個可執行為此專案A1，本輪只規劃，沒有搬程式、下載、訓練、啟動服務或驗收。保留`/pitcher-similarity`舊入口；打者候選`/batters/lab/similarity`於A1凍結。POST manual-shape目前仍未實作，不因歷史API文件而說已可用。
+
+相似度與Research Workbench／Ballpark的同字母編號分開，既有Research E3–E6內容細修及未結驗收保留。使用者明確將網站內3D互動園區留到目前規劃完成後，不恢復暫停角色／動作或換引擎。相似度不能因候選缺欄悄悄少算距離；先固定特徵資格、尺度、手別／單位與未配對球路規則，再做UI。Active Spin／位移反推是模型估計，API不可自動訓練；原Streamlit loader空資料會更新，不直接import執行。
+
+投手Regression選球跳轉：使用者後續「看起來沒啥問題」接受該修正；下方仍寫待重驗為歷史，不擴張到整批E2/F/G或Ballpark驗收。
+
+## 2026-12-05：投手Regression點球員跳錯頁修正，待本人重驗
+
+使用者指出投手Regression／散點圖開球員不準確。查明FiltersPanel沿用共享team／role後會把不在目前清單的指定ID換成首位投手；兩角色Regression也缺少route.path離頁保護，可能在Personal導航時改寫目的query。本次Personal傳入requestedPitcherId，FiltersPanel依實際SP/RP選單成員找人、以目標球員隊伍對齊；缺人／失敗保留指定ID並提示，加入request version與卸載失效，舊回應不得覆蓋新選擇。未將Regression的50%研究角色門檻當成Personal既有30%角色定義。兩個Regression的query讀寫只在自身path執行，replace亦指定自身path。既有手動隊伍選取保留。
+
+`node scripts/check-player-navigation.mjs`於frontend執行通過：指定ID／舊隊伍、SP/RP解析、手動隊伍切換、缺球員、晚到回應、兩區離頁query保護；只以Vue記憶體reactivity及SFC來源編譯檢查，未使用瀏覽器。檢查網址`/lab/pitcher-metrics?year=2026`，重驗選球後開報告、跨隊／後援、返回再選另一人。E2仍待使用者驗收，不宣稱互動通過；這次只有前端修正，未重載後端或開其他Slice。
+
+## 2026-12-05：核心E1–G3已實作，新增E3–E6規劃，畫面待本人驗收
+
+最終證據索引：`data/sample/petehub_research_eg_core_v1.json`。36項精準pytest、兩角色各七種實際fit、兩角色v2真實worker、Vue型別與Node來源檢查通過，人工尚待本人。最終正常後端launcher35556／worker48844，無autoreload；logs `backend/uvicorn-research-eg-20261205-022521.stdout.log`及`.stderr.log`。8000直連與3000代理health均200；無cookie研究API401符合既有私有站限制，未建登入fixture。Python改動需重載這個既有後端，3000未重啟。101是目錄項目，含樣本量／同概念來源變體／未准入候選，不是101個獨立進階量測。
+
+使用者明確授權一次完成核心E1–E2／F1–F3／G1–G3，並想後續像打者般雕琢投手內容。主文件最新第34–35節，tracker增加E3–E6（planned）而保留原F/G編號。E1、G1、G2來源工作done；E2、F1–F3、G3已實作但active待人工，既有A1–D4通過不重開，H1未開始。不把「實作到G3」寫成使用者已驗收G3。
+
+投手新增`GET /api/pitchers/lab/regression`及101概念／所有raw欄目錄，2021–26 coverage另存`data/research/research_workbench_eg_v1/pitcher_inventory_YEAR.json`；2026為868投手、95概念至少一人可用。舊Explorer API與35欄保留，新adapter IP改outs/3、來源／紀錄支持量分清；`/lab/pitcher-metrics`接同一RegressionWorkbench。打者／投手整季頁新增可展開多X模型面板：OLS HC3、Ridge、Elastic Net、四結點cubic spline+Ridge、合法count/trials的Binomial／Poisson／固定alpha1 NB；非完整GAM、不支援把任意xwOBA當機率或把條件adapter當整季。source-only模型測試與兩角色實際資料fit已做，來源與輸入可匯出。
+
+ML入口`/batters/lab/ml`、`/lab/pitcher-ml`，共用工作台／owner隔離SQLite佇列／隱藏受監督worker。固定次季local wOBA任務：2021→22 train、2022→23 validation、2023→24 exploratory test，2025/26不供此ML；historical snapshots有事後修訂／已曝光限制。v1平均值baseline的smoke保留為attempt0，v2補前季本人wOBA persistence baseline、所有候選同cohort，選取先於test診斷落盤。10候選含mean/persistence、Ridge三alpha、Elastic Net三alpha、RF、HGB；train-only scaler，無新盲測或模型發布宣稱。因完整wOBA缺值而縮小樣本有明確排除，不能外推全聯盟。
+
+每job存code/protocol副本及hash、split／實際features／target、selection、預測與manifest；global1running＋2queued、每人2live、55秒硬deadline、8features、每split2000列、20可見歷史、200保留目錄。Windows進度檔原子replace曾有WinError5，失敗job保留，新增unique tmp及有界重試；新的真實worker已驗證。取消、重啟／逾時、version／identity／GLM、owner不可互讀有精準測試。未建登入fixture或開瀏覽器／新frontend；畫面、照片、操作與瀏覽器速度仍交使用者。
+
+下一步是本批最多五組人工檢查，見主文件34.4；之後依使用者要求才開始E3（Overview/Standard）、E4（被打品質/擊球圖）、E5（Zone/Discipline）、E6（榜單與跨頁一致性）。不要自行進H1、改正式Plus/Decision或推進Ballpark遊戲的其他Slice。
+
+## 2026-12-05：A1–D4全數驗收通過，E以後尚未開始
+
+使用者對前次截至D4的未結案盤點明確回報「全數通過」，並要求說明E之後規劃。`research-workbench-expansion`的C3、D2、D3改done，A1–D4共15/24 Slice完成；最新Overview 1:1:1／WPA與Standard／近三年、Zone Treemap四分類與35欄最多六項自訂、RHP/LHP、A/B、寬度與三角篩選收合均在本次人工通過範圍。既有共用影片／方向／Regression通過保留，不重開驗收。
+
+接受的是目前交付及已揭露限制：20個主場通過來源三錨點門檻、10個官方未精準校準示意，特殊／歷史缺輪廓仍generic；歷史未全補、缺點／分類保留，沒有逐球Timing／精確守備量測來源。不得把本次回報寫成30場精準對位、歷史資料完整或新增瀏覽器效能數字。未使用瀏覽器／自動化或另開server。
+
+下一階段依既有主文件：E1投手欄位／被打擊表現盤點→E2共用Pitcher Regression；F1多元OLS→F2正則化→F3相容GLM／非線性；G1 ML任務協定→G2受控訓練→G3獨立實驗入口；H1整合交接。E1–H1全部仍planned，此次僅記錄驗收與說明，不視為開工授權。主文件最新第33節。
+
+## 2026-12-02：A4 xBA／xSLG大量空值修正（最新）
+
+使用者指出Contact榜Yordan等人不應缺xBA/xSLG。已確認上一輪A4的complete-local gate把少量逐球expected缺值升級成整季缺值；官方季摘要其實可得，舊2026 Batter CSV停季初不能用。新增`batter_expected_stats_service.py`讀已驗證的官方整季摘要，以year＋player_id配對；同接Leaderboard／Personal，覆蓋xBA/xSLG/xwOBA並保留expected_stats_source metadata（官方PA／BBE、本地PA差異、URL／hash／fetch時間；source-through未知）。不接日期／對手／球種split，不補造原始事件。
+
+已執行既有daily_update的2026 `batter_expected_stats`單一步驟，completed；manifest `data/Batter/expected_stats/2026.json`、原CSV按hash存檔。新stage可獨立retry，freshness與快取失效已接，不另建排程、不GET下載。465個100PA打者xBA/xSLG從各265缺值、xwOBA從8缺值變成三者0缺值。Davis官方.199/.342/.290，Yordan .318/.636/.442，Soto .295/.574/.411，Ohtani .286/.552/.397。Yordan官方691 PA、本地692 PA保留差異。46個針對來源／pipeline／freshness／快取的測試與vue-tsc通過；證據 `data/sample/petehub_batter_expected_stats_repair_v1.json`，主文件14.1為目前規則。下方A4仍缺xBA/xSLG的文字是修正前歷史。A2人工驗收仍pending，B1與C1完整收集未開始。
+
+Runtime補充：原8000 reloader印出Reloading後數分鐘未換worker，仍回健康檢查；依已確認的本專案PID樹重啟後端，現在8000為無autoreload的正常Uvicorn、3000原Nuxt不動。最新後端logs為`backend/uvicorn-expected-stats.stdout.log`與`.stderr.log`。以後改Python程式需明確重啟此後端；只更新expected snapshot會依mtime自動使資料／Overview快取失效，不需重啟。未開瀏覽器、未動其他8797專案。
+
+## 2026-12-02：本機前後端停機診斷與恢復
+
+使用者回報網站前後端掛掉。確認3000／8000無監聽、無本專案Nuxt／Uvicorn程序；系統另有8797其他專案Uvicorn，未動。原uvicorn-start與nuxt-dev logs皆10月舊檔，舊C:\components錯誤不能當本次原因。backend app import通過，依使用者診斷／恢復要求以隱藏程序啟動正常服務：Uvicorn 8000（reload只監看backend/app）、Nuxt dev 3000，輸出backend/uvicorn-recovery.*.log與frontend/nuxt-recovery.*.log，保留舊logs。health直連、proxy health、首頁均HTTP200；無登入cookie的資料API 401符合限制，未造帳號或登入fixture。不能確認程序原先被關閉的原因，無本次crash堆疊。未開瀏覽器，A2人工驗收仍pending，B1未開始；下方服務未啟動描述是恢復前歷史狀態。
+
+## 2026-12-02：Research Workbench A2–A4實作完成／A2待使用者驗收
+
+使用者授權完成A2–A4，人工驗收由本人看。A2排行榜改共用density設定、260/220px名字欄、92px數字欄、44px頭像、60px列高，保留PR母體／排序／連結；DataTable僅新增opt-in density。A2 tracker為active，未宣稱畫面通過。主文件第12節有最多五項人工清單；3000／8000目前無監聽，未為驗證另開server或瀏覽器，可由使用者啟動既有start-petehub.cmd。
+
+A3產出`data/research/batter_metric_inventory_v1/catalog.json`、2021–2026 coverage、`parity_2026.json`與`data/sample/petehub_batter_metric_inventory_v1.json`。116個canonical概念＝89已有binding、7待收集、20可算未實作；包含metadata／樣本量／空間cell，不等於116進階軸。Stuff仍20軸、Timing45選項。2021–22棒速量測0，2023部分年度；全季local-axis coverage不冒充Stuff score/bin支持量，summary fetch時間不冒充source-through。
+
+A4新增`batter_metric_contract.py`，統一打者Whiff／Contact、完整短打辨識、全季competitive cutoff、EV／BBE／tracking與缺值規則；修nullable分類造成Timing Barrel分母漏BBE、對手tracking cutoff cache指紋；Period／打者zone／discipline接同契約，投手panel預設不變。API schema補回avg_bat_speed、local RE24、sweet_spot_rate、chase_rate。76個範圍pytest、vue-tsc、UTF-8通過；實際Davis／Ohtani／左右開弓Cal Raleigh共同條件對帳通過。Davis74.2／90.3／25.6%／HH40.9%／Barrel8.6%可對截圖；xBA／xSLG因缺必要BBE估計回null，local xwOBA約.291與tracked-LA sweet29.4%仍保留與官方.290／27.8%的來源差異，不硬調公式。官方BRV、Squared-Up等補來源仍留C1。
+
+目前3 done＋1 active／24（A1/A3/A4 done，A2 active等人工回報），B1之後未開始。主文件第13–14節記錄來源、數值與限制；不改其他16專案狀態，不commit/push。下方A1/1-of-24為歷史紀錄。
+
+## 2026-12-02：Research Workbench A1契約與後段規劃
+
+使用者要求稍調E區之後規劃並開始A1。主文件`docs/RESEARCH_WORKBENCH_ROADMAP.md`，tracker project=`research-workbench-expansion`。現為24個Slice：A1契約完成、其餘planned；下一項A2表格密度尚未開始。A–E既有順序保留，F1–F3多元OLS／正則化／適用GLM與非線性，G1–G3 ML任務協定／受控執行／實驗入口，原收尾移H1。先完成任務與來源邊界，再分階段開模型；不自動重訓或取代Plus。
+
+已核對：Stuff Attack、Timing與Pitcher Metric Explorer共用`linearRegression.ts`，UI與載入尚未通用。A1新增`backend/app/api/schemas/research_workbench.py`、`frontend/types/researchWorkbench.ts`及`data/sample/petehub_research_workbench_contract_v1.json`，凍結`research_workbench_v1`與未來props/events／API設計。四例都是合成契約資料，不是官方或真實球員結果；17個精準pytest、獨立嚴格TS編譯、UTF-8／JSON／diff檢查通過，其他16專案物件hash不變。每種角色只兩列，因此不執行fit。來源／grain／條件錯配必須null+reason；轉隊唯一身份、0與null、百分比、IP=outs/3已納入。全部候選欄位與年份coverage留A3/E1盤點，B1/B2才接元件／API。`/api/batters/lab/regression`尚未發布；投手保留原`/api/pitchers/metric-explorer`response，E2再用adapter接共用型別。本輪未改既有計算或頁面、下載資料、訓練、啟動排程或執行瀏覽器驗收；其他研究封存／發布規則不變。
+
+## 2026-11-25：21.1–21.6及父項完成（最新，113/134）
+
+使用者授權「把21跑完」。已完成來源／代數重複／失敗漏斗與時點稽核、凍結有限協定、共同案例表示比較、固定表示政策／風險、學習診斷及分層採用裁決。下方「僅規劃／106/134／未開始21」為歷史狀態。0–20.7和22+ slice物件不改，其他專案不改；22+尚未開始，2025封存，沒有commit／push。
+
+新研究`data/research/pitcher_feature_study_v1/`；sample `data/sample/petehub_pitcher_feature_study_v1.json`，頁面快照`featureStudy`。原442檔hash不變，2021–24共546,880列身份／標籤／原始量測時點稽核通過；本輪准入域未發現需要回修上游的阻斷錯誤。正式與研究Plus不同、in-sample歷史重測、代數重複及同源燈相關均保留限制；不能把相關直接判作洩漏或原失敗原因。
+
+發布覆核補充：21.1 `funnel.json`兩角色來源皆為原S2 replay，RP歷史漏斗不是本輪採用S0的REG_P0；不可把其captured直接接成本輪S0提前捕捉。凍結檔不改寫，來源範圍在此補明。21.4／21.5實際政策比較為SP S2／RP S0，2024原政策與舊基準全stream逐列一致已測，不受此歷史拆帳範圍影響。
+
+共同基準13數值＋5類別；A摘要21數值、B固定十項原始量測的當下／開場／個人過去基準43、C混合51。原ARCH為SP87／RP75數值＋9類別。同原20.5窗口、案例、目標、時間切分、HGB容量與校準。A排除觀測／預期／偏離代數重複；B不輸入學得分數數值，但標籤／血緣仍依研究量測。2022／23先選擇並凍結，再跑2024新診斷；2024歷史已暴露，不能稱獨立holdout。
+
+**兩角色都保留ARCH（原SP S2／RP S0）及原19 R0，沒有新預警採用。** A對ARCH的RMSE相對差：SP2022 −0.205%、2023 +0.280%；RP −0.938%、+0.468%，點估接近但未全過預定非劣／區間／校準。98.75%固定模型比賽×投手Poisson1000次相對MSE上界須≤1.0025%，RMSE點估≤+0.5%，校準斜率0.8–1.2。B這組量測較差、C無穩定增益，不推論物理特徵無用。2024 ARCH/A RMSE：SP2.4161/2.4219；RP4.8638/4.8511，不用來救援開發失敗。
+
+固定表示後P0原連續兩次／單次提醒；P1只增加「有效解除後再提醒」；P2只改三次取二。另固定同表示跑單一L2 logistic C=0.1，train-only預處理、過去cal機率校準。每政策過去cal以原P0提醒率為預算，有限分位選閾值，不用評估標籤。全部新政策／分類未過兩開發折提前捕捉及提醒／誤報／未知負擔門檻。2024診斷SP原P0/P1/P2/分類提前捕捉均3/160；RP7/144、7/144、7/144、1/144。分類部分Brier較好，不代表提前提醒有效或能贏實際WPA。
+
+18表示回歸＋6風險分類＋8學習診斷擬合，機率校準另12。學習曲線在選擇後、固定容量與較晚cal作描述，不參與選模；部分SP隨樣本增加改善，不能把失敗全部歸因過擬合或特徵太多。目標仍為實際續投可觀測的研究球質代理量，不是生理體力、失分或換投反事實。Quality／Physical僅觀測、Command灰燈，警示與推薦關閉，正式Plus不改。
+
+協定及其fit前學習診斷增補、表示選擇guard、analysis開發guard、逐PA ledger、模型、adoption、handoff22、audit、manifest均保留。研究已封存，builder/evaluator遇manifest會拒絕覆寫；後續修正須另版或明留失敗嘗試，不直接改凍結核心程式。下一可授權**22.1完整模型血緣／推論與標籤依賴拆分**；此輪不開始22。22.5推論套件、23.2同入口validation、23.3合資格一次test或明示未執行，收益25另線。
+
+來源驗證：15項研究測試通過（含模型重現、2024原政策ledger一致、時間／身份／未知／解除規則、guard/hash及診斷不參與選模），vue-tsc source-only型別檢查通過，tracker／頁面快照與封存hash另核對。頁面`/lab/decision-support#feature-study`新增年份／角色切換、表示／政策／風險與開發學習診斷表；畫面由使用者驗收，未用瀏覽器或server代驗收。
+
+## 2026-11-25：從未執行21.1修訂特徵血緣與精簡表示（最新，僅規劃）
+
+使用者詢問Stuff／Location與物理量重複後，要求檢查從哪個Slice重規劃或退版。本輪決定**只修訂尚未執行21與必要22／23交接**，不全面改編號、不增加項數；維持106/134、所有status原樣，0–20.7與正式Plus／研究模型／舊規劃artifact全留版。沒有執行21.1、fit、改特徵值／提醒閾值、回測或開封2025，未commit／push。以下2026-11-23版21.3規則／21.4同特徵風險的順序由此覆蓋。
+
+| Slice | 本輪修訂後 |
+| --- | --- |
+| 21.1 | 原始量測→Plus→個人基準／預期→偏離／燈號的血緣；檢查代數重複、非線性摘要與原始量、同源燈號及原失敗漏斗，僅診斷 |
+| 21.2 | 上游訓練截止／尺度／reference／時間前推與年度暴露稽核，凍結共同基準及A摘要／B原始／C混合三組表示與有限後續方案 |
+| 21.3 | 固定任務、同案例、同模型容量／時間折／校準，只比較三組表示與原完整模型參照，依預定非劣／增益／覆蓋與依賴成本裁決 |
+| 21.4 | 先封存表示，再分別比較固定回歸分數最多三種規則，以及固定表示／原政策只新增一種正則化風險分類；不跑全組合 |
+| 21.5 | 表示、規則、目標的共同案例裁決與同源燈號去重解讀；群聚區間、校準、負擔／未知保留 |
+| 21.6 | 分層保留／精簡／觀測／停止，另版交22；沒有增益可留原SP S2／RP S0及原19 R0 |
+
+適度退回的是研究順序。若21.2證實上游時點洩漏、量測定義／尺度錯誤，才停止受影響21.3，另立有界修復，定位最早受影響的Slice7量測或20.2／20.3個人基準／prefix，重建另版並重驗下游。這次不授權重訓正式Plus或直接重做7／20；原研究done保留，但若證據受影響應另標限制，不能默默當通過。
+
+須釐清：正式Stuff訓練含落點／情境，計分採共同情境；正式Location不含球速／轉速／位移。研究Stuff為Location殘差的物理預測，與正式算法不同。摘要與原始特徵可能資訊重複，不自動等於洩漏；同列in-sample歷史重測不能當獨立驗證，也不能不看用途就判定下游洩漏。當前Q／觀測／預期常有代數關係，必須核對共同窗口／有效球與歷史參考支持。相關、VIF與樹分裂次數不直接決定刪欄；多個同源燈不當獨立共識。
+
+22.1補完整特徵血緣與推論／僅標籤評分依賴的分離，22.3補衍生分數時間／逐球一致性；23.1凍結特徵選擇與上游版本，23.2分清代理分數預測與實際結果證據。22.5研究推論套件、23.2validation、23.3合資格一次test或明示未執行的里程碑不變；24展示、25收益、26歷史、27前瞻、28其他仍原規劃。
+
+權威`PROJECT_TRACKER.json.workflow_replan.version=pitcher_feature_review_plan_v1`，previous_version=`pitcher_next_route_plan_v1`，date=2026-11-25，planning_only=true、execution_started=false、next=21.1。新規劃器`backend/scripts/plan_pitcher_feature_review.py`，產物`data/research/pitcher_feature_review_plan_v1/`保存before／after／plan／frozen_inputs／audit。原134版規劃器及凍結資料保留，新版未開跑重跑只讀，已開新項拒絕覆寫；舊finish不可回寫進度。
+
+所有完成與未修訂slice、其他專案、全部status、依賴順序與凍結hash經source契約檢查；JSON／UTF-8與生成快照另外核對。研究頁`/lab/decision-support#next-roadmap`同步這次修訂，只有規劃文字／資料更新，沒有browser／DOM／截圖／server／build或替使用者驗收。
+
+## 2026-11-23：後續重排21–28，先拆問題／封裝／驗證（最新，僅規劃）
+
+使用者要求重新安排或適度退版。本輪只改規劃與相應展示，沒有執行21、fit、回測、改提醒門檻或讀2025。完成至20.7的106項slice物件全部原樣保留，警示／推薦繼續關閉；原19 R0、SP S2／RP S0有限球質研究候選及20.7通道用途維持，不退回過去低SMD版本，也不將已完成研究改成未完成。這次是把下一步從產品整合退回問題拆解，保留可用成果。
+
+**106/134**：完成數不變，新增拆分17項，使總數117→134。21–27與子項全planned，28deferred；下方106/117／21為UI／22為收益等均為歷史快照。權威`PROJECT_TRACKER.json.workflow_replan`，version=`pitcher_next_route_plan_v1`，下一可執行21.1，未開跑。
+
+| 新主項 | 子項與目的 |
+| --- | --- |
+| 21 問題拆解與有限預警修訂 | 21.1分數／持續／一次提醒／冷卻與量測未知漏斗；21.2年度使用稽核＋有限協定；21.3固定模型規則消融；21.4同特徵低球質機率模型；21.5共同案例與成本裁決；21.6封存／停止與交接 |
+| 22 統一推論封裝 | 22.1完整上游到最後模型鏈；22.2單一截點入口；22.3歷史批次／逐球一致性；22.4新投手、角色、未知與年度更新；22.5可重現研究套件 |
+| 23 預測validation／test | 23.1用途／時間／指標凍結；23.2同推論流程validation；23.3合資格一次test或明示未執行；23.4發布範圍與監測契約 |
+| 24 研究畫面 | 原21／21.1／21.2移24／24.1／24.2，接22套件與23.2，不把展示當驗證 |
+| 25 換投收益另線 | 原22與三子項移25／25.1–3，go才一次限定實驗，no-go可直接停止；不阻塞22／23球質模型 |
+| 26 歷史影子 | 原24，2026回溯不稱獨立test |
+| 27 真正前瞻與晉升 | 原25，凍結後經稽核確認未用的2027+新資料append-only，分預測／警示／收益資格 |
+| 28 其他決策 | 原26，deferred |
+
+21.3規則最多P0原版＋兩個各改一項的對照，不搜尋全組合；21.4只新增一種預先凍結正則化機率分類、同特徵／角色／SP20-RP5窗口，原球質回歸與排序基準保留，不同時堆特徵／架構。21.2先凍結負擔／可觀測誤提醒／未知／校準／群聚區間及主要比較；2024只當已暴露診斷，不按它挑窗口。21.6無增益可停，仍讓現有研究候選進22。
+
+里程碑：**22.5即有能套用新資料的研究推論套件；23.2同入口validation；23.3只在年度使用與訓練截止合格時一次test**，不合格明示未執行，不假裝通過。2025目前仍封存，此輪不授權開封；跨專案稽核在21.2先做，不需等UI或收益研究。被換下後的續投結果仍未知；加權／ML不能自動補成真值，推論入口不要求未來結果、退場總球數或整場結束欄位。
+
+規劃器`backend/scripts/plan_pitcher_next_route.py`，產物`data/research/pitcher_next_route_plan_v1/`有before／after／plan／frozen_research_inputs／audit。429個舊研究及來源檔驗hash保留；所有完成slice、其他專案與依賴順序經契約檢查。只在未開新項時可唯讀重跑，已開新項會拒絕覆寫；舊規劃器／finish含舊總數，不可重跑覆蓋134版。前端`/lab/decision-support#next-roadmap`新增最新路線；人工驗收pending_user，沒有browser／DOM／截圖／server／build，未commit／push。
+
+## 2026-11-23：20.6–20.7完成；保留球質研究預測，提前警示未過（最新）
+
+本輪完成使用者授權20.6／20.7及20父項，106/117；21+仍planned，未自動開始。原20.1–5全部121個manifest檔及其來源共334個凍結檔案不變，原19 R0／正式Stamina／2025封存旗標留版；沒有新fit、網路抓取或開封2025。中途使用者問問題，已說明「球質預測改善≠提前警示」，接續完成已授權範圍。未commit／push；以下103/117與20.6待做是歷史快照。
+
+另版`pitcher_stamina_bridge_review_v1`，`review_pitcher_stamina_bridge.py`／`pitcher_stamina_review.py`：每年用原20.5晚校準全部合格PA、包含未知未來者，凍結各模型最低10%預測閾值。O現況、Q／P／C狀態只對已知觀測取分位，不能聲稱相同全部PA提醒預算。兩次相鄰同半局高訊號才啟動，兩次有效非高訊號解除；未知／超出domain／跨局與身份斷點重置，不當恢復；每登板最多一次，隊伍冷卻>2PA。先完整角色stream回放，再計SP全體／RP short_profile全phase主要母體與早局／短prefix等診斷，不刪早局。
+
+事件是與20.5相同未來SP20／RP5窗球質水準≤−5，非後窗減前窗、非實際換投正解。主要AP／捕捉用原不重疊監測；提前子集要求當下觀測水準已知且>−5，捕捉再要求啟動時亦未低球質，在同一monitor anchor評估active及同一未來端點。發出提醒的PPV另重建該anchor完整未來窗，沒有結果仍未知。啟動到第一顆未來球的時間只是窗口提前量；到窗口完成另列量測延遲，兩者單獨都不能證明疲勞起點或提前價值。
+
+| 年度／角色 | 當下尚未低球質、後續事件 | S0→S2提前捕捉 | S0→S2提醒數 | 可觀測PPV |
+| --- | --- | --- | --- | --- |
+| 2022 SP | 137 | 6→7 | 531→487 | 21.9%→23.9% |
+| 2023 SP | 176 | 8→9 | 908→826 | 22.0%→24.6% |
+| 2024 SP診斷 | 160 | 6→3 | 601→487 | 22.3%→26.5% |
+| 2022 短RP | 126 | 4→8 | 208→261 | 43.8%→36.4% |
+| 2023 短RP | 124 | 4→10 | 313→396 | 29.5%→25.8% |
+| 2024 短RP診斷 | 144 | 7→8 | 336→357 | 21.1%→20.8% |
+
+先發2022／23提前子集AP相對提高24.8%／35.4%，但98.75%群聚區間均跨0（約−23.0%至75.0%、−3.8%至93.6%）；提前捕捉率僅增加.73／.57百分點，未達≥2pp及區間下界>0。後援AP／捕捉亦不穩定，且提醒PPV下降；2023提醒負擔門檻也未過。兩角色early_warning_supported=false、產品警示均關閉。這只能否定本輪固定模型／窗口／預算與持續規則的提前證據，不能宣稱所有可能警示設計永遠無效。
+
+20.7裁決：SP保留預定S2作有限未來球質研究候選，RP保留S0（不取2024較好結果救開發失敗）。SP trait／預期曲線是組合證據，沒有單獨識別trait貢獻。Quality對S1獨立增益未過，兩角色Q／Physical僅觀測監測；Command重複性與增益弱，預設實驗灰燈。任何通道不足仍灰燈，三者不平均成體力條。原19失分模型繼續R0，生理／因果／獨立保留測試／推薦資格不晉升。
+
+`data/sample/petehub_pitcher_stamina_bridge_review_v1.json`／研究目錄內有protocol、code_at_freeze、thresholds、all-PA labels、60份完整角色replay、results、warning_development_guard、adoption、handoff_contract、audit與manifest。所有新警示2022–23結果先於新2024警示診斷凍結，但20.5的2024結果已知，整輪是回溯探索，不能稱新保留測試。四主要AP／捕捉指標用98.75%固定模型比賽×投手Poisson500次，未含重擬合／因果不確定性。
+
+14項新kernel／實際結果測試通過，含未來不變、持續／解除／未知／冷卻、全部校準分母、PPV／同端點捕捉獨立重算、版本hash與採用限制。完成發布器`export_pitcher_stamina_review.py`只改20／20.6／20.7三個slice，原其他slice與專案保持不變。舊`export_pitcher_stamina_bridge.py finish`只能發布20.1–5舊快照，禁止重跑覆蓋新進度。
+
+研究頁`/lab/decision-support#stamina-review`加AP區間、提醒／未知／捕捉／解除及各通道用途；原球質表留版。無browser／DOM／截圖／server／build，人工驗收pending_user。下一可授權21.1只做有版本的研究狀態／單場時間軸展示，依handoff_contract共用decision/game/team/appearance/pitcher/anchor與嚴格source時間，實驗警示／推薦關閉。22收益另查可用性／行動與人選overlap／因果支持，23先年度使用稽核再談保留測試，不自動開21+。
+
+## 2026-11-23：20.1–20.5完成，先發球質預測出現增益（最新）
+
+本輪授權止於20.5，103/117完成；20父項in_progress，20.6／20.7及21+仍planned。20.1來源與模型時間稽核、20.2過去個人trait／預期曲線、20.3逐PA三通道、20.4量測可靠度與任務凍結、20.5六版有限比較均交付。原19採用R0、所有凍結舊結果及正式Stamina／Plus服務不改，2025封存結果沒有讀取，未commit／push。下方「只規劃／98」是歷史快照。
+
+新研究`pitcher_stamina_bridge_v1`：只讀2021–24當時原始資料與凍結研究Plus模型，不回填2025訓練的正式成品。2021 H2起、各年開季前最多兩季已結束歷史重測同版量測，再fit EB開局同球種基準、Ridge spline及收縮個人斜率。沒有2021以前來源，2021–22斜率暫定，兩過去季支持另標。沿用Stamina部分方法而非數值重現；固定精確球種mix、RP前5／每5球窗是研究改編，正式Game Quality／Physical原SP範圍不能據此宣稱已發布RP。
+
+主要目標為未來SP20／短RP5顆實投的調整後球質水準（扣開季前同人同球種平均，歷史至少20有效球），不扣當下窗口。SP至少35球、RP至少10球後依過去球數取非重疊監測，限制SP目前≤80／RP≤55球與開場8h內。未來窗口至少80%量測、嚴格晚於anchor、8h與game close前完成；被換下／短登板／未知量測不補負例。模型訓練用全部該角色，RP主要評估固定short_profile全phase，extended／完整RP另列描述。這不是原19失分任務，也不是xWPA／xRE24或決策效益。
+
+20.4開發相鄰球質窗口相關SP .711（16,681對）、短RP .545（18,681對）；同投手年內置中 .546／.350，通過預定≥.20與支持門檻。登板內置中診斷為負，且有限少窗置中有結構性影響，不能從整體相關宣稱每場疲勞軌跡可靠。三通道完整非重疊窗2024 Quality相關SP .531／全RP .519，Physical .641／.704，Command .065／.050，控球代理仍很吵。近似SE未包含曲線／trait／開局估計不確定性，可靠度是研究權重，不是生理或正確率校準。
+
+20.5固定六版：S0完整原負荷＋觀測，S1加trait／預期曲線，S2再加Quality偏離，S2P／S2C各加Physical／Command，S2PC僅診斷。36個相同容量HGB回歸，嚴格過去整場fit／晚校準、無搜尋；主要角色×三比較採99.1667%比賽×投手Poisson固定模型500次區間，尾端蒙地卡羅精度有限，非重擬合或因果區間。開發結果與hash先於2024；2024僅已暴露診斷。
+
+| 年度／角色 | 未來可觀測／合格監測 | S0 RMSE | S2 RMSE | 相對RMSE差 |
+| --- | --- | --- | --- | --- |
+| 2022 SP | 6,530／11,197 | 2.8210 | 2.7309 | −3.193% |
+| 2023 SP | 6,746／11,114 | 2.6183 | 2.5303 | −3.361% |
+| 2024 SP（診斷） | 6,748／11,224 | 2.4937 | 2.4161 | −3.109% |
+| 2022 短RP | 3,913／11,304 | 5.3293 | 5.2803 | −0.919% |
+| 2023 短RP | 4,196／10,900 | 4.8031 | 4.7732 | −0.624% |
+| 2024 短RP（診斷） | 3,893／10,774 | 4.8639 | 4.7982 | −1.350% |
+
+SP S2對S0通過兩開發折「RMSE改善≥1%、區間上界<0、校準斜率.8–1.2與支持」；RP未過，2024較好不能回頭救開發失敗。SP增益大多已由S1取得，不能歸功當下Quality下滑偵測；Physical／Command額外增益兩角色均未過。**20.7採用裁決未執行，不能因SP有預測增益就說換投有效或贏歷史WPA。** 2024合格截點SP未來可觀測60.1%、短RP36.1%；主要通道已知SP Q8243/P4621/C8240、短RP Q2973/P1415/C2972，短後援量測與存活選擇仍是限制。
+
+產物：`data/sample/petehub_pitcher_stamina_bridge_v1.json`、`data/research/pitcher_stamina_bridge_v1/`內protocol／measurement／reference／prefix／features／split／models／results／guard／audit／manifest。builder `backend/scripts/build_pitcher_stamina_bridge.py`、kernel `backend/app/services/pitcher_stamina_bridge.py`、完成發布器 `backend/scripts/export_pitcher_stamina_bridge.py`。兩次訓練前修正（Physical固定mix標準化、SQL q_sum/q_n與歷史統計同名、無效物理來源遮罩與同時點排序）留attempt0／attempt1，皆未用於預測擬合；獨立重算攔截後才開正式六版。14項測試與213個舊／來源artifact hash、全部原546,880個ID／原失分標籤、嚴格時點與獨立未來窗重算通過。Joblib／NumPy有shape棄用警告，非擬合收斂失敗。
+
+研究頁新增`/lab/decision-support#stamina-bridge`年度／角色比較、分母及區間，原19留版；僅source檢查，畫面pending_user，沒有browser／DOM／截圖／server／build。下一可授權20.6：在凍結比較基礎檢查持續狀態、真正提前量及相同預算提醒負擔；之後20.7分通道採用。21產品與22收益未開，不自動延伸。
+
+## 2026-11-23：後續路線重排，新20 Stamina+橋接（最新，僅規劃）
+
+使用者要求調整後續slices，已新增20主項＋20.1–20.7七子項，全部planned，原20–25及子項整體順延21–26並更新依賴／映射。進度98/117（原98/109；完成數不變）。原P0至19.9每個slice物件、原19 R0採用與失敗證據、Stamina與Performance State其他專案完全保留；沒有補資料、重建、fit、回測或讀Decision Support2025封存結果，沒有browser／DOM／截圖／server／build，未commit/push。既有UI仍pending_user。
+
+新20：20.1舊Stamina成果／來源時點及歷年覆蓋盤點→20.2時間安全個人保留特性與預期曲線→20.3逐PA Quality／Physical／Command分別對接→20.4量測可靠度／角色窗口／任務凍結→20.5有限同案例增益比較→20.6持續狀態／提前價值及提醒負擔→20.7分通道採用裁決與交接。下一執行項20.1，本輪未開跑。
+
+舊成果核對依既有2026 metadata／程式：Stamina trait保留斜率驗證SP排序rho.586、RMSE改善15.82%，RP rho.491／12.29%，並不代表開場餘裕、未來下一PA或換投有效；SP校準斜率.70未作當時發布硬門檻。Observed Game Quality分窗rho.423，Physical .553，Command僅.085。Stamina自己的多訊號增量：RMSE baseline3.6387、velocity3.6347、Physical+Command challenger3.6395，合成未發布。這些是其他專案既有成功範圍與限制，不用它們改寫19結果。原13–19用過重建Quality／Physical／Command與相關原始／平滑訊號，但目前19完整模型並未把正式Stamina trait／期待曲線及三成品分數整套作獨立特徵對照。
+
+20.1須區分原始量測、重建近似及正式方法是否已用。底層Plus／Stamina模型訓練截止、個人參考、尺度、缺年份與前置季履歷一併稽核；不能把2026／本季完整排行、整場最後分數或未來20球回填早期截點。20.2只用過去合格季／閉合登板，缺個人履歷明示群體回退／未知。20.3保留精確球種、固定mix、可靠度／區間／source age與各通道灰燈，三項不平均成綜合體力；Location價值代理不是實測意圖控球。20.4先可靠度與角色窗口再模型，分開水準、持續偏離與變化速率，不能按2024最好看的窗口挑目標；無可靠標籤可以停止增益路線。20.5只有限預定同容量對照，20.6提前價值不能以未來量測完成延遲冒充，20.7允許僅部分通道採用或描述用途，不自動開始21／22。
+
+新21（原20）研究狀態／Personal／In game整合，子項21.1／21.2；新22（原21）收益可行性／一次實驗／停止裁決，子項22.1–22.3；新23（原22）凍結／年度使用稽核與保留測試；新24（原23）2026歷史影子；新25（原24）2027+前瞻；新26（原25）其他決策deferred。21與22需20.7採用裁決，收益不依賴畫面通過。修正舊整合交付「17/18收益」的過期語意：研究狀態可展示，替代xWPA／xRE24與決策提示仍須22收益／實際可用性資格，沒有就未知。
+
+2025仍封存；23先查Stamina／Performance State與本研究已用年度、模型來源與假說選擇史，不得用含2025訓練的成品回填2025開季，或宣稱別專案已用資料全網站未觸及。必要降級已暴露診斷，或保留真正未用2027+新資料驗證；不能為拿到新測試任意重跑2025。
+
+新增`backend/scripts/plan_pitcher_stamina_bridge.py`，唯規劃，保存前版`data/research/pitcher_stamina_bridge_plan_v1/project_before_plan.json`及plan.json，來源以PROJECT_TRACKER.json為準。`stamina_bridge_plan`保存本次映射；`roadmap_migration.old_to_new`已連鎖更新，歷史舊17收益資格現對應23，原false不改。canonical doc頁首新增最新路線與七子項詳述，網站snapshot進度／Slice清單同步；歷史研究快照及凍結artifact仍保留當時編號，勿全域取代其文字。舊19／18planning及finish publisher有舊總數與編號斷言，不能直接重跑。先執行此新planner（已註冊時無變更且禁止覆寫active20）再export_pitcher_decision_plan→sync_project_tracker；未開始任何新研究項。
+
+## 2026-11-23：19.7–19.9三疑點釐清交付（歷史快照，當時止於19.9）
+
+使用者要求實作釐清，期間中斷後明確說繼續；完成19.7–19.9與原19父項，98/109（原95/106，新增三項）。舊19.1–19.6模型／採用／未過資格全留版，SP與RP仍R0；20／21planned且新增依賴19.9，2025封存。沒有browser／DOM／截圖／server／build、沒有commit/push。48個相關Python tests、資料時鐘／舊證據hash／選擇guard／窗口非重疊檢查及direct vue-tsc通過，UI仍pending_user。
+
+新增`app/services/pitcher_battery_clarification.py`、`scripts/build_pitcher_battery_clarification.py`、`scripts/export_pitcher_battery_clarification.py`、`tests/test_pitcher_battery_clarification.py`。資料`data/research/pitcher_battery_clarification_v1/`、摘要`data/sample/petehub_pitcher_battery_clarification_v1.json`。先凍結有限protocol與原19／18全manifest，沒有看新任務結果後換目標、群組或規則，沒有調容量／年齡／恢復常數。42次固定HGB；兩開發年guard在2024模型前保存。
+
+19.7把546880個原PA截點拆為entry opening、inherited carry及本場新增fast/chronic，每一步使用原18衰減／消耗；加總符合原19，最大正規化誤差1.78e−15。原19不是沒接入開場負荷；本輪顯式表達再加DECOMP仍不能解釋整體失敗。對原19 R2的相對Brier差：SP2022 +.00578%、2023 −.00503%、2024 +.00377%；RP +.03885%、+.03166%、+.02704%，2024區間皆跨0，未達1%且不穩定。未知整組null，不能用exit／本場final pitches回填。
+
+19.8新任務：每PA錨點前後各10實際球的研究Stuff／Location個人同球種／同量測版參考殘差，後均值−前均值<=−5，兩窗各至少8有效、entry之前至少20有效參考，未來窗口在8h及game_closed_at前完成。用過去已投球數首>=10及每增加>=10再選首PA，未來窗不重疊，沒有用未來結果挑monitor。B負荷／體力及基本局面、O既有觀測＋前窗、OB再加體力分解；quality涵蓋全部原角色監測，不限19原失分的short RP。run RD仍沿原失分主要母體／共同fit cal IDs。2021研究版上半年缺分數，2022 RP品質訓練僅817單位，是重要限制，不補正式跨2025 Plus。
+
+2024品質可觀測SP24158/32823≈73.6%、RP4128/16848≈24.5%，短／已換下及量測不足未知，不可當負例。OB對O相對Brier差（98.75%固定模型群聚區間）：SP Stuff +.03233% [−.11648,+.18222]；SP Location −.01010% [−.07794,+.06309]；RP Stuff −.00267% [−.94346,+.88496]；RP Location +.04658% [−.52789,+.55151]。2022/23兩角色兩目標沒有穩定開發增益，全部development_support=false，未證明體力更早且更準。prior偏離>-5的尚未同通道下滑子群也未有清楚增量；研究訊號用過去cal90分位，相同10%截點預算不是相同提醒數。預測到未來窗口完成約數分鐘的latency只是量測延遲，不能宣稱成功提前預警。
+
+目標可靠度事後描述檢查`measurement_coupling.json`：2024相鄰窗口Stuff相關SP .441／RP .512，Location SP .0238／RP .0143；前窗與Location變化相關−.731／−.739。變化量與前窗共用量測會混入回歸均值，O可預測這種下降不等於可辨識疲勞，不能由低短窗相關直接斷言全是量測誤差或真實控球無持續性。未更改標籤重跑或挑新目標救回失敗。
+
+19.9固定角色／用法／長先發／容量來源／年齡／開場分層。原18 entry-first10 Stuff的同投手年內置中描述：2024 RP每低10模型刻度點，首十球Stuff約低.225點，描述95% [−.386,−.051]；SP約−.609 [−1.620,+.402]。開發期方向同負，但不是調整全部情境後的獨立因果效果或獨立新驗證，未消除月別／排班／健康／教練選擇等混雜。先發開場IQR92.73–96.18，低於80只有3筆，不能由這些資料校準85%之類個人低起始狀態；RP有較大變異與小幅水準關聯，但沒有穩定增量預測，不足反推容量／恢復半衰期。
+
+裁決：不是整段漏接，單純顯式開場分解也沒救回；原有觀測訊息重疊、短窗目標／回歸均值及後援可觀測性，比直接換更大模型更值得先處理。負荷可能對表現水準有弱關聯，但不等於預測下一窗口下降的速率。原R0風險與描述體力保留；若要繼續，優先另定量測可靠度／個人預期表現水準與狀態偏離研究，未自動開啟或重調恢復率。
+
+執行修正：初版monitor在寬表逐群組itertuples停滯，依60秒規則停止自身worker，保留完整2021 checkpoint，改四欄單次掃描；實際2021 monitor IDs/flags完全一致，unit test亦核對舊／新選取。初次checkpoint比較碰到label writer正在寫Parquet footer，等writer完成重讀通過。稽核非重疊也改四欄向量化，規則／數值未改。沒有覆寫其他工作樹修改或凍結舊證據。
+
+snapshot新增batteryClarification，既有`PitcherBatteryIntegration.vue`加可展開19.7–9比較與窗口／限制說明，沿年份／角色切換；`/lab/decision-support#battery-clarification`。UI使用者驗收。重現freeze→features→labels→train2022/23→development→train2024→roles→finish→audit→export_pitcher_battery_clarification finish→export_pitcher_decision_plan→sync_project_tracker；僅此study新產物，勿重跑舊19／18planning publisher覆寫進度。止於19.9，20／21未開始。
+
+## 2026-11-23：19.1–19.6研究交付完成（歷史快照，當時止於19.6）
+
+使用者授權執行19.1–6，已完成六子項與19父項，95/106。兩角色預測採用仍R0原15.5完整風險模型；predictive_battery_passed=false、independent_holdout_passed=false、causal_efficacy_passed=false、recommendation_allowed=false。20／21均planned未執行，2025封存。18及舊15.5／16凍結分數、策略資格與失敗門檻留版。UI待使用者驗收，沒有操作browser／DOM／截圖／server／build，未commit/push。
+
+新程式`app/services/pitcher_battery_integration.py`、`scripts/build_pitcher_battery_integration.py`、`scripts/export_pitcher_battery_integration.py`、`tests/test_pitcher_battery_integration.py`。完整資料`data/research/pitcher_battery_integration_v1/`，摘要`data/sample/petehub_pitcher_battery_integration_v1.json`。19.1先凍結protocol：主任務為原15.5實際續投可觀測的下一PA失分風險；SP全部原主要PA，RP局中short_profile。18首十球球質與13下滑不是本輪主要成功指標，九分類PA僅原凍結預測重現，沒有新增其他目標搜尋。兩開發折R2對R1須相對Brier<=−1%、Bonferroni角色家族97.5%群聚區間上界<0、ECE<=.03及>=500PA／50場／30投手／30正例；未通過則R1對R0同規則，仍不過保留R0。固定HGB、無超參搜尋；2021→22、21–22→23開發，整場fit／late-cal分離，開發選擇與hash先於2024保存；2024僅既有方向診斷。
+
+19.2重建546,880個原PA截點：2021 131918、2022 137323、2023 139565、2024 138074，原身分／標籤與原特徵保留。每個probe先於同時刻pitch／closure，只消耗available_at<anchor的實際球，容量沿18 entry-frozen，opening暖機／來源遮罩保留並遇不可靠負荷後未知28日；本場最終球數／exit不作特徵。原current_pitches已知時與前綴實體計數完全相符。新增RAW前場／近三場／近期／季內／連投／年齡／休息，CAP容量證據，STATE負荷記憶／餘裕等。候補當日球質、熱身與醫療可用性未虛造。
+
+19.3保留R0原15.5 hgb_full_run、R1加完整原始負荷、Rcap再加容量、R2再加恢復／慢性／餘裕。18次新HGB擬合，同原fit/cal IDs與natural60000 cap、同HGB60／7leaf／minleaf200／L2=10等，晚cal temperature固定範圍；沒有增強演算法容量。原base/full PA及run共24組預測誤差<1e−12、6個R0警示回放完全重現。初輪2022出現Pandas fragmentation performance warning，design末尾copy僅整併記憶體，未改欄位／數值／參數／選擇；後續無此warning。
+
+19.4結果：SP 2022／23 R2對R1相對Brier差−0.00098%／−0.00331%；RP +0.01060%／+0.00847%，均未達1%或穩定區間支持，兩角色開發選R0。2024共同主要可觀測SP92010、RP10534；Brier R0／R1／Rcap／R2：SP .06854244／.06855970／.06857266／.06856731；RP .10556421／.10558194／.10559533／.10558281。R2對R1相對差SP+0.01111%（97.5% −0.02985～+0.05249%）、RP+0.00083%（−0.05336～+0.05812%）；R2對R0約+0.03628%／+0.01762%，不能稱顯著惡化，但沒有增益支持。2024數值體力覆蓋SP92734/96627、RP39054/41447；主要且觀測已知體力SP88327/92010、RP10396/10534。新增狀態在2024 R2樹節點分裂SP6、RP10次，僅結構描述，不是重要性／因果證據。
+
+19.5在全部角色stream重播後才計主要母體，沿兩相鄰同半局同登板、一次／登板、team2PA冷卻。每版過去late-cal全截點風險90分位，無label選閾值，相同10%高風險截點預算但不強迫相同持續警示數；早局不刪。2024 SP R0／R1／R2警示1939／1927／1975，早局1152／1152／1161，未知結果102／94／98；RP主要警示375／382／382、早局3／3／3、未知78／78／79。PPV只看可觀測下一PA失分，未知不是負例；實際換投匹配僅事後參考。逐PA警示ledger及first-alert時點保留，未改善早局負擔，不稱疲勞不存在。
+
+19.6：保留原風險預測；體力條仍作負荷描述，不能把此版提高負荷燈或決策權重。`slice20_21_handoff.json`列白名單／主鍵／灰燈／分流。20可另授權整合既有風險＋描述體力，21仍須可比性／ESS／SMD及效益可行性；沒有xWPA／xRE24或換投收益通過。負面研究結論算交付完成，沒有重調參到過關。
+
+snapshot新增batteryIntegration，頁面新`PitcherBatteryIntegration.vue`在體力原型上方呈現年份／角色、四版誤差及配對區間、覆蓋、警示負擔與採用裁決；入口`/lab/decision-support#battery-integration`。來源／共同標籤／舊版本hash／開發選擇hash檢查、42個相關Python tests及direct vue-tsc均通過；UI仍pending_user。重現：freeze→features→train2022/23各角色→development→train2024各角色→warnings→finish→audit→export_pitcher_battery_integration finish→export_pitcher_decision_plan→sync_project_tracker。不要重跑舊planning publisher覆寫現在進度；未自動開始20／21或開2025。
+
+## 2026-11-23：19.1–19.6規劃完成（歷史快照，當時未執行19）
+
+使用者僅要求先切分19，已新增六項planned，19父項仍planned。進度88/106（原88/100；新增規劃使分母增加，已完成數未變）。18及所有更早交付／失敗資格維持，18 UI仍pending_user；「看起來合理」沒有記成完整人工驗收。沒有fit、逐PA重建、回測、2024重新評分或讀2025，沒有操作browser／DOM／截圖／server／build，未commit/push。
+
+順序：19.1任務、覆蓋與增益驗收契約→19.2逐打席體力前綴與舊特徵對接→19.3舊模型重現與有限消融→19.4凍結候選與2024共同樣本診斷→19.5持續預警與早局提醒負擔回放→19.6分角色採用裁決與20／21交接。19.1依賴18.8，後續逐項依賴前項；20與21都新增19.6依賴，未自動開始任何執行項。
+
+19主任務擬沿15.5實際續投、原投手結果可觀測的下一PA失分風險；18前十球Stuff+偏離、13下滑、PA九分類各自是不同任務，不能互換成功標準或把被換下者補成反事實標籤。規劃建議Brier相對完整負荷改善>=1%，開發年度方向、校準、角色群聚區間／多重比較等正式條件須於19.1訓練前確認；尚未正式凍結或通過。2021–23開發、2024已暴露固定診斷，2025封存。
+
+對接13近期球質／控球、14.2.4負荷燈、15.5 hgb_base／hgb_full、16持續／冷卻回放；以R0原特徵、R1完整原始負荷、Rcap加容量證據、R2再加短期／慢性／餘裕，使用同等容量HGB、同案例同任務，區分補齊資料與體力特徵的增益。19.2需先逐PA prefix replay，容量也只讀當時閉合歷史，不能用退場／本場最終球數／未來球種回填；候補採自己的歷史，熱身／醫療不假設可用。19.3開發選擇先封存hash，19.4才作2024診斷，19.5提醒預算／閾值只用開發資料固定，不能把所有早局警示當雜訊刪掉。19.6可裁決只補負荷或僅展示，負面結果也能交付；不等於SMD／ESS／換投收益過關，16.8–16.10收益接口留待21，xWPA／xRE24需另訂任務。
+
+新增planning-only `backend/scripts/plan_pitcher_battery_integration.py`；權威仍是PROJECT_TRACKER.json，規劃前專案快照留`data/research/pitcher_battery_integration_plan_v1/project_before_planning.json`，沒有改18凍結產物。同步export_pitcher_decision_plan→sync_project_tracker，canonical doc及網站規劃快照已含19.1–19.6。舊17／18發布器含歷史79/100、84/100、88/100等斷言，不可直接重跑覆寫新規劃。下一個可授權執行項為19.1，本輪止於規劃。
+
+## 2026-11-23：18.6–18.8交付（歷史快照，當時止於18.8）
+
+使用者授權18.6–8；18父項及八個子項研究交付完成，88/100，19仍planned，UI pending_user。未開瀏覽器／DOM／截圖／server／build、未commit/push。2025結果／球質未讀；初版回放漏year條件，僅載入未篩年度的physical工作量欄位，於非共同身分lookup失敗、未存任何結果，已加明確2021–24來源條件及身分防護；詳audit.json。沒有使用任何範圍外結果選參，原v0及18.1–5凍結manifest所有檔案hash保持不變。
+
+新增`build_pitcher_battery_revision.py`、`export_pitcher_battery_revision.py`、`test_pitcher_battery_revision.py`，完整`data/research/pitcher_battery_revision_v1/`，摘要`data/sample/petehub_pitcher_battery_revision_v1.json`。先凍結protocol／目標／三候選／門檻，再逐球同案例回放、標籤與擬合；恢復倍率.8／1／1.25，成本／容量／慢性／年齡參數固定。2021→2022、2021–22→2023內部開發，整場關閉／標籤可用早於訓練截止；2021–23→2024僅已暴露診斷。前十球Stuff+相對進場前同球種同量測模型版本至少20球的個人參考偏離，需完整10球、至少8球有效，短登板／不足參考未知。量測模型train_cutoff必須在entry之前，沒有用正式跨2025訓練Plus。
+
+各角色的原始開場負荷／加三種狀態共24次固定Ridge(alpha10)，中位補值＋缺值旗標／標準化只fit過去。兩替代倍率相對scale1的開發MSE差：.8為+0.02827%，1.25為−0.01941%，Bonferroni97.5%群聚區間皆跨0，也未達預定至少0.5%改善；保留1，`calibrated=false`指生理恢復率未識別。比賽×投手獨立Poisson重加權500次、固定已擬合投影，沒有涵蓋重新擬合／生理或因果不確定性。2024加狀態相對原始負荷MSE差SP−0.05779%（描述95%區間−0.30754～+0.14395%）、RP−0.00972%（−0.15472～+0.12452%）；2022–23 SP反而差。不能宣稱穩定預測增益或擊敗實際換投。
+
+18.7完整三候選2021–24共83,836個相同身分，數值與未知遮罩和v0完全一致。2024例行RP15,837登板／15,201可用：開場中位51.76→94.14，退場0→49.75，退場觸底9,030→590（59.40%→3.88%）；SP4,858／4,644：開場95.82→94.39，退場16.31→20.88，觸底221→3。v1開場無0，這不是生理充分恢復證據。RP用法分層：晚九局1375→38、setup3773→95、長中繼989→238、短中繼2773→144、歷史不足120→75；皆以同一組可用案例比較。具過去長先發證據的RP2109可用退場，0為1003→168，較高容量不保證不觸底。diagnostics.json保留逐年、月份、用法、連投、休息、年齡、容量來源、長先發證據和三倍率；不可按2024觸底率挑參。
+
+18.8沿用`PitcherBatteryPrototype.vue`，另版snapshot `batteryRevision`；`pitcher-battery-v2/2024/{pid}.json`855人，沿用v0相同6位ID固定示例（摘要隨repo，其餘完整產物ignored須重建）。v0/v1可切換同投手／登板，未知斷線，開場／退場／恢復上限、容量來源／支持／用法／長SP證據與單位說明；v0仍用舊點數，v1負荷單位不混稱正常最大球數。非同步版本身分驗證及request ticket保留；使用者檢查/lab/decision-support#battery-prototype。Python36 tests、資料／hash／時序檢查、direct vue-tsc均通過；不等於人工畫面通過。
+
+19交接`slice19_handoff.json`為提案，未執行。白名單FIELDS加opening_fast_debt／opening_slow_debt／opening_readiness，不能加exit／本場最終球數／未來球種或標籤。先凍結同任務同樣本的最小球數休息基線、完整原始負荷、加入體力、容量及恢復／慢性消融；狀態只是歷史負荷的確定性壓縮，須公平對照原始負荷的非線性模型。若轉成PA中途下滑或xWPA/xRE24，需另訂目標與錨點並逐PA前綴回放，不能用退場join冒充。存續／資訊性退場、年度量測版差、未觀測熱身／傷病、容量／年齡假設仍限制結論；21收益／22封存測試另立，舊失敗資格保留。
+
+重現順序：build_pitcher_battery_revision.py freeze→replay→labels→calibrate→publish→audit；export_pitcher_battery_revision→export_pitcher_decision_plan→sync_project_tracker。不要重跑舊foundation planning publisher覆寫18或未來規劃。止於18.8，下一步由使用者決定。
+
+## 2026-11-23：18.1–18.5基礎交付完成（歷史快照，當時止於18.5）
+
+使用者授權執行18.1–5。五項研究交付done，84/100，18父項in_progress；18.6／18.7／18.8／19仍planned，未fit／校準／完整v1體力重播／更新圖表，也沒有開封2025或讀2026案例調參。17的UI仍pending_user、v0參數／分數／所有凍結檔未變；未操作browser／截圖／DOM／server／build，未commit/push。
+
+新增`backend/app/services/pitcher_battery_foundation.py`、`build_pitcher_battery_foundation.py`、`export_pitcher_battery_foundation.py`、`test_pitcher_battery_foundation.py`。完整資料`data/research/pitcher_battery_foundation_v1/`，摘要`data/sample/petehub_pitcher_battery_foundation_v1.json`，snapshot新增batteryFoundation（資料契約，未新增圖表消費元件）。18.1先凍結v0全部manifest檔、規則／尺度與負荷欄位白名單。開場feature只讀身分、entry clock與既有前場／近三場／近期／季內／年齡，不讀v0 opening／exit／本場final pitches當輸入；過去歷史已閉合用量／BF／outs可作容量證據。field_audit與field_lineage核對15.5／16.9直接輸入缺少哪些負荷欄位，v0倉庫本身不缺這些欄位。
+
+18.1有界較早履歷：先查官方2017–20投手年度工作量，僅依那四季GS>=5及ID MD5排名取24人、最新最多兩個合格年，39個逐季請求取得792筆角色與球數可用登板。不是全體完整career，未選／缺資料不是never-SP。來源選取初版曾要求2021–23 RP參與，時點稽核在容量特徵前移除，初版留attempt0_source_selection，參數沒變。較早gameLog採保守次年Jan1可用界線，但時效／排序採實際投球日期，當前來源採appearance entry；初版混用可用日期的容量特徵留attempt0_history_clock，四年重建後未按輸出選參。
+
+18.2產生嚴格過去last10 RP的bulk／晚九局／setup等連續用法share及樣本量；缺進場局數不補0，晚局分類需10筆已知局數。長先發證據需>=60球且>=12出局且>=15BF、重複5次；opener-like需至少5次SP、60%短開場<=6出局且<=40球、recent10少於3次長先發、觀測歷史未滿5次長先發。一次早退不抹除過去證據，標籤都是代理而非正式角色／真實耐力。
+
+18.3固定模型刻度：每顆記錄球=1負荷單位，SP容量先驗110、RP35，不以慣常一局中位數壓低。過去730日長先發／多局RP證據採365日半衰權重、80分位工作量、n_eff/(n_eff+5)收縮與上下界；SP→RP候選為該長先發工作量×.60，bulk RP候選×1.25，SP候選×1.20。最終取有支持的較高證據候選，不相加重複增益、不按姓名給45球，過久證據不永久加成。所有係數為假設、18.6未校準。
+
+四年83836筆開場容量features（含All-Star），與v0登板IDs完全相同。2024例行賽20695筆：RP有觀測長先發證據2109次，中位49.27144單位，其中1880次高於角色先驗；尚未建立證據13728次中位35（不代表從未先發），其中5194次因多局RP等證據高於先驗。SP有長先發證據4339次中位115.42，無該證據519次中位110；opener-like合計687次（含RP歷史帶有此用法），其中目前SP25次。這是固定規則容量，不是真實最大球數或電量，更不是新版完整真實觸底率。
+
+18.4–5 RecoveryState：fast_units與chronic_units承接逐球負荷、超額債務不截掉；短期基準半衰SP24h／RP18h，以已知當次負荷/C比例增加恢復時間，年齡只修速率（沿用clip(1−.012*(age−28),.8,1.1)）。慢性半衰45日，slow_fraction=min(.25,.00006*chronic_units)，ceiling=100*(1−slow_fraction)，ready=max(0,1−fast/C)，battery=ceiling*ready。角色或零球進場不清空負荷，沒有月份硬扣、重複近三／五日扣除或All-Star統一補滿；季外／熱身／訓練／傷病仍未知。連續時鐘是明示候選假設，年齡與容量／慢性扣分不另加重複懲罰。
+
+scenario_review是已知初始條件的合成情境，不是真實比賽重播：RP每48小時15球反覆30場，短債務收斂約17.5–18.7單位（24／38歲），沒有v0的無界線性累債；連投仍保留較高負荷，大用量可延長恢復。長休5日中間另投20球的回復較少。candidate_catalog為18.6事先限定3個fast時間倍率.8／1／1.25，容量／每球成本／慢性／年齡係數先固定，當前主規則仍1，沒有按2024／低觸底率挑候選。
+
+18.1也先定18.6可觀測代理目標：進場後首10實際球Stuff+相對進場前同精確球種／相同時間一致模型版本的個人參考偏離；至少8/10有效及20球過去參考，否則unknown。Location+與raw球速只次要診斷，不可看結果換主目標。沒有生理標籤，短登板仍資訊性設限；需2021–23整場時間fit/cal分離、2024已暴露診斷、2025封存。若容量／耗損／恢復無法識別，不硬fit；19才另驗增益，21才收益。
+
+28項foundation＋v0相關tests通過，覆蓋嚴格past cutoff、等時未閉合、舊年度可用時點與投球時效分離、單場短投不當低容量、先發承接與過期、opener、未知局數、角色切換／零球、固定單位、有限負荷平衡、超額債務、年齡／長休及敏感度。來源audit核對83836 IDs／容量界線／開場欄位無exit、v0所有凍結hash未變；publication UTF-8／strict JSON、規則／完整manifest、純pre2021固定補取名單與84/100同步均通過；diff僅既有CRLF警告。無fit、無v1完整重播／UI驗收，不能宣稱真實觸底率或預測改善。
+
+重現：build_pitcher_battery_foundation freeze→older_sources→features→scenarios→publish；已有source_selection_amendment時直接用目前協定與快取，amend_selection是一次性歷史修訂，不對完成版再跑。export_pitcher_battery_foundation start／finish更新狀態，再export_pitcher_decision_plan→sync_project_tracker。初版規則／選取與時鐘修正留版，改參數須另版。下一步18.6先做支持與可識別性裁決，18.7才真正完整回放、18.8才v0/v1畫面；本輪沒有自動續跑。
+
+## 2026-11-23：Slice18拆分18.1–18.8（規劃時快照）
+
+使用者要求重新安排Slice18、回報分配，調整後告知；本輪只改計畫，沒有執行18、fit、校準、重跑17或改動分數。新增八項planned，完成數仍79、總數100（79/100）；18主項亦planned，19新增18.8依賴。其他既有Slice／完成結果與其他專案保留，2025封存，17人工畫面驗收仍pending_user。發布器`backend/scripts/plan_pitcher_battery_calibration.py`只做計畫更新，之後export_pitcher_decision_plan→sync_project_tracker。
+
+順序：18.1資料範圍、刻度與校準契約；18.2動態牛棚用法與真正長先發證據；18.3個人容量與跨角色承接；18.4短期消耗／恢復與連投；18.5賽季累積、年齡與長假；18.6有限參數校準／可識別性裁決；18.7v0/v1共同回放與分層敏感度；18.8新版研究展示與19交接。18.1–3先定資料／角色／容量，18.4–6才校準，18.7–8交付診斷與人工畫面；本輪未開始18.1。
+
+核心要求：不能把慣常一局用球當最大耐力，不能把退場或v0的0當生理真值；長先發要重複長局數／BF／用球與時效證據，避免opener／單場打爆造成誤判，不按姓名給45球。容量、當日恢復、慢性負荷與角色用法分開，連續數值／混合型態及缺失保留；2021以前career缺漏表示未知。固定尺度／負荷單位，不能同時自由估容量、每球耗損與恢復。以規則v1作主候選，僅可識別且有支持才加一種受限GAM／階層收縮；無法識別保留先驗／敏感度範圍，不無限fit或只追最低觸底率。2021–23內層fit/cal整場時間分離，2024已暴露診斷，2025／2026公開案例不回流選參。
+
+進度、父子依賴、UTF-8／strict JSON與產生文件一致性以source檢查；沒有瀏覽器／DOM／截圖／server／build／模型驗證。頁面既有完整Slice清單由snapshot呈現新子項，沒有改圖表或UI程式。舊17發布器及role diagnostic的update_plan可覆寫新18規劃，不可直接重跑其planning stage；研究資料／v0仍留版。
+
+## 2026-11-23：17後援觸底月份／用法／歷史先發診斷（診斷時快照，非18執行）
+
+使用者詢問RP觸底集中月份、是否因長中繼／終結者／setup，以及真正長先發轉後援應有較高負荷容量，舉Senzatela2026。新增唯讀`audit_pitcher_battery_roles.py`與`data/sample/petehub_pitcher_battery_role_diagnostic_v1.json`，完整過去用法特徵存`data/research/pitcher_battery_role_diagnostic_v1/`。沒有改v0參數／分數／UI、沒有fit或開始18，進度維持79/92，17人工UI仍pending。2026 Senzatela官方報導只作使用者指定案例核實，不進2024分析或調參；2025研究測試未開。
+
+2024有效RP登板15201，9030次退場0中4871次（53.9%）開場已0。月別觸底：3月72/370=19.46%、4月1165/2368=49.20%、5月1397/2492=56.06%、6月1588/2530=62.77%、7月1465/2342=62.55%、8月1708/2605=65.57%、9月1635/2494=65.56%。這是v0固定公式輸出，不是真實疲勞季節曲線。
+
+用法代理只讀每個開場之前已閉合的最近10次RP：長中繼>=30%登板投>=35球或>=6出局、或medianBF>=7；其餘若10次中>=50%在9局+且medianBF<=6為closer型，>=60%在7–8局且medianBF<=6為setup型。非正式認證、無save／hold／當時LI保證。觸底分別長中繼992/2908=34.11%、closer1375/2111=65.14%、setup3772/5559=67.85%、其他短／中段2771/4386=63.18%、RP歷史不足120/237=50.63%。用法與v0預算同依過去球數，不能當獨立疲勞證據。
+
+連投情境：前一天未出賽56.55%，前一天有出賽73.38%，先前連兩天85.45%（110筆），連三天100%僅4筆。當次<=15球仍52.02%觸底，故不是只被單場大量投球壓到0。具2021起觀測窗內至少5次過去>=60球、>=12出局、>=15BF長先發證據者2063次RP、觸底47.50%；其餘13138次61.27%。有長先發證據但RP過去不足5次的96次轉任登板，觸底75%；這些數量是登板，不是人數。沒有證據不等於生涯從未先發，完整career資料仍需另補。
+
+重要結構缺口：RP預算只看同角色最近10次用球中位數，未把SP長局數歷史移轉；策略一局用量不是最大耐力。RP正常一次60點／每日恢復24點，每兩天正常出賽也會淨累積約12點短債務（忽略少量場中信用），形成機械性往0漂移。應於18先分開底層容量與當日恢復比例：容量由重複長先發、多局RP及近期資料部分池化，角色／長局能力／連投恢復分開，不因曾先發永久加成，也不只把整條補滿。Senzatela45球到10%與其他人25球可作情境參數例，但不是已驗證真值。
+
+已把18 planned工作重點改為角色與歷史長局數、跨角色容量、恢復／累積債務校準，再於19同案例驗增益；未新增執行項或開跑。診斷逐點past cutoff與分組／月份總量守恆有assert，沒有跑模型或瀏覽器驗收。原17參數、產物及其manifest未變。
+
+## 2026-11-23：重排17–25並交付17.1–17.5體力prototype（完成時快照）
+
+使用者授權依提案重排後完成17.1–17.5。已保留73個既有完成項目原樣，僅重排未執行項；本輪新17主項與五子項為原型研究交付done，79/92，畫面人工驗收pending_user、模型效度未驗證，沒有開始18。原16.11.2／3／4→21.1／2／3；舊17保留測試→22、18歷史部署→23、19／20產品→20.1／20.2、21前瞻→24、22擴充→25 deferred。完整舊planned條目存`pitcher_battery_prototype_v1/legacy_future_slices.json`，project.roadmap_migration與權威文件／頁面同步；歷史研究JSON的slice17_entry_allowed=false仍是舊收益資格，不能當新17原型未做或改成收益通過。
+
+新來源`backend/app/services/pitcher_battery_prototype.py`、`build_pitcher_battery_prototype.py`、`export_pitcher_battery_prototype.py`、`test_pitcher_battery_prototype.py`；完整研究`data/research/pitcher_battery_prototype_v1/`，摘要`data/sample/petehub_pitcher_battery_prototype_v1.json`，頁面`/lab/decision-support#battery-prototype`。全部2024的855位投手分片於`frontend/public/research/pitcher-battery-v1/2024/`按需載入，完整分片是.gitignore中可重生資料；六個按ID MD5固定、各至少10次角色登板及10筆可顯示刻度的SP／RP示例內嵌摘要，無全量分片的部署仍能展示示例。沒有新HTTP backend路由或request-time模型計算。
+
+17.1：先凍結protocol／參數／兩個來源Parquet SHA及28份D來源SHA；只讀2021–24實際投球與登板時鐘，沒有讀WPA／RE24或2025／26資料／結果。分32批官方People API取得1569位出生日期，以歷史日計算年齡，不用currentAge；DOB為2026-11-23取得的描述資料，非當時發布時點證明。官方四場All-Star逐球另計入負荷，2021／22／23／24各278／299／300／247球，逐投手球數核對官方boxscore。首次用final-matchup對位造成2023打席中換投的兩球歸錯，對帳抓到；整批原產物存`attempt0_allstar_identity/`，改逐事件追蹤pitching_substitution後重建四年，所有體力參數未變。
+
+17.2–4：固定雙債務存量模型，battery=clip(100−slow−fast,0,100)，ceiling=clip(100−slow,0,100)，超出0的債務不丟棄。基準28歲SP每日恢復20點／RP24點、慢性45日半衰期；年齡恢復係數clip(1−.012*(age−28),.8,1.1)，缺DOB則明示中性情境。SP正常一次短期80點／RP60點，逐球除以正常用量；SP90／RP20球角色先驗，同角色至少5次過去正球數閉合登板後採最近10次中位數（SP60–110／RP12–40限制）。每次首顆實際球另加.1慢性點、每球慢性SP.006／RP.012。角色切換承接同一債務，恢復用當時已知的角色；零球不臆測熱身。連續時鐘恢復包含少量場中信用，是v0假設而非生理定律，將於18校準。
+
+開場只用嚴格過去事件及已閉合正常用量，不看自己本場最終球數。退場才計本場實際球。季內用球／出賽、近三場／三五日、連投與休息都從同一事件流衍生，摘要不重複扣負荷；明星賽依事件與實際間隔恢復，不統一補滿。初始零債務是內部邊界假設，最初未滿28日且3次過去閉合例行賽前均不顯示；2024有850筆例行賽暖機未知（SP214／RP636），沒有補100。春訓／小聯盟／季後賽／熱身／訓練／傷病未知，冬季等長空檔的恢復受「僅記錄負荷」假設限制，百分比不是真實可投球數或健康。
+
+四年合計83836筆開場／退場紀錄（含79筆All-Star）。2024例行賽SP4858次，4644筆可顯示，開場中位95.82%、退場16.31%；RP15837次，15201筆可顯示，開場中位51.76%、退場0%。SP退場0有221／4644筆；RP9030／15201筆（約59.4%），顯示初版後援參數有明顯下限飽和，已在頁面／摘要揭露，未事後調參。0不是已驗證耗盡，不能用它作監督標籤／自動換投條件；18優先校準角色／個人正常用量、恢復與消耗的配置。年輕95／老將85沒有硬編。
+
+17.5：新PitcherBatteryPrototype與明確型別，搜尋／角色／投手、明星賽顯示、開場／退場／上限曲線、日期選取及排序、單場條與年齡／季內／近期／連投明細、暖機空值、loading／empty／retry；曲線按實際日期間隔，未知中斷、圓／方／虛線文字圖例、鍵盤選點；未新增PR或因果宣稱。原型先在研究頁，不代表Personal／In game整合已做（現20）。新增編號遷移提示，新17與舊收益門檻分開。
+
+來源稽核核對逐年每顆physical pitch只扣一次、All-Star逐人球數、hash／時鐘／0–100與null契約；17項相關Python tests通過（含未來球數不影響開場、角色承接、負債超額、年齡／暖機、明星賽中途換投）。一次direct vue-tsc、UTF-8、strict JSON、855分片身分／6示例／manifest、snapshot／tracker79/92與73舊完成項一致性通過，diff只有既有CRLF警告；這些是source檢查，不是UI驗收。未操作browser、截圖、DOM、server或build，未commit/push；2025封存、model_fits=0、predictive_validation／strategy_efficacy／recommendation false。
+
+重現順序：build_pitcher_battery_prototype freeze→sources→build→publish→audit；export_pitcher_battery_prototype start／finish為此次重排的發布器，再export_pitcher_decision_plan→sync_project_tracker。常數已凍結，改參數須另版；重跑舊16.11／16.10發布器可能覆寫重排，不可直接執行其硬編82／78計數流程。下一步只收本批畫面驗收，18須另行授權；22保留測試的預測／收益目標要事先分配，不能反覆用2025挑策略。
+
+## 2026-11-22：16.11有限可行性／退出規劃，完成16.11.1（完成時快照）
+
+使用者要求規劃後開啟下一步，並質疑是否dead end。本輪加入16.11.1–4，只完成第一項；73/82，下一步16.11.2，17–21仍planned、22 deferred，2025結果封存，未commit/push。既有dirty worktree與所有A／B／C／D研究保留，沒有訓練／重估收益／改門檻／操作browser或UI server。研究頁`/lab/decision-support#feasibility-audit`，人工畫面驗收待使用者。
+
+必須修正前輪進階邏輯：固定D偏向換人每年只有211／213個介入點，原要求該active臂ESS≥500與設計不相容。Kish ESS=(Σw)²/Σw²≤正權重觀測數≤介入點；這個固定版本不可能靠重加權、換模型或縮lambda通過。ESS500是研究規範，不是自然定律；不能為讓已看結果的D過關事後調低。此結論只證明固定設計不可能達原資格，不證明策略真實效果必為0，也不證明所有受限問題都不可做。
+
+16.11.1固定D篩選稽核，無y_wpa／y_re24值讀取：
+
+| 年份 | 固定母體 | 情境／時點支持 | B正訊號 | 候補／機率後原始換人提案 | 同向兩PA機會 | 去重／冷卻後D換人點 | 觀測人選匹配 | ESS |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2023 | 20,493 | 11,882 | 3,818 | 1,877 | 290 | 211 | 27 | 24.94 |
+| 2024 | 19,805 | 12,283 | 4,087 | 2,087 | 312 | 213 | 35 | 32.36 |
+
+原始提案中1587／1775點未滿連續同向，另79／99點登板已介入，最終211／213；這兩年換人提案的team cooldown直接排除數為0，不應把所有損失籠統歸給冷卻。實際匹配只有25／35場、27／35登板，權重效率ESS/n約92.4%／92.5%；主要瓶頸是小樣本與匹配／支持組成，而非只剩極端權重。線性依當前yield推ESS500需約4230／3291個介入機會，僅規模提示，絕不是power、資料年數或獨立樣本保證。
+
+保留相同情境與候補支持，但移除B符號／回放限制的較寬情境6243／6511個邊界，有1252／1419筆觀測人選匹配，Kish ESS997.79／1171.17。這只是診斷上限，未選新策略、未檢驗其收益或平衡；邊界也共享登板／比賽，不能把重複PA當獨立介入。固定D有目標質量卻沒有實際匹配的球路類別11／13種，較寬情境均有觀測，提示篩選導致有限樣本支持缺口；不能因此宣稱母體positivity結構性失敗或已修好SMD。
+
+有限後續：16.11.2先評實務效應、群聚檢定力與資料成本，2023開發、2024已暴露診斷；不開2025。只有有理由且成本可行才做16.11.3一次事先限定的修訂／補資料實驗；無go不執行、不虛報模型完成，直接16.11.4裁決縮限／停止。16.11.4必須選繼續、縮限或結束現有資料下的超越歷史策略研究，不能因sunk cost無限加模型。即使樣本擴大，教練熱身／醫療等未測資訊、反事實不可同時觀察、自然後續調度混雜仍可能使因果收益無法可信識別。觀測燈號／WPA案例工具可保留，不能換稱已驗證會贏的策略。
+
+來源：`audit_decision_feasibility.py`，`export_decision_feasibility.py`，`test_decision_feasibility.py`；完整產物`data/research/decision_feasibility_v1/`，摘要`data/sample/petehub_pitcher_decision_feasibility_v1.json`。協定／無收益值欄位白名單先凍結；28份D來源hash未變，逐點回放與兩臂ESS重現。12項相關Python tests、一次direct vue-tsc、UTF-8、strict JSON、snapshot／tracker73/82、manifest hash、漏斗數量守恆與diff檢查通過；既有CRLF警告不是錯誤。來源檢查不等於畫面通過。
+
+重現：audit_decision_feasibility freeze→year_audit --year2023／2024→publish→export_decision_feasibility→export_pitcher_decision_plan→sync_project_tracker。舊16.10 update／audit含72/78完成時斷言，不應再用來覆寫73/82現況；之前研究的驗證結論與資格失敗保留。此輪沒有自動開始16.11.2或Slice17。
+
+## 2026-11-21：16.10.1–16.10.4交付與17門檻（完成時快照）
+
+使用者授權執行16.10.1–4並詢問何時建議17。四項已加入tracker並完成研究交付，72/78；17–21仍planned、22 deferred，2025封存，未commit/push。本輪保留全部16.9及原A／B／C資料、不新增模型擬合，沒有操作browser／UI server。入口`/lab/decision-support#baseline-improvement`，畫面待使用者驗收。新source：build_decision_baseline_improvement.py、export_decision_baseline_improvement.py、test_decision_baseline_improvement.py；資料decision_baseline_improvement_v1/、sample petehub_pitcher_decision_baseline_improvement_v1.json。
+
+16.10.1先凍結protocol、17數值門檻與103份16.9最終產物hash，再看D結果。主要目標是相同固定panel／h／半局終點下對歷史調度的增量，不再把對續投當大盤。歷史實際回報＝已發生事件用同一凍結研究WE／RE重建，不是外站官方WPA、不是整季勝場。分列known-only h加權、觀測HT、normalized實際均值、模型direct歷史均值、模型增強歷史值；bridge=模型增強歷史−實際HT。D0不介入paired Direct／SNIPS／DR精確0，bridge另列，不能把模型offset當介入收益。2024 normalized歷史WPA約−.01360614（−1.3606pp，是截點至半局末平均，非勝率或全季市場）；bridge約+.00002931（+.002931pp），90%[-.00000859,.00005872]，在事先±.0005容許內。2023 bridge−.00000868，90%[-.00008177,.00005015]，亦通過。
+
+16.10.2支持：當年母體由舊past_cell_support、e_old∈[.05,.95]、g_old>=.1、支持候補>=2與角色／phase規則重新算，核對原ordered IDs完全相同（2023 20493、2024 19805，共40298）；不以當年Y／R／actual action篩母體。過去forward panel 2022..year-1按role／phase／outs／bases格每種action>=30才支援，來源game-close嚴格早於當年first anchor。當年e_new∈[.1,.9]、g_new>=.8、lookback_complete、B cutoff<anchor；候補限原q>0、own_n>=100、c>=.02、p_joint>=.01、rest>=24h、load72<=40、L/R手別、snapshot<=86400s。q_D∝既有c於合格集合，>=2人、c-mass>=.5、e*m*mass>=.05，目標人選／behavior比<=20，不把cap當新機率。支持數不足回基準，不勉強補零。
+
+16.10.3固定D：pi_D=(1−lambda*z)*前推估計歷史策略+lambda*z*目標，lambda=.25；B_wpa>.005偏向換人、<−.005偏向續投，同方向兩相鄰PA、同登板／半局、一登板一次、同隊2PA冷卻，缺口重設。B僅為篩選，不冒稱已估新q_D的收益。沒有當筆事後actual action當事前基準，也沒有直接實作SPIBB／套用其保證；baseline-fallback是保留策略機率，不是回看當筆實際換投。2023偏向換人211／續投786／fallback19496，2024 213／992／18600；約94–95%截點不介入。介入點也只是25%目標＋75%基準，不等於每次都實際換人。
+
+16.10.4：paired DR=E_h[(mu_D−mu_ref)+R*(ratio_D/g−1/g)*(Y−mu_actual)]。相同實際normalized基準加paired增量為anchored研究值；未錨定DR對實際HT另列=paired增量+bridge。A／B／C對歷史點估核對與16.9完全相容，D0增量0，D機率和1。主D WPA 2023 +.005905pp CI[-.017800,.029265]；2024 +.014074pp CI[-.007749,.034077]。RE24分別+.00037557 runs CI[-.00178142,.00245931]、+.00020591 CI[-.00265792,.00275294]。兩年點估正但均跨0，且本輪固定模型條件下區間上緣亦未達預定+.05pp實務均值門檻；不能只靠放大lambda變顯著。
+
+Active支持只算介入分布，不拿fallback湊ESS。2023換人target觀測27筆／ESS24.94／最大SMD.6858；2024 35筆／ESS32.36／SMD.5175，normalized max約1.91／1.49（極端權重較受限，但仍缺可比對照）。續投target 2023 ESS488.94／SMD.1069，2024 ESS609.54／SMD.0724；reference觀測分布SMD均低，換人reference ESS195／198仍低於500。2024換人方向貢獻+.01575pp區間正，但2023同方向負點估、且2024僅35觀測／SMD未過與多重探索限制，不能挑此分層宣稱換投有效。caps10/20/50不改符號是受限權重設計下預期，不是獨立三次驗證；不利target價值−.005情境2023D轉負、2024仍正；−.01兩年轉負。沒有隱藏混雜正式識別界。
+
+17資格條件先固定且本輪未事後下修：兩年D0／時間安全／完整策略指紋、active SMD<=.1、有效臂ESS>=500、normalized max<=20；WPA bridge90%完全在±.0005（±.05pp）；paired DR平均>=+.0005（+.05pp／研究index）且95%下界>0；Direct／SNIPS非負、caps及不利.005 target情境非負。這些是本研究決策規範而非統計自然常數。17只代表可做一次受限名義池2025保留研究測試，不代表已贏歷史或正式推薦；實際熱身／醫療是產品策略另外條件，無需因全無medical資訊禁止所有假設研究，但不能假裝實戰可用。本輪support／meaningful_gain／positive_interval均未過，2023 adverse005亦未過，因此slice17_entry_allowed與research_entry_allowed false；原確認可用性策略及recommendation也false。
+
+UI增加DecisionBaselineImprovement，實際／模型基準表、D0／A／B／C／D同母體增量與區間、active支持、兩年17逐項門檻及12個按D方向MD5固定案例；未新增D時間軸，原16.9八場曲線保持。canonical tracker／主文件／頁面snapshot／交接更新，17增加依賴16.10.4並明列受限研究測試／實戰資格分流。原16.9的68/74、16.8的60/66留作完成時快照；舊發布器的progress斷言不能拿來覆寫本輪72/78。
+
+驗證完成：25相關Python tests、一次direct vue-tsc、103份凍結檔hash、40298案例同IDs／h、A/B/C點估對帳、D0精確0、q_D及混合概率和1、full thin replay重算、D預先方向不讀actual action/Y、候補clocks與B／過去支持cutoff、snapshot與72/78 tracker通過；新模型fit=0。UTF-8／strict JSON／diff另檢查，人工UI未通過。下一步應先處理換人介入區域的有效支持與行為模型可比性，不能用低SMD、改lambda或消耗2025來掩蓋；沒有自行開始下一研究Slice。
+
+重現：build_decision_baseline_improvement freeze→prepare2023/24→evaluate2023/24→export_decision_baseline_improvement build→update→export_pitcher_decision_plan→sync_project_tracker→audit。初始builder／protocol及最終manifest均保存；依賴順序完成後再續跑，改策略需另版。old16.9 audit/update含歷史68/74斷言，不能當前版本直接原位重跑。
+
+## 2026-11-21：16.9.1–16.9.8研究交付完成（完成時快照）
+
+使用者授權跑完八項並講解成果與套用可行性。最新完成16.9.8，68/74；17–21 planned、22 deferred，2025封存，未commit/push。研究done不等於模型晉升，formal_efficacy／recommendation／17 entry仍false。A保留原特徵／風險／Q流程，B及固定單向規則C維持研究分支，沒有覆寫正式Stamina／Performance State／Plus、未進17、未操作browser／UI server。入口`/lab/decision-support#decision-advantage`，UI待使用者。
+
+新`build_decision_advantage.py`、`export_decision_advantage.py`、`test_decision_advantage.py`；完整產物`data/research/decision_advantage_v1/`，摘要`petehub_pitcher_decision_advantage_v1.json`。frozen_A_manifest保存266份原正式／16.8及15.5風險來源，hash均未變。協定先固定；initial_builder保存初始實作，最終manifest保存完整code與產物。2021H2至2024原時點安全帳本及候補ASOF自身狀態共用，無2025 outcome讀取。
+
+16.9.1–3：固定原支持IDs 2022／23／24為19793／20493／19805，共60091；h=e_new*(1-e_new)為前推可預測目標密度，用一次。目標q沿原支持名義池uniform，不因新結果改池或刪點；單次index後沿歷史自然調度至同半局末，全部官方play、IBB／跑者與未知標籤保留。新e四role/phase、名義池歸屬m、endpoint觀測g、加自身球質／手別／相性conditional softmax c，7×3=21個新nuisance；整場80/20 fit/cal、跨界排除，全部過去。p0=1-e、pj=e*m*cj、outside=e*(1-m)，質量和1。w0=Icontinue/(p0*g)、w1=Ipool*qj/(pj*g)；phi=mu_q−mu_0+R*(w1−w0)*(Y−mu_actual)。Q沿選定且前推的原A bounded模型，不使用16.8熵校準權重當機率。
+
+16.9.4：2022只產前推DR學習資料作暖機，不虛報B2022驗證。B2023用2022閉合資料，B2024用2022／23；Ridge alpha1000、過去fit中位數／缺失／尺度／one-hot、h均值1作sampleweight、晚期cal intercept按n/(n+2000)收縮，WPA／RE各2fold共4主要B。B只用原始X及候補摘要，沒有A預測。為落實16.9.6純特徵消融另有B_core，完全相同phi／split／Ridge／校準只移除新增池摘要，額外4fit；feature_ablation_addendum說明原Q-only不同目標不能冒稱純特徵消融，沒有新選模／調門檻，原A/B/C點估與區間重算完全相同。總29fit=21nuisance+4B+4B_core。
+
+16.9.5–6：預定角色／局中局間／早局／相對負荷1.5／成熟度／池quality coverage80%／B預測分層，至少200點及30場才報條件區間；B係數保存。joint門檻未過，沒有通過發布的換投條件規則。C為預先固定A風險達門檻且B_wpa>.005後才回放；A_common／B／C／B_core／Q_only／pitch／LI共用原支持重設、兩相鄰PA、一登板一次／同隊2PA冷卻。原全邊界A提醒另存，不與共同支持數混用。C沒有新訓練stacking器，不回寫A、兩模型不互造標籤。
+
+16.9.7主要結果（DR對續投，每研究index平均，WPA為pp）：2023 A677提示−.03776 [-.23326,.16744]、B1031提示+.08566 [-.05344,.24798]、C255提示−.00461 [-.11463,.10867]；2024 A683提示+.12698 [-.03855,.32110]、B805提示+.06880 [-.13722,.21938]、C153提示+.02221 [-.10193,.10805]。2024 B−A−.05818pp CI[-.28502,.14233]、C−A−.10476pp CI[-.26496,.02425]。全部主要區間跨0，B未呈年度穩健優勢；C較少提醒不等於較正確。RE24 2024 A−.002860、B+.003905、C−.001730 runs，三者CI亦跨0。Direct和DR差距、caps10/20/50、replacement價值±.005/.01及rest>=24h/load72<=40且至少2原q候補的改池／不支持則續投敏感度另存，均依賴可交換性／MAR等假設，沒有confirmed readiness。
+
+本輪完整平衡與16.8回溯邊際熵校準不同。2024 action overlap最大SMD RP局中.166／SP局間.154／SP局中.155，觀測續投對h約.038／.064／.048通過；實際人選對h×q為.214／.297／.280，ESS約453／518／604，SP局間最大normalized weight約23.9。人選／完整joint門檻未通過。2022 q候補最小新joint約.0000657，DR偽標籤WPA範圍約−14.89..8.69，是權重噪聲而非實體單次效果；B未裁主標籤、固定正則化，2024 B預測本身無超出[-1,1]。B對原Q／同標籤core的偽結果MSE增益區間未明確改善，不是真實個別效果MSE或決策正確率。bootstrap200次game×outgoing-pitcher、固定nuisance及B，未納完整重訓／多重比較，不能把60091相依index當獨立決策或相加季收益。
+
+16.9.8：新DecisionAdvantageReview，年份／WPA-RE切換、策略值／對A及歷史配對、三類SMD／ESS／權重、caps、純特徵消融與分層、12個A提示分層MD5案例、狀態／模型增益／決策灰燈。DecisionResearchTimeline加可選advantageStudy／advantagePoints，沿舊MD5前8場不依新收益挑選，69個支持anchor，另外標A/B/C提示；曲線及actual changes事後圖層保留，清空原16.3留同人情境避免混標。來源B訓練截止與anchor可見、沒有個別因果CI，In game正式同步仍19–20。共享元件僅增optional契約，舊研究語意保留。
+
+套用結論：研究展示、歷史案例比較與時間前推附加分數工程上可行，本輪來源檢查未發現新增時間洩漏。B／C沒有足夠穩健收益、人選支持與實際可用性，不能直接替換A或發實戰換投建議；先處理低機率人選／支持範圍、權重與反事實估值穩定性，再另版評估。不能為降低SMD任意刪特徵／改母體或把16.8權重塞回DR，17仍須獨立資格且無自動解封。
+
+驗證完成：19相關Python tests、一次direct vue-tsc、來源audit（266原檔hash、60091 DR重算、q不變、人選clocks／joint mass、nuisance/B整場切分與嚴格cutoff、策略點估重算、timeline anchor對位、snapshot與68/74 tracker）通過，零本輪時點違規。UTF-8／嚴格JSON／diff檢查另核對；畫面不宣稱通過。
+
+重現順序：freeze（含core消融addendum一次初始化）→prepare2021..24→nuisance2022..24→build_scores2022..24→fit_B2023/24→fit_core2023/24→policy_replay2023/24→evaluate2023/24→export_decision_advantage build→update→export_pitcher_decision_plan→sync_project_tracker→audit。不同year資料可分段續跑，依賴前序完成後才執行；固定研究變更須留版。舊export_decision_revision update/audit仍含歷史60/66斷言，不應拿來覆寫68/74現況。
+
+## 2026-11-21：後續編入16.9.1–16.9.8（規劃時快照，後已完成）
+
+使用者詢問目前Slice並要求把「保留原模型、從WPA／RE24學習換投價值、避免洩漏後整合燈號」編入後續。最新已完成16.8.4，新增八項planned後進度60/74，完成數未變；16.9.1是下一個執行項，這輪只改規劃／產生文件與頁面快照，未擬合模型、未執行新回測、未開封2025、未commit/push。畫面仍由使用者驗收。
+
+A指目前特徵／狀態風險／半局Q與策略流程，先另存完整基準；B另立換投相對續投的連續收益分支，WPA主目標、RE24次目標；C為A狀態／風險與B時間前推增益分數的單向整合。與原Q差作比較，不能只重做換投後結果預測，不能把正WPA或pseudo-outcome當真實決策正確標籤；不只使用實際換投案例。
+
+順序：16.9.1凍結A與B策略／母體／共同半局末／後續自然調度／實務門檻契約；16.9.2雙行動與時間安全結果帳本；16.9.3補16.8尚未解決的相容overlap目標、joint人選／觀測加權及rolling-origin cross-fitting；16.9.4限定一種正則化DR-learner等B候選與連續收益；16.9.5條件分層／規則／年度穩定性／未測可用性敏感度；16.9.6 A／B／C共同案例消融，C只接前推分數；16.9.7同目標Direct／SNIPS／DR策略價值及相依區間／負擔／穩健性；16.9.8研究燈號、版本選擇與17資格覆核。
+
+里程碑：16.9.4能初看B數值，16.9.6看額外增益，16.9.7看策略收益，16.9.8才交付研究燈號與資格結論。無增益可保留A／B研究分支；17是否能進仍由正式收益、支持與可用性契約決定，不能把新增項目done當通過。17依賴加16.9.8；19補同場WPA實際換投／研究提示及來源版本，20沿原燈號結合收益／支持而非另造總分；18、21及22順序保留。
+
+防洩漏要求寫入各Slice acceptance：整場分組、只用過去訓練與校準、跨標籤窗口排除、上游Plus／WE／RE同時點安全；B的當筆／同場結果不得回流C，禁止A／B互造真實標籤／自我驗證。2021–2023開發、2024重用診斷、2025共同封存；不允許A／B／C各自反覆開封測試挑贏家。名義池可持續做假設依賴研究，未知熱身／健康及整場牛棚成本仍明列，不能宣稱單次真實正確率。
+
+同步PROJECT_TRACKER.json→export_pitcher_decision_plan.py→PROJECT_TRACKER.md／交接自動表；Lab完整Slice清單與下一步表同步。既有16.8樣本、研究manifest及歷史進度60/66保留；export_decision_revision.py的update／audit含當時66項斷言，是歷史發布器，不可原位重跑覆寫新74項規劃或當成當前進度audit。這輪使用規劃／JSON／依賴圖與凍結資料hash一致性檢查，不重跑舊模型或全量研究audit。
+
+本輪規劃檢查通過：74個唯一ID、60 done、8個新planned、依賴無循環／缺失、16.8.4→16.9.1–8→17順序及產生文件／snapshot一致；其他專案與既有done Slice內容hash未變，16.8樣本／manifest及原正式摘要hash未變，UTF-8與git diff --check通過。未執行畫面驗收。
+
+## 2026-11-21：16.8.1–16.8.4依序修訂完成（研究完成快照）
+
+使用者授權依前輪四個順序調整。另版`decision_revision_v1/`，四子項工作完成，進度60/66；17–21未開始、2025封存，正式效益／推薦／17資格仍false，未commit/push。既有dirty工作樹保留，不操作browser／UI server，畫面待使用者本人驗收。新Lab入口`/lab/decision-support#decision-revision`。
+
+本輪來源驗證：13項相關Python測試、direct vue-tsc、UTF-8／嚴格JSON／git diff --check通過；最終audit亦核對snapshot與60/66 tracker，重新呼叫freeze可驗證最初協定及最終實作manifest而不覆寫既有panel。這些不等於人工畫面驗收。
+
+16.8.1固定原16.7 ordered decision IDs：2022／23／24分別19793／20493／19805點，不依新模型／結果刪點。完整m.NUM／m.CAT、缺失、base×outs、量測成熟度×pitch_band、負荷×狀態年齡及池快照年齡×球數；除補值矩之外，保留原先只在有效量測者計算的數值SMD，避免補值稀釋失衡。原比較與原OPE留版。
+
+16.8.2四年共4308550個自身actor請求；每位名義候補、現任與實際池外actor重建嚴格早於anchor的同角色／同Plus版本近三次閉合相對Stuff／Location／球速、資料年齡、手別／三次登板球路。第一個預定棒次使用原過去棒次預測，絕不讀actual next batter；打者對手別能力回既有預測率，類型強度50再BvP強度20收縮、保留n。候補不借現任live資料，熱身／醫療未知。2024名義候補928422列：近期Stuff779320（83.94%）、Location779416（83.95%）、預定相性732915（78.94%）、自身BvP399395（43.02%）。列是option×decision，不是獨立人數。
+
+固定v1 fit games／自然cap100000／labels／HGB架構，base／+quality／+matchup；12個新增Q擬合（2新增群×WPA/RE×3fold），6個舊bounded Q重用且預測逐列重現。2022／23平均WPA MSE依序.0119993133／.0120038905／.0120057967，選base。2024全部已知137715例：WPA MSE .0109599028／.0109612782／.0109601973；RE MSE .95519527／.95503765／.95502578；新增群配對200次比賽×投手固定模型95%區間皆跨0。原模型保留，不把補資料等同增益。
+
+16.8.3只在2022／23固定ridge .1/.01/.001選擇，選.01。每個年度／角色／情境兩行動組都對齊同一overlap-pooled矩目標，使用當年歷史A/X、不看Y，屬transductive回溯熵平衡，不能稱可部署前推傾向機率。2024完整最大SMD：SP局間IPW .190251／overlap .154275→校準 .004634；SP局中 .205064／.155010→.002190；RP局中 .182858／.176913→.004085。IPW最大值增加是本輪加入交互作用，不是母體改變。校準兩臂ESS依序1425／2068、1284／3909、873／2842，三年9組均過已測SMD<=.1、ESS>=500及平均1後maxweight<=20。不能推論未測混雜已消失。
+
+16.8.4建歷史shadow_YEAR.parquet，分開保存風險提醒、Q條件差、候補自身coverage、readiness unknown、實際事後終點；2024固定支持19805點中風險提醒686、Q差正11011，允許推薦0。案例按提醒／未提醒MD5各前六，非依收益挑選。頁面包含年份／相同評估母體切換、完整SMD/ESS、Q消融區間、coverage、固定12案例。這是回溯研究儀表板，前瞻append-only仍待21。
+
+重現：`build_decision_revision.py freeze`→prepare2021..24→train2022/23→select→train2024與balance2024→`export_decision_revision.py build`→update→export_pitcher_decision_plan→sync_project_tracker→audit。初版每組Python rolling過慢停止，SQL窗口修復與原code/protocol存attempt0_unsegmented；只用補值矩的初版balance摘要／code存attempt1_imputed_benchmark，加入有效值SMD後從同權重重算開發年選擇，選項未變。最終manifest保存最終code／產物及attempts。資料audit核對19原輸入hash、127原正式產物、四年actor clocks、相同panel ID／順序、baseline重現、權重ESS與逐欄最大值；零時點違規。下一步需要與新overlap目標相容的joint人選／觀測加權與收益驗證、未測實際可用性／敏感度，而非把新權重直接塞進原DR。收益資格false，不能自行開封17／2025。
+
+## 16.6平衡基準更正與診斷（2026-11-21）
+
+使用者詢問無法落地、SMD與特徵雜訊。本輪核對發現16.6呼叫舊balance.diagnostics，只檢查CORE／STATE／FULLCAT，漏列新預定打者輸入。新增`audit_decision_balance_extension.py`與sample `petehub_pitcher_decision_balance_extension_v1.json`，以原evaluation ledger、相同權重補齊全m.NUM／m.CAT及缺失旗標，保留舊凍結檔與OPE。2024 RP局中IPW最大SMD完整值0.182858（forecast1_nonout），舊清單0.144945；overlap完整0.176913，舊0.121065。SP最大值不變。Lab正式表使用補充值，snapshot新增balanceExtension。這是診斷欄位覆蓋修正，非新增訓練或重新挑選母體，研究進度仍56/62、收益及17資格false。
+
+另外確認新舊SMD不能直接接成趨勢：15.4overlap主要分母24243／70226／12134，16.6共同人選支持後6810／7817／5178，之前回報亦混用overlap與IPW。2024部分欄位加權反而變差，如SP局中空壘0.130→0.181，RP狀態量測缺失0.046→0.145。模型校準好不保證加權平衡；需要同案例／同基準的消融與直接平衡診斷，不能只靠增加特徵或刪最大SMD欄位。
+
 2026-11-21 競賽PDF參考評估時的欄位勘誤：目前四群為A球質、B位置／控球代理、C對手接觸、D負荷／恢復壓力；下一打者與相性是另外的資訊，不能混稱「下一打者D」。15.4凍結source／protocol中該文字對應有誤，原產物保留，不靜默改hash。共同截點已有load_relative與個人負荷參考，仍未完成四群顏色／持續性／價值及人選／半局終點的整合覆核；下一打者另外需要時點安全的預定打線重建。9個SMD拒絕來自固定特徵的數值計算，未因這項文字勘誤變更；不能把D負荷資料全說成缺失。本輪只讀取使用者競賽PDF及參考文獻、評估可能修訂，不新增Slice、不重訓、不進16或開封2025。
 
 2026-11-21 11:12 開發服務恢復：使用者回報 `/lab/decision-support` 顯示 `IPC connection closed`，現有 `frontend/.logs/nuxt-recovery-20261115.out.log` 亦有相同錯誤。原3000服務PID33704（11/15啟動）及已確認所屬Nuxt／esbuild子程序停止，原位重啟同專案同3000服務PID45524；另一專案3001未動。新日誌 `frontend/.logs/nuxt-recovery-20261121-111159.out.log`／`.err.log`。HTTP未登入請求正常導向 `/login?redirect=/lab/decision-support`，最終200且未見IPC錯誤；這不是已登入研究頁或畫面驗收。未操作browser、未建立替代帳號／UI server，未改研究或頁面源碼；請使用者原瀏覽器重新整理確認。
+
+## 2026-11-21：16.4–16.7正式資格與名義策略診斷完成（最新）
+
+本輪source-only完成：133項Decision Python測試、一次direct vue-tsc、UTF-8／嚴格JSON／git diff --check通過。新audit核對1699份先前產物、182份16.3產物及127份本輪最終／留版檔，四年546880共同邊界、33個最終fit，標籤時鐘、實際actor、候選時鐘、joint mass和1、未知保留、三出局、split時間、OPE點估計重算與56/62 tracker／snapshot一致。formal_efficacy_passed及slice17_entry_allowed仍false，UI由使用者驗收。既有HGB風險base/full的同角色已知母體配對Brier差區間兩者皆跨0，與僅球數／LI的AUC對照分開閱讀。
+
+使用者授權完成16.4–16.7。四子項及16主項研究工作結案，進度56/62；formal_efficacy_passed=false、slice17_entry_allowed=false、推薦／個別排名false，17–21仍planned、2025封存，未commit/push。本輪估計版本為名義支持池的單次干預，之後回歷史自然調度到半局末；與原15.4確認熱身／健康／多燈／價值策略不同，原策略仍未識別。不能將研究工作done當作模型／推薦晉升。
+
+`build_decision_formal_evaluation.py`（revision3）與`evaluate_decision_formal.py`，資料`decision_formal_evaluation_v1/`；四年共同anchor重新接actual half endpoint、候選早於anchor的快照與自身RP能力／72h／休息，排除已進場投手。所有半局play納入，三出局殘壘歸零，零球／跑者及未知旗標保存。2021H1缺WE／RE研究參考，從整個共同訓練窗口排除，以免研究參考暖機被學成一般缺失。歷史logN固定cap200、actor／候選N有界，原尺度半局Q作同樣本對照，無2024參數選擇。
+
+33個最終模型：每fold4個role/phase行動HGB、池歸屬HGB、半局觀測HGB（單類回Laplace常數）、conditional softmax choice、raw/bounded各WPA／RE半局Q，共11×3。fit整場80/20、跨界排除、Q fit自然cap100000；choiceL2=.01，所有前處理與晚期cal只過去。初輪candidateN未一致cap與2021參考暖機修訂，source／protocol／試fit分存attempt0_choice_count_scope、attempt1_reference_warmup；回放過寬及類別adapter／初始化競態修訂存在attempt2_replay_width、attempt3_balance_category_adapter。這些不是獨立模型增益證據。
+
+16.5風險沿15.5 full輔助run模型；球數／共同局面LI用過去cal90百分位，三者同持續性／同隊冷卻但實際提醒負擔不同。AUC限同可觀測續投PA，PPV不等於策略合理率。策略是單個index做選擇後沿歷史行為；沒有重寫整場、後續調度不是16.3留局末。主要SP全部及RP局中short_profile；過去cell>=10各action、e∈[.05,.95]、g>=.1、至少2個自身n>=30／開發期selected>=20／joint>=.005人選才進共同支持。每個policy的q為支持池uniform，人選未知可用性是一項尚未驗證假設。
+
+機率(1-e)+e*m*sum(c)+e*(1-m)=1，包括池外殘餘；OPE用actual joint与g，未知標籤無殘差。Direct／SNIPS／DR對續投及風險對歷史教練機制另報，200次game×outgoing-pitcher配對multinomial區間、caps10/20/50與replacement價值±.005／.01偏移。固定nuisance、沒有完整重訓或多重比較保證；原fold共同residual平移與新replacement偏移都不是正式隱藏混雜界。
+
+2022共同支持19793點／風險換投點560；DR對續投0.01134pp、區間[-0.26683, 0.25179]。名義主要平衡pass=False。
+
+2023共同支持20493點／風險換投點665；DR對續投-0.13451pp、區間[-0.60599, 0.15938]。名義主要平衡pass=False。
+
+2024共同支持19805點／風險換投點686；DR對續投0.11458pp、區間[-0.17798, 0.35124]。名義主要平衡pass=False。
+
+摘要`petehub_pitcher_decision_formal_evaluation_v1.json`、audit另存；Lab#formal-evaluation，畫面待使用者驗收。重跑依序build freeze→prepare2021..24→train2022..24；evaluate --freeze一次後再分年evaluate；export build→update→docs→export_pitcher_decision_plan.py→sync_project_tracker.py→manifest→audit。凍結版本改動須另版或明確留attempt，不能重跑舊16.3狀態audit覆寫新進度。
+
+## 2026-11-21：共用技能完成與正式Slice16啟動（最新）
+
+來源檢查完成：四項技能quick_validate、metadata／UTF-8與參考連結，半局標籤時鐘／空值／三出局終止／manifest對帳，tracker51/62與前端formalReviewStart快照一致；direct vue-tsc通過。型別檢查發現上一輪時間軸shadow欄位誤用decision_id，已修正成既有decisionId並通過重查。研究圖表顯示契約補共用實作索引，修正Whiff%方向需按投打角色判定的文字。人工畫面仍待使用者驗收。
+
+使用者授權建立四項共用skill及開啟16主項。`.codex/skills/`新增research-display、research-evaluation、ingame-integration、data-operations四個petehub命名技能，包含agents/openai.yaml，display另有chart/table參考。AGENTS及AGENT_WORKFLOW已接技能入口，.gitignore放行新技能版控。排行榜／圖表沿現有共用PR／色階／DataTable及canonical display contract，沒有全站畫面遷移；既有四個Ballpark技能繼續各自適用。四項quick_validate通過。
+
+正式16主項延續in_progress，新增16.4–16.7四子項，進度51/62，16.4進行中。`prepare_decision_formal_review.py`及`data/research/decision_formal_review_v1/`已凍結來源與半局標籤。2024共138074共同截點、137715可觀測半局結果、111210在實際第一投手留到半局末的actor檢查相容，26505例期間有actor變動。這是觀測後續策略結果；不能直接用全部標籤驗證16.3留同投手模擬。採凍結2024WE／RE，三出局殘壘歸零，未觀測仍空值，半局標籤時鐘晚於anchor。此資料目前只2024診斷，正式跨年前推標籤及缺值／獨立跑者事件驗證仍待16.4續作。
+
+16.4下一步以開發年修訂自然累積歷史N的有界表示，重新驗證範圍。16.5固定風險提醒及策略比較基準／名義人選與後續策略，16.6聯合行動人選傾向／後續行為與平衡支持，16.7相容direct／SNIPS／DR及群聚／未觀測混雜敏感度。正式效益尚未估計、推薦關閉、2025封存，17–21未開始。原1699+182研究產物及16.3摘要留版；其舊audit含51/58狀態斷言，是當時快照，不能在新tracker原位重跑為當前進度。上次已push ed29935，本輪修改尚未commit/push。
 
 ## 2026-11-21：16.1–16.3探索回測完成（最新）
 
@@ -672,13 +1149,15 @@ Extension答覆：有逐球release_extension與release XYZ，球路起點未改�
 2026-11-02 最新補充（優先於後方歷史摘要）：使用者已明確回報 D4 與全部 followup「都通過，進入 D5」。**D4 Done，22／51**；favorite-team 隊色、R／L／S、移除樣本按鈕、圍網與 70vw 頁寬不再待驗。現行 v3 **133 collision／82 foreground／16 portals**。D5 已授權並補齊角色／來源／組合／紋理 source-only gate，零 findings、十項 focused tests PASS，證據在 `data/sample/petehub_ballpark_d5_source_gate_v1.json`。PNG 12.44 MiB，單房＋User RGBA8 估算 18.70 MiB，不是實測 GPU／heap。D5 只剩載入／depth／邊緣、窄版／實機、reduced-motion、缺圖 fallback 的使用者結果；不可重問 D4 功能或同張素材。`production_ready=false`，D5 保持 in_progress，無代理瀏覽器／截圖／操作驗收。FPS／LCP／cleanup 的 E6 尚未開始，不自動進入 Section E。
 
 <!-- PROJECT_PROGRESS:START -->
-Tracker updated: 2026-11-19
+Tracker updated: 2026-12-05
 
 | Project | Status | Slices | Current direction |
 | --- | --- | ---: | --- |
+| Player Similarity Migration | planned | 0/18 | Next implementation candidate is Similarity A1 legacy freeze and migration mapping. This turn authorized planning only, not A1 implementation. Then A2-A3 contracts, B1-B4 pitcher, C1-C3 manual, D1-D3 batter, E1-E2 integrations and F1-F3 evaluation/cache/user acceptance. No browser, new game engine or actor work. |
+| Research Workbenches & Batter Data Expansion | in_progress | 18/28 | User checks: pitcher Regression data/role/IP/photos; both-role multiple-X fits and invalidation; compatible count GLMs and missingness; both-role ML submission/progress/cancel/history/export; model comparison/coverage/prediction scatter and contained responsive layout. Core implementation through G3 delivered, no visual acceptance inferred. Next detailed pitcher-content work is planned E3-E6, beginning with user-directed E3 overview design; do not auto-start H1. |
 | Batter Comparison & Research | done | 10/10 | Only reopen when a verified exact timing, stance, roster or injury source becomes available. |
 | Pitch Quality Leaderboards | in_progress | 12/13 | Keep Stuff+ v2/v5 research-only; allow Location+ v2 to enter shadow monitoring, then proceed to Slice 11 historical backfill/release gate only after prospective checks. |
-| 換投決策與預警研究 / Pitcher Decision Lab | in_progress | 51/58 | 使用者驗收Lab#exploratory-replay單場提醒與實際換投時間軸；依支持與敏感度結果決定正式效益修訂。原15.4資格保留，16主項進行中，17–21未啟動。 |
+| 換投決策與預警研究 / Pitcher Decision Lab | in_progress | 113/134 | 止於21；下一可授權22.1為依本輪裁決打包完整模型與特徵血緣，22.2單一入口、22.3逐球一致、22.5可重現研究推論套件。23預測validation/test另按協定，24展示／25收益未開；不因研究done開警示或讀2025。 |
 | RE24 & Leverage Lab | done | 5/7 | User verifies the new team gmLI distribution and WPA heatmap. Collected reference cutoff automation remains planned. |
 | Daily Data Reliability | done | 7/7 | Observe the next 03:00 scheduled run in the selected mode. During the off-season, pause daily game refresh while leaving transactions enabled; use explicit --step or --retry-failed for manual recovery. |
 | Project & Slice Tracker | done | 4/4 | For future material work, update the project document and tracker JSON, run the sync script, then keep only recent cross-project changes or live blockers in the concise handoff. |

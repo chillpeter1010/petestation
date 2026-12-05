@@ -1,0 +1,5091 @@
+{
+  "schema": "ballpark_d3_d4_v1",
+  "generated_at": "2026-12-04T12:24:35+00:00",
+  "year": 2026,
+  "manifest_version": "68b9fda46bbec0b5f4c7ba8081bada1448601de0937d2323fb91f79f5b60906f",
+  "primary_homes": [
+    {
+      "team_id": 108,
+      "venue_id": 1,
+      "name": "Angel Stadium",
+      "enabled": true,
+      "state": "source_checked_pending_user_alignment",
+      "anchor_residuals_ft": {
+        "lf_line": 0.3145116167758033,
+        "cf": 0.15873644084587113,
+        "rf_line": 0.4989148885505301
+      },
+      "manual_acceptance": "pending"
+    },
+    {
+      "team_id": 109,
+      "venue_id": 15,
+      "name": "Chase Field",
+      "enabled": false,
+      "state": "source_anchor_mismatch",
+      "anchor_residuals_ft": {
+        "lf_line": 1.0441373186280316,
+        "cf": -1.4223583917711835,
+        "rf_line": -0.12227279995443041
+      },
+      "manual_acceptance": "pending"
+    },
+    {
+      "team_id": 110,
+      "venue_id": 2,
+      "name": "Oriole Park at Camden Yards",
+      "enabled": false,
+      "state": "source_anchor_mismatch",
+      "anchor_residuals_ft": {
+        "lf_line": null,
+        "cf": null,
+        "rf_line": null
+      },
+      "manual_acceptance": "pending"
+    },
+    {
+      "team_id": 111,
+      "venue_id": 3,
+      "name": "Fenway Park",
+      "enabled": true,
+      "state": "source_checked_pending_user_alignment",
+      "anchor_residuals_ft": {
+        "lf_line": 0.2741231197823595,
+        "cf": 0.7912778003624794,
+        "rf_line": 0.019004651191835364
+      },
+      "manual_acceptance": "pending"
+    },
+    {
+      "team_id": 112,
+      "venue_id": 17,
+      "name": "Wrigley Field",
+      "enabled": false,
+      "state": "source_anchor_mismatch",
+      "anchor_residuals_ft": {
+        "lf_line": -4.935186709238167,
+        "cf": 1.8644545317129086,
+        "rf_line": 1.944964981792964
+      },
+      "manual_acceptance": "pending"
+    },
+    {
+      "team_id": 113,
+      "venue_id": 2602,
+      "name": "Great American Ball Park",
+      "enabled": true,
+      "state": "source_checked_pending_user_alignment",
+      "anchor_residuals_ft": {
+        "lf_line": 0.5470712210894249,
+        "cf": 0.5122717307862672,
+        "rf_line": 0.49979019173855477
+      },
+      "manual_acceptance": "pending"
+    },
+    {
+      "team_id": 114,
+      "venue_id": 5,
+      "name": "Progressive Field",
+      "enabled": true,
+      "state": "source_checked_pending_user_alignment",
+      "anchor_residuals_ft": {
+        "lf_line": -0.008274426153604963,
+        "cf": 0.09767340757065313,
+        "rf_line": -0.0159556899292852
+      },
+      "manual_acceptance": "pending"
+    },
+    {
+      "team_id": 115,
+      "venue_id": 19,
+      "name": "Coors Field",
+      "enabled": true,
+      "state": "source_checked_pending_user_alignment",
+      "anchor_residuals_ft": {
+        "lf_line": 0.3595138499003383,
+        "cf": 0.3626327788816184,
+        "rf_line": -0.8849840596760714
+      },
+      "manual_acceptance": "pending"
+    },
+    {
+      "team_id": 116,
+      "venue_id": 2394,
+      "name": "Comerica Park",
+      "enabled": false,
+      "state": "source_anchor_mismatch",
+      "anchor_residuals_ft": {
+        "lf_line": -1.0962358892371071,
+        "cf": 9.66945052262463,
+        "rf_line": 0.9176553462850165
+      },
+      "manual_acceptance": "pending"
+    },
+    {
+      "team_id": 117,
+      "venue_id": 2392,
+      "name": "Daikin Park",
+      "enabled": true,
+      "state": "source_checked_pending_user_alignment",
+      "anchor_residuals_ft": {
+        "lf_line": -0.11372448916722533,
+        "cf": 0.3597406034518258,
+        "rf_line": 0.24388124356869412
+      },
+      "manual_acceptance": "pending"
+    },
+    {
+      "team_id": 118,
+      "venue_id": 7,
+      "name": "Kauffman Stadium",
+      "enabled": false,
+      "state": "source_anchor_mismatch",
+      "anchor_residuals_ft": {
+        "lf_line": 2.3442627197183583,
+        "cf": 0.0016453549463335548,
+        "rf_line": 1.1814669636708572
+      },
+      "manual_acceptance": "pending"
+    },
+    {
+      "team_id": 119,
+      "venue_id": 22,
+      "name": "UNIQLO Field at Dodger Stadium",
+      "enabled": true,
+      "state": "source_checked_pending_user_alignment",
+      "anchor_residuals_ft": {
+        "lf_line": 0.5039146470704168,
+        "cf": 0.4838632240172842,
+        "rf_line": 0.17651179452127508
+      },
+      "manual_acceptance": "pending"
+    },
+    {
+      "team_id": 120,
+      "venue_id": 3309,
+      "name": "Nationals Park",
+      "enabled": true,
+      "state": "source_checked_pending_user_alignment",
+      "anchor_residuals_ft": {
+        "lf_line": -0.27661985842297554,
+        "cf": 0.48660024521370815,
+        "rf_line": -0.15813000667083088
+      },
+      "manual_acceptance": "pending"
+    },
+    {
+      "team_id": 121,
+      "venue_id": 3289,
+      "name": "Citi Field",
+      "enabled": false,
+      "state": "source_anchor_mismatch",
+      "anchor_residuals_ft": {
+        "lf_line": null,
+        "cf": null,
+        "rf_line": null
+      },
+      "manual_acceptance": "pending"
+    },
+    {
+      "team_id": 133,
+      "venue_id": 2529,
+      "name": "Sutter Health Park",
+      "enabled": false,
+      "state": "outline_source_missing",
+      "anchor_residuals_ft": {},
+      "manual_acceptance": "pending"
+    },
+    {
+      "team_id": 134,
+      "venue_id": 31,
+      "name": "PNC Park",
+      "enabled": true,
+      "state": "source_checked_pending_user_alignment",
+      "anchor_residuals_ft": {
+        "lf_line": -0.18506795496273298,
+        "cf": -0.08914976524960139,
+        "rf_line": 0.4375503577489894
+      },
+      "manual_acceptance": "pending"
+    },
+    {
+      "team_id": 135,
+      "venue_id": 2680,
+      "name": "Petco Park",
+      "enabled": true,
+      "state": "source_checked_pending_user_alignment",
+      "anchor_residuals_ft": {
+        "lf_line": -0.04508893673704506,
+        "cf": -0.3045374895106079,
+        "rf_line": -0.15564582187300857
+      },
+      "manual_acceptance": "pending"
+    },
+    {
+      "team_id": 136,
+      "venue_id": 680,
+      "name": "T-Mobile Park",
+      "enabled": true,
+      "state": "source_checked_pending_user_alignment",
+      "anchor_residuals_ft": {
+        "lf_line": 0.43089206998416785,
+        "cf": 0.39862337221808275,
+        "rf_line": 0.4221053208368062
+      },
+      "manual_acceptance": "pending"
+    },
+    {
+      "team_id": 137,
+      "venue_id": 2395,
+      "name": "Oracle Park",
+      "enabled": false,
+      "state": "source_anchor_mismatch",
+      "anchor_residuals_ft": {
+        "lf_line": 0.029222564210158453,
+        "cf": 7.625602217460084,
+        "rf_line": 5.384092928833297
+      },
+      "manual_acceptance": "pending"
+    },
+    {
+      "team_id": 138,
+      "venue_id": 2889,
+      "name": "Busch Stadium",
+      "enabled": true,
+      "state": "source_checked_pending_user_alignment",
+      "anchor_residuals_ft": {
+        "lf_line": 0.7524769053244427,
+        "cf": 0.029485242951636792,
+        "rf_line": 0.5843484854098051
+      },
+      "manual_acceptance": "pending"
+    },
+    {
+      "team_id": 139,
+      "venue_id": 12,
+      "name": "Tropicana Field",
+      "enabled": true,
+      "state": "source_checked_pending_user_alignment",
+      "anchor_residuals_ft": {
+        "lf_line": 0.016630602806230854,
+        "cf": -0.13106065274763523,
+        "rf_line": 0.0748545534552818
+      },
+      "manual_acceptance": "pending"
+    },
+    {
+      "team_id": 140,
+      "venue_id": 5325,
+      "name": "Globe Life Field",
+      "enabled": false,
+      "state": "outline_source_missing",
+      "anchor_residuals_ft": {},
+      "manual_acceptance": "pending"
+    },
+    {
+      "team_id": 141,
+      "venue_id": 14,
+      "name": "Rogers Centre",
+      "enabled": true,
+      "state": "source_checked_pending_user_alignment",
+      "anchor_residuals_ft": {
+        "lf_line": -0.035806304539448774,
+        "cf": 0.19572097490424767,
+        "rf_line": 0.11001966728105117
+      },
+      "manual_acceptance": "pending"
+    },
+    {
+      "team_id": 142,
+      "venue_id": 3312,
+      "name": "Target Field",
+      "enabled": true,
+      "state": "source_checked_pending_user_alignment",
+      "anchor_residuals_ft": {
+        "lf_line": 0.5072188344465758,
+        "cf": 0.4487598557331012,
+        "rf_line": -0.01900973506161563
+      },
+      "manual_acceptance": "pending"
+    },
+    {
+      "team_id": 143,
+      "venue_id": 2681,
+      "name": "Citizens Bank Park",
+      "enabled": true,
+      "state": "source_checked_pending_user_alignment",
+      "anchor_residuals_ft": {
+        "lf_line": -0.3156190141919524,
+        "cf": -0.4759577347325603,
+        "rf_line": -0.16473963438653527
+      },
+      "manual_acceptance": "pending"
+    },
+    {
+      "team_id": 144,
+      "venue_id": 4705,
+      "name": "Truist Park",
+      "enabled": false,
+      "state": "source_anchor_mismatch",
+      "anchor_residuals_ft": {
+        "lf_line": 0.07980313624562996,
+        "cf": 0.20364374791012096,
+        "rf_line": -1.216545948753378
+      },
+      "manual_acceptance": "pending"
+    },
+    {
+      "team_id": 145,
+      "venue_id": 4,
+      "name": "Rate Field",
+      "enabled": true,
+      "state": "source_checked_pending_user_alignment",
+      "anchor_residuals_ft": {
+        "lf_line": -0.2549955054408315,
+        "cf": -0.18994723456410156,
+        "rf_line": 0.05187834290285309
+      },
+      "manual_acceptance": "pending"
+    },
+    {
+      "team_id": 146,
+      "venue_id": 4169,
+      "name": "loanDepot park",
+      "enabled": false,
+      "state": "source_anchor_mismatch",
+      "anchor_residuals_ft": {
+        "lf_line": 0.485702759206049,
+        "cf": 10.235669184899677,
+        "rf_line": 0.21040506890153665
+      },
+      "manual_acceptance": "pending"
+    },
+    {
+      "team_id": 147,
+      "venue_id": 3313,
+      "name": "Yankee Stadium",
+      "enabled": true,
+      "state": "source_checked_pending_user_alignment",
+      "anchor_residuals_ft": {
+        "lf_line": 0.4467322572810417,
+        "cf": 0.4068020306149833,
+        "rf_line": 0.37201128714417564
+      },
+      "manual_acceptance": "pending"
+    },
+    {
+      "team_id": 158,
+      "venue_id": 32,
+      "name": "American Family Field",
+      "enabled": true,
+      "state": "source_checked_pending_user_alignment",
+      "anchor_residuals_ft": {
+        "lf_line": 0.7022532261104288,
+        "cf": 0.7576480509742396,
+        "rf_line": 0.33171679265410603
+      },
+      "manual_acceptance": "pending"
+    }
+  ],
+  "primary_homes_enabled": 19,
+  "source_venue_count": 34,
+  "targets": 658,
+  "sources_available": 658,
+  "local_bbe": 124620,
+  "verified_points": 121108,
+  "missing_reasons": {
+    "official_point_missing": 3387,
+    "official_raw_coordinate_mismatch": 50,
+    "official_identity_mismatch": 73,
+    "official_count_mismatch": 2
+  },
+  "players": [
+    {
+      "player_id": 457705,
+      "local_bbe": 52,
+      "verified_points": 50,
+      "source_available": true,
+      "version": "fbcffbd49bc8e78b7ca8acbf777ce12a352d403464a7c5c73df14d63b4c0b6ff"
+    },
+    {
+      "player_id": 467793,
+      "local_bbe": 16,
+      "verified_points": 14,
+      "source_available": true,
+      "version": "8ebd181d7fe874711fd74c7410150b1ee6713384776e694fddd449e7fdce2970"
+    },
+    {
+      "player_id": 500743,
+      "local_bbe": 207,
+      "verified_points": 197,
+      "source_available": true,
+      "version": "9bbfcd2caf96a2fa7bd5ca9d23a26826efe513722c44139b242b6d4201a452e5"
+    },
+    {
+      "player_id": 502054,
+      "local_bbe": 19,
+      "verified_points": 18,
+      "source_available": true,
+      "version": "f2ea4a8ccf003659349b8ab9e073a7f8405b627017544fb103bcdb78281f46c5"
+    },
+    {
+      "player_id": 502671,
+      "local_bbe": 262,
+      "verified_points": 255,
+      "source_available": true,
+      "version": "cd4719b7878c5fbfa7c585eea3dd63f2dc8cd5ece227f0ca8b56f27eecdcf89e"
+    },
+    {
+      "player_id": 506702,
+      "local_bbe": 26,
+      "verified_points": 24,
+      "source_available": true,
+      "version": "2366d91d0f191498e11bad17dea556357ac8641115076d3f707e0cfb68e317a2"
+    },
+    {
+      "player_id": 514888,
+      "local_bbe": 415,
+      "verified_points": 402,
+      "source_available": true,
+      "version": "82a9ba0d89b02de2ecb625199867bb74161d5ec84e5e27f3b5cfc4bc5894e4a9"
+    },
+    {
+      "player_id": 516782,
+      "local_bbe": 114,
+      "verified_points": 111,
+      "source_available": true,
+      "version": "68c16e855200526f1dd9b24c07b22ebebaef6bc80c2a7ab797fc59872527783e"
+    },
+    {
+      "player_id": 518595,
+      "local_bbe": 52,
+      "verified_points": 51,
+      "source_available": true,
+      "version": "ec0c1facd4c1e9f2c7308a4cb3ad22374a84416d05a907a29614be8ca6d1c20f"
+    },
+    {
+      "player_id": 518692,
+      "local_bbe": 470,
+      "verified_points": 462,
+      "source_available": true,
+      "version": "618ebb53ae5f0ec44a4bd7af92e4c4dc8cafbc376bb27328d99ed304d94e23b5"
+    },
+    {
+      "player_id": 519317,
+      "local_bbe": 61,
+      "verified_points": 60,
+      "source_available": true,
+      "version": "4ad1e652937e9d7bd3d0c4baf447732c45e64f7ed1d91e8e0131110d5370ecec"
+    },
+    {
+      "player_id": 521692,
+      "local_bbe": 468,
+      "verified_points": 460,
+      "source_available": true,
+      "version": "b10da33531110d90f2154a903d27134099476ea3d5bd1b1bdd6b392381963769"
+    },
+    {
+      "player_id": 542303,
+      "local_bbe": 171,
+      "verified_points": 164,
+      "source_available": true,
+      "version": "3071d38c925f4589d3b664420dbe43cddcc08e5a73db60bda8c2d1ba5e742681"
+    },
+    {
+      "player_id": 543309,
+      "local_bbe": 118,
+      "verified_points": 114,
+      "source_available": true,
+      "version": "f7d2c110109f0b76eb1a1c3536c3dc23ddf16a5bfc4074076fc72e78412ea3ab"
+    },
+    {
+      "player_id": 543510,
+      "local_bbe": 117,
+      "verified_points": 116,
+      "source_available": true,
+      "version": "c0882df032af6870dfd164c044631e67a0739832508bc1a945896bc2088bce5a"
+    },
+    {
+      "player_id": 543760,
+      "local_bbe": 396,
+      "verified_points": 381,
+      "source_available": true,
+      "version": "8f31fd566d5389ce01701c0acdafeee218c5114cee32a222bce8de78f6dd89b5"
+    },
+    {
+      "player_id": 543807,
+      "local_bbe": 370,
+      "verified_points": 355,
+      "source_available": true,
+      "version": "8f67f58b33e8db15b8b178fb149c8292026a4e444f6d7c1e2486ee7ab1ff38c6"
+    },
+    {
+      "player_id": 543877,
+      "local_bbe": 195,
+      "verified_points": 187,
+      "source_available": true,
+      "version": "bfc440ded5396b7ec0872a8e474f52ba6d7f67c0a02d7fd1bd70310ebf505247"
+    },
+    {
+      "player_id": 545121,
+      "local_bbe": 407,
+      "verified_points": 398,
+      "source_available": true,
+      "version": "ec3baaf8ef2e798537b5e482888ac76c75dacdbb91101b7fdd9442818354b868"
+    },
+    {
+      "player_id": 545341,
+      "local_bbe": 207,
+      "verified_points": 197,
+      "source_available": true,
+      "version": "739a13939c645fc41f202bacc73eb6f5cccef386523535bebbec72bf8816032f"
+    },
+    {
+      "player_id": 545361,
+      "local_bbe": 350,
+      "verified_points": 342,
+      "source_available": true,
+      "version": "57720cf67c1591df4e1d6f3d6c2bd7eb32cd0257c65022e3129a8b481a1069c0"
+    },
+    {
+      "player_id": 547180,
+      "local_bbe": 437,
+      "verified_points": 431,
+      "source_available": true,
+      "version": "3219105fbed31656d7d56d0419c35ddaff5ebc1a9b336bf8eb7735479dfae344"
+    },
+    {
+      "player_id": 553869,
+      "local_bbe": 168,
+      "verified_points": 161,
+      "source_available": true,
+      "version": "45299b4f1110cff8903a9743da14ba51fb16cf500bdaaf6f348c7e6986cdf74a"
+    },
+    {
+      "player_id": 553993,
+      "local_bbe": 268,
+      "verified_points": 261,
+      "source_available": true,
+      "version": "63d65bd76f1f5b43499117e94a01765fd2fee66a4f08a2cb90ba07dc66b249cb"
+    },
+    {
+      "player_id": 571448,
+      "local_bbe": 416,
+      "verified_points": 396,
+      "source_available": true,
+      "version": "976e4f953178d6375418079f1ad262238785866e1440893292d991e22cc045c3"
+    },
+    {
+      "player_id": 571657,
+      "local_bbe": 14,
+      "verified_points": 14,
+      "source_available": true,
+      "version": "f1ce4445fb3ff59bc4f4e659490fae17b9b8a59fe6cf871296d85b7b086aeac3"
+    },
+    {
+      "player_id": 571771,
+      "local_bbe": 62,
+      "verified_points": 61,
+      "source_available": true,
+      "version": "135daaecb878dea9cf50b4f8b461ae5777c416bcce1b52b7347b04d93df49fee"
+    },
+    {
+      "player_id": 571912,
+      "local_bbe": 30,
+      "verified_points": 29,
+      "source_available": true,
+      "version": "828f04ace82d31d41babba7c37306e6bdaf4eaad04e3253032cb6b572ad3f5cf"
+    },
+    {
+      "player_id": 571945,
+      "local_bbe": 1,
+      "verified_points": 1,
+      "source_available": true,
+      "version": "592aa26b91605de1a305a5fd58f67a575f8561195ed6fc2cf36f2823c6b9541b"
+    },
+    {
+      "player_id": 571970,
+      "local_bbe": 349,
+      "verified_points": 338,
+      "source_available": true,
+      "version": "38098126dfb75249cb51c6500c793169630d461146e385f72dff7727b40df003"
+    },
+    {
+      "player_id": 572233,
+      "local_bbe": 427,
+      "verified_points": 413,
+      "source_available": true,
+      "version": "dd499f6111004fd3468c49fa954de0d7fca5e9ed0a4cc530c2ad02cfc8928baf"
+    },
+    {
+      "player_id": 573262,
+      "local_bbe": 265,
+      "verified_points": 255,
+      "source_available": true,
+      "version": "a0f65481fb796e9bc6e10b34fd01d7d7450561d6f7c610697c8f20fb46e3b05c"
+    },
+    {
+      "player_id": 575929,
+      "local_bbe": 317,
+      "verified_points": 304,
+      "source_available": true,
+      "version": "2cef82babe13dbdb3068d879309cbfca18e1a6c8888a303f0563aaaacfeb1080"
+    },
+    {
+      "player_id": 592206,
+      "local_bbe": 83,
+      "verified_points": 83,
+      "source_available": true,
+      "version": "e9b1fb957c5c7822dff565bd728ecaaf441df858495423e916097f5c729bb1ed"
+    },
+    {
+      "player_id": 592450,
+      "local_bbe": 153,
+      "verified_points": 151,
+      "source_available": true,
+      "version": "6cf3eab60b352ec1d4e81d062dfb5ff6f404be4955d3ea4e391200af6213046e"
+    },
+    {
+      "player_id": 592518,
+      "local_bbe": 456,
+      "verified_points": 439,
+      "source_available": true,
+      "version": "33b8af80c7b3adcd66432d086671f048d4c084a839eacfb03fc9a8896e8eaec9"
+    },
+    {
+      "player_id": 592626,
+      "local_bbe": 275,
+      "verified_points": 265,
+      "source_available": true,
+      "version": "15f4ebb41ccf9dbe8707eb0e4a7692aa9dcfacf402c51c420f9b56deff2ca2e2"
+    },
+    {
+      "player_id": 592663,
+      "local_bbe": 320,
+      "verified_points": 310,
+      "source_available": true,
+      "version": "9cb3c6420ded08083e1355fc8f1f6baf0792ba91decedd1b491d5ccbb7022783"
+    },
+    {
+      "player_id": 592885,
+      "local_bbe": 312,
+      "verified_points": 309,
+      "source_available": true,
+      "version": "7a9d5b8489f8486eae8de379fdb9ad13b2e544eee204120ec49cb00896e43416"
+    },
+    {
+      "player_id": 593428,
+      "local_bbe": 416,
+      "verified_points": 410,
+      "source_available": true,
+      "version": "9cf085714fd35459e94697438499aa0cd0b9f08d741bd7e65faebf3682639340"
+    },
+    {
+      "player_id": 593871,
+      "local_bbe": 100,
+      "verified_points": 96,
+      "source_available": true,
+      "version": "6a461eb67951ca3aca96d8f5c6cb1238dae3947dff846106050dbd909c233004"
+    },
+    {
+      "player_id": 595879,
+      "local_bbe": 147,
+      "verified_points": 143,
+      "source_available": true,
+      "version": "6754c34e5e8d1ef0ef26a03d9b3fa67787d1a6a5af6c82d365151f8d0fe3a450"
+    },
+    {
+      "player_id": 595978,
+      "local_bbe": 176,
+      "verified_points": 170,
+      "source_available": true,
+      "version": "bc61d45cfbfbacc638b25a6c0a2e20429e7a6011aa0b35c6efe2310106820b8f"
+    },
+    {
+      "player_id": 596019,
+      "local_bbe": 323,
+      "verified_points": 315,
+      "source_available": true,
+      "version": "61fe45b83c7a42d106c45779b31f5b06c7625914e3d1f7be5fb28b616d8a063e"
+    },
+    {
+      "player_id": 596103,
+      "local_bbe": 45,
+      "verified_points": 44,
+      "source_available": true,
+      "version": "0dcdac24251d2c0fe86e96d51ae1dd9223ca42a4ef22e0e29a911f1c5a7fbd21"
+    },
+    {
+      "player_id": 596115,
+      "local_bbe": 167,
+      "verified_points": 163,
+      "source_available": true,
+      "version": "417ee6f23b884a37263c816eed3e23d8f1e6e7c67625a463f332837209e86f3d"
+    },
+    {
+      "player_id": 596117,
+      "local_bbe": 45,
+      "verified_points": 45,
+      "source_available": true,
+      "version": "378933e2efe25036409a2af2fc263b4a0cc39bd6c1924508cf08ce9806cd216d"
+    },
+    {
+      "player_id": 596142,
+      "local_bbe": 167,
+      "verified_points": 165,
+      "source_available": true,
+      "version": "972ca2b0f9b332c4196611f628b35f2d6f8009daee61066205029c4e2bb3e448"
+    },
+    {
+      "player_id": 596146,
+      "local_bbe": 102,
+      "verified_points": 99,
+      "source_available": true,
+      "version": "92b7dfbfda12165d8851ab6d04092e2dff4a1c01cbfcd413360dd378f796df3b"
+    },
+    {
+      "player_id": 600869,
+      "local_bbe": 10,
+      "verified_points": 10,
+      "source_available": true,
+      "version": "a77732695fdf394c8791784a8528a030422aa605c94a24eab36a28cf144d8b25"
+    },
+    {
+      "player_id": 602104,
+      "local_bbe": 69,
+      "verified_points": 65,
+      "source_available": true,
+      "version": "2591828fda8739b6b6bafd2c9bb3a8574b25de0540a94bb7e30eada176e077a3"
+    },
+    {
+      "player_id": 605137,
+      "local_bbe": 450,
+      "verified_points": 442,
+      "source_available": true,
+      "version": "af596b7dc35a68d40f4d6f6a6521ebf34ee7e0025f7c8118cb630afb2e55ddc3"
+    },
+    {
+      "player_id": 605141,
+      "local_bbe": 421,
+      "verified_points": 412,
+      "source_available": true,
+      "version": "704c7df53be373d1a9dbea7eda70b3acfc1170d451c5f22a60669bf3ed30a455"
+    },
+    {
+      "player_id": 605170,
+      "local_bbe": 255,
+      "verified_points": 253,
+      "source_available": true,
+      "version": "f6bf9b7e8e2f0933487909364a2b55bd08494d938776aa78dc48548a939eab51"
+    },
+    {
+      "player_id": 605244,
+      "local_bbe": 13,
+      "verified_points": 13,
+      "source_available": true,
+      "version": "428cac89a7c52a01f4da90f0b6dba9444439b7d7ec77ddd8b85b45fede184af2"
+    },
+    {
+      "player_id": 605353,
+      "local_bbe": 4,
+      "verified_points": 4,
+      "source_available": true,
+      "version": "c823e0a4ccf77b6a67f1d57c1217cc73e928fa78bb0cfc3e9441d01554d78a8e"
+    },
+    {
+      "player_id": 606115,
+      "local_bbe": 40,
+      "verified_points": 38,
+      "source_available": true,
+      "version": "f5245cfcf5a3cf2ce4f7674cba8a319e370ea530cd1a04cf51ce54198c75d3b4"
+    },
+    {
+      "player_id": 606192,
+      "local_bbe": 310,
+      "verified_points": 305,
+      "source_available": true,
+      "version": "dcd6ce125608b310aaa6780a42ddd682d7157cfeab795eda7faed12d5a86b291"
+    },
+    {
+      "player_id": 606466,
+      "local_bbe": 481,
+      "verified_points": 471,
+      "source_available": true,
+      "version": "44bb6ed42b084fdc2c766c07e28cf39d5287a7940d56397b6ca78150fcd6b591"
+    },
+    {
+      "player_id": 606992,
+      "local_bbe": 49,
+      "verified_points": 46,
+      "source_available": true,
+      "version": "ab271a91bbd7d3fc243c881513788de9e8d69f58cbd13b0456c0220daf6facb3"
+    },
+    {
+      "player_id": 607043,
+      "local_bbe": 448,
+      "verified_points": 439,
+      "source_available": true,
+      "version": "78045942078bb50dcf9a78bb262e2e6b9ad6e99bc2a2c2b483d6846d792a96b2"
+    },
+    {
+      "player_id": 607208,
+      "local_bbe": 501,
+      "verified_points": 486,
+      "source_available": true,
+      "version": "9e3a2e8ef907641496dfdc61a202c27bca5188cf5a7d11815e681130c3258e19"
+    },
+    {
+      "player_id": 608070,
+      "local_bbe": 411,
+      "verified_points": 394,
+      "source_available": true,
+      "version": "30416921f76a8e35d7b3a0a8f0cdc90d7cae1826561d3db65cb2cad499bcf498"
+    },
+    {
+      "player_id": 608324,
+      "local_bbe": 512,
+      "verified_points": 494,
+      "source_available": true,
+      "version": "96e8c896e2ffd7d3e48800647f6ec300366edc40528540256c6a422dd89a6ea1"
+    },
+    {
+      "player_id": 608348,
+      "local_bbe": 310,
+      "verified_points": 300,
+      "source_available": true,
+      "version": "e03f22d95f3f4e3006adecbf3bf855ddd0a32a013f0f89d837ca5acd3b5b37d2"
+    },
+    {
+      "player_id": 608369,
+      "local_bbe": 284,
+      "verified_points": 280,
+      "source_available": true,
+      "version": "66a3a5ef9ad4d38bb620fb025a735b14dd7d9128cb79b64587d6c5348b70c106"
+    },
+    {
+      "player_id": 608701,
+      "local_bbe": 81,
+      "verified_points": 76,
+      "source_available": true,
+      "version": "8932152dae429e8d7e1d47ccbe86e38eacc1e904e9b0e6d3bcc59adcf3143404"
+    },
+    {
+      "player_id": 608841,
+      "local_bbe": 17,
+      "verified_points": 17,
+      "source_available": true,
+      "version": "75132a93b827eec7ceef80cf6c6185721d61bf912c5127cd538e88d975848206"
+    },
+    {
+      "player_id": 609280,
+      "local_bbe": 201,
+      "verified_points": 196,
+      "source_available": true,
+      "version": "4fd97fee01d947f5362deb76f653de9533adaabdb7b4b3342ad1367ec67c3fc8"
+    },
+    {
+      "player_id": 620443,
+      "local_bbe": 200,
+      "verified_points": 194,
+      "source_available": true,
+      "version": "fc3e3fb2c292726fd71e0869be8bf034417ee4ea5673b9301dfc9d10fef2ef22"
+    },
+    {
+      "player_id": 621020,
+      "local_bbe": 318,
+      "verified_points": 310,
+      "source_available": true,
+      "version": "49712e3c9d888926d3f138436f677af78883efafb5a97df008024564b24b371f"
+    },
+    {
+      "player_id": 621043,
+      "local_bbe": 97,
+      "verified_points": 94,
+      "source_available": true,
+      "version": "d74e0e4c284098c324ca69794412a685d05ebd715e5c5a66c342b00753087a76"
+    },
+    {
+      "player_id": 621438,
+      "local_bbe": 184,
+      "verified_points": 179,
+      "source_available": true,
+      "version": "9ccd7952bda2a788e8812610c7a686549f9a225675209887bbb193e958a86519"
+    },
+    {
+      "player_id": 621439,
+      "local_bbe": 272,
+      "verified_points": 259,
+      "source_available": true,
+      "version": "b63033fad4ea8e26a98807cb9a061b0b5c97f2db85bea600385a0a5cd6c43caa"
+    },
+    {
+      "player_id": 621493,
+      "local_bbe": 371,
+      "verified_points": 362,
+      "source_available": true,
+      "version": "2049d3b74414ee90526d30eb0686a651b3353d34728f3f85a552415ef1e72996"
+    },
+    {
+      "player_id": 621550,
+      "local_bbe": 26,
+      "verified_points": 26,
+      "source_available": true,
+      "version": "b26dc901b418686e5f003eee92d8135bb9c3f156c23abc54deec591055d4b6dc"
+    },
+    {
+      "player_id": 621566,
+      "local_bbe": 460,
+      "verified_points": 437,
+      "source_available": true,
+      "version": "85ca11606fab3c0d5b5e2ad94aa08a0803c5e1b8be8f88757626fba7e53a5a5b"
+    },
+    {
+      "player_id": 622268,
+      "local_bbe": 187,
+      "verified_points": 183,
+      "source_available": true,
+      "version": "2fec3859175553341fc732659124b82b64937acab95e16fa8537d2f8cc0d05e5"
+    },
+    {
+      "player_id": 622761,
+      "local_bbe": 140,
+      "verified_points": 136,
+      "source_available": true,
+      "version": "46dc5f7573476c2ccc1a87e06cd8ec73b6c5f06a84d2f7c5ca0e784c324d024a"
+    },
+    {
+      "player_id": 623168,
+      "local_bbe": 159,
+      "verified_points": 153,
+      "source_available": true,
+      "version": "10c1b9fdc60e71d8bc9da37f9ebf428eed93e806daad30d29087754d9d1e4a21"
+    },
+    {
+      "player_id": 623205,
+      "local_bbe": 13,
+      "verified_points": 12,
+      "source_available": true,
+      "version": "cabaafea375df6166d03fa6a7f7d72916b2427d48b030bfe522cbc402cd2d682"
+    },
+    {
+      "player_id": 624413,
+      "local_bbe": 438,
+      "verified_points": 429,
+      "source_available": true,
+      "version": "9c8a5ad7b9b19983a323fcce358c5d2f66bc0884b33dfc57190bbe827f24bbbb"
+    },
+    {
+      "player_id": 624424,
+      "local_bbe": 195,
+      "verified_points": 190,
+      "source_available": true,
+      "version": "b974e4c7615c4b56c6cb2a673342bd3a1c825077a08267e666f9b1cb6149e78e"
+    },
+    {
+      "player_id": 624428,
+      "local_bbe": 94,
+      "verified_points": 93,
+      "source_available": true,
+      "version": "9bac7c009cde46a130e9939ffad38bc13d643cad1f38649a08a1b8d2df0630a9"
+    },
+    {
+      "player_id": 624431,
+      "local_bbe": 126,
+      "verified_points": 125,
+      "source_available": true,
+      "version": "43bb42e91379d5bae15277e295af7b259b9b11e5281fae972db3bffef2b7f6a2"
+    },
+    {
+      "player_id": 624512,
+      "local_bbe": 21,
+      "verified_points": 20,
+      "source_available": true,
+      "version": "8d88358ac43f421a73b5a5aef8f6871921bd7def2cc974c9dffb9f24f661feb6"
+    },
+    {
+      "player_id": 624585,
+      "local_bbe": 202,
+      "verified_points": 194,
+      "source_available": true,
+      "version": "f1c1c3f6b995db014d582272fdf40be9444288dbd94776d5230b635f0063eaf7"
+    },
+    {
+      "player_id": 624641,
+      "local_bbe": 181,
+      "verified_points": 176,
+      "source_available": true,
+      "version": "535d22d44b0b592e01951292ff8bd696f066c89447e0865666328e0642ed9617"
+    },
+    {
+      "player_id": 628451,
+      "local_bbe": 22,
+      "verified_points": 22,
+      "source_available": true,
+      "version": "e03be7db128b300f560b83d6e5c6d205b08ddc8831369aa7c5fe3bcf5bfe2c03"
+    },
+    {
+      "player_id": 630105,
+      "local_bbe": 283,
+      "verified_points": 272,
+      "source_available": true,
+      "version": "f4f0fcbafd3137692c0bcb19740fef4736b778f2504b2799c0d27264839fd31c"
+    },
+    {
+      "player_id": 640459,
+      "local_bbe": 36,
+      "verified_points": 34,
+      "source_available": true,
+      "version": "e70299809aaf0376e33b617066c8c525823531be7e395bd3e3802e63de065c3f"
+    },
+    {
+      "player_id": 640492,
+      "local_bbe": 13,
+      "verified_points": 13,
+      "source_available": true,
+      "version": "a6ab9de072a070cea2c01ffbfd10ebc780bf0e20c68b51c2c15f9f9719790789"
+    },
+    {
+      "player_id": 640902,
+      "local_bbe": 71,
+      "verified_points": 71,
+      "source_available": true,
+      "version": "7a8d5de660a4b61ccd4c8c79360bb04e283c75b1ab005812e6cf98888c035af3"
+    },
+    {
+      "player_id": 641343,
+      "local_bbe": 324,
+      "verified_points": 322,
+      "source_available": true,
+      "version": "97dce57dae4a7b774f476d8013108491e4df5d2d0a53de466f4a13989d872bc5"
+    },
+    {
+      "player_id": 641355,
+      "local_bbe": 414,
+      "verified_points": 400,
+      "source_available": true,
+      "version": "a998f416fe7b7d47f12254e47d001ec814fba3ee053b2c7b2f3368c1e980bebd"
+    },
+    {
+      "player_id": 641487,
+      "local_bbe": 320,
+      "verified_points": 304,
+      "source_available": true,
+      "version": "2e5799cd0e7c982bbe1ecaa36226463fe74f1b434c7dd086d4dc03b03dc3511d"
+    },
+    {
+      "player_id": 641555,
+      "local_bbe": 68,
+      "verified_points": 66,
+      "source_available": true,
+      "version": "bb084f424dacfcd7fb26c38667a055aa369a3ef1df72cdf22872ed1742650e3d"
+    },
+    {
+      "player_id": 641584,
+      "local_bbe": 59,
+      "verified_points": 55,
+      "source_available": true,
+      "version": "95d0beec98038cc30e6013a0cbf62a48505dd7ea1debc23fde0b4ac0df03ef94"
+    },
+    {
+      "player_id": 641598,
+      "local_bbe": 77,
+      "verified_points": 74,
+      "source_available": true,
+      "version": "be0dba9d96206a7b9acee0f13c45167c95001c42d4d8f401e7d1036da49e8085"
+    },
+    {
+      "player_id": 641680,
+      "local_bbe": 291,
+      "verified_points": 280,
+      "source_available": true,
+      "version": "f3fce8bf83ee98a8080fed7e4f86fb130b5d6cc11d3bfd05e4fd44b9a0abb48c"
+    },
+    {
+      "player_id": 641820,
+      "local_bbe": 11,
+      "verified_points": 11,
+      "source_available": true,
+      "version": "fc2fd17f1fdf204c99efff0ba42d27bbbf8e21ceaf7eee4f82756d8d09f9fed6"
+    },
+    {
+      "player_id": 641857,
+      "local_bbe": 224,
+      "verified_points": 219,
+      "source_available": true,
+      "version": "b8cc9d346a9daca6db086ba8191e43761962f53528315a4f80e610770e882e50"
+    },
+    {
+      "player_id": 641933,
+      "local_bbe": 159,
+      "verified_points": 158,
+      "source_available": true,
+      "version": "646c4d729d3eb7ada22521f6c600c115e7945b031bca641fd677b8bf73c89f00"
+    },
+    {
+      "player_id": 642020,
+      "local_bbe": 21,
+      "verified_points": 20,
+      "source_available": true,
+      "version": "cf2bb8983d1acf3fd0aa11c11a48047c391780fc57a8f2cfa6475cf71ac2ce48"
+    },
+    {
+      "player_id": 642086,
+      "local_bbe": 227,
+      "verified_points": 223,
+      "source_available": true,
+      "version": "082d5ec9b5d2359dcc592d081d3e6c2be20e61f25bc918533a52f092b6db48d3"
+    },
+    {
+      "player_id": 642133,
+      "local_bbe": 7,
+      "verified_points": 7,
+      "source_available": true,
+      "version": "d25a7f0d53f1bc30e323c0d208773323dba4d28aa22cbea2cdfb5bf1221d86f1"
+    },
+    {
+      "player_id": 642201,
+      "local_bbe": 147,
+      "verified_points": 143,
+      "source_available": true,
+      "version": "75f3b0a9ca8addf8577e53503d4dc12cb5038e2d7d553ec04c3dfebf280c6bff"
+    },
+    {
+      "player_id": 642215,
+      "local_bbe": 106,
+      "verified_points": 103,
+      "source_available": true,
+      "version": "2aceeed8f686e392671cbb42f27224bd708c422b73b6de1a6b0943109d32888d"
+    },
+    {
+      "player_id": 642350,
+      "local_bbe": 153,
+      "verified_points": 150,
+      "source_available": true,
+      "version": "d3281a765fce6e9fa2733758933c403f11cafe21589f90765b7f37e8d7449c15"
+    },
+    {
+      "player_id": 642708,
+      "local_bbe": 173,
+      "verified_points": 165,
+      "source_available": true,
+      "version": "92346652e4dc1296aad30360e6a52b662474508807c1ad027b5dcceedeea0c10"
+    },
+    {
+      "player_id": 642715,
+      "local_bbe": 327,
+      "verified_points": 317,
+      "source_available": true,
+      "version": "08c09b762eb3958259ced8ffb953c93d818fb002bbf6f0e8c5cbde0c58e627b2"
+    },
+    {
+      "player_id": 642851,
+      "local_bbe": 60,
+      "verified_points": 59,
+      "source_available": true,
+      "version": "7d0a16640ee990b33a92bf21944eb2bab257ef17622d95f2544ca7fb1b799bf4"
+    },
+    {
+      "player_id": 643217,
+      "local_bbe": 316,
+      "verified_points": 307,
+      "source_available": true,
+      "version": "50596bb65dbe5279a8bf1cccc1002d029e4a5985933c278d7e43fcda1792b732"
+    },
+    {
+      "player_id": 643289,
+      "local_bbe": 505,
+      "verified_points": 483,
+      "source_available": true,
+      "version": "372c8dcddb273027c5733656564cd7832e2cb4d0ac27e4d6c41f7ab0a6436e32"
+    },
+    {
+      "player_id": 643376,
+      "local_bbe": 146,
+      "verified_points": 140,
+      "source_available": true,
+      "version": "d50a8ea62993f20617220726811191892a588b02170c9933fec57150421dd732"
+    },
+    {
+      "player_id": 643396,
+      "local_bbe": 137,
+      "verified_points": 132,
+      "source_available": true,
+      "version": "e9e64892e623aa7a0bfc263b10b70f77d796964c726026e49f1187167385bd63"
+    },
+    {
+      "player_id": 643446,
+      "local_bbe": 424,
+      "verified_points": 414,
+      "source_available": true,
+      "version": "b264917185cf2512464505d7b00db72e2a0a5da88cd047957b1cb34bef970f72"
+    },
+    {
+      "player_id": 644433,
+      "local_bbe": 38,
+      "verified_points": 37,
+      "source_available": true,
+      "version": "6252896c519e2755c44c891837b2c47f222ad3b2e7aeaab19a414ecb5f10fee5"
+    },
+    {
+      "player_id": 645277,
+      "local_bbe": 524,
+      "verified_points": 506,
+      "source_available": true,
+      "version": "72de7cfe93d0f5e9ae39bdb827eaf18713547abf4247cf421aa4d47bc32c34ce"
+    },
+    {
+      "player_id": 645302,
+      "local_bbe": 115,
+      "verified_points": 113,
+      "source_available": true,
+      "version": "c87ed533bd88bd96289f3da1804dd987b0f2cc164bd71c5fbd7d7f17d72a7dd3"
+    },
+    {
+      "player_id": 645305,
+      "local_bbe": 63,
+      "verified_points": 61,
+      "source_available": true,
+      "version": "7546d099bd1d1f923d363ac8acd2eb044bfcd7987c48c6237f7eb6bcf22ad10a"
+    },
+    {
+      "player_id": 646240,
+      "local_bbe": 401,
+      "verified_points": 390,
+      "source_available": true,
+      "version": "3a6549da01784121d794b321b79f8ab65bec1a42ab4149f7bad786a1b97cfca0"
+    },
+    {
+      "player_id": 647304,
+      "local_bbe": 520,
+      "verified_points": 501,
+      "source_available": true,
+      "version": "7919774da58c73426bb11d202539f7d42430868e01d4eb604457ec346be2b33c"
+    },
+    {
+      "player_id": 649966,
+      "local_bbe": 43,
+      "verified_points": 41,
+      "source_available": true,
+      "version": "85a72151687721c8cf10c4d54efa919610a9480340321a5622ccf2ba8f1af1a8"
+    },
+    {
+      "player_id": 650333,
+      "local_bbe": 588,
+      "verified_points": 577,
+      "source_available": true,
+      "version": "bc820eca6f3d00342d385b6ed88c700680fb1cae6cf4861c4fc3c2853de36cd7"
+    },
+    {
+      "player_id": 650391,
+      "local_bbe": 25,
+      "verified_points": 24,
+      "source_available": true,
+      "version": "8060f645060208f57537848c9d246ab4077c78e75fad35a63c7fe273a9f43962"
+    },
+    {
+      "player_id": 650402,
+      "local_bbe": 279,
+      "verified_points": 272,
+      "source_available": true,
+      "version": "b9894356a833908a87df021d56b5102cecffd1664591ce6ba440127eaf52b547"
+    },
+    {
+      "player_id": 650489,
+      "local_bbe": 301,
+      "verified_points": 288,
+      "source_available": true,
+      "version": "0a005bc70a6ce2c4059a016170026cf3bd366b1156c39ab2dc828d7c71768b58"
+    },
+    {
+      "player_id": 650490,
+      "local_bbe": 522,
+      "verified_points": 512,
+      "source_available": true,
+      "version": "34b6ccff20ce376a89cbdb45ec6737a054f40d481829d2ec743b8c52956d5b1e"
+    },
+    {
+      "player_id": 650559,
+      "local_bbe": 59,
+      "verified_points": 57,
+      "source_available": true,
+      "version": "589789374544cab700c95bd29e1f51df25c212c4a96db280e9126a63b7cc4e0c"
+    },
+    {
+      "player_id": 650859,
+      "local_bbe": 268,
+      "verified_points": 266,
+      "source_available": true,
+      "version": "7aa841e13a52df27c7adecfd2df5276e479b5bcca4db7cf88dd54a2b2aae23c5"
+    },
+    {
+      "player_id": 650968,
+      "local_bbe": 52,
+      "verified_points": 48,
+      "source_available": true,
+      "version": "285ea5add52abbedba32df1ffcb1d4e8b5b61f66c3d9d9d7577574cb0abb1db9"
+    },
+    {
+      "player_id": 655316,
+      "local_bbe": 250,
+      "verified_points": 241,
+      "source_available": true,
+      "version": "1df5af5730f7438d4c6b5bfe1c5b6b6ec525e3922619206e4819d611ea04fe38"
+    },
+    {
+      "player_id": 656305,
+      "local_bbe": 229,
+      "verified_points": 222,
+      "source_available": true,
+      "version": "5b73b213d07de36ed85c67ba30310530ae9f59b0207946a4ab94b5f7defa59f4"
+    },
+    {
+      "player_id": 656413,
+      "local_bbe": 5,
+      "verified_points": 5,
+      "source_available": true,
+      "version": "0a9ac4591c80652e39725bedaee03179f5e35985dd8c36b4fdaa481a4d478e84"
+    },
+    {
+      "player_id": 656484,
+      "local_bbe": 117,
+      "verified_points": 114,
+      "source_available": true,
+      "version": "7b508d707b99db05aa04b5d454e0836c4f8f644f5d1d71a343a4dde67eaa97cb"
+    },
+    {
+      "player_id": 656537,
+      "local_bbe": 133,
+      "verified_points": 129,
+      "source_available": true,
+      "version": "67d8915b7d18ac28d83d4610612a0ed7748dd6e737ef823408b88c91310fbc72"
+    },
+    {
+      "player_id": 656555,
+      "local_bbe": 167,
+      "verified_points": 156,
+      "source_available": true,
+      "version": "2bba5903f7f310a12978558bfaf5db32c16953d8810268265743be65ed40fa62"
+    },
+    {
+      "player_id": 656577,
+      "local_bbe": 45,
+      "verified_points": 44,
+      "source_available": true,
+      "version": "f73df752831002187173c7d449038de69c5ff304922d13a9017b14f7735d4455"
+    },
+    {
+      "player_id": 656582,
+      "local_bbe": 24,
+      "verified_points": 24,
+      "source_available": true,
+      "version": "4a89f53830ac9ff3ab35a719660351a1cdc09528e59e55e8160894c5d793dffa"
+    },
+    {
+      "player_id": 656716,
+      "local_bbe": 307,
+      "verified_points": 301,
+      "source_available": true,
+      "version": "e85c30a28599a476a971361cff033b6e37269805a5c6f6002f4da28e98335ea5"
+    },
+    {
+      "player_id": 656775,
+      "local_bbe": 354,
+      "verified_points": 329,
+      "source_available": true,
+      "version": "d113b1d3328b2f86612013a3dd6eff78808cfad434f378f6dd54de5469c8f7c2"
+    },
+    {
+      "player_id": 656811,
+      "local_bbe": 311,
+      "verified_points": 307,
+      "source_available": true,
+      "version": "f720b9ed9db99bc406a32fd893e98924f2b598c43372b556ba02efc763eb396f"
+    },
+    {
+      "player_id": 656941,
+      "local_bbe": 367,
+      "verified_points": 352,
+      "source_available": true,
+      "version": "190a97afa0bb354f6f4913f0d5c637c2f0be6bd5357d958eeaba9b4e03fce8c1"
+    },
+    {
+      "player_id": 656976,
+      "local_bbe": 85,
+      "verified_points": 83,
+      "source_available": true,
+      "version": "9dc055c225ed755328fc94555e4c7bc377462624ec571f9f57564c50d2711ee6"
+    },
+    {
+      "player_id": 657041,
+      "local_bbe": 235,
+      "verified_points": 227,
+      "source_available": true,
+      "version": "1d4684a8651d40f87b55297e870c2aaf9af81062cd49a6e59f5dfe1770d51b42"
+    },
+    {
+      "player_id": 657136,
+      "local_bbe": 158,
+      "verified_points": 155,
+      "source_available": true,
+      "version": "0f4144c7a29d054d763d8c1eecbb525c36e557eaa247a5a6904919f1976d4e73"
+    },
+    {
+      "player_id": 657656,
+      "local_bbe": 119,
+      "verified_points": 118,
+      "source_available": true,
+      "version": "bd95544ae5a6fabfe44b873a5b966a1a3e6e7c3ece6a75776dcd1c0f3ab5cda1"
+    },
+    {
+      "player_id": 657675,
+      "local_bbe": 1,
+      "verified_points": 1,
+      "source_available": true,
+      "version": "3bb23ef2e4dcbda9267c080c9baa1c53ba66579c6f3aa37b55f331ebfe498885"
+    },
+    {
+      "player_id": 657757,
+      "local_bbe": 280,
+      "verified_points": 270,
+      "source_available": true,
+      "version": "88ef8c7abce59318b929de27d096139d070d3a224d1dc8fbc10c5c5fa87f211d"
+    },
+    {
+      "player_id": 660162,
+      "local_bbe": 66,
+      "verified_points": 65,
+      "source_available": true,
+      "version": "8ffcce7e9e4a99bf12327b9611596932849551e16dc8e59a12ad189eb5eb101e"
+    },
+    {
+      "player_id": 660271,
+      "local_bbe": 376,
+      "verified_points": 372,
+      "source_available": true,
+      "version": "b27ad89037d7ced4842e2f6f29d7f2d61397c7e8516e937a4a00679046d912d3"
+    },
+    {
+      "player_id": 660644,
+      "local_bbe": 11,
+      "verified_points": 11,
+      "source_available": true,
+      "version": "80fd9e0e58a7b360d7c9c54130ea04e651e1180fd2d977f14b29d83f7600c3d3"
+    },
+    {
+      "player_id": 660670,
+      "local_bbe": 308,
+      "verified_points": 298,
+      "source_available": true,
+      "version": "2fb52a8c5b3aebfa94b84b67f5ef7e7c152db354ca4af733626b2bb1583f9762"
+    },
+    {
+      "player_id": 660688,
+      "local_bbe": 298,
+      "verified_points": 293,
+      "source_available": true,
+      "version": "a889ca495364816040da3c2633d181cf196dbd84f8eb44947f350a2afe771f1d"
+    },
+    {
+      "player_id": 660710,
+      "local_bbe": 59,
+      "verified_points": 55,
+      "source_available": true,
+      "version": "500a4bdb179c3f1c7a3a103fa10cf9f48a051af6a84176790cdcf5f5c0c001ea"
+    },
+    {
+      "player_id": 660821,
+      "local_bbe": 214,
+      "verified_points": 209,
+      "source_available": true,
+      "version": "d24f2de3d8966978aac21dd98bfffc6e4a395bcb927c5aa67e3925f86d19be67"
+    },
+    {
+      "player_id": 660844,
+      "local_bbe": 86,
+      "verified_points": 84,
+      "source_available": true,
+      "version": "fffa4624f171f8f42adee4b5ff5e8d9df20748e4148200f26d7bf9f3be8bee26"
+    },
+    {
+      "player_id": 661388,
+      "local_bbe": 481,
+      "verified_points": 469,
+      "source_available": true,
+      "version": "0c14adf946629272f7611d5572279f5f212ed23f695f43b8557db9d93d3e55b2"
+    },
+    {
+      "player_id": 661531,
+      "local_bbe": 59,
+      "verified_points": 59,
+      "source_available": true,
+      "version": "3d40c6b0c6c1d2a7722692d60142fe151dd7996759fdec4ac4da4bde6408e694"
+    },
+    {
+      "player_id": 662139,
+      "local_bbe": 378,
+      "verified_points": 364,
+      "source_available": true,
+      "version": "d4103cb4c777ef395ef7047f949b2e3fa25a711d9f3b1c70d35932064cef9b47"
+    },
+    {
+      "player_id": 663330,
+      "local_bbe": 102,
+      "verified_points": 100,
+      "source_available": true,
+      "version": "9458b3459bf91adcd1d03e04de57ea3add419014341e2300d50142a265f3e64f"
+    },
+    {
+      "player_id": 663368,
+      "local_bbe": 68,
+      "verified_points": 66,
+      "source_available": true,
+      "version": "2ae665b159b9e0d05cf701ec7407f94a05945958dfb414154c956d1a9b9064cf"
+    },
+    {
+      "player_id": 663457,
+      "local_bbe": 218,
+      "verified_points": 217,
+      "source_available": true,
+      "version": "2cfcd294435c07d6893bd616153ace392786d433ac18cad35e10967da462798f"
+    },
+    {
+      "player_id": 663494,
+      "local_bbe": 130,
+      "verified_points": 129,
+      "source_available": true,
+      "version": "9b40c2a1a80b0ed3872e51a64f732bcbf23d836181ce70e3d3671d1fb157ff33"
+    },
+    {
+      "player_id": 663538,
+      "local_bbe": 578,
+      "verified_points": 570,
+      "source_available": true,
+      "version": "9b14e812094a2c44eff83662ade6232fee35a6606f944ee43a17fa252c12c107"
+    },
+    {
+      "player_id": 663584,
+      "local_bbe": 13,
+      "verified_points": 13,
+      "source_available": true,
+      "version": "230489998c4c829e32d3fcf65f2e6071f49517357df04f76d468a233b17dc1af"
+    },
+    {
+      "player_id": 663586,
+      "local_bbe": 370,
+      "verified_points": 356,
+      "source_available": true,
+      "version": "7c49c51d3c53fed82c64963c130a460af523193186701aa80269738652c9f036"
+    },
+    {
+      "player_id": 663604,
+      "local_bbe": 69,
+      "verified_points": 68,
+      "source_available": true,
+      "version": "7db151b1458d49836821a67132c48ebb2b6c97e214ceacf3fff4f2da87350adf"
+    },
+    {
+      "player_id": 663609,
+      "local_bbe": 2,
+      "verified_points": 2,
+      "source_available": true,
+      "version": "814265b9a96cafd4d8de2ce51ddf16d09374adb1f2741798ac6967db923d39f6"
+    },
+    {
+      "player_id": 663611,
+      "local_bbe": 52,
+      "verified_points": 52,
+      "source_available": true,
+      "version": "b198e043781a8a18417582a0d81bce0e7caccf9e49bd0a2442568c2e1acef626"
+    },
+    {
+      "player_id": 663616,
+      "local_bbe": 305,
+      "verified_points": 296,
+      "source_available": true,
+      "version": "fbdcf8b612fa5e456ed1627480a063db3087dcd611b931d4eae17e1ae4bf31d8"
+    },
+    {
+      "player_id": 663624,
+      "local_bbe": 12,
+      "verified_points": 12,
+      "source_available": true,
+      "version": "3c353d609aaa7a18808a652c989307b6d2463f946f8a2fea3216d6360dfbbe4d"
+    },
+    {
+      "player_id": 663647,
+      "local_bbe": 179,
+      "verified_points": 175,
+      "source_available": true,
+      "version": "c5e97a159a750e9b506f33f877a95779855a13ad0788d52bc3e2153a837cbdc6"
+    },
+    {
+      "player_id": 663656,
+      "local_bbe": 441,
+      "verified_points": 426,
+      "source_available": true,
+      "version": "3b16e7e15b3902cfd94d4b36a001880cb985d1f5e53bbdd9dae77e378ba1179b"
+    },
+    {
+      "player_id": 663662,
+      "local_bbe": 18,
+      "verified_points": 17,
+      "source_available": true,
+      "version": "f0f119307f2c058b066220ab8a420e932497ea7d9a9b52612807f2f69bf64613"
+    },
+    {
+      "player_id": 663697,
+      "local_bbe": 35,
+      "verified_points": 34,
+      "source_available": true,
+      "version": "5e549569a0d763ec184e63f7d7d4fd231bc5b39bb1f550816006d34a493ba0cf"
+    },
+    {
+      "player_id": 663698,
+      "local_bbe": 78,
+      "verified_points": 78,
+      "source_available": true,
+      "version": "b1ab1abba95c595b0f5faa29cf940ad70419a0bcbeda0f87a21b18740fa255c2"
+    },
+    {
+      "player_id": 663728,
+      "local_bbe": 291,
+      "verified_points": 281,
+      "source_available": true,
+      "version": "143f0d01b5f323569c510e9c5c9e93d8107399f941fbfef7c1a320bc48234b35"
+    },
+    {
+      "player_id": 663743,
+      "local_bbe": 258,
+      "verified_points": 248,
+      "source_available": true,
+      "version": "ccb4e3b3fce91720c6c1c0c3a56a69a3f1c107dec24b9457849542148fafa937"
+    },
+    {
+      "player_id": 663757,
+      "local_bbe": 333,
+      "verified_points": 325,
+      "source_available": true,
+      "version": "253c470d241b2c7baaa8e786df29669280452efc429f91878355eca8e6c7b9b4"
+    },
+    {
+      "player_id": 663837,
+      "local_bbe": 223,
+      "verified_points": 213,
+      "source_available": true,
+      "version": "b87534f9e3cdbe385788c04fcf3b12dfdd56ce7fa5e89b9f3cf04fbcc21731df"
+    },
+    {
+      "player_id": 663853,
+      "local_bbe": 45,
+      "verified_points": 45,
+      "source_available": true,
+      "version": "13dbede4f0bada6ec166421e09747690b806c7c5062955731e0ad517bc4702e3"
+    },
+    {
+      "player_id": 663886,
+      "local_bbe": 288,
+      "verified_points": 281,
+      "source_available": true,
+      "version": "28f54dcdddca419fd0d679a74bb214a9c14b450aaa06721fea21db29140ece8f"
+    },
+    {
+      "player_id": 663967,
+      "local_bbe": 15,
+      "verified_points": 15,
+      "source_available": true,
+      "version": "fc13ec1532d35383592a763936000e3995cf996abe029e66ec9490a6bf514cb5"
+    },
+    {
+      "player_id": 663968,
+      "local_bbe": 349,
+      "verified_points": 341,
+      "source_available": true,
+      "version": "e9f2829f80f822ef51b3e187ad7eaa7af6871b5f41b8b2db9271cd940523783e"
+    },
+    {
+      "player_id": 663993,
+      "local_bbe": 290,
+      "verified_points": 277,
+      "source_available": true,
+      "version": "6d024a2eec19a72a12d55a671545879706d037d9e763d5c0ff68d7eb468823ac"
+    },
+    {
+      "player_id": 664023,
+      "local_bbe": 359,
+      "verified_points": 350,
+      "source_available": true,
+      "version": "b8f3b75f1961686352fa3f757f3a0a5ce317a6a51064032f6b5bbd1d6c1be4d9"
+    },
+    {
+      "player_id": 664034,
+      "local_bbe": 340,
+      "verified_points": 328,
+      "source_available": true,
+      "version": "c07a7d9ebc7e0a185db7880dad2b1eb50bf8ae4bdab00aa476a4d35d8ff84dda"
+    },
+    {
+      "player_id": 664040,
+      "local_bbe": 402,
+      "verified_points": 395,
+      "source_available": true,
+      "version": "f02518ecc3b8f3aa0cf276f440ddf140a662bbdc39e666a1fd78ccfc9e3af53a"
+    },
+    {
+      "player_id": 664056,
+      "local_bbe": 73,
+      "verified_points": 71,
+      "source_available": true,
+      "version": "935c42f40fde6b4b4ea0efab7a8cb6835bb50b1744e3f03f419965c570352005"
+    },
+    {
+      "player_id": 664059,
+      "local_bbe": 28,
+      "verified_points": 25,
+      "source_available": true,
+      "version": "083fa706d0da27bd5d5124dadb1f8b54b841f78cc2e1fbf2beb0096a0f903cee"
+    },
+    {
+      "player_id": 664068,
+      "local_bbe": 4,
+      "verified_points": 3,
+      "source_available": true,
+      "version": "bf18eba4416161cfd39e97e11d931a948cd817ddbcac9c35c1bd1a118f67f0d0"
+    },
+    {
+      "player_id": 664238,
+      "local_bbe": 6,
+      "verified_points": 6,
+      "source_available": true,
+      "version": "696f19fef2db862ff5e7eba70bd68e35d0043bbe9915849232306c19ac06d748"
+    },
+    {
+      "player_id": 664702,
+      "local_bbe": 258,
+      "verified_points": 251,
+      "source_available": true,
+      "version": "2d30d8aa2e134ceb0a9738bd88423cfe4d81b772eca1624291f904f5b2dc427c"
+    },
+    {
+      "player_id": 664728,
+      "local_bbe": 231,
+      "verified_points": 226,
+      "source_available": true,
+      "version": "a5dc77e8aac4e4ed7dddd82fbbcab641e7128d5b53c8119a4f5ee182faade048"
+    },
+    {
+      "player_id": 664731,
+      "local_bbe": 22,
+      "verified_points": 21,
+      "source_available": true,
+      "version": "935b8f5059ddca04412dc6377e1ca6cbc9071969f6c780947b7ba20f12553d05"
+    },
+    {
+      "player_id": 664761,
+      "local_bbe": 484,
+      "verified_points": 475,
+      "source_available": true,
+      "version": "6088ad21d492c11f450d2ce8656765feeafe2f2c5b07fb93a79547c409cfb138"
+    },
+    {
+      "player_id": 664770,
+      "local_bbe": 354,
+      "verified_points": 346,
+      "source_available": true,
+      "version": "d2f65b6858a11f809b645cf92166eb6f8bda3d83c5f86f0a77673b515270b962"
+    },
+    {
+      "player_id": 664774,
+      "local_bbe": 91,
+      "verified_points": 87,
+      "source_available": true,
+      "version": "874655453186ce84edd87249aaf2391e39c5a74494e16f63abe9f01cddc35157"
+    },
+    {
+      "player_id": 664954,
+      "local_bbe": 183,
+      "verified_points": 175,
+      "source_available": true,
+      "version": "35c90b11d15b480e716778c530e06be0d037cf2973150c19a682622609eeb935"
+    },
+    {
+      "player_id": 664983,
+      "local_bbe": 462,
+      "verified_points": 451,
+      "source_available": true,
+      "version": "2fb6e2b9217f7a1085af42c8495413d832a33c202e60852efdda048330000f7a"
+    },
+    {
+      "player_id": 665019,
+      "local_bbe": 410,
+      "verified_points": 398,
+      "source_available": true,
+      "version": "ef8ba24367ebdd0b29cbe6a75ab014ac454aff85db4815d7702d822522729f9f"
+    },
+    {
+      "player_id": 665052,
+      "local_bbe": 189,
+      "verified_points": 180,
+      "source_available": true,
+      "version": "ab317a0fe75b54a1c2519c0b029d85af4fe4de2e58ee985c4c3a04573f9befac"
+    },
+    {
+      "player_id": 665161,
+      "local_bbe": 334,
+      "verified_points": 328,
+      "source_available": true,
+      "version": "739e9bcd219f1c9fcb1838740043c9ee8a25f00c3c8d92e1ef7d51bc63f6c033"
+    },
+    {
+      "player_id": 665487,
+      "local_bbe": 503,
+      "verified_points": 495,
+      "source_available": true,
+      "version": "bf6185e85ac5f228a4b0964dc661327d521f848ab4d40e71dc83623d3c854125"
+    },
+    {
+      "player_id": 665489,
+      "local_bbe": 467,
+      "verified_points": 459,
+      "source_available": true,
+      "version": "fff4a11dd8641e0dfc71f29b5558c09d63333366a0cce3f0f6fd26cdc6c2722c"
+    },
+    {
+      "player_id": 665506,
+      "local_bbe": 4,
+      "verified_points": 4,
+      "source_available": true,
+      "version": "f97c2c2e5fbd6711d9795a2fb89b1c2148d6e54ec25c259e51b4bb572de6542c"
+    },
+    {
+      "player_id": 665561,
+      "local_bbe": 76,
+      "verified_points": 70,
+      "source_available": true,
+      "version": "0974257ce98c16d21b8e6735ec70be49b6b696bb67e9e1c5f41a3d5030e67eb7"
+    },
+    {
+      "player_id": 665742,
+      "local_bbe": 337,
+      "verified_points": 323,
+      "source_available": true,
+      "version": "822752b5bf379c830150e967d925a546d825101b4acd01def58ca99d040a28f6"
+    },
+    {
+      "player_id": 665750,
+      "local_bbe": 316,
+      "verified_points": 306,
+      "source_available": true,
+      "version": "a9eef91a03ab1009fd09b6bdb1d863b6678640df05b2253db635ae5c1241d747"
+    },
+    {
+      "player_id": 665804,
+      "local_bbe": 152,
+      "verified_points": 147,
+      "source_available": true,
+      "version": "f8f210cf174f2324d20c6109e788a9fefd9cc5792e20fbf88848aad717e30fe8"
+    },
+    {
+      "player_id": 665828,
+      "local_bbe": 15,
+      "verified_points": 14,
+      "source_available": true,
+      "version": "87d6989f9f99efc4a3c550f6937be3468375aa63ca6b9f86d961bdbbb2067099"
+    },
+    {
+      "player_id": 665833,
+      "local_bbe": 229,
+      "verified_points": 223,
+      "source_available": true,
+      "version": "bd4b84ddabd6a2e24a7b76a1541bf0c09c92c510ddfd55f5308ed1854546654c"
+    },
+    {
+      "player_id": 665856,
+      "local_bbe": 1,
+      "verified_points": 1,
+      "source_available": true,
+      "version": "6a38146995c0e3c3404d64455654ff812e640a1902cd86fa26b7b3a6e8f00ca0"
+    },
+    {
+      "player_id": 665861,
+      "local_bbe": 42,
+      "verified_points": 38,
+      "source_available": true,
+      "version": "96f801b24fa19aae3c826985ae6e5457ad8f5dd65d4c385c2b8077e80afe7c4f"
+    },
+    {
+      "player_id": 665862,
+      "local_bbe": 318,
+      "verified_points": 309,
+      "source_available": true,
+      "version": "905f3e0d0469dab735446bc3d3a03913753a107292c439bee3e9874fcc78c481"
+    },
+    {
+      "player_id": 665877,
+      "local_bbe": 286,
+      "verified_points": 277,
+      "source_available": true,
+      "version": "f6874d7e1994fd7ab219fc8d16aad74a57afe11dd76e41a5ddd09145fa41034e"
+    },
+    {
+      "player_id": 665923,
+      "local_bbe": 134,
+      "verified_points": 128,
+      "source_available": true,
+      "version": "39056d96238b55f7001441f7b414d77df54bb15ce2db69c9792cd90e15cac731"
+    },
+    {
+      "player_id": 665926,
+      "local_bbe": 381,
+      "verified_points": 369,
+      "source_available": true,
+      "version": "a8318196dfacbfe9d44a1caa4c9e3ee825f22c24a307170fbf7327be16250c9e"
+    },
+    {
+      "player_id": 665953,
+      "local_bbe": 145,
+      "verified_points": 136,
+      "source_available": true,
+      "version": "1f1ac6f8309dae20ed562f4889c0084aaba9827966ad001d22061283eba89ecd"
+    },
+    {
+      "player_id": 665966,
+      "local_bbe": 168,
+      "verified_points": 160,
+      "source_available": true,
+      "version": "0aade03726780822de2d0474a5a7823e3bf8182623aa3b6902b20be81a07bedb"
+    },
+    {
+      "player_id": 666018,
+      "local_bbe": 425,
+      "verified_points": 415,
+      "source_available": true,
+      "version": "53d9c07e2a85585edc545c010fedc0b135ac1e28df634a407e2540cd4f95f1d5"
+    },
+    {
+      "player_id": 666023,
+      "local_bbe": 183,
+      "verified_points": 177,
+      "source_available": true,
+      "version": "801c8eddaa849f45c56be84da02f661a59ee863bc75a137001dedc86fba62d05"
+    },
+    {
+      "player_id": 666126,
+      "local_bbe": 283,
+      "verified_points": 274,
+      "source_available": true,
+      "version": "ab2ddc2ccc57c8a9ec28eb80d56d710a3b6d4e2c29699cecc7016178a143c29c"
+    },
+    {
+      "player_id": 666139,
+      "local_bbe": 210,
+      "verified_points": 203,
+      "source_available": true,
+      "version": "ac6cd074f98e8fe5a6dbc6fb65a9a0396e0142b82a56c4782f7bdedb4799ab31"
+    },
+    {
+      "player_id": 666152,
+      "local_bbe": 266,
+      "verified_points": 259,
+      "source_available": true,
+      "version": "1e1ae9b67f1d77488178c571d9c430ae949ecf6bd0820bc7fe22b0c0c0322611"
+    },
+    {
+      "player_id": 666160,
+      "local_bbe": 291,
+      "verified_points": 282,
+      "source_available": true,
+      "version": "517976c84d867b734a69b79a6453f1068029b8a7a4a4751dbaae556f30e04c2c"
+    },
+    {
+      "player_id": 666163,
+      "local_bbe": 19,
+      "verified_points": 19,
+      "source_available": true,
+      "version": "d85a0eea07b96e41b6dde4dbdca4336a941dcd50e5433414e6d7f914abee8263"
+    },
+    {
+      "player_id": 666176,
+      "local_bbe": 451,
+      "verified_points": 441,
+      "source_available": true,
+      "version": "a72a198b95125e58526a52da7138d9801868e3a223b048667c0b41676e36992a"
+    },
+    {
+      "player_id": 666181,
+      "local_bbe": 58,
+      "verified_points": 57,
+      "source_available": true,
+      "version": "79d157443ada9a48dc32eba28ba7b205e90c8e2f4539cf1062b92aefaa9597a2"
+    },
+    {
+      "player_id": 666182,
+      "local_bbe": 518,
+      "verified_points": 510,
+      "source_available": true,
+      "version": "195324fd2da3c02a1b63f70f385d7587df21b4818f3f6b8bce3f1badfdbd5416"
+    },
+    {
+      "player_id": 666185,
+      "local_bbe": 2,
+      "verified_points": 2,
+      "source_available": true,
+      "version": "84e45512e65b4af6dd77fd941adec1db20b81db58f9267682c20b5121b8218a7"
+    },
+    {
+      "player_id": 666211,
+      "local_bbe": 163,
+      "verified_points": 154,
+      "source_available": true,
+      "version": "ca5fdce128e15702e3f9a0383e3e1a1e44d321e8323401a4545ec82162abf50d"
+    },
+    {
+      "player_id": 666310,
+      "local_bbe": 67,
+      "verified_points": 66,
+      "source_available": true,
+      "version": "ab8060bc40b32abf13b997f0b3bb8c25dbb3fe3f84a2db49a1f6875c88b4dd1f"
+    },
+    {
+      "player_id": 666397,
+      "local_bbe": 165,
+      "verified_points": 163,
+      "source_available": true,
+      "version": "6d9e3b7d3e4d325aa6a4f35c2c9f0fc8a3ed61c05411a49880bd8b932b8aae90"
+    },
+    {
+      "player_id": 666464,
+      "local_bbe": 26,
+      "verified_points": 26,
+      "source_available": true,
+      "version": "ad7a0c724fda21c7503da0819cbf113f9219c652864bb7170fdc23c73d18bad1"
+    },
+    {
+      "player_id": 666624,
+      "local_bbe": 63,
+      "verified_points": 60,
+      "source_available": true,
+      "version": "c401772989b8fd6b060ee916d90cf192b658c74d43b890f97597c91b9bb2cbe0"
+    },
+    {
+      "player_id": 666931,
+      "local_bbe": 6,
+      "verified_points": 6,
+      "source_available": true,
+      "version": "e28b0cacd6a859f9a41fa9b6e1ff5496e70c4371dfe544e319a671f7ec00af26"
+    },
+    {
+      "player_id": 666969,
+      "local_bbe": 150,
+      "verified_points": 150,
+      "source_available": true,
+      "version": "76e9833eb3fadd1670952aa5789fe27aafe94964a959413b4661f9eef1722d58"
+    },
+    {
+      "player_id": 666971,
+      "local_bbe": 151,
+      "verified_points": 144,
+      "source_available": true,
+      "version": "5eb19cd8d20719971c7276695f2f97707b24562657034aad22eb664ec537ecb0"
+    },
+    {
+      "player_id": 667452,
+      "local_bbe": 6,
+      "verified_points": 6,
+      "source_available": true,
+      "version": "aa7576aefc5a4f30d3fe93a3c6a02986118b11b3a621a4b124fa83c88f3baf84"
+    },
+    {
+      "player_id": 667472,
+      "local_bbe": 212,
+      "verified_points": 206,
+      "source_available": true,
+      "version": "36effc4f2c1f1555c49f8c22cbbd6b78e774deef2987a053c1e26ccec1a59a13"
+    },
+    {
+      "player_id": 667670,
+      "local_bbe": 117,
+      "verified_points": 116,
+      "source_available": true,
+      "version": "86c0edc0e0829d4abbd98d4776ee4c32c589233e9162a04f762222f52bbcc108"
+    },
+    {
+      "player_id": 668227,
+      "local_bbe": 431,
+      "verified_points": 418,
+      "source_available": true,
+      "version": "ecff1bd0114448718a164ce3436b859a39fd614f92fd2d7d2217f92dd110abeb"
+    },
+    {
+      "player_id": 668670,
+      "local_bbe": 96,
+      "verified_points": 92,
+      "source_available": true,
+      "version": "59de177b72030e0b2a6748cd5cdb6e9b92952fa0c2d194d1e35512280e626132"
+    },
+    {
+      "player_id": 668709,
+      "local_bbe": 349,
+      "verified_points": 338,
+      "source_available": true,
+      "version": "deeb430a00329ffab5e8ba876d5dc4d99939b302a41c48629e4d646feb735bf5"
+    },
+    {
+      "player_id": 668715,
+      "local_bbe": 256,
+      "verified_points": 246,
+      "source_available": true,
+      "version": "38fbbde28d2bb9ea22c1f6b2be451688eadc98618c19bbe7ead9231a8e81c772"
+    },
+    {
+      "player_id": 668723,
+      "local_bbe": 184,
+      "verified_points": 177,
+      "source_available": true,
+      "version": "e6b91eade796a36642fd2e43d11ce3041949560b68825441b98b5dd61b98eb73"
+    },
+    {
+      "player_id": 668800,
+      "local_bbe": 59,
+      "verified_points": 56,
+      "source_available": true,
+      "version": "5065df2ae08148e6b6484cec2eb08b978f94073007d2124afd1a5e2c225ef163"
+    },
+    {
+      "player_id": 668804,
+      "local_bbe": 436,
+      "verified_points": 426,
+      "source_available": true,
+      "version": "9ae505a3da07afde1d3f3ea4bb273a2b883f65c5c1f2bd6463dcbc4f922a550f"
+    },
+    {
+      "player_id": 668885,
+      "local_bbe": 237,
+      "verified_points": 231,
+      "source_available": true,
+      "version": "2d3253d268756f176f0c43ee7d41bb3e1c5d4d6977b59f72ce950cc720ce1acf"
+    },
+    {
+      "player_id": 668901,
+      "local_bbe": 206,
+      "verified_points": 200,
+      "source_available": true,
+      "version": "ee6aaf80db17f31d053b132565c0627ef1a87ff8f934bf0404950079a93c329f"
+    },
+    {
+      "player_id": 668904,
+      "local_bbe": 338,
+      "verified_points": 316,
+      "source_available": true,
+      "version": "95d2a8a2c4d2d64a54085ffe9cb8a5e29a4ee3785ff9f41c687e981225bbd0c6"
+    },
+    {
+      "player_id": 668930,
+      "local_bbe": 418,
+      "verified_points": 412,
+      "source_available": true,
+      "version": "b6fb685402f4a6ed03f6046f70e05250c9c3014cf45b56add00efa9d7c08fffc"
+    },
+    {
+      "player_id": 668939,
+      "local_bbe": 301,
+      "verified_points": 294,
+      "source_available": true,
+      "version": "11d899184a836e7fca773149ddf1c2be71bb9007a2eb359c0527cc5488ea5195"
+    },
+    {
+      "player_id": 668942,
+      "local_bbe": 92,
+      "verified_points": 87,
+      "source_available": true,
+      "version": "6756297b3331eda7dae56ba43ad2011cd7fe291b0cc2b4ec3b3611499cf605ab"
+    },
+    {
+      "player_id": 668952,
+      "local_bbe": 183,
+      "verified_points": 174,
+      "source_available": true,
+      "version": "54ac0f054f1925baf3e99e7770aba10542a9d36a97952301abc0a327cd44336c"
+    },
+    {
+      "player_id": 669003,
+      "local_bbe": 298,
+      "verified_points": 290,
+      "source_available": true,
+      "version": "04202bc8b5485cbe37ed343b9516903f62155b7b2e9485eadcaaa71591198e78"
+    },
+    {
+      "player_id": 669004,
+      "local_bbe": 72,
+      "verified_points": 71,
+      "source_available": true,
+      "version": "7cd5cd0236a7e80f9056e2657092266c52027b4a6b6c8c2513bd960c1f96caaa"
+    },
+    {
+      "player_id": 669016,
+      "local_bbe": 390,
+      "verified_points": 380,
+      "source_available": true,
+      "version": "79468c5ce22a0718e3c62db13e2d890d1abf7159d5156d631da368fce80dc624"
+    },
+    {
+      "player_id": 669065,
+      "local_bbe": 289,
+      "verified_points": 281,
+      "source_available": true,
+      "version": "0ccab1604fcc5bce9d9567c2fe46a28441aa0342547eba9f88cc77e28364c982"
+    },
+    {
+      "player_id": 669087,
+      "local_bbe": 14,
+      "verified_points": 14,
+      "source_available": true,
+      "version": "31c25915311f818a252ddbca2593a7f3972bf71f547a2e3a4dc103960aa5fdc4"
+    },
+    {
+      "player_id": 669127,
+      "local_bbe": 316,
+      "verified_points": 304,
+      "source_available": true,
+      "version": "39f1c0347b1868ced2427971d26c9ac0c07271e73194c6ec40167246c6f714d4"
+    },
+    {
+      "player_id": 669134,
+      "local_bbe": 162,
+      "verified_points": 153,
+      "source_available": true,
+      "version": "6745d2d830492f0703c140285c4db13aa829d7414ca3ce1fdaa7232f508c25f5"
+    },
+    {
+      "player_id": 669208,
+      "local_bbe": 6,
+      "verified_points": 6,
+      "source_available": true,
+      "version": "f3e4ffa2083fa9c8ac38a3d904e6f59bcbf9609f77625d5b4ddabfb4e32a0a51"
+    },
+    {
+      "player_id": 669221,
+      "local_bbe": 73,
+      "verified_points": 71,
+      "source_available": true,
+      "version": "400a7fe73c2c2cef3ba3f6a57f745a3ae6678c4e5274b09af8f364ed5388b09b"
+    },
+    {
+      "player_id": 669224,
+      "local_bbe": 234,
+      "verified_points": 222,
+      "source_available": true,
+      "version": "88e9dd42ed4fd30ace3a7920b032b80ee6c82ac6c468263b2bc8cf763f90eeea"
+    },
+    {
+      "player_id": 669236,
+      "local_bbe": 212,
+      "verified_points": 206,
+      "source_available": true,
+      "version": "1dcc33180d33179a9346beb775c128230e0cc364599a2cddb04a607e2ffccf9a"
+    },
+    {
+      "player_id": 669242,
+      "local_bbe": 228,
+      "verified_points": 223,
+      "source_available": true,
+      "version": "9d3075679c70cda37765b2dd7c73a5bdde001e3fc99a3e65089371f762523c45"
+    },
+    {
+      "player_id": 669256,
+      "local_bbe": 8,
+      "verified_points": 8,
+      "source_available": true,
+      "version": "3b91e9c183682b188334c2b9fefcae0bd2ab6c40036a94b4f131ef3f5a3493e3"
+    },
+    {
+      "player_id": 669257,
+      "local_bbe": 194,
+      "verified_points": 192,
+      "source_available": true,
+      "version": "84a65f6f83e3d8ff8dc3b8c2f7f3502ca5ebb62e3744f319a7c2b1c4460f5fcf"
+    },
+    {
+      "player_id": 669288,
+      "local_bbe": 11,
+      "verified_points": 11,
+      "source_available": true,
+      "version": "4543c0748227c650f6f1fe0021281d3c7536dd9331d43a45d421e439ea0d3522"
+    },
+    {
+      "player_id": 669289,
+      "local_bbe": 51,
+      "verified_points": 50,
+      "source_available": true,
+      "version": "7bb91c8330895ddc9f97123691b37826ea8b6dfe133355793a571ae1bbc68c74"
+    },
+    {
+      "player_id": 669326,
+      "local_bbe": 44,
+      "verified_points": 40,
+      "source_available": true,
+      "version": "ef817e3836e21c5d17b931ad9a6ddf272f1021d741c6d7af817dbeb2e49940b2"
+    },
+    {
+      "player_id": 669357,
+      "local_bbe": 171,
+      "verified_points": 166,
+      "source_available": true,
+      "version": "4bc76648ff443a62e10cd0228a5741a4afa759049ecc102efd3882cf397f916d"
+    },
+    {
+      "player_id": 669360,
+      "local_bbe": 2,
+      "verified_points": 2,
+      "source_available": true,
+      "version": "976185f944d026f9844c823630d5a102cc071365cd41b365bab994fc6548d9c2"
+    },
+    {
+      "player_id": 669364,
+      "local_bbe": 444,
+      "verified_points": 433,
+      "source_available": true,
+      "version": "664457f59b81252cc31bb6d13c2ee7d423f353fdfce56d5733eaaf585aaa255d"
+    },
+    {
+      "player_id": 669369,
+      "local_bbe": 28,
+      "verified_points": 27,
+      "source_available": true,
+      "version": "97837837549addfbcd4b49b3d61cea4519ff1f551aaa4e8310a2e1a39fd4db50"
+    },
+    {
+      "player_id": 669384,
+      "local_bbe": 31,
+      "verified_points": 31,
+      "source_available": true,
+      "version": "872e72e80a1accc9b2f7bb36117ae78e830d120a0c2d8aec886207563e00d1f7"
+    },
+    {
+      "player_id": 669392,
+      "local_bbe": 111,
+      "verified_points": 109,
+      "source_available": true,
+      "version": "3ac9ba6de0de7f7c5f29d5d05aad9cd0c729ba24dbada66d4a6b680fc1106ffd"
+    },
+    {
+      "player_id": 669394,
+      "local_bbe": 393,
+      "verified_points": 384,
+      "source_available": true,
+      "version": "4c3c6420704a8697fee5f114c70a9ce8f0880eee13ca05f6848b7415dfc1ed4e"
+    },
+    {
+      "player_id": 669397,
+      "local_bbe": 119,
+      "verified_points": 113,
+      "source_available": true,
+      "version": "4151aaf564f3ef3ca0d60619b9ca6c037cf9b8853339540cb02657f0a258842d"
+    },
+    {
+      "player_id": 669398,
+      "local_bbe": 24,
+      "verified_points": 24,
+      "source_available": true,
+      "version": "fb1ddb28082a87a3f1de8e4a371ef2bfd47c845e361c86f46b93ef6d05d5d6f2"
+    },
+    {
+      "player_id": 669477,
+      "local_bbe": 310,
+      "verified_points": 299,
+      "source_available": true,
+      "version": "ef6547040c385e47222a548942e62eeeb7bcbdb6203547fe17e2f591886e7b41"
+    },
+    {
+      "player_id": 669699,
+      "local_bbe": 73,
+      "verified_points": 71,
+      "source_available": true,
+      "version": "01d0ef4af17b1adfb6b9f71d460555d99f8cac4687acaf88e8de5cb9a894087a"
+    },
+    {
+      "player_id": 669701,
+      "local_bbe": 160,
+      "verified_points": 155,
+      "source_available": true,
+      "version": "c7e657489321f7426fef48773c68345b50d0c6a3e75f8a898c492fc5c2b1372c"
+    },
+    {
+      "player_id": 669707,
+      "local_bbe": 255,
+      "verified_points": 250,
+      "source_available": true,
+      "version": "50400c4dce69172820daf0dec47cf9fd6e9953ff942550dfa404996e83a774ba"
+    },
+    {
+      "player_id": 669717,
+      "local_bbe": 4,
+      "verified_points": 4,
+      "source_available": true,
+      "version": "b3d6aa25ecb2a5bac6168b20c3b04c6e98b3f1619580ad2b8b6de6ce72db64e4"
+    },
+    {
+      "player_id": 669720,
+      "local_bbe": 74,
+      "verified_points": 74,
+      "source_available": true,
+      "version": "bfdafa3009dbb9e76109fc17b0ef8518d6156cb951ede48520de4499b3098cf9"
+    },
+    {
+      "player_id": 669743,
+      "local_bbe": 130,
+      "verified_points": 126,
+      "source_available": true,
+      "version": "543ef01a420b3f682f205bdf1c219327af1203ab6b3a3ec82ac0e19992b8ab77"
+    },
+    {
+      "player_id": 669899,
+      "local_bbe": 38,
+      "verified_points": 37,
+      "source_available": true,
+      "version": "20a037f7a8d3b19c5707b0d10c8b1f12ad80af5162c1639d6d9ef566bb35580c"
+    },
+    {
+      "player_id": 669911,
+      "local_bbe": 14,
+      "verified_points": 14,
+      "source_available": true,
+      "version": "4cddeb4337c07e4db93b4fd0958fda2b589f76314e35e3f104d4a387db0c5978"
+    },
+    {
+      "player_id": 670032,
+      "local_bbe": 207,
+      "verified_points": 204,
+      "source_available": true,
+      "version": "3ce85212fb498b43aea3c9fb3c274755e5355795d2b630177ddee22d7b880ea2"
+    },
+    {
+      "player_id": 670042,
+      "local_bbe": 172,
+      "verified_points": 166,
+      "source_available": true,
+      "version": "7b8943bdaae6535c20fd2e050a3e799ee90121efcb3bb1c5bbf739f1cd5e10e5"
+    },
+    {
+      "player_id": 670097,
+      "local_bbe": 34,
+      "verified_points": 34,
+      "source_available": true,
+      "version": "a8c8074417349e8693e06b482ab85393b92acdd6b0b73a9f8e79cd5f92c74d58"
+    },
+    {
+      "player_id": 670156,
+      "local_bbe": 18,
+      "verified_points": 18,
+      "source_available": true,
+      "version": "3ec6fc41cddbe628460e90f2910a49a405aea427972bfbe2e2d676f713d2f87e"
+    },
+    {
+      "player_id": 670224,
+      "local_bbe": 25,
+      "verified_points": 24,
+      "source_available": true,
+      "version": "1322b4c6996036e13b7cbc5ccb9aed06ea4a8fe3a4bd7fb92c9167dae8c5deee"
+    },
+    {
+      "player_id": 670231,
+      "local_bbe": 106,
+      "verified_points": 103,
+      "source_available": true,
+      "version": "dce8743fcb0a18a725b3748523b8e396fa076800d019117ba96113bcf2ed6c9e"
+    },
+    {
+      "player_id": 670242,
+      "local_bbe": 67,
+      "verified_points": 65,
+      "source_available": true,
+      "version": "045e3ae03703e0edd96b136073d3ed612ba2915c87e880b2f9f58df4aefc7531"
+    },
+    {
+      "player_id": 670541,
+      "local_bbe": 452,
+      "verified_points": 440,
+      "source_available": true,
+      "version": "af51b749cf284a59a05a1f98202f8963b0f0b3e47afe42bf0e9455f3fb6a7fe8"
+    },
+    {
+      "player_id": 670623,
+      "local_bbe": 481,
+      "verified_points": 450,
+      "source_available": true,
+      "version": "f3a61589823408d85fcea2e43e80ec918234e803e287697f4263e01aaaeed748"
+    },
+    {
+      "player_id": 670764,
+      "local_bbe": 280,
+      "verified_points": 272,
+      "source_available": true,
+      "version": "40fdc5403d47b95ac5d9f4c77f3bffa2aa68ccdc24ec8efc537ea0c4693ca7b2"
+    },
+    {
+      "player_id": 670770,
+      "local_bbe": 182,
+      "verified_points": 177,
+      "source_available": true,
+      "version": "97daddde41ccfe793769a981317f496506f61443166c01f7398cd902fc0c6382"
+    },
+    {
+      "player_id": 671056,
+      "local_bbe": 472,
+      "verified_points": 459,
+      "source_available": true,
+      "version": "9903740ca969c8b90a2474ba9dbfa2c0406a085e2e8c375dac4b42c07df2b6b3"
+    },
+    {
+      "player_id": 671083,
+      "local_bbe": 28,
+      "verified_points": 26,
+      "source_available": true,
+      "version": "d3c68cd806d70a6ca390c295a265ca92a7d03ae9af69c5a7309d47ed8d24e32a"
+    },
+    {
+      "player_id": 671155,
+      "local_bbe": 9,
+      "verified_points": 9,
+      "source_available": true,
+      "version": "840be44aa31f64f7afe094ca91eed0c576c744d1bdb10f7b91cd2d196a0a7bda"
+    },
+    {
+      "player_id": 671218,
+      "local_bbe": 285,
+      "verified_points": 281,
+      "source_available": true,
+      "version": "5b8f3638c4045ba9964bc13448427667b00d80dce974fdd7da4fd3e17d2d0017"
+    },
+    {
+      "player_id": 671277,
+      "local_bbe": 421,
+      "verified_points": 406,
+      "source_available": true,
+      "version": "f167df1103c7d6b5de42795415e8006f256c2d575bc886a08b73e3e3492123d0"
+    },
+    {
+      "player_id": 671286,
+      "local_bbe": 6,
+      "verified_points": 6,
+      "source_available": true,
+      "version": "25baabece279909144a3a94d9c91f6375dea3c7df48b5e221eae5ed711a1353f"
+    },
+    {
+      "player_id": 671289,
+      "local_bbe": 228,
+      "verified_points": 226,
+      "source_available": true,
+      "version": "d8d2d5a27cbef8cf457d5c0e9e23c242d10ef542c42bb1147fc1e4b2c5f2ebe7"
+    },
+    {
+      "player_id": 671655,
+      "local_bbe": 29,
+      "verified_points": 27,
+      "source_available": true,
+      "version": "d98e1f9e97042a5a80609a0e6a23d327272c6d3cac3b990ab99ac09e80343c08"
+    },
+    {
+      "player_id": 671732,
+      "local_bbe": 338,
+      "verified_points": 330,
+      "source_available": true,
+      "version": "5b890896a653d92567cb38312dff31020ef2c367be18b35edd8776c32d7acc88"
+    },
+    {
+      "player_id": 671739,
+      "local_bbe": 477,
+      "verified_points": 462,
+      "source_available": true,
+      "version": "8e18ba873780c58dd301359e354bb3648f5f273e6501ff9daff4a17ca099a528"
+    },
+    {
+      "player_id": 671976,
+      "local_bbe": 353,
+      "verified_points": 338,
+      "source_available": true,
+      "version": "c28a9be348f5c95305afdae5fb803cf7e5f4c5814600602c1a87868374d88c40"
+    },
+    {
+      "player_id": 672012,
+      "local_bbe": 20,
+      "verified_points": 20,
+      "source_available": true,
+      "version": "40f5da0d932766cbcfe145825c6ab03275205c116b0a8d44b19b5b50e3b3f0f4"
+    },
+    {
+      "player_id": 672016,
+      "local_bbe": 50,
+      "verified_points": 48,
+      "source_available": true,
+      "version": "d98979a307382938cbc9791aa5ba49e733304f2a1b0093ac67f548f604bf2b7b"
+    },
+    {
+      "player_id": 672275,
+      "local_bbe": 224,
+      "verified_points": 215,
+      "source_available": true,
+      "version": "bd0a0fe72f5e3569fb26adec7687a99eac08b2bc21e83dfc3a241ee4ebfc4b14"
+    },
+    {
+      "player_id": 672279,
+      "local_bbe": 1,
+      "verified_points": 1,
+      "source_available": true,
+      "version": "39b7753af8d987b32e2b200930e027ce86db0cec644835bced8ef551529be74a"
+    },
+    {
+      "player_id": 672284,
+      "local_bbe": 42,
+      "verified_points": 42,
+      "source_available": true,
+      "version": "780472211e87b6bd4bd6e51e71afb1b30304009b81c0d3198d7db309992f301b"
+    },
+    {
+      "player_id": 672356,
+      "local_bbe": 81,
+      "verified_points": 79,
+      "source_available": true,
+      "version": "5e5b5a9230c433c2f60163e3dc0da68c2ebec0286410182ef09f9757dbbdf04e"
+    },
+    {
+      "player_id": 672386,
+      "local_bbe": 242,
+      "verified_points": 234,
+      "source_available": true,
+      "version": "6a7f4b279a20a41952eb0659b713ef6f60cf5a9e47d583f216fb924102627daa"
+    },
+    {
+      "player_id": 672515,
+      "local_bbe": 403,
+      "verified_points": 397,
+      "source_available": true,
+      "version": "a9d8881f0687e2b8b1503bc00106d7b595fd7f35c651ed30c5147584fe3da98c"
+    },
+    {
+      "player_id": 672569,
+      "local_bbe": 8,
+      "verified_points": 7,
+      "source_available": true,
+      "version": "9e64a1bad8d04b226a7bc447d6579934f749025a3c742b2ae2179c70302329f2"
+    },
+    {
+      "player_id": 672580,
+      "local_bbe": 262,
+      "verified_points": 253,
+      "source_available": true,
+      "version": "c5813c7418671f9be8b12ac7707e2a1a219e91b471d2bf81096dae0d0d0e0c69"
+    },
+    {
+      "player_id": 672613,
+      "local_bbe": 25,
+      "verified_points": 25,
+      "source_available": true,
+      "version": "2a7f866eaebebb7bd0dd8045a293ca9cc7c58810915ee0e6a99700cbb46a8608"
+    },
+    {
+      "player_id": 672640,
+      "local_bbe": 549,
+      "verified_points": 543,
+      "source_available": true,
+      "version": "bb18b778d924315f5dcfb25480ad93e0a82789de0587e96f80d682bc349c11fb"
+    },
+    {
+      "player_id": 672642,
+      "local_bbe": 3,
+      "verified_points": 3,
+      "source_available": true,
+      "version": "0fb475bb95fdacc48c74badd987b6728271fff2771f7ea8bba1d635b7c622cf1"
+    },
+    {
+      "player_id": 672695,
+      "local_bbe": 493,
+      "verified_points": 488,
+      "source_available": true,
+      "version": "300ddff9595ba95cca2c78d340861cc47929275532f2b77ae1ce761bccaf1446"
+    },
+    {
+      "player_id": 672724,
+      "local_bbe": 232,
+      "verified_points": 228,
+      "source_available": true,
+      "version": "7e8982db3e42d5dc78f66c8db580b4ac2c2032a0bccde9982baf0391d06b6ac6"
+    },
+    {
+      "player_id": 672761,
+      "local_bbe": 132,
+      "verified_points": 127,
+      "source_available": true,
+      "version": "819770391952b6410ebddc83896fcedd1a2c79b09e3da5f0537991e4783084e6"
+    },
+    {
+      "player_id": 672820,
+      "local_bbe": 90,
+      "verified_points": 87,
+      "source_available": true,
+      "version": "b81bf306561561e26c9ac1962c63be0b7966f3c91a03e9bc48a6ce858057abfc"
+    },
+    {
+      "player_id": 672960,
+      "local_bbe": 388,
+      "verified_points": 374,
+      "source_available": true,
+      "version": "fdb900ad5a225a994f6e0840eb581dbfef95806625ce5283d549634ea8f17dcb"
+    },
+    {
+      "player_id": 673237,
+      "local_bbe": 289,
+      "verified_points": 283,
+      "source_available": true,
+      "version": "aa59f7b13c7dac9b300c3f9652d3c3c0fe345fda542deb2ea2dfc56a55f4ca96"
+    },
+    {
+      "player_id": 673357,
+      "local_bbe": 151,
+      "verified_points": 146,
+      "source_available": true,
+      "version": "55b13afd0a0686585ef6ded3ae474fc1aa0a0c558ac1a329deb40784cfbc47d4"
+    },
+    {
+      "player_id": 673490,
+      "local_bbe": 92,
+      "verified_points": 89,
+      "source_available": true,
+      "version": "2d4773e6379a0075232f39e2958fcf7b2ccfe8b2d4277781c6c9abc7143a2214"
+    },
+    {
+      "player_id": 673548,
+      "local_bbe": 393,
+      "verified_points": 381,
+      "source_available": true,
+      "version": "ec5a5e47578d01a20c1a4ffd989ed55553e335183510f0c6574ba44128f82d34"
+    },
+    {
+      "player_id": 673962,
+      "local_bbe": 321,
+      "verified_points": 315,
+      "source_available": true,
+      "version": "3b691923e78836f6852bbd40c022c16a7db166ba441e6ac4bb5e5a28931d9244"
+    },
+    {
+      "player_id": 673995,
+      "local_bbe": 4,
+      "verified_points": 4,
+      "source_available": true,
+      "version": "8a4e7f0fbfc8eb1ad87d2f3cabcd32d15fe713187edee5525c1ec2ddd9eb9168"
+    },
+    {
+      "player_id": 675659,
+      "local_bbe": 14,
+      "verified_points": 13,
+      "source_available": true,
+      "version": "6ab4e3abd5a79878f8a8cd9c3b12fb0dc1f0c4ce878ad182784fd6fb761035c4"
+    },
+    {
+      "player_id": 675961,
+      "local_bbe": 169,
+      "verified_points": 164,
+      "source_available": true,
+      "version": "483e92baead79b46e3bd9452d1d2d82d744e971e552969ffc365250942f2c5ab"
+    },
+    {
+      "player_id": 676356,
+      "local_bbe": 275,
+      "verified_points": 260,
+      "source_available": true,
+      "version": "7ce048889685893a1ba8173145d1a9d3688ea18487bfa674a93a16e0310a7f01"
+    },
+    {
+      "player_id": 676369,
+      "local_bbe": 65,
+      "verified_points": 64,
+      "source_available": true,
+      "version": "34e51c77f44d9c415358779820bee875dd650d630cc15073e4ccb645b0717141"
+    },
+    {
+      "player_id": 676391,
+      "local_bbe": 539,
+      "verified_points": 521,
+      "source_available": true,
+      "version": "66634c2b1abbe57e5bbe22394ce966a84e68cfdd3b378b73d6b4b6e735ce16cd"
+    },
+    {
+      "player_id": 676439,
+      "local_bbe": 162,
+      "verified_points": 161,
+      "source_available": true,
+      "version": "da35957de2615acf3e18873da0a452e2556fcfab580399bfa59c5f1f340a3986"
+    },
+    {
+      "player_id": 676475,
+      "local_bbe": 488,
+      "verified_points": 477,
+      "source_available": true,
+      "version": "0c67570afbb8b7b79e305f4cee5df864deca666a9cdd091035b13c80907cd6f3"
+    },
+    {
+      "player_id": 676480,
+      "local_bbe": 3,
+      "verified_points": 2,
+      "source_available": true,
+      "version": "0a09d542f72ce98d045d2ef631f3257eafd03153d1ff10d3e836a1f74f28780c"
+    },
+    {
+      "player_id": 676551,
+      "local_bbe": 23,
+      "verified_points": 23,
+      "source_available": true,
+      "version": "74cb26994a51ab69b2f6548e2e9cc5eee501ab0065190e5c70fde4afc4fa1848"
+    },
+    {
+      "player_id": 676566,
+      "local_bbe": 3,
+      "verified_points": 3,
+      "source_available": true,
+      "version": "1d0e903d48ff41a16ecd8ee00694f20501779b9ea15086d8d1425e7b4e6d7165"
+    },
+    {
+      "player_id": 676572,
+      "local_bbe": 35,
+      "verified_points": 34,
+      "source_available": true,
+      "version": "dfa7aab001d320e966536b5b0e628ce52a43e68f87a0ac3b6a9dc21ab884f41d"
+    },
+    {
+      "player_id": 676609,
+      "local_bbe": 309,
+      "verified_points": 300,
+      "source_available": true,
+      "version": "05435d1f2f2590b4bcbe8d6aa66a0775b9c04224de0c0adfd3d0aa9d655b6025"
+    },
+    {
+      "player_id": 676694,
+      "local_bbe": 111,
+      "verified_points": 106,
+      "source_available": true,
+      "version": "8d0b1622c299447f3808bab8cd334f91ded0eb1ef808457038a9b263016a25b1"
+    },
+    {
+      "player_id": 676724,
+      "local_bbe": 248,
+      "verified_points": 246,
+      "source_available": true,
+      "version": "22f9d3a43f869016e695490a38562379ac0fd141d496b18cbca6fbdf690e86ed"
+    },
+    {
+      "player_id": 676914,
+      "local_bbe": 75,
+      "verified_points": 72,
+      "source_available": true,
+      "version": "db97b1f538663b0fd156a40bb1910f90a9cea63355868df49140d46a13d161b0"
+    },
+    {
+      "player_id": 677008,
+      "local_bbe": 10,
+      "verified_points": 10,
+      "source_available": true,
+      "version": "1c43d91faf901ffbee58df94700954522edd60c6ef783853d685185d1eb9dc9f"
+    },
+    {
+      "player_id": 677060,
+      "local_bbe": 16,
+      "verified_points": 16,
+      "source_available": true,
+      "version": "0a707937c1ead1ff29ff988d97beef710d9bbae9ecd6a1f17a3004b9adfd82a5"
+    },
+    {
+      "player_id": 677347,
+      "local_bbe": 7,
+      "verified_points": 7,
+      "source_available": true,
+      "version": "5d2b684293bad96c801f203c37cf393f0061697515594ad1d06dcb8a5e8f10bb"
+    },
+    {
+      "player_id": 677587,
+      "local_bbe": 458,
+      "verified_points": 445,
+      "source_available": true,
+      "version": "52541e4a3b9e1127ec83a4546cefdb8ef68bf7d61c1482db7c188e4e2286e26c"
+    },
+    {
+      "player_id": 677588,
+      "local_bbe": 168,
+      "verified_points": 164,
+      "source_available": true,
+      "version": "4222d015e5817b22b89fd86476790787f589e6d7faf67da6e49710bc0d505c85"
+    },
+    {
+      "player_id": 677592,
+      "local_bbe": 63,
+      "verified_points": 61,
+      "source_available": true,
+      "version": "cb879e1e135b05c8f7668915e3622e3a1f7d8301e684117111324d0f1c377d12"
+    },
+    {
+      "player_id": 677594,
+      "local_bbe": 455,
+      "verified_points": 440,
+      "source_available": true,
+      "version": "76d7a01675208b0fd9aa9cd87ac44efddf4d8a047a87a507ececfbe0c3d0909d"
+    },
+    {
+      "player_id": 677595,
+      "local_bbe": 39,
+      "verified_points": 38,
+      "source_available": true,
+      "version": "bd0c31ccbf510d038329c3a4e28c6cc677e78ffd39af77cc6a018bf14d45b11b"
+    },
+    {
+      "player_id": 677649,
+      "local_bbe": 405,
+      "verified_points": 395,
+      "source_available": true,
+      "version": "3fcae1caff3acc31e910a80535fe32e94da96a0ae2d67e007f7c93f96c569e20"
+    },
+    {
+      "player_id": 677800,
+      "local_bbe": 465,
+      "verified_points": 449,
+      "source_available": true,
+      "version": "6835534265dee1ac8f754cc0505a05e4ec16e93e232cc231519258786c183e99"
+    },
+    {
+      "player_id": 677870,
+      "local_bbe": 130,
+      "verified_points": 129,
+      "source_available": true,
+      "version": "54dbfca6779a0a5e8b62d4de12ba217a3b3ca0444503cc6e75a2571d7760c06f"
+    },
+    {
+      "player_id": 677942,
+      "local_bbe": 201,
+      "verified_points": 199,
+      "source_available": true,
+      "version": "5d50fec8089659de2f1368ceb9969eaab7290b276f5fc6a2dd4c4f2e1b5e2a12"
+    },
+    {
+      "player_id": 677943,
+      "local_bbe": 14,
+      "verified_points": 13,
+      "source_available": true,
+      "version": "b044a29ee7adc919f688dbc88a01582baaa0bf7ad1c7a9fab377f8b63f0210b4"
+    },
+    {
+      "player_id": 677950,
+      "local_bbe": 87,
+      "verified_points": 79,
+      "source_available": true,
+      "version": "ad1fe64a633486e79e6db216adefeaa0da62396a8b6b02ac0aff6066dec0bb13"
+    },
+    {
+      "player_id": 677951,
+      "local_bbe": 453,
+      "verified_points": 436,
+      "source_available": true,
+      "version": "5580973c52f618e80011f42b8f539e5d0aeb65250b723ee3569004758a6f40c0"
+    },
+    {
+      "player_id": 677956,
+      "local_bbe": 33,
+      "verified_points": 33,
+      "source_available": true,
+      "version": "9a113746e79b5a334e29c29dd64196d182c107e58e0e001ec4eb471cde6579c6"
+    },
+    {
+      "player_id": 678009,
+      "local_bbe": 26,
+      "verified_points": 25,
+      "source_available": true,
+      "version": "b9b595346afe842ed817683a758b5ec8a0c25853ed6097b2baccf977aea805e4"
+    },
+    {
+      "player_id": 678011,
+      "local_bbe": 126,
+      "verified_points": 120,
+      "source_available": true,
+      "version": "b722a7f7c32ff69dc99f804ffc7c5fa92b32645407bf3500031f862cd26edca3"
+    },
+    {
+      "player_id": 678218,
+      "local_bbe": 172,
+      "verified_points": 168,
+      "source_available": true,
+      "version": "59e2e1dcee01a5071a14d28ed75bcb22628c1512c0d9f210904dc2d8a68edaae"
+    },
+    {
+      "player_id": 678225,
+      "local_bbe": 2,
+      "verified_points": 2,
+      "source_available": true,
+      "version": "4456fba4b295cb264520b924a7b3b4097aec6441f0c7b6c82512df1e471e588b"
+    },
+    {
+      "player_id": 678246,
+      "local_bbe": 469,
+      "verified_points": 451,
+      "source_available": true,
+      "version": "4ec51654f94a75a2fb1061fdd92235522d4108ea90b547fa65c248e549881668"
+    },
+    {
+      "player_id": 678391,
+      "local_bbe": 265,
+      "verified_points": 261,
+      "source_available": true,
+      "version": "5ade3a49caabccbfd44d152074df01950f9d98ce8ef867e5be6eca6538090ae3"
+    },
+    {
+      "player_id": 678489,
+      "local_bbe": 109,
+      "verified_points": 106,
+      "source_available": true,
+      "version": "86404d88d83d65206b9ed818bfb0a62edd77174d634317687e522e74b3c71b02"
+    },
+    {
+      "player_id": 678545,
+      "local_bbe": 102,
+      "verified_points": 99,
+      "source_available": true,
+      "version": "df48b723f31c31eedb68ea8cb09ba10d995fdf5b3921b3927d483bd113febbd6"
+    },
+    {
+      "player_id": 678554,
+      "local_bbe": 222,
+      "verified_points": 212,
+      "source_available": true,
+      "version": "5e6aab43abac30cba7ab78033bc4c9047788f2efc5ac9990bf1405a700c73050"
+    },
+    {
+      "player_id": 678577,
+      "local_bbe": 21,
+      "verified_points": 19,
+      "source_available": true,
+      "version": "143615931cb91cda596d6ee173b8acf5c8fb5b04f63edd7a807ece45ef4d1ae5"
+    },
+    {
+      "player_id": 678662,
+      "local_bbe": 346,
+      "verified_points": 336,
+      "source_available": true,
+      "version": "a2bda5a55fd2800a322f445dad8203e93b06bad099b496de681ae45434d6c01c"
+    },
+    {
+      "player_id": 678760,
+      "local_bbe": 6,
+      "verified_points": 5,
+      "source_available": true,
+      "version": "b5c017d707809fd01218b8050c24acd88e472fa49d30aedf4c2a0978434cac9b"
+    },
+    {
+      "player_id": 678882,
+      "local_bbe": 429,
+      "verified_points": 418,
+      "source_available": true,
+      "version": "a4ad01899d6796fcae0090cbe9cb8b8a6e02dfa5e5b654325374ad40c033b809"
+    },
+    {
+      "player_id": 679529,
+      "local_bbe": 336,
+      "verified_points": 325,
+      "source_available": true,
+      "version": "fed6b5f0dde9e7ba255d60ce883340943ed3125b0148efee83b9134c551bd23a"
+    },
+    {
+      "player_id": 679822,
+      "local_bbe": 164,
+      "verified_points": 157,
+      "source_available": true,
+      "version": "f4af1ed44c6e0aa51c7398a0489df57bd221d63e781a90991d3f7a899d339ede"
+    },
+    {
+      "player_id": 679845,
+      "local_bbe": 306,
+      "verified_points": 300,
+      "source_available": true,
+      "version": "3b8af5ce90423be52649cac96f502da76c6c061d679842c460a7251576e1eb11"
+    },
+    {
+      "player_id": 680474,
+      "local_bbe": 51,
+      "verified_points": 49,
+      "source_available": true,
+      "version": "d3a0bcb60c33382cd11b15f286816449d158a97edd00eac124c63d5cd0f55838"
+    },
+    {
+      "player_id": 680574,
+      "local_bbe": 303,
+      "verified_points": 290,
+      "source_available": true,
+      "version": "7c99f0fdef212563866dcc387c3b19ff58f77e91bfe20fed944acdd4b4e16e1e"
+    },
+    {
+      "player_id": 680577,
+      "local_bbe": 3,
+      "verified_points": 3,
+      "source_available": true,
+      "version": "f10424fe35113102a5bd5cd67452ecc4255ac820d6350aad4156ff5a4545d96e"
+    },
+    {
+      "player_id": 680664,
+      "local_bbe": 97,
+      "verified_points": 94,
+      "source_available": true,
+      "version": "042d3e0991d30e6310f2fe49e8bdd2c5acae2979ecd80e633bf4dc086315d67d"
+    },
+    {
+      "player_id": 680700,
+      "local_bbe": 281,
+      "verified_points": 270,
+      "source_available": true,
+      "version": "86c22796c3d837c4ed04e35ad521fb21b77aeb621b2c78a21e5620ef3c72f733"
+    },
+    {
+      "player_id": 680716,
+      "local_bbe": 10,
+      "verified_points": 10,
+      "source_available": true,
+      "version": "78b0e40bca0f8032b974c97def82692918dbb9e103af36efb5c472ca9daa622c"
+    },
+    {
+      "player_id": 680718,
+      "local_bbe": 16,
+      "verified_points": 16,
+      "source_available": true,
+      "version": "039f672a411fe10e5e005899a2ed8d9f8638801aa49d49ad1f0cb13c7dee0b4a"
+    },
+    {
+      "player_id": 680728,
+      "local_bbe": 128,
+      "verified_points": 125,
+      "source_available": true,
+      "version": "f9cc48031c9124aecef3f13d05d67a86ed6229446a1af4249edaaa73506172b9"
+    },
+    {
+      "player_id": 680737,
+      "local_bbe": 26,
+      "verified_points": 23,
+      "source_available": true,
+      "version": "c2ef34e3b9fee119b20d63f177303f6c65104a55574c4ac26f40f70caae7533e"
+    },
+    {
+      "player_id": 680757,
+      "local_bbe": 485,
+      "verified_points": 475,
+      "source_available": true,
+      "version": "df8dbd0a15af63b1b392afce43a49543e4a5f7d88663fd8c8e57aa150f46a526"
+    },
+    {
+      "player_id": 680776,
+      "local_bbe": 396,
+      "verified_points": 385,
+      "source_available": true,
+      "version": "6d6fe1930b8b9b691b96afefa3298d3d0bece59e8a85f997912472677b597c57"
+    },
+    {
+      "player_id": 680777,
+      "local_bbe": 254,
+      "verified_points": 247,
+      "source_available": true,
+      "version": "9da8ebc5bc655eb4f3b46caddc35f29234b3c449f1243c1b1cbacc95020f4ab6"
+    },
+    {
+      "player_id": 680779,
+      "local_bbe": 198,
+      "verified_points": 184,
+      "source_available": true,
+      "version": "f30b891f3bb587b382d710e04adcc56b2c1d33627c02c0a5a7192357fb80bdbd"
+    },
+    {
+      "player_id": 680869,
+      "local_bbe": 290,
+      "verified_points": 284,
+      "source_available": true,
+      "version": "dbd35118944ec2f4156dd3bb2e6d1ed94209aa157cc6ab05589bfe3437d8ba39"
+    },
+    {
+      "player_id": 680977,
+      "local_bbe": 115,
+      "verified_points": 111,
+      "source_available": true,
+      "version": "8320fb478b27b8b95004a8d6044a51f051f3983364033d791a01c73ef141feec"
+    },
+    {
+      "player_id": 681047,
+      "local_bbe": 35,
+      "verified_points": 33,
+      "source_available": true,
+      "version": "cb28053a2b545bab767291b49bbdaf97d2233cd76d79ad82049057b495c57fce"
+    },
+    {
+      "player_id": 681082,
+      "local_bbe": 443,
+      "verified_points": 429,
+      "source_available": true,
+      "version": "0f66216dc4e8d7523226f532561e4687535b8f78e5c2a21db3e3c978ff1299ba"
+    },
+    {
+      "player_id": 681146,
+      "local_bbe": 3,
+      "verified_points": 3,
+      "source_available": true,
+      "version": "b576294d9b9140247ff4fba6953be96a44e32e96cd660e7e3efbd8aeb3be9e3c"
+    },
+    {
+      "player_id": 681190,
+      "local_bbe": 1,
+      "verified_points": 1,
+      "source_available": true,
+      "version": "957772e0fda674ade344a743dddf4de448245ac6a96360555c945f81224131ec"
+    },
+    {
+      "player_id": 681198,
+      "local_bbe": 463,
+      "verified_points": 451,
+      "source_available": true,
+      "version": "a512f88adf1fdcdfeb8c5df6c801fa348c957ddc3f7d904cc0cb6f0b4c6ac672"
+    },
+    {
+      "player_id": 681230,
+      "local_bbe": 7,
+      "verified_points": 7,
+      "source_available": true,
+      "version": "6a30ee137412a6104e54c7fbe7b5b344b0b79e6314fc6f26dbaa09ed772800f8"
+    },
+    {
+      "player_id": 681297,
+      "local_bbe": 224,
+      "verified_points": 220,
+      "source_available": true,
+      "version": "0f092a3db8cd470ccba152315639fad7f969840cae2efdd377ea41ea07a3b962"
+    },
+    {
+      "player_id": 681351,
+      "local_bbe": 187,
+      "verified_points": 183,
+      "source_available": true,
+      "version": "2484b7b0fad238fab60488360a7c3742790b2cad870851b4cbd343716a72ae8c"
+    },
+    {
+      "player_id": 681393,
+      "local_bbe": 224,
+      "verified_points": 222,
+      "source_available": true,
+      "version": "3bafbbc16217fe465fff0dfdced61128096c2229b4be0a0f20602d20c9b12a5f"
+    },
+    {
+      "player_id": 681481,
+      "local_bbe": 159,
+      "verified_points": 156,
+      "source_available": true,
+      "version": "50556a1f3455705a57813a000ba9465bc397970f0944ab80de589b113c12b366"
+    },
+    {
+      "player_id": 681508,
+      "local_bbe": 154,
+      "verified_points": 151,
+      "source_available": true,
+      "version": "f942f1b686ccb804f2f74e8c8d44feef0e536d99a079bc3059688fec86d68d8b"
+    },
+    {
+      "player_id": 681546,
+      "local_bbe": 86,
+      "verified_points": 84,
+      "source_available": true,
+      "version": "8073d120d36702cba8108f3d1a174488531564224851a595e9c770201b57cd2c"
+    },
+    {
+      "player_id": 681624,
+      "local_bbe": 404,
+      "verified_points": 390,
+      "source_available": true,
+      "version": "0c478908e07a34c374f70771bfae9dfad178fbf858b89538620b7f3f8e413600"
+    },
+    {
+      "player_id": 681715,
+      "local_bbe": 315,
+      "verified_points": 302,
+      "source_available": true,
+      "version": "c7452db1761d1a3a63ba6d5f18fe5cb401e87eda7c27a8d58fda5ea9da60e442"
+    },
+    {
+      "player_id": 681807,
+      "local_bbe": 125,
+      "verified_points": 120,
+      "source_available": true,
+      "version": "5fcb088b52e6642d2b22c9c5a283047908bb6da2bf54cdba4622d50857df2f33"
+    },
+    {
+      "player_id": 681909,
+      "local_bbe": 4,
+      "verified_points": 4,
+      "source_available": true,
+      "version": "a0df5efa0bd476b139d3b28a1db60bbda28596b5d2f199a6bcf829ce21fedfee"
+    },
+    {
+      "player_id": 681987,
+      "local_bbe": 34,
+      "verified_points": 32,
+      "source_available": true,
+      "version": "641a03d7f4791d3f874017fffe0113373a311636bb9a1bbc3d438ba0534b0945"
+    },
+    {
+      "player_id": 682177,
+      "local_bbe": 178,
+      "verified_points": 176,
+      "source_available": true,
+      "version": "bf94f0478702bdcbea285da178be62e35afb0936aaceb601c9dcc9fbac25150f"
+    },
+    {
+      "player_id": 682515,
+      "local_bbe": 2,
+      "verified_points": 2,
+      "source_available": true,
+      "version": "f7ec910d9f17d552437d60a8c97e8b542268c09fd292a2f8fe1dc0c136f367fe"
+    },
+    {
+      "player_id": 682622,
+      "local_bbe": 139,
+      "verified_points": 136,
+      "source_available": true,
+      "version": "f40ecd5354fa641e93ba50a1fe2e373e51be22f194b4e438a7abcb24cfb6c489"
+    },
+    {
+      "player_id": 682626,
+      "local_bbe": 246,
+      "verified_points": 239,
+      "source_available": true,
+      "version": "618cbb808e26f6f329405b4a2015a5e8806c4c505444d0c1c8e9add6c03f2a18"
+    },
+    {
+      "player_id": 682634,
+      "local_bbe": 15,
+      "verified_points": 15,
+      "source_available": true,
+      "version": "a425925c95c5197d5291be1155eaac7fbcb2b65052060b0d4d53b4c30b1814ae"
+    },
+    {
+      "player_id": 682641,
+      "local_bbe": 13,
+      "verified_points": 13,
+      "source_available": true,
+      "version": "d4bdd2c6da760f4bdce2da19bdd79a7eada946f37b1f205366373cd506ff5e57"
+    },
+    {
+      "player_id": 682657,
+      "local_bbe": 305,
+      "verified_points": 293,
+      "source_available": true,
+      "version": "d17d5fdee3ad0ed63fd49f99a6e75b9e0925793f5524be9a9164845cb2a3d3d4"
+    },
+    {
+      "player_id": 682663,
+      "local_bbe": 166,
+      "verified_points": 162,
+      "source_available": true,
+      "version": "f7aea71545c6f2772ce1faf9d63222e8f224200878770db674498b3d41559744"
+    },
+    {
+      "player_id": 682668,
+      "local_bbe": 170,
+      "verified_points": 168,
+      "source_available": true,
+      "version": "5860d3e402ef4bbfb41359f9b1c311b826dc144421839fa097b8d58dc68f34da"
+    },
+    {
+      "player_id": 682674,
+      "local_bbe": 80,
+      "verified_points": 79,
+      "source_available": true,
+      "version": "ff47282b365ff8b7408a65b5d154dfadbf2158ba73bbd885a0faed44b0bb7aa3"
+    },
+    {
+      "player_id": 682729,
+      "local_bbe": 14,
+      "verified_points": 14,
+      "source_available": true,
+      "version": "afdc7a793105c2449f8d6e84f85884031103b3bfc8dae933c67897042b764850"
+    },
+    {
+      "player_id": 682818,
+      "local_bbe": 125,
+      "verified_points": 122,
+      "source_available": true,
+      "version": "939a96e5e03ba4481b0fc494ec0a1f45760016e1b40d4bb424c2cb4dd298b8f1"
+    },
+    {
+      "player_id": 682829,
+      "local_bbe": 387,
+      "verified_points": 384,
+      "source_available": true,
+      "version": "6a37a0c3ff1febc1a6b109352cc34a1ea0e4335e13625bb1e3d6a8fa222b6267"
+    },
+    {
+      "player_id": 682848,
+      "local_bbe": 94,
+      "verified_points": 91,
+      "source_available": true,
+      "version": "8055fd928106f57682e22f29e3d22b509c6c713b8174ca89965e54778fc7c18f"
+    },
+    {
+      "player_id": 682877,
+      "local_bbe": 81,
+      "verified_points": 76,
+      "source_available": true,
+      "version": "3852ecea160883dbd1ef483e028f7858389c4470d78f1fc44633f671cac4f8a5"
+    },
+    {
+      "player_id": 682927,
+      "local_bbe": 53,
+      "verified_points": 51,
+      "source_available": true,
+      "version": "e76ae1c338f8fd04551d0382cfbf2ec9aa567eba776d602d9b4b6f1949ad2c91"
+    },
+    {
+      "player_id": 682928,
+      "local_bbe": 427,
+      "verified_points": 405,
+      "source_available": true,
+      "version": "b82ef7e3bc6936befabdc0f131954d9c9d9838459489bb2d79bd5a95542ebc2c"
+    },
+    {
+      "player_id": 682985,
+      "local_bbe": 359,
+      "verified_points": 354,
+      "source_available": true,
+      "version": "aed28eaf51470505cad1cc0d0b031adc287a7644cfef0a43cebed44fb4b350bf"
+    },
+    {
+      "player_id": 682987,
+      "local_bbe": 157,
+      "verified_points": 154,
+      "source_available": true,
+      "version": "c8f100fd24f748b6b1d5c274c70d320b65bc2e20e4e96375c95f297f3453980a"
+    },
+    {
+      "player_id": 682988,
+      "local_bbe": 28,
+      "verified_points": 27,
+      "source_available": true,
+      "version": "119b5b7e4bf7b7956d6e7618989c02662710df48dd8cf23be1d5901ad3f67a4f"
+    },
+    {
+      "player_id": 682989,
+      "local_bbe": 1,
+      "verified_points": 1,
+      "source_available": true,
+      "version": "e6074101e815b86c56375d289a36683d83adb598eab2a4f4bc45df919735ae50"
+    },
+    {
+      "player_id": 682997,
+      "local_bbe": 59,
+      "verified_points": 59,
+      "source_available": true,
+      "version": "5a1816a6bb93358e359597dba7c515c9e334e36dab01622e112371271f4593c8"
+    },
+    {
+      "player_id": 682998,
+      "local_bbe": 439,
+      "verified_points": 422,
+      "source_available": true,
+      "version": "78b2f98e915a043578fe4381b94af5c685bcc8fb28eebddaa4751c3f6f7d1072"
+    },
+    {
+      "player_id": 683002,
+      "local_bbe": 469,
+      "verified_points": 458,
+      "source_available": true,
+      "version": "1d9cad86d0d7a3098b1a5f579ace4507519f5d2fb2ba45b7b7dec73ee1fb744b"
+    },
+    {
+      "player_id": 683011,
+      "local_bbe": 165,
+      "verified_points": 160,
+      "source_available": true,
+      "version": "2de98061564a35ae2ed929f653f3e67638900809219111134aaed65ecb6e104d"
+    },
+    {
+      "player_id": 683021,
+      "local_bbe": 20,
+      "verified_points": 20,
+      "source_available": true,
+      "version": "be27f8b134fefaf69e243e796b0d96d826ce694f5c5761448253077ff9347447"
+    },
+    {
+      "player_id": 683079,
+      "local_bbe": 2,
+      "verified_points": 2,
+      "source_available": true,
+      "version": "e6e823c47b2e92abcfc5db4c9baed1dc7889abb1caaa5ee8b4b6191eb980868a"
+    },
+    {
+      "player_id": 683083,
+      "local_bbe": 343,
+      "verified_points": 333,
+      "source_available": true,
+      "version": "3fafd841e235dcf27357bc56f4e70db22d12cffdf69a025446ae3dad128c70a0"
+    },
+    {
+      "player_id": 683090,
+      "local_bbe": 8,
+      "verified_points": 7,
+      "source_available": true,
+      "version": "9a591282a36cec22c21db1ca30781c0005c0197af05e8ef599ecc8b2afb47a59"
+    },
+    {
+      "player_id": 683146,
+      "local_bbe": 300,
+      "verified_points": 293,
+      "source_available": true,
+      "version": "6fc312ec6f34e75f5155dbbd1cd1af99821d8944e3520387b10b2c71065dca09"
+    },
+    {
+      "player_id": 683227,
+      "local_bbe": 73,
+      "verified_points": 70,
+      "source_available": true,
+      "version": "163153a976d37ae27eb82792cb2a39bfdf68a5cf221039f60805a39830ee1293"
+    },
+    {
+      "player_id": 683357,
+      "local_bbe": 176,
+      "verified_points": 169,
+      "source_available": true,
+      "version": "d84890e0fcf640303e9483ebc716a51603f28951e68d615ed69064ffb4079864"
+    },
+    {
+      "player_id": 683679,
+      "local_bbe": 44,
+      "verified_points": 42,
+      "source_available": true,
+      "version": "c7be277a19ce69f2b0d0e30deb181a60d51743cdcd1ee8fdab029a03acf5c485"
+    },
+    {
+      "player_id": 683734,
+      "local_bbe": 237,
+      "verified_points": 230,
+      "source_available": true,
+      "version": "f35f9b1b32ec869c1dd5be2619c4dbc9014dbb9755b17340b3770ff4c50014a5"
+    },
+    {
+      "player_id": 683737,
+      "local_bbe": 440,
+      "verified_points": 435,
+      "source_available": true,
+      "version": "18e4b7f3284c34adf0dde28a72636720551e2b77d7eed2dfa2d4089212a76885"
+    },
+    {
+      "player_id": 683748,
+      "local_bbe": 185,
+      "verified_points": 175,
+      "source_available": true,
+      "version": "dbbe8c01a9e1326563740029b8b75063732e39deab1e8aca6103dbc84e88ca2f"
+    },
+    {
+      "player_id": 683766,
+      "local_bbe": 151,
+      "verified_points": 149,
+      "source_available": true,
+      "version": "5426aacd018eb875852de93190ef1dd3247a5cb5451da466fff9b77dcfeaedbb"
+    },
+    {
+      "player_id": 683953,
+      "local_bbe": 347,
+      "verified_points": 339,
+      "source_available": true,
+      "version": "1c3528af7cfec556973f9b9ff92c56e73965afcf80b85e09e2fee0f70f5be02c"
+    },
+    {
+      "player_id": 685133,
+      "local_bbe": 239,
+      "verified_points": 238,
+      "source_available": true,
+      "version": "131f5b7e4f181b65d95f85b3dd09caa281df6c7f39850757aca3dac507b336db"
+    },
+    {
+      "player_id": 686217,
+      "local_bbe": 308,
+      "verified_points": 302,
+      "source_available": true,
+      "version": "fcd1e9773ca17aea0ee5caf7405d62e6b47475fdc54259cf79ab4d770cff7e69"
+    },
+    {
+      "player_id": 686452,
+      "local_bbe": 96,
+      "verified_points": 93,
+      "source_available": true,
+      "version": "c00e1e6040979d067277634062534f73c5f37b3098b6c70c60ef1204186fef8b"
+    },
+    {
+      "player_id": 686469,
+      "local_bbe": 350,
+      "verified_points": 335,
+      "source_available": true,
+      "version": "f64955bf06e99378b638d79babbe62f66673c19223cb5e763b262bb329258eda"
+    },
+    {
+      "player_id": 686475,
+      "local_bbe": 104,
+      "verified_points": 101,
+      "source_available": true,
+      "version": "1cfef03fa9f5eaf6562440f6d6d7924bbc8eaa5059dbc628263507be8255e4d7"
+    },
+    {
+      "player_id": 686527,
+      "local_bbe": 370,
+      "verified_points": 364,
+      "source_available": true,
+      "version": "463b3c6a3939e4381879d48a2728f02d6154d2abdd646f3d91aaf50eb1c32ae8"
+    },
+    {
+      "player_id": 686554,
+      "local_bbe": 8,
+      "verified_points": 8,
+      "source_available": true,
+      "version": "54221ba861b94d1017f46fc020dfeef4dd70d999a3a2ff7bfff82dbc1412d98e"
+    },
+    {
+      "player_id": 686555,
+      "local_bbe": 328,
+      "verified_points": 316,
+      "source_available": true,
+      "version": "385d715044040d0dfdb83524c101006ce577ec37b68d948c395f91bc77b00335"
+    },
+    {
+      "player_id": 686611,
+      "local_bbe": 298,
+      "verified_points": 288,
+      "source_available": true,
+      "version": "670ec17dcb88915b0b52f28aef7200cade9c551a0c303000b2d0fcff9f4f4d66"
+    },
+    {
+      "player_id": 686668,
+      "local_bbe": 138,
+      "verified_points": 136,
+      "source_available": true,
+      "version": "7cf0d95bb105ad5d714cac5cc34f9a2cecd63cbd4f3610e500abac145e338358"
+    },
+    {
+      "player_id": 686681,
+      "local_bbe": 356,
+      "verified_points": 346,
+      "source_available": true,
+      "version": "7e3cdfa9c2f42c3f499b36595d6808bc2adb551a9de23757ea100a305798191b"
+    },
+    {
+      "player_id": 686765,
+      "local_bbe": 189,
+      "verified_points": 184,
+      "source_available": true,
+      "version": "6d49987da81fe65b1c0464feab0337b24f6b449e98ac235d5c422d3e16019068"
+    },
+    {
+      "player_id": 686780,
+      "local_bbe": 139,
+      "verified_points": 136,
+      "source_available": true,
+      "version": "be25914301791bc43165ff2381ce5baedea1da5f493ab0832869696bd9d18b22"
+    },
+    {
+      "player_id": 686797,
+      "local_bbe": 488,
+      "verified_points": 471,
+      "source_available": true,
+      "version": "eff73a0e9edc6145d4851fc36a48ba77726190382d772583f2aa032da3ec8ba5"
+    },
+    {
+      "player_id": 686823,
+      "local_bbe": 20,
+      "verified_points": 18,
+      "source_available": true,
+      "version": "4c8b490bf20e3c38275ac3b8b130cd9c38dbf917f59aff3d75d6053715ecb688"
+    },
+    {
+      "player_id": 686894,
+      "local_bbe": 41,
+      "verified_points": 41,
+      "source_available": true,
+      "version": "7d78a24bf6af5e73cbfb737ea6e9f2c5728f6bb0f15fa8016448f13787598eb2"
+    },
+    {
+      "player_id": 686948,
+      "local_bbe": 419,
+      "verified_points": 414,
+      "source_available": true,
+      "version": "7dc7918164f1f54992db424a601beddb0b1fe0365ba636293b5c5cedccee940b"
+    },
+    {
+      "player_id": 687093,
+      "local_bbe": 344,
+      "verified_points": 338,
+      "source_available": true,
+      "version": "b4435676da5728e8cf1c04a322a631ea7ab86e90c974e4b839e2fd2f18ffa9a6"
+    },
+    {
+      "player_id": 687221,
+      "local_bbe": 151,
+      "verified_points": 148,
+      "source_available": true,
+      "version": "e4613244c00f35e669dd3e8ee179fa20ba7f9507fc0c20d4ec2d3fb30adcdf4b"
+    },
+    {
+      "player_id": 687231,
+      "local_bbe": 109,
+      "verified_points": 102,
+      "source_available": true,
+      "version": "da966e5967b54d9327ba6d9959b868c9cdf5f32e0e6e7c26a438377561273cf9"
+    },
+    {
+      "player_id": 687263,
+      "local_bbe": 405,
+      "verified_points": 390,
+      "source_available": true,
+      "version": "3a82ef22fcc6464ca9fc5aa01ad625cf32c8ab983f5a9fbb372bb11e27a5c183"
+    },
+    {
+      "player_id": 687282,
+      "local_bbe": 56,
+      "verified_points": 55,
+      "source_available": true,
+      "version": "4f0bd640ab405396b2c893521d18422c4cec2ffca1d2766f7d619e49919d735f"
+    },
+    {
+      "player_id": 687363,
+      "local_bbe": 131,
+      "verified_points": 129,
+      "source_available": true,
+      "version": "492b61b43737d02f058d123aa5816814f9729b890d140612e8f9fe40e99622eb"
+    },
+    {
+      "player_id": 687401,
+      "local_bbe": 298,
+      "verified_points": 288,
+      "source_available": true,
+      "version": "d2fa812b801cdf2441c55ce316b1760a0b2301e9374e0cb5538968871fefa686"
+    },
+    {
+      "player_id": 687462,
+      "local_bbe": 317,
+      "verified_points": 306,
+      "source_available": true,
+      "version": "6c28d1ebd95c0b2e2a1cd0ed4bd86817c191de7acd7a074041928eebfeca1bb8"
+    },
+    {
+      "player_id": 687515,
+      "local_bbe": 79,
+      "verified_points": 77,
+      "source_available": true,
+      "version": "c31f09aeddd6ec78bbfcdea0fa5effdf1b981ee118febdbaaafe72d3002fbdea"
+    },
+    {
+      "player_id": 687529,
+      "local_bbe": 52,
+      "verified_points": 51,
+      "source_available": true,
+      "version": "9984ee00fc6cb6f4720e34cc55c7af3f4dfd808ec487791cbbe59754b0cd535e"
+    },
+    {
+      "player_id": 687551,
+      "local_bbe": 274,
+      "verified_points": 265,
+      "source_available": true,
+      "version": "2030b18811ae405978a10a79726afb9f42f2afd1c264ae58f30bca52dc0e784c"
+    },
+    {
+      "player_id": 687597,
+      "local_bbe": 109,
+      "verified_points": 106,
+      "source_available": true,
+      "version": "5c512391f8e69f784c03f97319fba125d1c3dcc05b4f2d78a86c2a84f2d83ece"
+    },
+    {
+      "player_id": 687605,
+      "local_bbe": 17,
+      "verified_points": 17,
+      "source_available": true,
+      "version": "6db3c46f04b2c39131ae05d983b445c3a7b87c984729c8ae31814cafb69709f6"
+    },
+    {
+      "player_id": 687637,
+      "local_bbe": 227,
+      "verified_points": 223,
+      "source_available": true,
+      "version": "c8276496735e7457e842ca3c77257cec36c888fa63186d8100d44b1129232755"
+    },
+    {
+      "player_id": 687749,
+      "local_bbe": 57,
+      "verified_points": 57,
+      "source_available": true,
+      "version": "0793f8e527af99a0b5bbb7b7cc3e123b00694f76de1b4ad5dde6e7524294e651"
+    },
+    {
+      "player_id": 687859,
+      "local_bbe": 320,
+      "verified_points": 316,
+      "source_available": true,
+      "version": "194cc8aaf9fc31714b91a36108f3bc7123996a834f22e383655834c4d8810bf3"
+    },
+    {
+      "player_id": 687952,
+      "local_bbe": 143,
+      "verified_points": 137,
+      "source_available": true,
+      "version": "c6822b309a258a3eaffca0050b7082668b12227c2d7eb6eab2ce19ac48292ba9"
+    },
+    {
+      "player_id": 687957,
+      "local_bbe": 118,
+      "verified_points": 114,
+      "source_available": true,
+      "version": "99e6a4d18c5be4e9e1544ba4778470b28186ee343b5b85d181bed61290add518"
+    },
+    {
+      "player_id": 688363,
+      "local_bbe": 108,
+      "verified_points": 99,
+      "source_available": true,
+      "version": "1ef4105f05ac50ebcaed890fd98858999d446bfe51b432dc3700b571ce7ec379"
+    },
+    {
+      "player_id": 689414,
+      "local_bbe": 432,
+      "verified_points": 411,
+      "source_available": true,
+      "version": "462f84b1bd99300053e864f2086e46df09ca011a3f7e1a99b6517b5f002bb843"
+    },
+    {
+      "player_id": 690022,
+      "local_bbe": 12,
+      "verified_points": 12,
+      "source_available": true,
+      "version": "cd1299cd0d15db46a581abd5d3728ca1e96cae6652baaa8e3de2d97279a6b977"
+    },
+    {
+      "player_id": 690291,
+      "local_bbe": 6,
+      "verified_points": 6,
+      "source_available": true,
+      "version": "7a5291a6fc44f86f42c4275608d13b7a770ab0f02195f35b1cc6ba71bd25808b"
+    },
+    {
+      "player_id": 690924,
+      "local_bbe": 42,
+      "verified_points": 40,
+      "source_available": true,
+      "version": "06f731a975e5fb83b578963c6270caabb726f8b2757f96281dfa8e3d138f2916"
+    },
+    {
+      "player_id": 690976,
+      "local_bbe": 162,
+      "verified_points": 159,
+      "source_available": true,
+      "version": "d7daca5822c641db94ca57b5e0ace93a8a8e95e671123f6fc18587e13f7873b4"
+    },
+    {
+      "player_id": 690984,
+      "local_bbe": 149,
+      "verified_points": 145,
+      "source_available": true,
+      "version": "a36534c5e1ffb9964fa031395f0b42589597a6e0f7bf2ecdd664edc3ffbda3ea"
+    },
+    {
+      "player_id": 690993,
+      "local_bbe": 302,
+      "verified_points": 294,
+      "source_available": true,
+      "version": "a5b8a74efc8099939979b20f5151ab5497f51d57dc4a5b870e03ad168f1fd3fe"
+    },
+    {
+      "player_id": 691002,
+      "local_bbe": 32,
+      "verified_points": 30,
+      "source_available": true,
+      "version": "e700c7ee88b2f984047c8662ff3138185080d737152b3008920a4933a79cc058"
+    },
+    {
+      "player_id": 691011,
+      "local_bbe": 136,
+      "verified_points": 128,
+      "source_available": true,
+      "version": "4181ad9d8ee52cb1170b6421085a43f36b72a3c61c54df5bb4413e68a226af61"
+    },
+    {
+      "player_id": 691016,
+      "local_bbe": 306,
+      "verified_points": 297,
+      "source_available": true,
+      "version": "e5e78bf7f72f6459b23bfb153c1be446193fac75f442ec6cc8ab94179bb8da0b"
+    },
+    {
+      "player_id": 691019,
+      "local_bbe": 70,
+      "verified_points": 70,
+      "source_available": true,
+      "version": "7feed874636bc57e80038d7a364b7a523a7b8f254078506cb6a4868270dcbbd8"
+    },
+    {
+      "player_id": 691023,
+      "local_bbe": 439,
+      "verified_points": 427,
+      "source_available": true,
+      "version": "10ba7c5f965a93d7e417511a38d7ee7d1ef768ea3cb2dad172fd13ad463dd992"
+    },
+    {
+      "player_id": 691026,
+      "local_bbe": 361,
+      "verified_points": 351,
+      "source_available": true,
+      "version": "336ff885b4bc59126162a9f94283f5cae1e499d359b7104d1fc58cbdcb5ed13b"
+    },
+    {
+      "player_id": 691176,
+      "local_bbe": 161,
+      "verified_points": 153,
+      "source_available": true,
+      "version": "1ddb568a451205d4cba9c3c3a83be0474709e289d2355b7f4f14a83371c680a4"
+    },
+    {
+      "player_id": 691181,
+      "local_bbe": 29,
+      "verified_points": 28,
+      "source_available": true,
+      "version": "441e811c028176f5afc2f7194c96049fcd3be6c883d1325f13d943fde5bef5dd"
+    },
+    {
+      "player_id": 691182,
+      "local_bbe": 72,
+      "verified_points": 69,
+      "source_available": true,
+      "version": "fd6485bf8975cb2bdaa22c2a89c47eca6e4b9012f91c14502b7b1c47191782f5"
+    },
+    {
+      "player_id": 691277,
+      "local_bbe": 31,
+      "verified_points": 28,
+      "source_available": true,
+      "version": "04207d893a3c85c03bebf74ea9b922cf3494eb446942d21cff723ceb3d9e7a3b"
+    },
+    {
+      "player_id": 691373,
+      "local_bbe": 32,
+      "verified_points": 32,
+      "source_available": true,
+      "version": "42518449ad336005bb03893e5552a4692ab9872d875a53eba3ef45356aa48102"
+    },
+    {
+      "player_id": 691406,
+      "local_bbe": 490,
+      "verified_points": 462,
+      "source_available": true,
+      "version": "4b121d99521441e4851679d554d3562edc7e28c6f525aa0605d02fb6355b11b9"
+    },
+    {
+      "player_id": 691458,
+      "local_bbe": 160,
+      "verified_points": 156,
+      "source_available": true,
+      "version": "12ea49dcba34962700569bbb6a14cf3ed61b1fc2a2a08d64812f81d2aef8d9d6"
+    },
+    {
+      "player_id": 691594,
+      "local_bbe": 424,
+      "verified_points": 410,
+      "source_available": true,
+      "version": "188956bd9babb222b48b2b6c0ef943be932a8445de9e92dd73354c582ecfca06"
+    },
+    {
+      "player_id": 691620,
+      "local_bbe": 1,
+      "verified_points": 1,
+      "source_available": true,
+      "version": "4ef98d8cdff68cc8cd4028882d95dd40165db284a8ca77ec369875d46b5445a9"
+    },
+    {
+      "player_id": 691718,
+      "local_bbe": 444,
+      "verified_points": 425,
+      "source_available": true,
+      "version": "b592950aa63dc02ffa78f882525f536dc2eecbeea7462a4b4b63f33fc0a1dc43"
+    },
+    {
+      "player_id": 691720,
+      "local_bbe": 314,
+      "verified_points": 304,
+      "source_available": true,
+      "version": "628b8e3f4c85eaaab997483a2fe248b45242893f5b5a417201a6f22e3b687f68"
+    },
+    {
+      "player_id": 691723,
+      "local_bbe": 275,
+      "verified_points": 265,
+      "source_available": true,
+      "version": "4b285a6819a320bcf57a04a8ada5799c3f3b7d56c69915022b30122ffe55514e"
+    },
+    {
+      "player_id": 691728,
+      "local_bbe": 40,
+      "verified_points": 38,
+      "source_available": true,
+      "version": "28f3dd793ace3a1e1bbc7fdfee518088f175810e924420377f75d0a10b70477b"
+    },
+    {
+      "player_id": 691740,
+      "local_bbe": 114,
+      "verified_points": 110,
+      "source_available": true,
+      "version": "1ac986fb52d686f92a91ec26fccf2e3a9cd43995604a5069292dda3c5b2da239"
+    },
+    {
+      "player_id": 691777,
+      "local_bbe": 168,
+      "verified_points": 161,
+      "source_available": true,
+      "version": "8d6554bb0add98dc18ecc386bc193b520c8d65ee06e481f2f8ceec60c554cb30"
+    },
+    {
+      "player_id": 691781,
+      "local_bbe": 232,
+      "verified_points": 228,
+      "source_available": true,
+      "version": "8b63f216cf206cf7cd1aaad31849c09a4bd3bd2ee5c787c71810a4b6cf8b51f2"
+    },
+    {
+      "player_id": 691783,
+      "local_bbe": 86,
+      "verified_points": 84,
+      "source_available": true,
+      "version": "619179f3973fb07ab25b3e3b13220708862fdc281dcb5b89ffc06f5ed4a7a842"
+    },
+    {
+      "player_id": 691785,
+      "local_bbe": 172,
+      "verified_points": 167,
+      "source_available": true,
+      "version": "8ee15611d3633fab3e68673c8bde874a81873701181f7ea7822a1d8b1dbcc3f6"
+    },
+    {
+      "player_id": 691788,
+      "local_bbe": 227,
+      "verified_points": 218,
+      "source_available": true,
+      "version": "bd7affca72003cda18aefc1a803835e86f857a9d7232aeb786675c3fe94c1a17"
+    },
+    {
+      "player_id": 691858,
+      "local_bbe": 21,
+      "verified_points": 19,
+      "source_available": true,
+      "version": "51fbd3fcb01d059ad8cf848056523ca613f3d7318ed981098231d8a2f02508c3"
+    },
+    {
+      "player_id": 691907,
+      "local_bbe": 26,
+      "verified_points": 26,
+      "source_available": true,
+      "version": "bf414c5306d55d2c0a701c91ffa59b413c29804ccb561702b30a8b3f9afc3724"
+    },
+    {
+      "player_id": 692216,
+      "local_bbe": 14,
+      "verified_points": 14,
+      "source_available": true,
+      "version": "1d599e057251e313c511d405620eefb0aabff8f66954ec3509c2a20a5fd566d5"
+    },
+    {
+      "player_id": 693304,
+      "local_bbe": 453,
+      "verified_points": 450,
+      "source_available": true,
+      "version": "4837630cf03f441f1b0eaf8a00affb70f0aaacc5891ee3113f39d501cf9395e8"
+    },
+    {
+      "player_id": 693306,
+      "local_bbe": 3,
+      "verified_points": 3,
+      "source_available": true,
+      "version": "be89c566741d97467c53bf9cdcd7da8cf24345748def2f782fb39bffff511811"
+    },
+    {
+      "player_id": 693307,
+      "local_bbe": 418,
+      "verified_points": 404,
+      "source_available": true,
+      "version": "cea04c2ac07fd80414a0d7283a3c0d222e0b686ac90a85267312892f00ab8c5a"
+    },
+    {
+      "player_id": 693409,
+      "local_bbe": 33,
+      "verified_points": 31,
+      "source_available": true,
+      "version": "a8ca469c5d71780d3e91d90dabec7280bafb140f719ce1a5d8f9ed1987a84a19"
+    },
+    {
+      "player_id": 693459,
+      "local_bbe": 9,
+      "verified_points": 9,
+      "source_available": true,
+      "version": "b52a20bacadc2afcde5b72208695abb6f11124988c37ad264b4d9e0db2ed8223"
+    },
+    {
+      "player_id": 694025,
+      "local_bbe": 29,
+      "verified_points": 28,
+      "source_available": true,
+      "version": "cae4b2070160cbb0cdb2b8d75e113a1fb595bc01ef44caa3221a58b4e33f3b16"
+    },
+    {
+      "player_id": 694192,
+      "local_bbe": 390,
+      "verified_points": 378,
+      "source_available": true,
+      "version": "e29b3bf0af2224299ad03f912fabf3f7ab3f8df0ffc3136789f81dea4a3fd806"
+    },
+    {
+      "player_id": 694197,
+      "local_bbe": 106,
+      "verified_points": 105,
+      "source_available": true,
+      "version": "1bd1fdedb2fa0e4d90e845eb75f0a15f654bbd614a1e6c8dce19f2e1b275c076"
+    },
+    {
+      "player_id": 694203,
+      "local_bbe": 207,
+      "verified_points": 204,
+      "source_available": true,
+      "version": "958c07cc4c67344d09039c9403725d9d592974446181569f2d7f0355e736a40e"
+    },
+    {
+      "player_id": 694208,
+      "local_bbe": 239,
+      "verified_points": 234,
+      "source_available": true,
+      "version": "3393242e098ec90c51923731f8595a7b6f423da70a13bc33382cbfc229196e95"
+    },
+    {
+      "player_id": 694212,
+      "local_bbe": 257,
+      "verified_points": 252,
+      "source_available": true,
+      "version": "82315442930bec9003453ba70276c267999c8f5b5acfc1ced4c770541467f948"
+    },
+    {
+      "player_id": 694224,
+      "local_bbe": 6,
+      "verified_points": 5,
+      "source_available": true,
+      "version": "6b09c318915026dec80759b6801d28ec26ff7999ae3a41785b16dd94c21aeddc"
+    },
+    {
+      "player_id": 694249,
+      "local_bbe": 250,
+      "verified_points": 245,
+      "source_available": true,
+      "version": "ad5f38c64027e7d1d1d7751f1572990e4bd27c104c7620f1c363dd2cb9ad39b4"
+    },
+    {
+      "player_id": 694362,
+      "local_bbe": 110,
+      "verified_points": 109,
+      "source_available": true,
+      "version": "29413b71f36e9308864579788df66e27fdd541d8ab62681d0e4712e9ba2dccda"
+    },
+    {
+      "player_id": 694371,
+      "local_bbe": 96,
+      "verified_points": 92,
+      "source_available": true,
+      "version": "20276ee5c041bc1fd947ebd1c0655a2c67dc1e1e4754fedd8a2cf9683980b3b4"
+    },
+    {
+      "player_id": 694374,
+      "local_bbe": 240,
+      "verified_points": 236,
+      "source_available": true,
+      "version": "b062b63eb9f173002f64d8efe7a9c46c7d478819b51d6b3429425b1b2d6775cb"
+    },
+    {
+      "player_id": 694376,
+      "local_bbe": 83,
+      "verified_points": 80,
+      "source_available": true,
+      "version": "9db10e828f9da160c80ea43a5e3c0fde1f11119682df2eb8233b5285c7e5a99c"
+    },
+    {
+      "player_id": 694377,
+      "local_bbe": 80,
+      "verified_points": 79,
+      "source_available": true,
+      "version": "f7289b2179089d6259a98c079401910c93ef4970bcfc157089be18ed52055a41"
+    },
+    {
+      "player_id": 694378,
+      "local_bbe": 167,
+      "verified_points": 163,
+      "source_available": true,
+      "version": "174e923cf5c8d5a9546c21f65f398bfad93ef56a294c191d23b522fedb8276c6"
+    },
+    {
+      "player_id": 694384,
+      "local_bbe": 340,
+      "verified_points": 335,
+      "source_available": true,
+      "version": "bb3dbf5803b4b8258797962081b09c3ce6a21cf7f13169af84b393ff41a1703d"
+    },
+    {
+      "player_id": 694388,
+      "local_bbe": 73,
+      "verified_points": 72,
+      "source_available": true,
+      "version": "466afa94657d53496bdd3c80e72cd1cba64f105620ad59c912e45e8e76677d57"
+    },
+    {
+      "player_id": 694410,
+      "local_bbe": 37,
+      "verified_points": 35,
+      "source_available": true,
+      "version": "2b1dd9563a7bf725e5a13d8b2bc0f51786d6e680b53de3d8d9f32f3c3ca64769"
+    },
+    {
+      "player_id": 694497,
+      "local_bbe": 289,
+      "verified_points": 275,
+      "source_available": true,
+      "version": "3b993133fc2f4200d5b224a69bb571357d62013199b20cb48c05f203ae3920bd"
+    },
+    {
+      "player_id": 694514,
+      "local_bbe": 48,
+      "verified_points": 48,
+      "source_available": true,
+      "version": "0a170cb3ceb064b99a3a0510cc855ee8bcbd43b63ccc9ec13fbe0c57ea164e59"
+    },
+    {
+      "player_id": 694671,
+      "local_bbe": 305,
+      "verified_points": 290,
+      "source_available": true,
+      "version": "f13c250cca788014943259e422303db8a172905667eafe8db59c27c498b9bb4c"
+    },
+    {
+      "player_id": 694673,
+      "local_bbe": 93,
+      "verified_points": 90,
+      "source_available": true,
+      "version": "6ae919b3d014da110754116da8a3b23e4cbf18c3be862571187d2912cf327173"
+    },
+    {
+      "player_id": 694728,
+      "local_bbe": 143,
+      "verified_points": 138,
+      "source_available": true,
+      "version": "7429921cea08167ee036abe25616ac9ad901360939b7c8b08b2ee1be9c64f368"
+    },
+    {
+      "player_id": 694876,
+      "local_bbe": 9,
+      "verified_points": 9,
+      "source_available": true,
+      "version": "6399b535ce505e700ad25c88ed021cfa8a072e6b8e0e2785dcef9551e14f3710"
+    },
+    {
+      "player_id": 695020,
+      "local_bbe": 23,
+      "verified_points": 22,
+      "source_available": true,
+      "version": "e94b4d0f02a00ad9d80eb02211b1b400c82c1a64e3f06ac1d7c00a526b873dda"
+    },
+    {
+      "player_id": 695238,
+      "local_bbe": 28,
+      "verified_points": 28,
+      "source_available": true,
+      "version": "a17f90b2584145156a619ebe2828ed7672f5f9c1edc0e8f522d410cd4399f1d7"
+    },
+    {
+      "player_id": 695257,
+      "local_bbe": 33,
+      "verified_points": 32,
+      "source_available": true,
+      "version": "78817e9e0080363391835a4183932695081d871de2be584a7229d22751dec555"
+    },
+    {
+      "player_id": 695336,
+      "local_bbe": 116,
+      "verified_points": 114,
+      "source_available": true,
+      "version": "1141716be447b8490a223cd90a561b88b40a001a7fa8794aebe4b1c05f0a40ea"
+    },
+    {
+      "player_id": 695391,
+      "local_bbe": 29,
+      "verified_points": 27,
+      "source_available": true,
+      "version": "7a8cccd88c3975f96785ac896738a75005f5a3ecd2535acaced7f95466ee405e"
+    },
+    {
+      "player_id": 695490,
+      "local_bbe": 113,
+      "verified_points": 109,
+      "source_available": true,
+      "version": "6dffff6de4b89b010ce84b242f32ef5e97a7fc10d35a60e87841b55d39dc2866"
+    },
+    {
+      "player_id": 695491,
+      "local_bbe": 68,
+      "verified_points": 66,
+      "source_available": true,
+      "version": "d3c29064207d2a02f7b4edf082ea20b2e1f60f608b7ae6badcd3d1d3707b7cae"
+    },
+    {
+      "player_id": 695506,
+      "local_bbe": 369,
+      "verified_points": 366,
+      "source_available": true,
+      "version": "2e246fec25aa0ecd2c070f2515ce7b91ce15959c113a142533599f4bf189b5b6"
+    },
+    {
+      "player_id": 695508,
+      "local_bbe": 44,
+      "verified_points": 41,
+      "source_available": true,
+      "version": "ee776ed22d3b37cf843683a4fb81fb7214b73d770f4033305070d7ce7e9eea76"
+    },
+    {
+      "player_id": 695578,
+      "local_bbe": 338,
+      "verified_points": 334,
+      "source_available": true,
+      "version": "53a478909ca764301933c1df6c832030a781bebe7c39bd414911ac44276ee84a"
+    },
+    {
+      "player_id": 695600,
+      "local_bbe": 364,
+      "verified_points": 349,
+      "source_available": true,
+      "version": "2e99772e9480226dc45ee18719476b89e4d1c982ee228aea0b8c638bcbbfe9c6"
+    },
+    {
+      "player_id": 695657,
+      "local_bbe": 343,
+      "verified_points": 328,
+      "source_available": true,
+      "version": "57768e6aad0f7560a6d8f5ea1d2cf3286dd1acf412d7279e5f365d0700bd63e7"
+    },
+    {
+      "player_id": 695670,
+      "local_bbe": 72,
+      "verified_points": 70,
+      "source_available": true,
+      "version": "3ec07acd11ac40f5638bdf7908b7e4fe80412e002c9f0001d187516908a77bc8"
+    },
+    {
+      "player_id": 695681,
+      "local_bbe": 87,
+      "verified_points": 84,
+      "source_available": true,
+      "version": "dfe0000e361fac4d59b9ce54448af054e883db065ecfd7c0fb174c35ead5f9a1"
+    },
+    {
+      "player_id": 695720,
+      "local_bbe": 155,
+      "verified_points": 154,
+      "source_available": true,
+      "version": "794296e17d67408e911fabee29c9e7375a3eaed01674126463fb2c94418d3a7c"
+    },
+    {
+      "player_id": 695731,
+      "local_bbe": 252,
+      "verified_points": 248,
+      "source_available": true,
+      "version": "ded9f895d11373f765df715442d3803b6d59c1987856f44968992396c1dad753"
+    },
+    {
+      "player_id": 695734,
+      "local_bbe": 482,
+      "verified_points": 469,
+      "source_available": true,
+      "version": "783e969d7e3d590510a3dd19230db863d372e102577567546d0c983c66789186"
+    },
+    {
+      "player_id": 696030,
+      "local_bbe": 168,
+      "verified_points": 164,
+      "source_available": true,
+      "version": "c5b0e5e2a3d9d1639f51d388bc3a1412788ed79f0ff94511b2bd6b867edba74f"
+    },
+    {
+      "player_id": 696100,
+      "local_bbe": 348,
+      "verified_points": 332,
+      "source_available": true,
+      "version": "cf3c7ad718121d9288500295b695a421a9a5ff25b071894a0f379188dcf6302b"
+    },
+    {
+      "player_id": 696135,
+      "local_bbe": 56,
+      "verified_points": 55,
+      "source_available": true,
+      "version": "0bc2b7d2654b18cd42f2022bf912b1a3f2282b19ccbc4c285cc16e99b6340e2b"
+    },
+    {
+      "player_id": 696285,
+      "local_bbe": 350,
+      "verified_points": 341,
+      "source_available": true,
+      "version": "424a33198f80947de47c72029552e60592bca0f7a82f616fdd846771aba6c5e9"
+    },
+    {
+      "player_id": 699013,
+      "local_bbe": 136,
+      "verified_points": 133,
+      "source_available": true,
+      "version": "6388b86db4bb7862c61944b290fb5af1a1658696f67cf61010ec19aff133fe5b"
+    },
+    {
+      "player_id": 699024,
+      "local_bbe": 70,
+      "verified_points": 69,
+      "source_available": true,
+      "version": "0a508d988a68384d1a307cee2f1ba7573b5d0ea627d04ac7b32f27ddfb4bc500"
+    },
+    {
+      "player_id": 699115,
+      "local_bbe": 33,
+      "verified_points": 32,
+      "source_available": true,
+      "version": "06c3ed9b5b04136b3ac4cafd4fed4be5759b5850bf70d56febfd36762acbbcaa"
+    },
+    {
+      "player_id": 699302,
+      "local_bbe": 105,
+      "verified_points": 102,
+      "source_available": true,
+      "version": "4c64ea31269855c29635b210fcc7e123035c32bc3581be132b996a23fd7fe02e"
+    },
+    {
+      "player_id": 699393,
+      "local_bbe": 195,
+      "verified_points": 189,
+      "source_available": true,
+      "version": "6dd424dd90d9498fad4ea42d9408a650820c0c831b4223cb05fbbd543102ea6c"
+    },
+    {
+      "player_id": 699625,
+      "local_bbe": 87,
+      "verified_points": 85,
+      "source_available": true,
+      "version": "e8c268238c6b09b299c66592d4c1c66b7be1728a9114a7fbdbf75585bd220c86"
+    },
+    {
+      "player_id": 699912,
+      "local_bbe": 158,
+      "verified_points": 151,
+      "source_available": true,
+      "version": "80843daa758b67f05085b4a754cb063a009b6bc3a7e2fd7834e329d67e307d57"
+    },
+    {
+      "player_id": 700246,
+      "local_bbe": 25,
+      "verified_points": 24,
+      "source_available": true,
+      "version": "c90d8098e5c6a14e7fd88328ffe43d665b72cc5518199f6cf91ef0196b4f24a7"
+    },
+    {
+      "player_id": 700250,
+      "local_bbe": 414,
+      "verified_points": 410,
+      "source_available": true,
+      "version": "7ea7dfcfbafd49d1cf2de638b36ae9f4fcda774c04019b168c9f259eb3caa8c0"
+    },
+    {
+      "player_id": 700337,
+      "local_bbe": 151,
+      "verified_points": 149,
+      "source_available": true,
+      "version": "81217a81cd9e99c35c6667f35c74c8c34a035755f7a41c52be3d980e65988455"
+    },
+    {
+      "player_id": 700652,
+      "local_bbe": 6,
+      "verified_points": 5,
+      "source_available": true,
+      "version": "7f27924eef92d9c19561d36181262c8900f274db1e947f501e0354324f8b0dc8"
+    },
+    {
+      "player_id": 700932,
+      "local_bbe": 200,
+      "verified_points": 193,
+      "source_available": true,
+      "version": "e0a4f948d1b29e632489ef8ad4a61074c346a29a959b0a681e1cade699402ded"
+    },
+    {
+      "player_id": 701162,
+      "local_bbe": 85,
+      "verified_points": 84,
+      "source_available": true,
+      "version": "a84a7e995326cfd69d5449ccb16a7fb4d6ee63b4a2ae7b1e32f7cb706ca9f343"
+    },
+    {
+      "player_id": 701305,
+      "local_bbe": 44,
+      "verified_points": 43,
+      "source_available": true,
+      "version": "8402c97380af6cfdac710b81be9462b567372bc71601c77005f88f505b6bb43c"
+    },
+    {
+      "player_id": 701350,
+      "local_bbe": 146,
+      "verified_points": 146,
+      "source_available": true,
+      "version": "9180911b8b68f048ee492f4b505d9338dab838ed1a4a413ed88357d3cee2e5b7"
+    },
+    {
+      "player_id": 701358,
+      "local_bbe": 368,
+      "verified_points": 357,
+      "source_available": true,
+      "version": "85753bceaaf26f71638b3ecb45883674b6260a363957755993ddb9d8a79e0257"
+    },
+    {
+      "player_id": 701398,
+      "local_bbe": 478,
+      "verified_points": 472,
+      "source_available": true,
+      "version": "49b52fef2a2b9bc98d9a68323ea1c43777abda11da320ed75309af149e0d5925"
+    },
+    {
+      "player_id": 701538,
+      "local_bbe": 460,
+      "verified_points": 451,
+      "source_available": true,
+      "version": "37c947cfa9bfdb419b6a85493dc513108bb59e26c4f42b5dd5927537b0d040ed"
+    },
+    {
+      "player_id": 701649,
+      "local_bbe": 6,
+      "verified_points": 6,
+      "source_available": true,
+      "version": "fc4f1597ecc258e6ec745bb76943c70914ed36aa1037ab97a798a7fa1a8c2eb2"
+    },
+    {
+      "player_id": 701675,
+      "local_bbe": 360,
+      "verified_points": 348,
+      "source_available": true,
+      "version": "3f7cde1c93bf56c9ef2e8df836c11ef6214988fd3ad86187986e5ed6e0c056b8"
+    },
+    {
+      "player_id": 701678,
+      "local_bbe": 247,
+      "verified_points": 236,
+      "source_available": true,
+      "version": "b14b2387d1a2b8a03ecec11f87d474c933487d9c28796996b087c869a1f416c8"
+    },
+    {
+      "player_id": 701762,
+      "local_bbe": 211,
+      "verified_points": 207,
+      "source_available": true,
+      "version": "0ba0f1a6e49ef59d91f719980c4f0c76886715b44cce00a6ec62546d8060ae88"
+    },
+    {
+      "player_id": 701785,
+      "local_bbe": 90,
+      "verified_points": 87,
+      "source_available": true,
+      "version": "47f7c55f2cdebaffaf37f25dc204c757243c8c46451b48c207b0b707800fbace"
+    },
+    {
+      "player_id": 701807,
+      "local_bbe": 454,
+      "verified_points": 451,
+      "source_available": true,
+      "version": "e80c0cdec6a0296ec2871d83d8223d0ca0b58d13ca7f5d25ceb25072c184f93c"
+    },
+    {
+      "player_id": 701852,
+      "local_bbe": 98,
+      "verified_points": 96,
+      "source_available": true,
+      "version": "21e5532e1836b845da1bd457da21587db683548a77fa13e7cd5f7b182c5b4c61"
+    },
+    {
+      "player_id": 702176,
+      "local_bbe": 70,
+      "verified_points": 67,
+      "source_available": true,
+      "version": "332a28a4b44fa1c8111f0d7f0b1180dc7cac71ab730b74f8e41e1c84be38a253"
+    },
+    {
+      "player_id": 702222,
+      "local_bbe": 353,
+      "verified_points": 346,
+      "source_available": true,
+      "version": "5df21807286f784778c800bf5ffa22cf5ec3aaa0d8051c5512ec73b284da44aa"
+    },
+    {
+      "player_id": 702284,
+      "local_bbe": 472,
+      "verified_points": 457,
+      "source_available": true,
+      "version": "6e3657a234ed29452df8357d8579b35d76a12fa7ac66c7c957b344dbc3414ab9"
+    },
+    {
+      "player_id": 702332,
+      "local_bbe": 440,
+      "verified_points": 429,
+      "source_available": true,
+      "version": "f48f2771ed8fd968d1241ab92b64d871155c96f3bff703102eaf084f569ebeb8"
+    },
+    {
+      "player_id": 702616,
+      "local_bbe": 236,
+      "verified_points": 228,
+      "source_available": true,
+      "version": "1af518fbba275d8bc3ba47991dbdf7649c6ee004001df3510fbb88adff512cb9"
+    },
+    {
+      "player_id": 703155,
+      "local_bbe": 28,
+      "verified_points": 27,
+      "source_available": true,
+      "version": "92d4669a3442013c89c2175254bd2296fe5c31749bf1be4e14482ba2ded123b8"
+    },
+    {
+      "player_id": 703197,
+      "local_bbe": 30,
+      "verified_points": 30,
+      "source_available": true,
+      "version": "93ff0dcd6d58ee6b818b9b794ee945a22d54b8e37fef840ce970c6f2d3fc89bb"
+    },
+    {
+      "player_id": 703492,
+      "local_bbe": 25,
+      "verified_points": 24,
+      "source_available": true,
+      "version": "05d0f93b14d7743f3ddc00cd18e8b573d56770a684982d58b466279c0858d568"
+    },
+    {
+      "player_id": 703520,
+      "local_bbe": 126,
+      "verified_points": 125,
+      "source_available": true,
+      "version": "58a8c88b8b4fae3c09c2fad66220a6c122a3ee44c3e18ea998181accf05099bd"
+    },
+    {
+      "player_id": 703601,
+      "local_bbe": 142,
+      "verified_points": 137,
+      "source_available": true,
+      "version": "9d23c61dd713399ebd27c90d57358e440d6e56f251b6c72db460443f7a37298b"
+    },
+    {
+      "player_id": 703607,
+      "local_bbe": 285,
+      "verified_points": 280,
+      "source_available": true,
+      "version": "37e105561b718f5a790c7b2cdce0a775eb4373487712992254a18f226a43a03a"
+    },
+    {
+      "player_id": 800050,
+      "local_bbe": 416,
+      "verified_points": 402,
+      "source_available": true,
+      "version": "2910b53a3a9f425856ebf845d0b23d7e7d86e96e76079cff7f2ab1fcfb6d3121"
+    },
+    {
+      "player_id": 800325,
+      "local_bbe": 147,
+      "verified_points": 142,
+      "source_available": true,
+      "version": "579e5bf176d3f4d5fda5a7c1f54562700cf474d4edc2e1a0e3c9774b71446034"
+    },
+    {
+      "player_id": 800543,
+      "local_bbe": 26,
+      "verified_points": 26,
+      "source_available": true,
+      "version": "8697db6ea99344c90e336caaf7d9eea75d1659f1a1a06b3d970dd8330a12aaa8"
+    },
+    {
+      "player_id": 801126,
+      "local_bbe": 38,
+      "verified_points": 38,
+      "source_available": true,
+      "version": "71ebe2393d62d1d586fdaa0495f50b3425cce58eb5d5dd7012a0884625aaaad0"
+    },
+    {
+      "player_id": 801501,
+      "local_bbe": 24,
+      "verified_points": 24,
+      "source_available": true,
+      "version": "8f90b3b6f15c54845c8539acf78caf8adbfed02ebd6cb2c69e0b8c383e230b16"
+    },
+    {
+      "player_id": 802139,
+      "local_bbe": 435,
+      "verified_points": 427,
+      "source_available": true,
+      "version": "ed4c68ccf1fb8d30f4151b4087150642a34264bc12dfb25bbc947a4f9363a828"
+    },
+    {
+      "player_id": 802415,
+      "local_bbe": 538,
+      "verified_points": 529,
+      "source_available": true,
+      "version": "8575d622c1ed4cfc1ff486275be7f8366e3172004816a599bcd4ee16f47d5b3c"
+    },
+    {
+      "player_id": 803011,
+      "local_bbe": 403,
+      "verified_points": 398,
+      "source_available": true,
+      "version": "747ffea175057ce7d10e2d55a0471b6d45de5f951b37089e9295639c66951980"
+    },
+    {
+      "player_id": 804606,
+      "local_bbe": 232,
+      "verified_points": 231,
+      "source_available": true,
+      "version": "47d383c85533b2f2d3af84203c56f0b907410c98d9e0e98404a3835addc98891"
+    },
+    {
+      "player_id": 804668,
+      "local_bbe": 103,
+      "verified_points": 103,
+      "source_available": true,
+      "version": "7fac5aa973d7acdc02bc0dadd90110e1015d7568370edee88e2e5beeeb901ec0"
+    },
+    {
+      "player_id": 805249,
+      "local_bbe": 15,
+      "verified_points": 15,
+      "source_available": true,
+      "version": "338af7f5da3d618b9ccbd8480b577d2bf31b1df74e4777646b2b97214603d256"
+    },
+    {
+      "player_id": 805300,
+      "local_bbe": 397,
+      "verified_points": 385,
+      "source_available": true,
+      "version": "4566c2364cec285a47d96766821f149bce7d7a94d0b5bf9b546e1cafd70126ce"
+    },
+    {
+      "player_id": 805346,
+      "local_bbe": 10,
+      "verified_points": 9,
+      "source_available": true,
+      "version": "ec50003c4420501c8194e04fe098a3407387758e9034b9231e6716aaab0e4ca7"
+    },
+    {
+      "player_id": 805347,
+      "local_bbe": 92,
+      "verified_points": 92,
+      "source_available": true,
+      "version": "d8a7436284842186cc70f3f0be14f63e3d6e0d25f9b46e5f051e5ee34032953b"
+    },
+    {
+      "player_id": 805367,
+      "local_bbe": 434,
+      "verified_points": 425,
+      "source_available": true,
+      "version": "35e26ef9942dedd1ff5f8fa039c2c6af63682a2213c2442d374a58c44d819f22"
+    },
+    {
+      "player_id": 805672,
+      "local_bbe": 6,
+      "verified_points": 6,
+      "source_available": true,
+      "version": "cb6f7e572d869a98ba74b2d0f3b89b83a71a236508227762b8b1e9139344865f"
+    },
+    {
+      "player_id": 805779,
+      "local_bbe": 283,
+      "verified_points": 278,
+      "source_available": true,
+      "version": "078b87e8851a54012f3c0ba87622a7cfb025a96419740585dbe9fdb0be8c079a"
+    },
+    {
+      "player_id": 805805,
+      "local_bbe": 66,
+      "verified_points": 64,
+      "source_available": true,
+      "version": "9cbd8a935ecbf60b6da3f0d16429e4093684e850c3ca76c10cef7ed20dc0f039"
+    },
+    {
+      "player_id": 805808,
+      "local_bbe": 509,
+      "verified_points": 490,
+      "source_available": true,
+      "version": "18d1741c7405b5b47121aa4befb91a21c3c252b4e22028704f109b0687832f74"
+    },
+    {
+      "player_id": 805811,
+      "local_bbe": 270,
+      "verified_points": 265,
+      "source_available": true,
+      "version": "007af99c67cb9e6616b198421bde6dd8c6e13ee1eaa55a4013670a4aa1865e3f"
+    },
+    {
+      "player_id": 805904,
+      "local_bbe": 30,
+      "verified_points": 29,
+      "source_available": true,
+      "version": "7c9611801c02c037df068ef7762d28bd512804892b90e1a77743ac97e7a12628"
+    },
+    {
+      "player_id": 805999,
+      "local_bbe": 319,
+      "verified_points": 314,
+      "source_available": true,
+      "version": "59d03303201fc2a8f41bb25919a2c17f222c4565c42391f7f7640fc7a7d46447"
+    },
+    {
+      "player_id": 806068,
+      "local_bbe": 141,
+      "verified_points": 133,
+      "source_available": true,
+      "version": "f6cd03720c04ef9150914dda47dd09784758f79c9965b65c3916230e70292216"
+    },
+    {
+      "player_id": 806146,
+      "local_bbe": 111,
+      "verified_points": 109,
+      "source_available": true,
+      "version": "adcf1e66bf84ccad50cc8ad093393432b48c35eedf48cf7290c7e4a633fb6ddf"
+    },
+    {
+      "player_id": 806198,
+      "local_bbe": 190,
+      "verified_points": 189,
+      "source_available": true,
+      "version": "551e6d7b11c3374a64f1329d33b111e0a2300ce5e222b4477e27203ad0f8caed"
+    },
+    {
+      "player_id": 806367,
+      "local_bbe": 88,
+      "verified_points": 85,
+      "source_available": true,
+      "version": "a9c4c54967da3d7f54b754b861c3596e4d9ada0e20532312efb2b47e03c821e7"
+    },
+    {
+      "player_id": 806956,
+      "local_bbe": 30,
+      "verified_points": 30,
+      "source_available": true,
+      "version": "10ff8955abc6cdb82e63ff781409e19c3ccca5949b057e8db1a4fa51d005a008"
+    },
+    {
+      "player_id": 807712,
+      "local_bbe": 451,
+      "verified_points": 436,
+      "source_available": true,
+      "version": "74799de93632658c3ff13ad08ad00c3e67594ea83b2db2fd5c649b9ef696d480"
+    },
+    {
+      "player_id": 807713,
+      "local_bbe": 143,
+      "verified_points": 139,
+      "source_available": true,
+      "version": "cee1eea9c28e0e657454128904390c6af6d5a007294c7b4df3ad53750ee68d7d"
+    },
+    {
+      "player_id": 807726,
+      "local_bbe": 53,
+      "verified_points": 49,
+      "source_available": true,
+      "version": "d42e31c014483856518e30218230238006ce382830353d607d3df07eb3441019"
+    },
+    {
+      "player_id": 807727,
+      "local_bbe": 74,
+      "verified_points": 70,
+      "source_available": true,
+      "version": "8d8d851165ae3544f33a76859077ee6b89ae777e0d104dabfeb02274bd59cf5e"
+    },
+    {
+      "player_id": 807747,
+      "local_bbe": 25,
+      "verified_points": 25,
+      "source_available": true,
+      "version": "68ca07d9930055da9782e6e02a7659aee2b56eaf3287846ff088cf2811a0147e"
+    },
+    {
+      "player_id": 807799,
+      "local_bbe": 233,
+      "verified_points": 229,
+      "source_available": true,
+      "version": "5bf877f33aee54fa8f88e07ed282d6cf57053d385f6df269463803c736f8d49c"
+    },
+    {
+      "player_id": 808959,
+      "local_bbe": 259,
+      "verified_points": 251,
+      "source_available": true,
+      "version": "62bfea24fa6731b93256eee4f07f67620491a77e543c5c0f5bd6d1aff945943a"
+    },
+    {
+      "player_id": 808975,
+      "local_bbe": 87,
+      "verified_points": 86,
+      "source_available": true,
+      "version": "c3b44a9eafdd33b33aae3b95eb14af5fa6bf05e5c4760c37a74600ab5391f7b7"
+    },
+    {
+      "player_id": 808982,
+      "local_bbe": 486,
+      "verified_points": 472,
+      "source_available": true,
+      "version": "d47f2c22471fa0b3e8bdb921c7c7dca92881443b4dffeeafa7ad5ae96c6e481d"
+    },
+    {
+      "player_id": 810938,
+      "local_bbe": 208,
+      "verified_points": 198,
+      "source_available": true,
+      "version": "051ccdb06b79a36229cbf02557a62aa76cd91f03abb15d4f0899cb23504ab6cc"
+    },
+    {
+      "player_id": 811965,
+      "local_bbe": 61,
+      "verified_points": 60,
+      "source_available": true,
+      "version": "f0468b7e11b54e5852da2d463e0b6cc24615ee7f85dc7022e1c7c76e2a645eab"
+    },
+    {
+      "player_id": 813841,
+      "local_bbe": 93,
+      "verified_points": 91,
+      "source_available": true,
+      "version": "d71cb04b21a31bf89bcdadacdce200b3f451d56b94c3a4b07752df5abf06fce1"
+    },
+    {
+      "player_id": 814154,
+      "local_bbe": 12,
+      "verified_points": 12,
+      "source_available": true,
+      "version": "627073f1273f8719cff50bfd9d1b3f9abdc1c345692c8bdd8bead809300dfdee"
+    },
+    {
+      "player_id": 814430,
+      "local_bbe": 45,
+      "verified_points": 44,
+      "source_available": true,
+      "version": "7fb160861dede5e0b73063bec650ac8182671a67fa6824035a5f628887540234"
+    },
+    {
+      "player_id": 814439,
+      "local_bbe": 171,
+      "verified_points": 170,
+      "source_available": true,
+      "version": "39b46d57a758dc3a18bfc0290d4f87668da63651e0f706592767d40f72b0d90e"
+    },
+    {
+      "player_id": 815589,
+      "local_bbe": 14,
+      "verified_points": 14,
+      "source_available": true,
+      "version": "a7b4fea578408e4fa416994003404b751507534b5823a2fcd86cbc2eca09764a"
+    },
+    {
+      "player_id": 815873,
+      "local_bbe": 40,
+      "verified_points": 40,
+      "source_available": true,
+      "version": "bd5456cd2909f902cc8e97d53ab314403c3b9bbe220b810f03d9b3de2ad08b7c"
+    },
+    {
+      "player_id": 823550,
+      "local_bbe": 104,
+      "verified_points": 100,
+      "source_available": true,
+      "version": "d42fb87b8f7d1d674add25d96ad9c1ee86e2ae987a9bf9bae651e18938778502"
+    },
+    {
+      "player_id": 828599,
+      "local_bbe": 33,
+      "verified_points": 32,
+      "source_available": true,
+      "version": "21a7cbc0bb31e07763e6ea9c326e5ab5f64404fb8130ed8b1cf12b641503d880"
+    }
+  ],
+  "collected_official_points_by_year": {
+    "2026": 121428,
+    "2025": 113059,
+    "2024": 100346,
+    "2023": 88519,
+    "2022": 71738,
+    "2021": 55750
+  },
+  "timings": [
+    {
+      "player_id": 680779,
+      "first_service_s": 0.4085,
+      "warm_service_s": 0.0058,
+      "json_bytes": 337269,
+      "coverage": {
+        "bbe": 198,
+        "raw_xy": 198,
+        "official_feet": 184,
+        "actual_venue": 198,
+        "video_identity": 198,
+        "coordinate_missing_reasons": {
+          "official_point_missing": 14
+        },
+        "official_player_snapshot": true
+      }
+    },
+    {
+      "player_id": 592450,
+      "first_service_s": 0.2996,
+      "warm_service_s": 0.0062,
+      "json_bytes": 286703,
+      "coverage": {
+        "bbe": 153,
+        "raw_xy": 153,
+        "official_feet": 151,
+        "actual_venue": 153,
+        "video_identity": 153,
+        "coordinate_missing_reasons": {
+          "official_point_missing": 2
+        },
+        "official_player_snapshot": true
+      }
+    },
+    {
+      "player_id": 665742,
+      "first_service_s": 0.302,
+      "warm_service_s": 0.009,
+      "json_bytes": 492235,
+      "coverage": {
+        "bbe": 337,
+        "raw_xy": 337,
+        "official_feet": 323,
+        "actual_venue": 337,
+        "video_identity": 335,
+        "coordinate_missing_reasons": {
+          "official_point_missing": 14
+        },
+        "official_player_snapshot": true
+      }
+    },
+    {
+      "player_id": 669257,
+      "first_service_s": 0.2711,
+      "warm_service_s": 0.0077,
+      "json_bytes": 333077,
+      "coverage": {
+        "bbe": 194,
+        "raw_xy": 194,
+        "official_feet": 192,
+        "actual_venue": 194,
+        "video_identity": 194,
+        "coordinate_missing_reasons": {
+          "official_point_missing": 2
+        },
+        "official_player_snapshot": true
+      }
+    }
+  ],
+  "service_only": "Not HTTP latency or browser rendering measurements; first read may hit persistent disk cache.",
+  "historical_geometry": "2021-2025 use generic reference; no year-specific official outline evidence acquired.",
+  "manual_acceptance": "pending; source checks cannot certify visual alignment or interaction"
+}

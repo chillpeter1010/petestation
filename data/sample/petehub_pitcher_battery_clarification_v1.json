@@ -1,0 +1,2045 @@
+{
+  "version": "pitcher_battery_clarification_v1",
+  "date": "2026-11-23",
+  "completed_slices": [
+    "19.7",
+    "19.8",
+    "19.9"
+  ],
+  "run": [
+    {
+      "year": 2022,
+      "role": "SP",
+      "n": 91683,
+      "new": {
+        "n": 91683,
+        "positive": 8003,
+        "brier": 0.06694285904802959,
+        "ece": 0.011426001587677995,
+        "mean_risk": 0.09076465159088995,
+        "rate": 0.08728990107217259,
+        "log_loss": 0.2417434405927293
+      },
+      "base": {
+        "n": 91683,
+        "positive": 8003,
+        "brier": 0.06693898743951181,
+        "ece": 0.011426800621444374,
+        "mean_risk": 0.09077927672307323,
+        "rate": 0.08728990107217259,
+        "log_loss": 0.24173811082288987
+      },
+      "contrast": {
+        "relative_brier_delta": 5.78378709608085e-05,
+        "interval": [
+          -2.05697647968139e-05,
+          0.00012369090536263488
+        ],
+        "confidence": 0.975,
+        "n": 91683,
+        "games": 2430,
+        "pitchers": 361,
+        "fixed_models": true
+      },
+      "kind": "hgb"
+    },
+    {
+      "year": 2022,
+      "role": "RP",
+      "n": 11035,
+      "new": {
+        "n": 11035,
+        "positive": 1697,
+        "brier": 0.11040249244978056,
+        "ece": 0.015393526832603128,
+        "mean_risk": 0.13928984725523502,
+        "rate": 0.15378341640235613,
+        "log_loss": 0.35884805657029345
+      },
+      "base": {
+        "n": 11035,
+        "positive": 1697,
+        "brier": 0.11035962211867345,
+        "ece": 0.015332649654992309,
+        "mean_risk": 0.13975226057189202,
+        "rate": 0.15378341640235613,
+        "log_loss": 0.3587348219205856
+      },
+      "contrast": {
+        "relative_brier_delta": 0.00038846029266959015,
+        "interval": [
+          -0.00045755034694493647,
+          0.0012313856191112844
+        ],
+        "confidence": 0.975,
+        "n": 11035,
+        "games": 2178,
+        "pitchers": 380,
+        "fixed_models": true
+      },
+      "kind": "hgb"
+    },
+    {
+      "year": 2023,
+      "role": "SP",
+      "n": 91313,
+      "new": {
+        "n": 91313,
+        "positive": 8551,
+        "brier": 0.07202174033208485,
+        "ece": 0.007119348771106556,
+        "mean_risk": 0.0865255867802388,
+        "rate": 0.09364493555134537,
+        "log_loss": 0.25765416993236023
+      },
+      "base": {
+        "n": 91313,
+        "positive": 8551,
+        "brier": 0.07202536672816155,
+        "ece": 0.007248402381346337,
+        "mean_risk": 0.08639653316999904,
+        "rate": 0.09364493555134537,
+        "log_loss": 0.2576608706124447
+      },
+      "contrast": {
+        "relative_brier_delta": -5.034887347943329e-05,
+        "interval": [
+          -0.00031400123823756987,
+          0.0002240204335272872
+        ],
+        "confidence": 0.975,
+        "n": 91313,
+        "games": 2429,
+        "pitchers": 377,
+        "fixed_models": true
+      },
+      "kind": "hgb"
+    },
+    {
+      "year": 2023,
+      "role": "RP",
+      "n": 10760,
+      "new": {
+        "n": 10760,
+        "positive": 1616,
+        "brier": 0.10856937058340409,
+        "ece": 0.009149717961301547,
+        "mean_risk": 0.1410361556446464,
+        "rate": 0.15018587360594796,
+        "log_loss": 0.3561653288622789
+      },
+      "base": {
+        "n": 10760,
+        "positive": 1616,
+        "brier": 0.10853500799760168,
+        "ece": 0.009023288906795756,
+        "mean_risk": 0.1411625846991522,
+        "rate": 0.15018587360594796,
+        "log_loss": 0.35603615582258424
+      },
+      "contrast": {
+        "relative_brier_delta": 0.00031660370636510393,
+        "interval": [
+          -0.0010710199927446535,
+          0.0016767514072509781
+        ],
+        "confidence": 0.975,
+        "n": 10760,
+        "games": 2154,
+        "pitchers": 366,
+        "fixed_models": true
+      },
+      "kind": "hgb"
+    },
+    {
+      "year": 2024,
+      "role": "SP",
+      "n": 92010,
+      "new": {
+        "n": 92010,
+        "positive": 8230,
+        "brier": 0.06856989526288707,
+        "ece": 0.007854875255873818,
+        "mean_risk": 0.09089395394345919,
+        "rate": 0.0894467992609499,
+        "log_loss": 0.24612530675504266
+      },
+      "base": {
+        "n": 92010,
+        "positive": 8230,
+        "brier": 0.06856730978082848,
+        "ece": 0.007859397609653544,
+        "mean_risk": 0.09087791230314501,
+        "rate": 0.0894467992609499,
+        "log_loss": 0.2461208877660849
+      },
+      "contrast": {
+        "relative_brier_delta": 3.770721159757073e-05,
+        "interval": [
+          -0.00030322339369059714,
+          0.00035348246727903563
+        ],
+        "confidence": 0.975,
+        "n": 92010,
+        "games": 2427,
+        "pitchers": 366,
+        "fixed_models": true
+      },
+      "kind": "hgb"
+    },
+    {
+      "year": 2024,
+      "role": "RP",
+      "n": 10534,
+      "new": {
+        "n": 10534,
+        "positive": 1581,
+        "brier": 0.10561136467302291,
+        "ece": 0.012961198643282858,
+        "mean_risk": 0.14978067465955205,
+        "rate": 0.1500854376305297,
+        "log_loss": 0.3469349139696086
+      },
+      "base": {
+        "n": 10534,
+        "positive": 1581,
+        "brier": 0.10558281055584365,
+        "ece": 0.012839848122516382,
+        "mean_risk": 0.1496283894455118,
+        "rate": 0.1500854376305297,
+        "log_loss": 0.3468315600176226
+      },
+      "contrast": {
+        "relative_brier_delta": 0.00027044285929633816,
+        "interval": [
+          -0.0002558790727504695,
+          0.0007641357546376951
+        ],
+        "confidence": 0.975,
+        "n": 10534,
+        "games": 2181,
+        "pitchers": 364,
+        "fixed_models": true
+      },
+      "kind": "hgb"
+    }
+  ],
+  "quality": [
+    {
+      "year": 2022,
+      "role": "SP",
+      "target": "stuff",
+      "monitors": 32647,
+      "observed": 24263,
+      "positive": 1716,
+      "support": true,
+      "metrics": {
+        "B": {
+          "n": 24263,
+          "positive": 1716,
+          "brier": 0.06554132781746068,
+          "ece": 0.011309197597621242,
+          "mean_risk": 0.060555481199024784,
+          "rate": 0.07072497217986234,
+          "log_loss": 0.2544900366007954
+        },
+        "O": {
+          "n": 24263,
+          "positive": 1716,
+          "brier": 0.05613286883212264,
+          "ece": 0.01107838797832744,
+          "mean_risk": 0.0596465842015349,
+          "rate": 0.07072497217986234,
+          "log_loss": 0.20359520829370786
+        },
+        "OB": {
+          "n": 24263,
+          "positive": 1716,
+          "brier": 0.056080831057147236,
+          "ece": 0.01038814598734264,
+          "mean_risk": 0.0603368261925197,
+          "rate": 0.07072497217986234,
+          "log_loss": 0.20329951025339563
+        }
+      },
+      "contrast": {
+        "relative_brier_delta": -0.0009270464178666726,
+        "interval": [
+          -0.004422152449464374,
+          0.0028127936034604297
+        ],
+        "confidence": 0.9875,
+        "n": 24263,
+        "games": 2300,
+        "pitchers": 310,
+        "fixed_models": true
+      },
+      "early_contrast": {
+        "relative_brier_delta": -0.0009449881651074632,
+        "interval": [
+          -0.0036497177384443896,
+          0.0017190698833366687
+        ],
+        "confidence": 0.95,
+        "n": 22928,
+        "games": 2299,
+        "pitchers": 310,
+        "fixed_models": true
+      },
+      "models": {
+        "B": {
+          "kind": "hgb",
+          "threshold": 0.0926983118720636
+        },
+        "O": {
+          "kind": "hgb",
+          "threshold": 0.15251223630859348
+        },
+        "OB": {
+          "kind": "hgb",
+          "threshold": 0.15263606911114988
+        }
+      },
+      "alerts": [
+        {
+          "variant": "B",
+          "alerts": 2226,
+          "unknown": 240,
+          "observed_alerts": 1986,
+          "precision": 0.1067472306143001,
+          "recall": 0.12354312354312354,
+          "early_alerts": 2061,
+          "early_correct": 208,
+          "forecast_to_measurement_seconds": 397.53050005435944
+        },
+        {
+          "variant": "O",
+          "alerts": 3142,
+          "unknown": 425,
+          "observed_alerts": 2717,
+          "precision": 0.312476996687523,
+          "recall": 0.49475524475524474,
+          "early_alerts": 3142,
+          "early_correct": 849,
+          "forecast_to_measurement_seconds": 464.70100021362305
+        },
+        {
+          "variant": "OB",
+          "alerts": 3149,
+          "unknown": 434,
+          "observed_alerts": 2715,
+          "precision": 0.3152854511970534,
+          "recall": 0.4988344988344988,
+          "early_alerts": 3149,
+          "early_correct": 856,
+          "forecast_to_measurement_seconds": 464.32600009441376
+        }
+      ],
+      "missing": {
+        "no_complete_future10": 4119,
+        "prior_measurement_or_reference": 3678,
+        "future_measurement_or_clock": 587
+      },
+      "caveat": "Latency is future-window completion delay, not proof of earlier useful alerts; incremental skill and burden required."
+    },
+    {
+      "year": 2022,
+      "role": "SP",
+      "target": "location",
+      "monitors": 32647,
+      "observed": 24259,
+      "positive": 2392,
+      "support": true,
+      "metrics": {
+        "B": {
+          "n": 24259,
+          "positive": 2392,
+          "brier": 0.0890435757981323,
+          "ece": 0.014772236310087648,
+          "mean_risk": 0.08583745309067362,
+          "rate": 0.09860258048559298,
+          "log_loss": 0.323124977785982
+        },
+        "O": {
+          "n": 24259,
+          "positive": 2392,
+          "brier": 0.08080779120583514,
+          "ece": 0.011705437143230548,
+          "mean_risk": 0.0877994116718656,
+          "rate": 0.09860258048559298,
+          "log_loss": 0.2822505885364899
+        },
+        "OB": {
+          "n": 24259,
+          "positive": 2392,
+          "brier": 0.08086740408032611,
+          "ece": 0.011919349517220935,
+          "mean_risk": 0.08739360133738261,
+          "rate": 0.09860258048559298,
+          "log_loss": 0.28239610292993594
+        }
+      },
+      "contrast": {
+        "relative_brier_delta": 0.0007377119656584163,
+        "interval": [
+          -0.0012079690598070449,
+          0.002944969645003506
+        ],
+        "confidence": 0.9875,
+        "n": 24259,
+        "games": 2300,
+        "pitchers": 310,
+        "fixed_models": true
+      },
+      "early_contrast": {
+        "relative_brier_delta": 0.0007663857661408535,
+        "interval": [
+          -0.000760701530174879,
+          0.0024229340810348276
+        ],
+        "confidence": 0.95,
+        "n": 22588,
+        "games": 2298,
+        "pitchers": 308,
+        "fixed_models": true
+      },
+      "models": {
+        "B": {
+          "kind": "hgb",
+          "threshold": 0.11297037446658302
+        },
+        "O": {
+          "kind": "hgb",
+          "threshold": 0.16661447452320127
+        },
+        "OB": {
+          "kind": "hgb",
+          "threshold": 0.16793268322009716
+        }
+      },
+      "alerts": [
+        {
+          "variant": "B",
+          "alerts": 2187,
+          "unknown": 318,
+          "observed_alerts": 1869,
+          "precision": 0.10272873194221509,
+          "recall": 0.0802675585284281,
+          "early_alerts": 2059,
+          "early_correct": 190,
+          "forecast_to_measurement_seconds": 388.45850014686584
+        },
+        {
+          "variant": "O",
+          "alerts": 3147,
+          "unknown": 467,
+          "observed_alerts": 2680,
+          "precision": 0.2996268656716418,
+          "recall": 0.33570234113712377,
+          "early_alerts": 3147,
+          "early_correct": 803,
+          "forecast_to_measurement_seconds": 411.0150001049042
+        },
+        {
+          "variant": "OB",
+          "alerts": 2836,
+          "unknown": 429,
+          "observed_alerts": 2407,
+          "precision": 0.31076028250934773,
+          "recall": 0.31270903010033446,
+          "early_alerts": 2836,
+          "early_correct": 748,
+          "forecast_to_measurement_seconds": 407.83899998664856
+        }
+      ],
+      "missing": {
+        "no_complete_future10": 4120,
+        "prior_measurement_or_reference": 3680,
+        "future_measurement_or_clock": 588
+      },
+      "caveat": "Latency is future-window completion delay, not proof of earlier useful alerts; incremental skill and burden required."
+    },
+    {
+      "year": 2022,
+      "role": "RP",
+      "target": "stuff",
+      "monitors": 16929,
+      "observed": 4058,
+      "positive": 357,
+      "support": true,
+      "metrics": {
+        "B": {
+          "n": 4058,
+          "positive": 357,
+          "brier": 0.0815664948172806,
+          "ece": 0.03327152568711201,
+          "mean_risk": 0.07372803088929242,
+          "rate": 0.08797437161163135,
+          "log_loss": 0.30785120042299935
+        },
+        "O": {
+          "n": 4058,
+          "positive": 357,
+          "brier": 0.07335870233091057,
+          "ece": 0.01948067650561702,
+          "mean_risk": 0.07117977452841887,
+          "rate": 0.08797437161163135,
+          "log_loss": 0.25645498715547194
+        },
+        "OB": {
+          "n": 4058,
+          "positive": 357,
+          "brier": 0.07343967298486304,
+          "ece": 0.02165194003382816,
+          "mean_risk": 0.07062000589786949,
+          "rate": 0.08797437161163135,
+          "log_loss": 0.2566299454312002
+        }
+      },
+      "contrast": {
+        "relative_brier_delta": 0.001103763444276984,
+        "interval": [
+          -0.0031145699726898017,
+          0.005679025833410129
+        ],
+        "confidence": 0.9875,
+        "n": 4058,
+        "games": 1678,
+        "pitchers": 506,
+        "fixed_models": true
+      },
+      "early_contrast": {
+        "relative_brier_delta": 0.0011147210351609704,
+        "interval": [
+          -0.0026499584181391765,
+          0.005234245761485225
+        ],
+        "confidence": 0.95,
+        "n": 3794,
+        "games": 1633,
+        "pitchers": 503,
+        "fixed_models": true
+      },
+      "models": {
+        "B": {
+          "kind": "hgb",
+          "threshold": 0.1346219862558633
+        },
+        "O": {
+          "kind": "hgb",
+          "threshold": 0.18113979508665526
+        },
+        "OB": {
+          "kind": "hgb",
+          "threshold": 0.17820800247151075
+        }
+      },
+      "alerts": [
+        {
+          "variant": "B",
+          "alerts": 641,
+          "unknown": 422,
+          "observed_alerts": 219,
+          "precision": 0.0867579908675799,
+          "recall": 0.05322128851540616,
+          "early_alerts": 604,
+          "early_correct": 19,
+          "forecast_to_measurement_seconds": 379.49399995803833
+        },
+        {
+          "variant": "O",
+          "alerts": 933,
+          "unknown": 595,
+          "observed_alerts": 338,
+          "precision": 0.22781065088757396,
+          "recall": 0.21568627450980393,
+          "early_alerts": 933,
+          "early_correct": 77,
+          "forecast_to_measurement_seconds": 391.38700008392334
+        },
+        {
+          "variant": "OB",
+          "alerts": 978,
+          "unknown": 637,
+          "observed_alerts": 341,
+          "precision": 0.20821114369501467,
+          "recall": 0.19887955182072828,
+          "early_alerts": 978,
+          "early_correct": 71,
+          "forecast_to_measurement_seconds": 382.6119999885559
+        }
+      ],
+      "missing": {
+        "no_complete_future10": 9357,
+        "prior_measurement_or_reference": 3355,
+        "future_measurement_or_clock": 159
+      },
+      "caveat": "Latency is future-window completion delay, not proof of earlier useful alerts; incremental skill and burden required."
+    },
+    {
+      "year": 2022,
+      "role": "RP",
+      "target": "location",
+      "monitors": 16929,
+      "observed": 4057,
+      "positive": 523,
+      "support": true,
+      "metrics": {
+        "B": {
+          "n": 4057,
+          "positive": 523,
+          "brier": 0.1138148652572631,
+          "ece": 0.02247411851252744,
+          "mean_risk": 0.1311640491763965,
+          "rate": 0.12891298989401034,
+          "log_loss": 0.390377205005932
+        },
+        "O": {
+          "n": 4057,
+          "positive": 523,
+          "brier": 0.10315342772729884,
+          "ece": 0.014914137906004708,
+          "mean_risk": 0.12826749150879918,
+          "rate": 0.12891298989401034,
+          "log_loss": 0.34500223784984396
+        },
+        "OB": {
+          "n": 4057,
+          "positive": 523,
+          "brier": 0.10330668726864674,
+          "ece": 0.016996687124691143,
+          "mean_risk": 0.12736327868224834,
+          "rate": 0.12891298989401034,
+          "log_loss": 0.34540264281446664
+        }
+      },
+      "contrast": {
+        "relative_brier_delta": 0.0014857435639761274,
+        "interval": [
+          -0.0005790187634780501,
+          0.0036107425822742606
+        ],
+        "confidence": 0.9875,
+        "n": 4057,
+        "games": 1678,
+        "pitchers": 505,
+        "fixed_models": true
+      },
+      "early_contrast": {
+        "relative_brier_delta": 0.0015479146313077674,
+        "interval": [
+          -0.00011443102044231744,
+          0.0031491922678676784
+        ],
+        "confidence": 0.95,
+        "n": 3608,
+        "games": 1594,
+        "pitchers": 492,
+        "fixed_models": true
+      },
+      "models": {
+        "B": {
+          "kind": "hgb",
+          "threshold": 0.20477752544558078
+        },
+        "O": {
+          "kind": "hgb",
+          "threshold": 0.28350875024795114
+        },
+        "OB": {
+          "kind": "hgb",
+          "threshold": 0.28197743704994105
+        }
+      },
+      "alerts": [
+        {
+          "variant": "B",
+          "alerts": 1748,
+          "unknown": 1427,
+          "observed_alerts": 321,
+          "precision": 0.13707165109034267,
+          "recall": 0.0841300191204589,
+          "early_alerts": 1568,
+          "early_correct": 44,
+          "forecast_to_measurement_seconds": 391.4780000448227
+        },
+        {
+          "variant": "O",
+          "alerts": 1583,
+          "unknown": 1240,
+          "observed_alerts": 343,
+          "precision": 0.29737609329446063,
+          "recall": 0.1950286806883365,
+          "early_alerts": 1583,
+          "early_correct": 102,
+          "forecast_to_measurement_seconds": 362.6545000076294
+        },
+        {
+          "variant": "OB",
+          "alerts": 1564,
+          "unknown": 1225,
+          "observed_alerts": 339,
+          "precision": 0.29793510324483774,
+          "recall": 0.1931166347992352,
+          "early_alerts": 1564,
+          "early_correct": 101,
+          "forecast_to_measurement_seconds": 361.89299988746643
+        }
+      ],
+      "missing": {
+        "no_complete_future10": 9356,
+        "prior_measurement_or_reference": 3356,
+        "future_measurement_or_clock": 160
+      },
+      "caveat": "Latency is future-window completion delay, not proof of earlier useful alerts; incremental skill and burden required."
+    },
+    {
+      "year": 2023,
+      "role": "SP",
+      "target": "stuff",
+      "monitors": 32714,
+      "observed": 24349,
+      "positive": 1509,
+      "support": true,
+      "metrics": {
+        "B": {
+          "n": 24349,
+          "positive": 1509,
+          "brier": 0.058135830823899476,
+          "ece": 0.007575486183372978,
+          "mean_risk": 0.06954928387526997,
+          "rate": 0.061973797691896995,
+          "log_loss": 0.23201938623533858
+        },
+        "O": {
+          "n": 24349,
+          "positive": 1509,
+          "brier": 0.04982460324865999,
+          "ece": 0.009492981711666407,
+          "mean_risk": 0.0524808159802306,
+          "rate": 0.061973797691896995,
+          "log_loss": 0.18759494915878272
+        },
+        "OB": {
+          "n": 24349,
+          "positive": 1509,
+          "brier": 0.04989358780178364,
+          "ece": 0.008886392067321976,
+          "mean_risk": 0.05308740562457502,
+          "rate": 0.061973797691896995,
+          "log_loss": 0.18781269966455716
+        }
+      },
+      "contrast": {
+        "relative_brier_delta": 0.0013845479667820015,
+        "interval": [
+          -0.0007956757071449492,
+          0.0038584950571983576
+        ],
+        "confidence": 0.9875,
+        "n": 24349,
+        "games": 2313,
+        "pitchers": 331,
+        "fixed_models": true
+      },
+      "early_contrast": {
+        "relative_brier_delta": 0.0014065905637079545,
+        "interval": [
+          -0.00023501879844106408,
+          0.0032212048626480984
+        ],
+        "confidence": 0.95,
+        "n": 22956,
+        "games": 2311,
+        "pitchers": 330,
+        "fixed_models": true
+      },
+      "models": {
+        "B": {
+          "kind": "hgb",
+          "threshold": 0.09375119107105902
+        },
+        "O": {
+          "kind": "hgb",
+          "threshold": 0.1821939485063357
+        },
+        "OB": {
+          "kind": "hgb",
+          "threshold": 0.18473625021193227
+        }
+      },
+      "alerts": [
+        {
+          "variant": "B",
+          "alerts": 3645,
+          "unknown": 601,
+          "observed_alerts": 3044,
+          "precision": 0.0900131406044678,
+          "recall": 0.1815772034459907,
+          "early_alerts": 3424,
+          "early_correct": 269,
+          "forecast_to_measurement_seconds": 356.1729999780655
+        },
+        {
+          "variant": "O",
+          "alerts": 2098,
+          "unknown": 305,
+          "observed_alerts": 1793,
+          "precision": 0.34355828220858897,
+          "recall": 0.40821736249171636,
+          "early_alerts": 2098,
+          "early_correct": 616,
+          "forecast_to_measurement_seconds": 398.0400000810623
+        },
+        {
+          "variant": "OB",
+          "alerts": 2102,
+          "unknown": 307,
+          "observed_alerts": 1795,
+          "precision": 0.3415041782729805,
+          "recall": 0.40622929092113985,
+          "early_alerts": 2102,
+          "early_correct": 613,
+          "forecast_to_measurement_seconds": 406.728000164032
+        }
+      ],
+      "missing": {
+        "no_complete_future10": 4143,
+        "prior_measurement_or_reference": 3624,
+        "future_measurement_or_clock": 598
+      },
+      "caveat": "Latency is future-window completion delay, not proof of earlier useful alerts; incremental skill and burden required."
+    },
+    {
+      "year": 2023,
+      "role": "SP",
+      "target": "location",
+      "monitors": 32714,
+      "observed": 24349,
+      "positive": 2435,
+      "support": true,
+      "metrics": {
+        "B": {
+          "n": 24349,
+          "positive": 2435,
+          "brier": 0.08983151291861997,
+          "ece": 0.0030928712612687008,
+          "mean_risk": 0.09927352090140605,
+          "rate": 0.10000410694484373,
+          "log_loss": 0.32411791644696786
+        },
+        "O": {
+          "n": 24349,
+          "positive": 2435,
+          "brier": 0.07892233032780022,
+          "ece": 0.006218376813806749,
+          "mean_risk": 0.09440355935699245,
+          "rate": 0.10000410694484373,
+          "log_loss": 0.2766587469920714
+        },
+        "OB": {
+          "n": 24349,
+          "positive": 2435,
+          "brier": 0.07895718315161757,
+          "ece": 0.0067141842012777755,
+          "mean_risk": 0.09420003776702986,
+          "rate": 0.10000410694484373,
+          "log_loss": 0.2768118503606402
+        }
+      },
+      "contrast": {
+        "relative_brier_delta": 0.00044160915766910946,
+        "interval": [
+          -0.0005451163858673778,
+          0.0015008398250844117
+        ],
+        "confidence": 0.9875,
+        "n": 24349,
+        "games": 2313,
+        "pitchers": 331,
+        "fixed_models": true
+      },
+      "early_contrast": {
+        "relative_brier_delta": 0.00043492974014891495,
+        "interval": [
+          -0.0003706568010272873,
+          0.0012410871579996085
+        ],
+        "confidence": 0.95,
+        "n": 22573,
+        "games": 2311,
+        "pitchers": 328,
+        "fixed_models": true
+      },
+      "models": {
+        "B": {
+          "kind": "hgb",
+          "threshold": 0.12133998694746645
+        },
+        "O": {
+          "kind": "hgb",
+          "threshold": 0.17940185809014558
+        },
+        "OB": {
+          "kind": "hgb",
+          "threshold": 0.17928711505025846
+        }
+      },
+      "alerts": [
+        {
+          "variant": "B",
+          "alerts": 3769,
+          "unknown": 1151,
+          "observed_alerts": 2618,
+          "precision": 0.12490450725744844,
+          "recall": 0.13429158110882958,
+          "early_alerts": 3601,
+          "early_correct": 327,
+          "forecast_to_measurement_seconds": 328.5700001716614
+        },
+        {
+          "variant": "O",
+          "alerts": 3235,
+          "unknown": 640,
+          "observed_alerts": 2595,
+          "precision": 0.335645472061657,
+          "recall": 0.35770020533880903,
+          "early_alerts": 3235,
+          "early_correct": 871,
+          "forecast_to_measurement_seconds": 368.5680000782013
+        },
+        {
+          "variant": "OB",
+          "alerts": 3191,
+          "unknown": 619,
+          "observed_alerts": 2572,
+          "precision": 0.3405909797822706,
+          "recall": 0.35975359342915814,
+          "early_alerts": 3191,
+          "early_correct": 876,
+          "forecast_to_measurement_seconds": 368.06300020217896
+        }
+      ],
+      "missing": {
+        "no_complete_future10": 4143,
+        "prior_measurement_or_reference": 3624,
+        "future_measurement_or_clock": 598
+      },
+      "caveat": "Latency is future-window completion delay, not proof of earlier useful alerts; incremental skill and burden required."
+    },
+    {
+      "year": 2023,
+      "role": "RP",
+      "target": "stuff",
+      "monitors": 17739,
+      "observed": 4756,
+      "positive": 295,
+      "support": true,
+      "metrics": {
+        "B": {
+          "n": 4756,
+          "positive": 295,
+          "brier": 0.05897503260972844,
+          "ece": 0.025550011068864138,
+          "mean_risk": 0.08757692444144614,
+          "rate": 0.062026913372582,
+          "log_loss": 0.23691014025910814
+        },
+        "O": {
+          "n": 4756,
+          "positive": 295,
+          "brier": 0.0514620435982036,
+          "ece": 0.0053436538141066175,
+          "mean_risk": 0.06273954976830527,
+          "rate": 0.062026913372582,
+          "log_loss": 0.19672802485519747
+        },
+        "OB": {
+          "n": 4756,
+          "positive": 295,
+          "brier": 0.0515823004586788,
+          "ece": 0.006280043856800122,
+          "mean_risk": 0.06256193440770164,
+          "rate": 0.062026913372582,
+          "log_loss": 0.19716946801486573
+        }
+      },
+      "contrast": {
+        "relative_brier_delta": 0.002336806937053071,
+        "interval": [
+          -0.00722523163100323,
+          0.012040473259014578
+        ],
+        "confidence": 0.9875,
+        "n": 4756,
+        "games": 1745,
+        "pitchers": 514,
+        "fixed_models": true
+      },
+      "early_contrast": {
+        "relative_brier_delta": 0.002290088052368411,
+        "interval": [
+          -0.0054276373446075265,
+          0.010340435974593071
+        ],
+        "confidence": 0.95,
+        "n": 4458,
+        "games": 1708,
+        "pitchers": 512,
+        "fixed_models": true
+      },
+      "models": {
+        "B": {
+          "kind": "hgb",
+          "threshold": 0.12515385035697132
+        },
+        "O": {
+          "kind": "hgb",
+          "threshold": 0.2392506994029166
+        },
+        "OB": {
+          "kind": "hgb",
+          "threshold": 0.23441110597540346
+        }
+      },
+      "alerts": [
+        {
+          "variant": "B",
+          "alerts": 1251,
+          "unknown": 858,
+          "observed_alerts": 393,
+          "precision": 0.089058524173028,
+          "recall": 0.11864406779661017,
+          "early_alerts": 1145,
+          "early_correct": 35,
+          "forecast_to_measurement_seconds": 338.2720000743866
+        },
+        {
+          "variant": "O",
+          "alerts": 841,
+          "unknown": 591,
+          "observed_alerts": 250,
+          "precision": 0.38,
+          "recall": 0.3220338983050847,
+          "early_alerts": 841,
+          "early_correct": 95,
+          "forecast_to_measurement_seconds": 343.56900000572205
+        },
+        {
+          "variant": "OB",
+          "alerts": 851,
+          "unknown": 595,
+          "observed_alerts": 256,
+          "precision": 0.37109375,
+          "recall": 0.3220338983050847,
+          "early_alerts": 851,
+          "early_correct": 95,
+          "forecast_to_measurement_seconds": 342.9980001449585
+        }
+      ],
+      "missing": {
+        "no_complete_future10": 9203,
+        "prior_measurement_or_reference": 3551,
+        "future_measurement_or_clock": 229
+      },
+      "caveat": "Latency is future-window completion delay, not proof of earlier useful alerts; incremental skill and burden required."
+    },
+    {
+      "year": 2023,
+      "role": "RP",
+      "target": "location",
+      "monitors": 17739,
+      "observed": 4756,
+      "positive": 606,
+      "support": true,
+      "metrics": {
+        "B": {
+          "n": 4756,
+          "positive": 606,
+          "brier": 0.1112089924164662,
+          "ece": 0.010908149744674559,
+          "mean_risk": 0.12317287098642131,
+          "rate": 0.12741799831791423,
+          "log_loss": 0.3822410070177961
+        },
+        "O": {
+          "n": 4756,
+          "positive": 606,
+          "brier": 0.09573659407115993,
+          "ece": 0.004179417223513671,
+          "mean_risk": 0.12404874234285948,
+          "rate": 0.12741799831791423,
+          "log_loss": 0.3215696817336963
+        },
+        "OB": {
+          "n": 4756,
+          "positive": 606,
+          "brier": 0.09593191858391863,
+          "ece": 0.008063045330431427,
+          "mean_risk": 0.12340609211942112,
+          "rate": 0.12741799831791423,
+          "log_loss": 0.32215344183769734
+        }
+      },
+      "contrast": {
+        "relative_brier_delta": 0.0020402283437566116,
+        "interval": [
+          -0.0045882907728201205,
+          0.008896768326847526
+        ],
+        "confidence": 0.9875,
+        "n": 4756,
+        "games": 1745,
+        "pitchers": 514,
+        "fixed_models": true
+      },
+      "early_contrast": {
+        "relative_brier_delta": 0.0020642676360440593,
+        "interval": [
+          -0.003577320789790502,
+          0.007755810166603389
+        ],
+        "confidence": 0.95,
+        "n": 4235,
+        "games": 1656,
+        "pitchers": 506,
+        "fixed_models": true
+      },
+      "models": {
+        "B": {
+          "kind": "hgb",
+          "threshold": 0.1817347195346675
+        },
+        "O": {
+          "kind": "hgb",
+          "threshold": 0.2884553451440415
+        },
+        "OB": {
+          "kind": "hgb",
+          "threshold": 0.28425561935252464
+        }
+      },
+      "alerts": [
+        {
+          "variant": "B",
+          "alerts": 1060,
+          "unknown": 882,
+          "observed_alerts": 178,
+          "precision": 0.15168539325842698,
+          "recall": 0.04455445544554455,
+          "early_alerts": 982,
+          "early_correct": 27,
+          "forecast_to_measurement_seconds": 358.53799986839294
+        },
+        {
+          "variant": "O",
+          "alerts": 1505,
+          "unknown": 1050,
+          "observed_alerts": 455,
+          "precision": 0.4461538461538462,
+          "recall": 0.334983498349835,
+          "early_alerts": 1505,
+          "early_correct": 203,
+          "forecast_to_measurement_seconds": 332.2000000476837
+        },
+        {
+          "variant": "OB",
+          "alerts": 1498,
+          "unknown": 1045,
+          "observed_alerts": 453,
+          "precision": 0.44150110375275936,
+          "recall": 0.33003300330033003,
+          "early_alerts": 1498,
+          "early_correct": 200,
+          "forecast_to_measurement_seconds": 331.7920000553131
+        }
+      ],
+      "missing": {
+        "no_complete_future10": 9203,
+        "prior_measurement_or_reference": 3551,
+        "future_measurement_or_clock": 229
+      },
+      "caveat": "Latency is future-window completion delay, not proof of earlier useful alerts; incremental skill and burden required."
+    },
+    {
+      "year": 2024,
+      "role": "SP",
+      "target": "stuff",
+      "monitors": 32823,
+      "observed": 24158,
+      "positive": 1506,
+      "support": true,
+      "metrics": {
+        "B": {
+          "n": 24158,
+          "positive": 1506,
+          "brier": 0.05815347798756614,
+          "ece": 0.0020821628441979084,
+          "mean_risk": 0.060257434804614075,
+          "rate": 0.06233959764881199,
+          "log_loss": 0.2309434600906152
+        },
+        "O": {
+          "n": 24158,
+          "positive": 1506,
+          "brier": 0.05016903719374422,
+          "ece": 0.0038119879935919155,
+          "mean_risk": 0.058527609655220074,
+          "rate": 0.06233959764881199,
+          "log_loss": 0.18591032232605434
+        },
+        "OB": {
+          "n": 24158,
+          "positive": 1506,
+          "brier": 0.05018525481984452,
+          "ece": 0.0037307954891451565,
+          "mean_risk": 0.05860880215966683,
+          "rate": 0.06233959764881199,
+          "log_loss": 0.18601730726428933
+        }
+      },
+      "contrast": {
+        "relative_brier_delta": 0.00032325966387736216,
+        "interval": [
+          -0.0011647578318093885,
+          0.0018221644589718634
+        ],
+        "confidence": 0.9875,
+        "n": 24158,
+        "games": 2309,
+        "pitchers": 316,
+        "fixed_models": true
+      },
+      "early_contrast": {
+        "relative_brier_delta": 0.00032397139825368626,
+        "interval": [
+          -0.0007699628865331066,
+          0.0016377715697829787
+        ],
+        "confidence": 0.95,
+        "n": 23005,
+        "games": 2301,
+        "pitchers": 315,
+        "fixed_models": true
+      },
+      "models": {
+        "B": {
+          "kind": "hgb",
+          "threshold": 0.0838317154216476
+        },
+        "O": {
+          "kind": "hgb",
+          "threshold": 0.1440131768154874
+        },
+        "OB": {
+          "kind": "hgb",
+          "threshold": 0.14412283023857117
+        }
+      },
+      "alerts": [
+        {
+          "variant": "B",
+          "alerts": 2855,
+          "unknown": 441,
+          "observed_alerts": 2414,
+          "precision": 0.09610604805302403,
+          "recall": 0.15405046480743692,
+          "early_alerts": 2718,
+          "early_correct": 229,
+          "forecast_to_measurement_seconds": 356.05400013923645
+        },
+        {
+          "variant": "O",
+          "alerts": 2972,
+          "unknown": 506,
+          "observed_alerts": 2466,
+          "precision": 0.2923763179237632,
+          "recall": 0.47875166002656044,
+          "early_alerts": 2972,
+          "early_correct": 721,
+          "forecast_to_measurement_seconds": 391.54500007629395
+        },
+        {
+          "variant": "OB",
+          "alerts": 2982,
+          "unknown": 510,
+          "observed_alerts": 2472,
+          "precision": 0.29085760517799353,
+          "recall": 0.47742363877822047,
+          "early_alerts": 2982,
+          "early_correct": 719,
+          "forecast_to_measurement_seconds": 391.54500007629395
+        }
+      ],
+      "missing": {
+        "no_complete_future10": 4102,
+        "prior_measurement_or_reference": 3902,
+        "future_measurement_or_clock": 661
+      },
+      "caveat": "Latency is future-window completion delay, not proof of earlier useful alerts; incremental skill and burden required."
+    },
+    {
+      "year": 2024,
+      "role": "SP",
+      "target": "location",
+      "monitors": 32823,
+      "observed": 24158,
+      "positive": 2244,
+      "support": true,
+      "metrics": {
+        "B": {
+          "n": 24158,
+          "positive": 2244,
+          "brier": 0.08407612300450583,
+          "ece": 0.007011740880408873,
+          "mean_risk": 0.09990022502644745,
+          "rate": 0.09288848414603858,
+          "log_loss": 0.30801913426989075
+        },
+        "O": {
+          "n": 24158,
+          "positive": 2244,
+          "brier": 0.07369937332671946,
+          "ece": 0.0061263374283781315,
+          "mean_risk": 0.09173477947870133,
+          "rate": 0.09288848414603858,
+          "log_loss": 0.26180536449148223
+        },
+        "OB": {
+          "n": 24158,
+          "positive": 2244,
+          "brier": 0.07369192978301264,
+          "ece": 0.0063424336636362,
+          "mean_risk": 0.0917052529771249,
+          "rate": 0.09288848414603858,
+          "log_loss": 0.26179317868339097
+        }
+      },
+      "contrast": {
+        "relative_brier_delta": -0.00010099873812785543,
+        "interval": [
+          -0.0007794319422720412,
+          0.0006309126115037611
+        ],
+        "confidence": 0.9875,
+        "n": 24158,
+        "games": 2309,
+        "pitchers": 316,
+        "fixed_models": true
+      },
+      "early_contrast": {
+        "relative_brier_delta": -0.0001010152975109424,
+        "interval": [
+          -0.0006639172801249213,
+          0.0004772767056789451
+        ],
+        "confidence": 0.95,
+        "n": 22482,
+        "games": 2308,
+        "pitchers": 316,
+        "fixed_models": true
+      },
+      "models": {
+        "B": {
+          "kind": "hgb",
+          "threshold": 0.12206395568009484
+        },
+        "O": {
+          "kind": "hgb",
+          "threshold": 0.19329078779108713
+        },
+        "OB": {
+          "kind": "hgb",
+          "threshold": 0.19273168645070876
+        }
+      },
+      "alerts": [
+        {
+          "variant": "B",
+          "alerts": 3149,
+          "unknown": 850,
+          "observed_alerts": 2299,
+          "precision": 0.11526750761200522,
+          "recall": 0.11809269162210338,
+          "early_alerts": 2977,
+          "early_correct": 265,
+          "forecast_to_measurement_seconds": 329.0590000152588
+        },
+        {
+          "variant": "O",
+          "alerts": 2665,
+          "unknown": 551,
+          "observed_alerts": 2114,
+          "precision": 0.3552507095553453,
+          "recall": 0.33467023172905525,
+          "early_alerts": 2665,
+          "early_correct": 751,
+          "forecast_to_measurement_seconds": 354.4940001964569
+        },
+        {
+          "variant": "OB",
+          "alerts": 2693,
+          "unknown": 540,
+          "observed_alerts": 2153,
+          "precision": 0.35624709707385044,
+          "recall": 0.34180035650623886,
+          "early_alerts": 2693,
+          "early_correct": 767,
+          "forecast_to_measurement_seconds": 357.06700015068054
+        }
+      ],
+      "missing": {
+        "no_complete_future10": 4102,
+        "prior_measurement_or_reference": 3902,
+        "future_measurement_or_clock": 661
+      },
+      "caveat": "Latency is future-window completion delay, not proof of earlier useful alerts; incremental skill and burden required."
+    },
+    {
+      "year": 2024,
+      "role": "RP",
+      "target": "stuff",
+      "monitors": 16848,
+      "observed": 4128,
+      "positive": 267,
+      "support": true,
+      "metrics": {
+        "B": {
+          "n": 4128,
+          "positive": 267,
+          "brier": 0.06053001165271583,
+          "ece": 0.010351368439838964,
+          "mean_risk": 0.05840342515128899,
+          "rate": 0.06468023255813954,
+          "log_loss": 0.23970932555990557
+        },
+        "O": {
+          "n": 4128,
+          "positive": 267,
+          "brier": 0.05298849130255611,
+          "ece": 0.007784825029098225,
+          "mean_risk": 0.06534034129314803,
+          "rate": 0.06468023255813954,
+          "log_loss": 0.19808378438451188
+        },
+        "OB": {
+          "n": 4128,
+          "positive": 267,
+          "brier": 0.05298707641546508,
+          "ece": 0.007955726453741579,
+          "mean_risk": 0.06505445968756335,
+          "rate": 0.06468023255813954,
+          "log_loss": 0.1981562854069093
+        }
+      },
+      "contrast": {
+        "relative_brier_delta": -2.6701781014160098e-05,
+        "interval": [
+          -0.009434570332615192,
+          0.008849561160677779
+        ],
+        "confidence": 0.9875,
+        "n": 4128,
+        "games": 1673,
+        "pitchers": 470,
+        "fixed_models": true
+      },
+      "early_contrast": {
+        "relative_brier_delta": -2.9496882968493843e-05,
+        "interval": [
+          -0.0069459494932079665,
+          0.007003219584814345
+        ],
+        "confidence": 0.95,
+        "n": 3900,
+        "games": 1621,
+        "pitchers": 469,
+        "fixed_models": true
+      },
+      "models": {
+        "B": {
+          "kind": "hgb",
+          "threshold": 0.08550623130774103
+        },
+        "O": {
+          "kind": "hgb",
+          "threshold": 0.1600054672339574
+        },
+        "OB": {
+          "kind": "hgb",
+          "threshold": 0.16005035332974643
+        }
+      },
+      "alerts": [
+        {
+          "variant": "B",
+          "alerts": 1398,
+          "unknown": 1042,
+          "observed_alerts": 356,
+          "precision": 0.09550561797752809,
+          "recall": 0.12734082397003746,
+          "early_alerts": 1327,
+          "early_correct": 33,
+          "forecast_to_measurement_seconds": 345.50850009918213
+        },
+        {
+          "variant": "O",
+          "alerts": 1467,
+          "unknown": 1018,
+          "observed_alerts": 449,
+          "precision": 0.2650334075723831,
+          "recall": 0.44569288389513106,
+          "early_alerts": 1467,
+          "early_correct": 119,
+          "forecast_to_measurement_seconds": 333.68300008773804
+        },
+        {
+          "variant": "OB",
+          "alerts": 1469,
+          "unknown": 1019,
+          "observed_alerts": 450,
+          "precision": 0.2733333333333333,
+          "recall": 0.4606741573033708,
+          "early_alerts": 1469,
+          "early_correct": 123,
+          "forecast_to_measurement_seconds": 333.68300008773804
+        }
+      ],
+      "missing": {
+        "no_complete_future10": 9147,
+        "prior_measurement_or_reference": 3351,
+        "future_measurement_or_clock": 222
+      },
+      "caveat": "Latency is future-window completion delay, not proof of earlier useful alerts; incremental skill and burden required."
+    },
+    {
+      "year": 2024,
+      "role": "RP",
+      "target": "location",
+      "monitors": 16848,
+      "observed": 4128,
+      "positive": 483,
+      "support": true,
+      "metrics": {
+        "B": {
+          "n": 4128,
+          "positive": 483,
+          "brier": 0.10341244571560834,
+          "ece": 0.01634427194552846,
+          "mean_risk": 0.1292152611761784,
+          "rate": 0.11700581395348837,
+          "log_loss": 0.36126593008599134
+        },
+        "O": {
+          "n": 4128,
+          "positive": 483,
+          "brier": 0.08925485902520283,
+          "ece": 0.008261806315833356,
+          "mean_risk": 0.11248368631515454,
+          "rate": 0.11700581395348837,
+          "log_loss": 0.3026735571943003
+        },
+        "OB": {
+          "n": 4128,
+          "positive": 483,
+          "brier": 0.08929643822823888,
+          "ece": 0.008399885208113028,
+          "mean_risk": 0.1118665324118615,
+          "rate": 0.11700581395348837,
+          "log_loss": 0.3029266953908004
+        }
+      },
+      "contrast": {
+        "relative_brier_delta": 0.000465848061272478,
+        "interval": [
+          -0.005278890764650502,
+          0.005515091395401377
+        ],
+        "confidence": 0.9875,
+        "n": 4128,
+        "games": 1673,
+        "pitchers": 470,
+        "fixed_models": true
+      },
+      "early_contrast": {
+        "relative_brier_delta": 0.00045025921606356434,
+        "interval": [
+          -0.003949654178339626,
+          0.004502629417066755
+        ],
+        "confidence": 0.95,
+        "n": 3748,
+        "games": 1595,
+        "pitchers": 464,
+        "fixed_models": true
+      },
+      "models": {
+        "B": {
+          "kind": "hgb",
+          "threshold": 0.18048950525824692
+        },
+        "O": {
+          "kind": "hgb",
+          "threshold": 0.28063438448950295
+        },
+        "OB": {
+          "kind": "hgb",
+          "threshold": 0.28032939635217213
+        }
+      },
+      "alerts": [
+        {
+          "variant": "B",
+          "alerts": 1354,
+          "unknown": 1139,
+          "observed_alerts": 215,
+          "precision": 0.18604651162790697,
+          "recall": 0.08281573498964803,
+          "early_alerts": 1290,
+          "early_correct": 40,
+          "forecast_to_measurement_seconds": 333.1115001440048
+        },
+        {
+          "variant": "O",
+          "alerts": 1153,
+          "unknown": 839,
+          "observed_alerts": 314,
+          "precision": 0.4299363057324841,
+          "recall": 0.2795031055900621,
+          "early_alerts": 1153,
+          "early_correct": 135,
+          "forecast_to_measurement_seconds": 322.3180000782013
+        },
+        {
+          "variant": "OB",
+          "alerts": 1148,
+          "unknown": 825,
+          "observed_alerts": 323,
+          "precision": 0.4148606811145511,
+          "recall": 0.2774327122153209,
+          "early_alerts": 1148,
+          "early_correct": 134,
+          "forecast_to_measurement_seconds": 322.0105000734329
+        }
+      ],
+      "missing": {
+        "no_complete_future10": 9147,
+        "prior_measurement_or_reference": 3351,
+        "future_measurement_or_clock": 222
+      },
+      "caveat": "Latency is future-window completion delay, not proof of earlier useful alerts; incremental skill and burden required."
+    }
+  ],
+  "verdicts": [
+    {
+      "role": "SP",
+      "task": "decomposed_run",
+      "development_support": false,
+      "old19_overwritten": false
+    },
+    {
+      "role": "SP",
+      "task": "stuff",
+      "development_support": false,
+      "old19_overwritten": false
+    },
+    {
+      "role": "SP",
+      "task": "location",
+      "development_support": false,
+      "old19_overwritten": false
+    },
+    {
+      "role": "RP",
+      "task": "decomposed_run",
+      "development_support": false,
+      "old19_overwritten": false
+    },
+    {
+      "role": "RP",
+      "task": "stuff",
+      "development_support": false,
+      "old19_overwritten": false
+    },
+    {
+      "role": "RP",
+      "task": "location",
+      "development_support": false,
+      "old19_overwritten": false
+    }
+  ],
+  "decomposition": [
+    {
+      "year": 2021,
+      "role": "RP",
+      "n": 28154,
+      "max_fraction_identity_error": 1.3322676295501878e-15,
+      "opening_median_PAweighted": 94.40890252867496,
+      "current_burden_vs_pitch_correlation": 0.9999287075557098,
+      "current_readiness_vs_opening_correlation": 0.22967546853090196,
+      "inherited_fraction_mean": 0.0633534415993793,
+      "ingame_fraction_mean": 0.4626293445482607
+    },
+    {
+      "year": 2021,
+      "role": "SP",
+      "n": 71378,
+      "max_fraction_identity_error": 1.1102230246251565e-15,
+      "opening_median_PAweighted": 93.99742686331112,
+      "current_burden_vs_pitch_correlation": 0.9999180123655087,
+      "current_readiness_vs_opening_correlation": 0.12094067596586118,
+      "inherited_fraction_mean": 0.025418621400069962,
+      "ingame_fraction_mean": 0.422828009141894
+    },
+    {
+      "year": 2022,
+      "role": "RP",
+      "n": 37679,
+      "max_fraction_identity_error": 1.7763568394002505e-15,
+      "opening_median_PAweighted": 95.2785888058053,
+      "current_burden_vs_pitch_correlation": 0.999938897216578,
+      "current_readiness_vs_opening_correlation": 0.18842344877403078,
+      "inherited_fraction_mean": 0.055744879629835924,
+      "ingame_fraction_mean": 0.4494252739559933
+    },
+    {
+      "year": 2022,
+      "role": "SP",
+      "n": 92245,
+      "max_fraction_identity_error": 1.1102230246251565e-15,
+      "opening_median_PAweighted": 94.21819998088097,
+      "current_burden_vs_pitch_correlation": 0.9999293806811536,
+      "current_readiness_vs_opening_correlation": 0.13345836588941282,
+      "inherited_fraction_mean": 0.02530093304705123,
+      "ingame_fraction_mean": 0.4273503148695787
+    },
+    {
+      "year": 2023,
+      "role": "RP",
+      "n": 40674,
+      "max_fraction_identity_error": 1.7763568394002505e-15,
+      "opening_median_PAweighted": 95.0878367237168,
+      "current_burden_vs_pitch_correlation": 0.9999301427584111,
+      "current_readiness_vs_opening_correlation": 0.19175402060390362,
+      "inherited_fraction_mean": 0.05563284541927884,
+      "ingame_fraction_mean": 0.4632736282411327
+    },
+    {
+      "year": 2023,
+      "role": "SP",
+      "n": 91345,
+      "max_fraction_identity_error": 1.1102230246251565e-15,
+      "opening_median_PAweighted": 94.1734068905557,
+      "current_burden_vs_pitch_correlation": 0.9999261079091922,
+      "current_readiness_vs_opening_correlation": 0.105113014672539,
+      "inherited_fraction_mean": 0.02561536945904116,
+      "ingame_fraction_mean": 0.4289885792835255
+    },
+    {
+      "year": 2024,
+      "role": "RP",
+      "n": 39054,
+      "max_fraction_identity_error": 1.7763568394002505e-15,
+      "opening_median_PAweighted": 95.11747726433364,
+      "current_burden_vs_pitch_correlation": 0.9999491518399717,
+      "current_readiness_vs_opening_correlation": 0.2028061551684916,
+      "inherited_fraction_mean": 0.05652068196422209,
+      "ingame_fraction_mean": 0.44079312330707504
+    },
+    {
+      "year": 2024,
+      "role": "SP",
+      "n": 92734,
+      "max_fraction_identity_error": 1.1102230246251565e-15,
+      "opening_median_PAweighted": 94.23628170901532,
+      "current_burden_vs_pitch_correlation": 0.9999471148726318,
+      "current_readiness_vs_opening_correlation": 0.09681418146175948,
+      "inherited_fraction_mean": 0.024643337013705118,
+      "ingame_fraction_mean": 0.42923795612986065
+    }
+  ],
+  "roles": [
+    {
+      "scope": "development2021-23",
+      "role": "RP",
+      "dimension": "role",
+      "group": "R",
+      "n": 48484,
+      "opening_known": 42603,
+      "entry_quality_observed": 28314,
+      "both_known": 27549,
+      "opening_quantiles": [
+        80.85844821969962,
+        88.49310602642171,
+        94.01303473240766,
+        97.11052892387094,
+        98.52355384493234
+      ],
+      "capacity_median": 35.0,
+      "below80": 3818,
+      "association": {
+        "n": 27549,
+        "supported": true,
+        "pitchers": 842,
+        "plus_change_per10pp_deficit": -0.2516716320457051,
+        "interval95": [
+          -0.36361323198959344,
+          -0.14460370813320644
+        ],
+        "meaning": "Retrospective within pitcher-year-role centering; fixed centers and game/pitcher weights. Conditional association, no physiological recovery or causal identification."
+      }
+    },
+    {
+      "scope": "development2021-23",
+      "role": "SP",
+      "dimension": "role",
+      "group": "R",
+      "n": 14578,
+      "opening_known": 12964,
+      "entry_quality_observed": 10706,
+      "both_known": 10356,
+      "opening_quantiles": [
+        91.02831832516776,
+        92.60714994695229,
+        94.31450471922966,
+        96.12870968472585,
+        97.82421514926129
+      ],
+      "capacity_median": 113.79058,
+      "below80": 7,
+      "association": {
+        "n": 10356,
+        "supported": true,
+        "pitchers": 519,
+        "plus_change_per10pp_deficit": -0.8936091354857181,
+        "interval95": [
+          -1.5767638729838456,
+          -0.22240269486208666
+        ],
+        "meaning": "Retrospective within pitcher-year-role centering; fixed centers and game/pitcher weights. Conditional association, no physiological recovery or causal identification."
+      }
+    },
+    {
+      "scope": "diagnostic2024",
+      "role": "RP",
+      "dimension": "role",
+      "group": "R",
+      "n": 15837,
+      "opening_known": 15201,
+      "entry_quality_observed": 11191,
+      "both_known": 11005,
+      "opening_quantiles": [
+        81.34298728979589,
+        88.74913678451145,
+        94.14065767615753,
+        97.21199396994467,
+        98.56660902167827
+      ],
+      "capacity_median": 35.0,
+      "below80": 1266,
+      "association": {
+        "n": 11005,
+        "supported": true,
+        "pitchers": 500,
+        "plus_change_per10pp_deficit": -0.22526436498140867,
+        "interval95": [
+          -0.3855792108021019,
+          -0.05112371670282456
+        ],
+        "meaning": "Retrospective within pitcher-year-role centering; fixed centers and game/pitcher weights. Conditional association, no physiological recovery or causal identification."
+      }
+    },
+    {
+      "scope": "diagnostic2024",
+      "role": "SP",
+      "dimension": "role",
+      "group": "R",
+      "n": 4858,
+      "opening_known": 4644,
+      "entry_quality_observed": 4313,
+      "both_known": 4192,
+      "opening_quantiles": [
+        91.28419007524283,
+        92.72922915783143,
+        94.38907497694149,
+        96.17702997291175,
+        97.9676477856531
+      ],
+      "capacity_median": 114.76198,
+      "below80": 3,
+      "association": {
+        "n": 4192,
+        "supported": true,
+        "pitchers": 315,
+        "plus_change_per10pp_deficit": -0.608735895885415,
+        "interval95": [
+          -1.619651041687373,
+          0.4023904409256354
+        ],
+        "meaning": "Retrospective within pitcher-year-role centering; fixed centers and game/pitcher weights. Conditional association, no physiological recovery or causal identification."
+      }
+    }
+  ],
+  "details": "role_diagnostics.json,selection_diagnostics.json and per-case scores remain in full study",
+  "model_fits": 42,
+  "measurement_coupling": [
+    {
+      "year": 2021,
+      "role": "RP",
+      "target": "stuff",
+      "n": 1811,
+      "prior_future_correlation": 0.4772553606280068,
+      "prior_change_correlation": -0.5387365461951606,
+      "meaning": "Posthoc descriptive algebra check only. Change target shares the prior window with observed predictors and includes regression to mean; not new endpoint selection or physiological decline proof."
+    },
+    {
+      "year": 2021,
+      "role": "RP",
+      "target": "location",
+      "n": 1809,
+      "prior_future_correlation": 0.03649263389264793,
+      "prior_change_correlation": -0.7348941790977574,
+      "meaning": "Posthoc descriptive algebra check only. Change target shares the prior window with observed predictors and includes regression to mean; not new endpoint selection or physiological decline proof."
+    },
+    {
+      "year": 2021,
+      "role": "SP",
+      "target": "stuff",
+      "n": 10681,
+      "prior_future_correlation": 0.4640665128018241,
+      "prior_change_correlation": -0.5296705762237941,
+      "meaning": "Posthoc descriptive algebra check only. Change target shares the prior window with observed predictors and includes regression to mean; not new endpoint selection or physiological decline proof."
+    },
+    {
+      "year": 2021,
+      "role": "SP",
+      "target": "location",
+      "n": 10672,
+      "prior_future_correlation": 0.04003623499763988,
+      "prior_change_correlation": -0.7288262854118466,
+      "meaning": "Posthoc descriptive algebra check only. Change target shares the prior window with observed predictors and includes regression to mean; not new endpoint selection or physiological decline proof."
+    },
+    {
+      "year": 2022,
+      "role": "RP",
+      "target": "stuff",
+      "n": 4058,
+      "prior_future_correlation": 0.5092457898422476,
+      "prior_change_correlation": -0.5120318699293475,
+      "meaning": "Posthoc descriptive algebra check only. Change target shares the prior window with observed predictors and includes regression to mean; not new endpoint selection or physiological decline proof."
+    },
+    {
+      "year": 2022,
+      "role": "RP",
+      "target": "location",
+      "n": 4057,
+      "prior_future_correlation": 0.05880280092240509,
+      "prior_change_correlation": -0.725395870508633,
+      "meaning": "Posthoc descriptive algebra check only. Change target shares the prior window with observed predictors and includes regression to mean; not new endpoint selection or physiological decline proof."
+    },
+    {
+      "year": 2022,
+      "role": "SP",
+      "target": "stuff",
+      "n": 24263,
+      "prior_future_correlation": 0.4889330418549241,
+      "prior_change_correlation": -0.5275639319465901,
+      "meaning": "Posthoc descriptive algebra check only. Change target shares the prior window with observed predictors and includes regression to mean; not new endpoint selection or physiological decline proof."
+    },
+    {
+      "year": 2022,
+      "role": "SP",
+      "target": "location",
+      "n": 24259,
+      "prior_future_correlation": 0.019238529556384398,
+      "prior_change_correlation": -0.7372433464295801,
+      "meaning": "Posthoc descriptive algebra check only. Change target shares the prior window with observed predictors and includes regression to mean; not new endpoint selection or physiological decline proof."
+    },
+    {
+      "year": 2023,
+      "role": "RP",
+      "target": "stuff",
+      "n": 4756,
+      "prior_future_correlation": 0.5076862232429856,
+      "prior_change_correlation": -0.48354053059380536,
+      "meaning": "Posthoc descriptive algebra check only. Change target shares the prior window with observed predictors and includes regression to mean; not new endpoint selection or physiological decline proof."
+    },
+    {
+      "year": 2023,
+      "role": "RP",
+      "target": "location",
+      "n": 4756,
+      "prior_future_correlation": 0.014607001774952678,
+      "prior_change_correlation": -0.748167890838531,
+      "meaning": "Posthoc descriptive algebra check only. Change target shares the prior window with observed predictors and includes regression to mean; not new endpoint selection or physiological decline proof."
+    },
+    {
+      "year": 2023,
+      "role": "SP",
+      "target": "stuff",
+      "n": 24349,
+      "prior_future_correlation": 0.49218627271190374,
+      "prior_change_correlation": -0.5152425820880633,
+      "meaning": "Posthoc descriptive algebra check only. Change target shares the prior window with observed predictors and includes regression to mean; not new endpoint selection or physiological decline proof."
+    },
+    {
+      "year": 2023,
+      "role": "SP",
+      "target": "location",
+      "n": 24349,
+      "prior_future_correlation": 0.04366147425660762,
+      "prior_change_correlation": -0.7326234457509075,
+      "meaning": "Posthoc descriptive algebra check only. Change target shares the prior window with observed predictors and includes regression to mean; not new endpoint selection or physiological decline proof."
+    },
+    {
+      "year": 2024,
+      "role": "RP",
+      "target": "stuff",
+      "n": 4128,
+      "prior_future_correlation": 0.51160480491544,
+      "prior_change_correlation": -0.5170242283520787,
+      "meaning": "Posthoc descriptive algebra check only. Change target shares the prior window with observed predictors and includes regression to mean; not new endpoint selection or physiological decline proof."
+    },
+    {
+      "year": 2024,
+      "role": "RP",
+      "target": "location",
+      "n": 4128,
+      "prior_future_correlation": 0.014325183930959344,
+      "prior_change_correlation": -0.7393510678746409,
+      "meaning": "Posthoc descriptive algebra check only. Change target shares the prior window with observed predictors and includes regression to mean; not new endpoint selection or physiological decline proof."
+    },
+    {
+      "year": 2024,
+      "role": "SP",
+      "target": "stuff",
+      "n": 24158,
+      "prior_future_correlation": 0.44108412171795347,
+      "prior_change_correlation": -0.5449501039795982,
+      "meaning": "Posthoc descriptive algebra check only. Change target shares the prior window with observed predictors and includes regression to mean; not new endpoint selection or physiological decline proof."
+    },
+    {
+      "year": 2024,
+      "role": "SP",
+      "target": "location",
+      "n": 24158,
+      "prior_future_correlation": 0.02376818222372525,
+      "prior_change_correlation": -0.7308589117756418,
+      "meaning": "Posthoc descriptive algebra check only. Change target shares the prior window with observed predictors and includes regression to mean; not new endpoint selection or physiological decline proof."
+    }
+  ],
+  "old19_selection_unchanged": true,
+  "recommendation_allowed": false,
+  "physiological_calibration_passed": false,
+  "test2025_outcomes_examined": false,
+  "ui_acceptance": "pending_user",
+  "stop": "19.9;20/21 not started",
+  "interpretation": [
+    "Decomposition verified exactly; any gain is representation, not new physiological measurement",
+    "Quality targets are observed proxy changes among complete surviving windows; short RP censoring remains",
+    "Forecast-to-measurement delay is not proof of early-warning benefit; require incremental skill and burden evidence",
+    "Within-player centered associations are descriptive; capacity/recovery constants remain unidentified",
+    "Change targets share prior measurement with observed predictors; regression to mean is not physiological decline",
+    "Do not reinterpret a new target as success of the failed19 run-risk comparison"
+  ]
+}

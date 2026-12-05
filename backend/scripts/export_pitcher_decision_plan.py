@@ -188,12 +188,174 @@ def main() -> None:
     snapshot['entryReview']=entry_review
     snapshot['peRevision']=pe_revision
     snapshot['exploratoryReplay']=exploration
+    formal_path=ROOT/'data/sample/petehub_pitcher_decision_formal_start_v1.json'
+    formal_start=json.loads(formal_path.read_text('utf-8')) if formal_path.exists() else None
+    snapshot['formalReviewStart']=formal_start
+    formal_result_path=ROOT/'data/sample/petehub_pitcher_decision_formal_evaluation_v1.json'
+    formal_result=json.loads(formal_result_path.read_text('utf-8')) if formal_result_path.exists() else None
+    snapshot['formalEvaluation']=formal_result
+    balance_extension_path=ROOT/'data/sample/petehub_pitcher_decision_balance_extension_v1.json'
+    balance_extension=json.loads(balance_extension_path.read_text('utf-8')) if balance_extension_path.exists() else None
+    snapshot['balanceExtension']=balance_extension
+    decision_revision_path=ROOT/'data/sample/petehub_pitcher_decision_revision_v1.json'
+    decision_revision=json.loads(decision_revision_path.read_text('utf-8')) if decision_revision_path.exists() else None
+    snapshot['decisionRevision']=decision_revision
+    advantage_path=ROOT/'data/sample/petehub_pitcher_decision_advantage_v1.json'
+    advantage_study=json.loads(advantage_path.read_text('utf-8')) if advantage_path.exists() else None
+    snapshot['advantageStudy']=advantage_study
+    baseline_path=ROOT/'data/sample/petehub_pitcher_decision_baseline_improvement_v1.json'
+    baseline_improvement=json.loads(baseline_path.read_text('utf-8')) if baseline_path.exists() else None
+    snapshot['baselineImprovement']=baseline_improvement
+    feasibility_path=ROOT/'data/sample/petehub_pitcher_decision_feasibility_v1.json'
+    feasibility_audit=json.loads(feasibility_path.read_text('utf-8')) if feasibility_path.exists() else None
+    snapshot['feasibilityAudit']=feasibility_audit
+    battery_path=ROOT/'data/sample/petehub_pitcher_battery_prototype_v1.json'
+    battery_prototype=json.loads(battery_path.read_text('utf-8')) if battery_path.exists() else None
+    snapshot['batteryPrototype']=battery_prototype
+    battery_diagnostic_path=ROOT/'data/sample/petehub_pitcher_battery_role_diagnostic_v1.json'
+    battery_diagnostic=json.loads(battery_diagnostic_path.read_text('utf-8')) if battery_diagnostic_path.exists() else None
+    snapshot['batteryRoleDiagnostic']=battery_diagnostic
+    battery_foundation_path=ROOT/'data/sample/petehub_pitcher_battery_foundation_v1.json'
+    battery_foundation=json.loads(battery_foundation_path.read_text('utf-8')) if battery_foundation_path.exists() else None
+    snapshot['batteryFoundation']=battery_foundation
+    battery_revision_path=ROOT/'data/sample/petehub_pitcher_battery_revision_v1.json'
+    battery_revision=json.loads(battery_revision_path.read_text('utf-8')) if battery_revision_path.exists() else None
+    snapshot['batteryRevision']=battery_revision
+    battery_integration_path=ROOT/'data/sample/petehub_pitcher_battery_integration_v1.json'
+    battery_integration=json.loads(battery_integration_path.read_text('utf-8')) if battery_integration_path.exists() else None
+    snapshot['batteryIntegration']=battery_integration
+    battery_clarification_path=ROOT/'data/sample/petehub_pitcher_battery_clarification_v1.json'
+    battery_clarification=json.loads(battery_clarification_path.read_text('utf-8')) if battery_clarification_path.exists() else None
+    snapshot['batteryClarification']=battery_clarification
+    bridge_path=ROOT/'data/sample/petehub_pitcher_stamina_bridge_v1.json'
+    stamina_bridge=json.loads(bridge_path.read_text('utf-8')) if bridge_path.exists() else None
+    snapshot['staminaBridge']=stamina_bridge
+    review_path=ROOT/'data/sample/petehub_pitcher_stamina_bridge_review_v1.json'
+    stamina_review=json.loads(review_path.read_text('utf-8')) if review_path.exists() else None
+    snapshot['staminaReview']=stamina_review
+    feature_path=ROOT/'data/sample/petehub_pitcher_feature_study_v1.json'
+    feature_study=json.loads(feature_path.read_text('utf-8')) if feature_path.exists() else None
+    snapshot['featureStudy']=feature_study
     destination.parent.mkdir(parents=True, exist_ok=True)
     destination.write_text(json.dumps(snapshot, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     lines = ["# 投手決策與預警研究", "", f"更新：{project['updated_at']}", "",
              "本文件由 PROJECT_TRACKER.json 產生；請更新權威 JSON 後執行 backend/scripts/export_pitcher_decision_plan.py。",
              "", project["summary"], "", f"入口：`{project['route']}`", "", "## 範圍與研究約束", ""]
     lines.extend(f"- {g}" for g in project["guardrails"])
+    route_plan=project.get('workflow_replan')
+    if route_plan:
+        feature_review=route_plan.get('feature_review')
+        lines.extend(['','## 最新後續路線：21研究完成，下一22推論封裝' if route_plan.get('execution_stage')=='21_completed' else '## 最新後續路線：先查特徵血緣與精簡表示（僅規劃）' if feature_review else '## 最新後續路線：先拆問題，再封裝與驗證（僅規劃）','',
+            route_plan['rollback'],'',
+            f"進度{sum(s['status']=='done' for s in project['slices'])}/{len(project['slices'])}；執行狀態以權威tracker與下方實際研究為準。0–20.7及凍結研究留版；研究完成與模型增益／產品採用分開，2025封存。",
+            '| 主項 | 工作 | 順序與範圍 |','| --- | --- | --- |'])
+        for s in route_plan['stages']:lines.append(f"| {s['id']} | {s['title']} | {s['scope']} |")
+        lines.extend(['','可初步套用新資料：22.5交可重現研究推論套件；23.2完成同流程validation；23.3只有具資格才一次test，否則明列未執行。產品／預警／收益與27前瞻各自裁決，不需等待25收益通過才驗球質預測。',
+            route_plan.get('execution_summary','下一可執行21.1只做正例／負例／未知漏斗。21.2先查全網站年度使用並凍結方案，21.3固定模型最多三種規則、21.4同特徵只新增一種正則化風險模型；無增益在21.6停止，仍可交付原研究候選。'),
+            route_plan['test_policy'],'',
+            '| 2026-11-23重排前（本輪不改編號） | 目前 |' if feature_review else '| 此輪重排前 | 目前 |','| --- | --- |'])
+        for old,new in route_plan['previous_to_current'].items():lines.append(f'| {old} | {new} |')
+        if feature_review:
+            lines.extend(['','### 21的表示精簡與條件回退','',
+                '21.1先建原始量測→Plus→個人基準／曲線→偏離／燈號的血緣，分開正式與研究版本、物理／落點、同源與代數重複。21.2檢查訓練截止、時間前推、in-sample reference與年度暴露後，才預定精簡比較。',
+                '| 組別 | 固定共同基準後的表示 |','| --- | --- |'])
+            for group in feature_review['representations']:lines.append(f"| {group[0]} | {group[1:]} |")
+            lines.extend(['',feature_review['comparisons'],feature_review['rollback_if'],feature_review['stop'],
+                '所有群組保留必要支持／缺值／來源年齡，不能因相關高或樹分裂少就刪欄。研究Plus代理目標可預測不等生理疲勞、真實WPA或換投收益；多個同源燈不當多份獨立支持。',
+                '此輪不授權重訓Slice7上游模型或正式Plus。若查到可驗證錯誤，定位最早受影響層、另版修復與重驗下游；原done僅代表研究交付，受影響證據須另標限制，不能默默當通過。'])
+        lines.extend(['',f"權威規劃：PROJECT_TRACKER.json.workflow_replan；目前發布器{route_plan.get('publisher','backend/scripts/plan_pitcher_next_route.py')}→export_pitcher_decision_plan.py→sync_project_tracker.py。本版未開跑時重跑為唯讀；已開新項拒絕覆寫。舊planner／finish不可重跑覆蓋此路線。"])
+    if feature_study:
+        lines.extend(['', '## 最新21.1–21.6：有限表示、提醒與風險研究已完成', '',
+            '2026-11-25交付pitcher_feature_study_v1。來源稽核未發現本輪准入母體內的阻斷時點錯誤；原442個研究／來源檔hash不變，2021–24共546,880列身份／標籤與原始量測截點檢查通過。代數重複與同源相關有記錄，不等於已證明洩漏或原失敗原因。',
+            '歷史漏斗範圍：21.1 funnel.json兩角色均沿用原S2 replay作拆帳，RP不是本輪S0基準；不可把歷史RP漏斗的captured直接當下方REG_P0提前捕捉。21.4／21.5與下表正式比較使用SP S2／RP S0，2024原政策全stream逐列一致已另測。歷史檔保留原樣，此處補明來源。',
+            '相同原20.5窗口、未來SP20／RP5顆實體球且至少80%量測的研究球質代理目標；被換下／短窗／不足量測保持未知。只評估實際續投可觀測者，不是生理體力真值或換投收益。',
+            '共同基準13數值＋5類別；A再加8摘要共21數值，B加十項原始量測的當下／開場／過去基準共43數值，C混合共51。原完整ARCH：SP87／RP75數值＋9類別。A排除觀測／預期／偏離的代數重複；B無學得分數數值輸入，但標籤及資料血緣仍依研究量測。',
+            '固定原案例、時間切分與HGB容量。2022／23為已用開發折，表示選擇及程式hash先凍結再做2024新診斷；2024舊結果早已暴露，2025未讀。',
+            '| 年份 | 角色 | 可觀測窗口 | ARCH RMSE | A摘要 | B原始 | C混合 |', '| --- | --- | --- | --- | --- | --- | --- |'])
+        for r in feature_study['representations']:
+            m=r['metrics']
+            lines.append(f"| {r['year']} | {r['role']} | {r['n']:,} | {m['ARCH']['rmse']:.4f} | {m['A']['rmse']:.4f} | {m['B']['rmse']:.4f} | {m['C']['rmse']:.4f} |")
+        lines.extend(['', 'RMSE單位為研究Plus點、低為佳。採精簡須兩開發折RMSE不劣於0.5%，比賽×投手Poisson1000次98.75%相對MSE差區間上界≤1.0025%，並過支持與校準斜率0.8–1.2；C另須對A改善至少1%及區間支持。SP與RP均保留ARCH。A點估接近，但未全過預定非劣／校準門檻；B這組十量測表示較差，不可推論所有物理特徵無用；C無穩定增益。',
+            '表示封存後：P0原連續兩次／單次提醒；P1只允許有效解除後再次提醒；P2只改為最近三次取二。分類分支固定同表示，單一L2 logistic C=0.1，缺值處理／標準化／類別編碼只fit過去，機率校準只用較晚過去段。各政策用過去校準的原P0提醒率作預算，從有限分位選閾值，不看評估標籤。',
+            '| 年份 | 角色 | 政策 | 提醒 | 未知結果 | 可觀測PPV | 提前捕捉／合格事件 |', '| --- | --- | --- | --- | --- | --- | --- |'])
+        for r in feature_study['analysis']:
+            for w in r['primary']:
+                ppv='—' if w['ppv'] is None else f"{100*w['ppv']:.2f}%"
+                lines.append(f"| {r['year']} | {r['role']} | {w['name']} | {w['alerts']} | {w['unknown_alerts']} | {ppv} | {w['early_captured']}/{w['clean_low_events']} |")
+        lines.extend(['', 'PPV分母只計有完整未來窗的提醒；提前捕捉須啟動與事件anchor都尚未低球質。比賽／投手固定模型群聚區間不含所有模型重訓及上游不確定。八主要比較用99.375%區間，需兩開發折提前捕捉增量≥2pp且下界>0，並保留提醒／誤報／未知負擔與樣本支持；分類另需提前子集AP相對增益≥5%且下界>0，以及Brier／ECE合格。全部新政策與分類未過採用門檻，不能用單年較好PPV救援。',
+            '2024診斷：SP原P0提前3/160，新P1／P2與分類均3/160；RP原P0為7/144，P1／P2均7/144，分類1/144。分類的Brier可稍好，但提前增益仍不足；2024不反向更改開發選擇。',
+            '學習曲線為選定ARCH固定容量下25%／50%／100%訓練量、同一較晚校準集的未校準誤差描述；不參與選模。部分SP隨資料增加改善，不能據此把全部失敗歸因過擬合、欠擬合或某項缺失特徵。',
+            f"擬合：表示{feature_study['fit_counts']['representation']}、風險分類{feature_study['fit_counts']['classifier']}、學習診斷{feature_study['fit_counts']['learning_diagnostic']}；機率校準另{feature_study['fit_counts']['probability_calibration']}。協定、開發選擇、2024診斷、逐PA提醒、audit與manifest見data/research/pitcher_feature_study_v1/。",
+            '分層裁決：保留原SP S2／RP S0有限球質研究及原19 R0；Quality／Physical僅觀測、Command灰燈，產品警示／換投建議關閉，正式Plus不改。21研究done不代表新模型晉升。下一22.1封裝完整血緣及推論／標籤依賴，22+未執行。'])
+    if project.get('stamina_bridge_plan'):
+        bridge=project['stamina_bridge_plan']
+        lines.extend(['', '## 已完成20：Stamina研究橋接與當時路線' if route_plan else '## 最新路線：Stamina研究橋接與後續交接', '',
+            ('20.1–20.7研究已完成，20父項done，原19 R0與凍結研究留版；最新進度與21結果見上方。' if route_plan else
+             '20.1–20.7研究交付完成，106/117，20父項done；21+未開始。原19 R0及20.1–5凍結結果留版，正式Stamina不改；研究預測／觀測監測與提前警示資格分開。' if stamina_review else
+             '20.1–20.5已交付，103/117；20父項in_progress，20.6／20.7及21+未開始。原0–19.9研究結果與R0採用留版，正式Stamina不改；本輪是時間安全研究改編，非正式成品回填。' if stamina_bridge else
+             '原0–19.9研究結果與R0採用完全留版。新增20研究主項及20.1–20.7，原20–25順延21–26；執行狀態以本頁上方與各子項為準。'), '',
+            '| 順序 | 工作 | 狀態 |', '| --- | --- | --- |'])
+        for s in project['slices']:
+            if s['id'].startswith('20.'):
+                lines.append(f"| {s['id']} | {s['label'].split(' · ',1)[-1]} | {s['status']} |")
+        if not route_plan:lines.extend(['', '| 目前主項 | 原編號 | 工作 |', '| --- | --- | --- |',
+            '| 20 | 新增 | Stamina+時間安全橋接、量測可靠度與預測／預警增益 |',
+            '| 21 | 20 | Personal／In game與分通道燈號整合 |',
+            '| 22 | 21 | 受限換投效益可行性與停止裁決 |',
+            '| 23 | 22 | 年度使用稽核、凍結與保留測試分流 |',
+            '| 24 | 23 | 2026歷史影子部署 |',
+            '| 25 | 24 | 凍結後2027+前瞻監測與產品晉升 |',
+            '| 26 | 25 | 代打／跑壘／防守擴充（deferred） |'])
+        lines.extend(['',
+            '以下18／19研究快照及凍結artifact內的未來編號保留當時語意，最新路線以上表及PROJECT_TRACKER.json為準；歷史舊17收益資格現在對應23，原false不變。不要改凍結研究摘要來假裝當時已接入正式Stamina方法。',
+            '已查明舊Stamina trait在其保留斜率任務有成果，Game Quality／Physical／Command證據強弱不同，三項合成增量未過；目前13–19有相關原始／近似訊號，沒有完整做過正式方法的時間安全橋接。舊成果不是遊戲式體力百分比或換投效益驗證。',
+            '新20先以過去trait／預期曲線及當時prefix偏離建立接口；先檢查窗口可靠度與回歸均值，再凍結同案例增益比較。三通道分別採用、樣本／區間／未知保留，無支持可停於描述用途。',
+            '2025仍封存；先盤點跨專案既有年度使用與底層Plus／Stamina訓練截止，不能把訓練含2025的成品放回2025開季，或把其他專案已用年度稱全網站未觸及。23必要時降級既有診斷或等待真正未用新資料。'])
+        for s in project['slices']:
+            if s['id'].startswith('20.'):
+                lines.extend(['', f"### {s['label']}（{s['status']}）", '', s['deliverable'], '', '驗收：'+s['acceptance']])
+        lines.extend(['', '規劃發布器：backend/scripts/plan_pitcher_stamina_bridge.py→export_pitcher_decision_plan.py→sync_project_tracker.py；已註冊後重跑為唯讀不變，進行中的20不得重規劃覆寫。較早planning／完成發布器含舊總數及編號，不可直接重跑。'])
+    if stamina_bridge:
+        lines.extend(['','## 20.1–20.5實際研究結果（2026-11-23）','',
+            '來源：data/sample/petehub_pitcher_stamina_bridge_v1.json；完整protocol／reference／prefix／split／model／results／audit／manifest於data/research/pitcher_stamina_bridge_v1/。執行器build_pitcher_stamina_bridge.py；完成發布器export_pitcher_stamina_bridge.py。',
+            '2021 H2起用當時可用的研究Plus；2022–24各用開季前凍結模型。同版模型重測最多兩個過去年度，曲線／EB／個人斜率／尺度只fit已結束歷史。沒有2021以前原始來源，2021–22個人trait屬暫定；兩過去季支持另標，未知群體回退不是100。',
+            '沿用舊Stamina的開局同球種EB與Ridge spline方法，並做嚴格固定開局球種比例；RP前5球／5球窗是新研究擴充。Physical用原幾何與權重，Command用獨立Location曲線。這不是正式Peter／Stamina成品的數字重現，沒有更改其發布結果。',
+            '主要預測：接下來SP20／短RP5顆實投的球質水準，扣開季前同人同精確球種平均，不扣當下窗口；至少80%有效。前35球SP／10球RP後依過去球數取互不重疊監測，限制曲線適用球數與8h內。被換下／未完成／量測缺失保持未知；原19失分任務分開。',
+            'S0完整原負荷＋觀測、S1加trait／預期曲線、S2加Quality偏離、S2P／S2C各加Physical／Command；S2PC僅診斷。六版相同HGB與案例，前處理／晚校準只fit過去；主要六比較採99.1667%固定模型比賽×投手Poisson區間500次，非重擬合或因果區間。',
+            '近似通道SE只含條件抽樣誤差，未涵蓋曲線／trait／開局基準估計不確定性；可靠度為研究權重，不是校準的正確率、生理剩餘體力或恢復率。Reference模型對其歷史量測為in-sample，不是獨立驗證。', '',
+            '| 角色 | 開發相鄰不重疊窗口 | 相關 | 可進預測比較 |','| --- | --- | --- | --- |'])
+        for r in stamina_bridge['measurement']['repeatability']:
+            lines.append(f"| {r['role']} | {r['pairs']:,} | {r['pearson']:.3f} | {r['forecast_eligible']} |")
+        lines.extend(['','| 年度／角色 | 可觀測／監測 | S0 RMSE | S2 RMSE | S2對S0相對RMSE |','| --- | --- | --- | --- | --- |'])
+        for r in stamina_bridge['folds']:
+            if not r['forecast_eligible']:
+                lines.append(f"| {r['year']}／{r['role']} | 量測門檻未過 | — | — | — |");continue
+            c=next(c for c in r['contrasts'] if c['new']=='S2' and c['base']=='S0')
+            lines.append(f"| {r['year']}／{r['role']} | {r['observed']:,}／{r['monitors']:,} | {r['metrics']['S0']['rmse']:.4f} | {r['metrics']['S2']['rmse']:.4f} | {100*c['relative_rmse_delta']:.3f}% |")
+        lines.extend(['','兩開發折須RMSE至少改善1%、區間上界<0、校準斜率.8–1.2與樣本支持；2024已暴露僅診斷，不選窗口／門檻。以下是20.5開發比較，採用狀態以最新20.7裁決為準：'])
+        for d in stamina_bridge['development']['decisions']:
+            lines.append(f"- {d['role']}：{json.dumps(d['development_gates'],ensure_ascii=False)}。")
+        lines.extend(['',f"新預測模型{stamina_bridge['model_fits']}個；獨立重算、時點、來源／舊版本hash稽核見audit.json。兩次訓練前實作修正保存在attempt0／attempt1，沒有以其產物發布預測結果。",
+            '20.6／20.7若已有交付，見下方新版本裁決；否則仍待執行。原20.1–5凍結摘要中的pending與舊後續編號保留歷史語意，不覆寫。後續主項以上方最新路線為準，不能說已贏歷史WPA／RE24；2025結果未讀，研究頁畫面由使用者驗收。'])
+    if stamina_review:
+        lines.extend(['','## 20.6–20.7警示與分通道裁決（最新）','',
+            '另版pitcher_stamina_bridge_review_v1，未新增模型fit、未更改20.1–5或原19。review_pitcher_stamina_bridge.py凍結協定／過去校準閾值，export_pitcher_stamina_review.py發布；來源與結果hash見audit／manifest，2025封存。',
+            '各版以當年原晚校準、全部合格PA預測的最低10%作高風險截點；O／Q／P／C僅對已知觀測取分位，不能聲稱與模型相同的全部PA預算。兩次相鄰同半局高訊號啟動、兩次觀測解除、未知／跨局／身份斷點重置、每登板最多一次、隊伍冷卻>2PA；完整角色stream先回放，再算SP全體／短RP主要母體，不刪早局。',
+            '事件為相同SP20／RP5未來窗球質水準≤−5；主要AP／捕捉率沿原不重疊監測。提前子集要求當下觀測水準已知且>−5，捕捉另要求啟動當時也未低球質；在同一監測anchor評估active警示與同一未來端點，不拿實際換投當正解。提醒PPV以自身anchor完整未來窗計，未知單列。',
+            '20.5整體結果已知後才預定本輪警示設計，屬回溯探索；2022–23新警示結果先凍結再看2024新警示診斷，但2024原球質結果早已暴露，不是獨立保留測試。AP／捕捉率兩角色四主要指標採98.75%固定模型比賽×投手Poisson500次區間，非重擬合／因果區間。',
+            '提前價值須兩開發折均AP相對改善≥5%、區間下界>0、提前捕捉率增加≥2百分點且區間下界>0，再通過提醒命中／數量／未知負擔門檻。從啟動到第一顆未來球只描述研究窗口提前量；到窗口完成的時間另列，兩者單獨都不是生理下滑起點或有效預警證明。','',
+            '| 年度／角色 | 未低球質後發生事件 | S0提前捕捉 | S2提前捕捉 | S0→S2提醒 | 可觀測提醒PPV |','| --- | --- | --- | --- | --- | --- |'])
+        for r in stamina_review['folds']:
+            a=next(x for x in r['primary'] if x['variant']=='S2');z=next(x for x in r['primary'] if x['variant']=='S0')
+            ppv=lambda x:'—' if x is None else f'{100*x:.1f}%'
+            lines.append(f"| {r['year']}／{r['role']} | {a['clean_low_events']} | {z['early_captured']} | {a['early_captured']} | {z['alerts']}→{a['alerts']} | {ppv(z['ppv'])}→{ppv(a['ppv'])} |")
+        lines.extend(['','| 角色／通道 | 後續用途 | 預測增量資格 |','| --- | --- | --- |'])
+        for d in stamina_review['adoption']['channels']:
+            lines.append(f"| {d['role']}／{d['channel']} | {d['use']} | {d['predictive_increment_qualified']} |")
+        for d in stamina_review['adoption']['roles']:
+            lines.append(f"- {d['role']}：研究球質預測保留{d['research_predictor']}；提前警示證據{d['early_value_status']}，產品警示關閉。")
+        lines.extend(['','trait／預期曲線為共同組合證據，未單獨識別個人trait的因果／獨立增量。Quality未達S2對S1獨立預測增益，Physical／Command亦未過原增益門檻；觀測穩定不等於預警有效。Command預設實驗灰燈，任何通道不足均灰燈，不平均成體力條。',
+            '20.7當時交接21研究展示、22收益；最新重排分別為24／25，身份與未知契約見handoff_contract.json，凍結檔不改編號。收益仍需處置／人選可用性與因果支持，不能以球質RMSE改善代替策略收益；年度用途先於新實驗稽核，23預測測試另線。正式Stamina、原19 R0、推薦／生理／因果／獨立保留測試旗標不晉升。'])
     lines.extend(["", "## 評價定義", "",
                   "xWPA：固定行動與後續策略下，評估終點的預期己方勝率減當前勝率；以百分點呈現。",
                   "xRE24：當前 RE 減去預期期間失分與終點剩餘 RE，限定當前半局、守方越高越好。",
@@ -546,6 +708,214 @@ def main() -> None:
         lines.extend(['','| 情境 | 可估點 | PA支持 | 半局支持 | 半局替代池較高／續投較高／未知 |','| --- | ---: | ---: | ---: | --- |'])
         for row in d['scenarios']:lines.append(f"| {row['variant']} | {row['modeled']} | {row['pa']['supported']} | {row['half']['supported']} | {row['half']['directions']} |")
         lines.extend(['','產物`decision_exploratory_v1/`與`petehub_pitcher_decision_exploratory_v1.json`；Lab#exploratory-replay。點區間只含MC，模型／選擇偏差與可用性未知另列，畫面由使用者驗收。'])
+    if formal_start:
+        lines.extend(['','## 正式Slice16啟動與16.4半局標籤','',
+            '16.4進行中，接16.5比較基準、16.6聯合行動／人選與後續策略支持、16.7效益估計及穩健性。',
+            f"2024共{formal_start['boundaries']}個共同截點，{formal_start['observed_half_endpoints']}個實際半局終點可觀測；{formal_start['hold_pitcher_compatible']}例符合實際第一投手保持到局末的actor檢查，{formal_start['actual_later_actor_changes']}例後續有actor變動。",
+            '標籤含實際後續教練行為，適用的策略終點仍需16.5／16.6對齊。原16.3留同投手情境不能直接用全部觀測結果作效果驗證。正式收益尚未估計，2025封存。',
+            '來源`decision_formal_review_v1/`與`petehub_pitcher_decision_formal_start_v1.json`，重現腳本`prepare_decision_formal_review.py`。'])
+    if formal_result:
+        lines.extend(['','## 16.4–16.7名義單次干預評估（最新）','',
+            '研究工作56/62，16主項研究交付完成，正式收益／推薦及17進入資格false。',
+            '| 年份 | 支持點 | 風險策略換投點 | Direct ΔWPA pp | SNIPS ΔWPA pp | DR ΔWPA pp | DR群聚95% pp |',
+            '| --- | ---: | ---: | ---: | ---: | ---: | --- |'])
+        for fold in formal_result['folds']:
+            r=next(r for r in fold['policy_values'] if r['policy']=='risk' and r['metric']=='wpa')
+            lines.append(f"| {fold['year']} | {fold['support_n']} | {r['policy_change_points']} | {100*r['estimates']['direct']:.6f} | {100*r['estimates']['SNIPS']:.6f} | {100*r['estimates']['DR']:.6f} | {[round(100*v,6) for v in r['intervals95']['DR']]} |")
+        lines.extend(['']+['- '+note for note in formal_result['methodNotes']])
+        lines.extend(['','來源`decision_formal_evaluation_v1/`、`petehub_pitcher_decision_formal_evaluation_v1.json`及audit；Lab#formal-evaluation。'])
+    if balance_extension:
+        lines.extend(['','## 16.6平衡欄位清單補充稽核','',
+            '原診斷沿用舊CORE／STATE／FULLCAT基準，漏列新增預定打者欄位。本補充在相同案例與權重納入所有行動傾向輸入及缺失旗標。2024後援局中IPW最大SMD由舊清單0.144945修正為完整清單0.182858；overlap由0.121065修正為0.176913。先發最大值不變。',
+            '既有OPE與凍結檔保留，正式收益未通過的結論不變。補充證據`petehub_pitcher_decision_balance_extension_v1.json`，重現`audit_decision_balance_extension.py`。'])
+    if decision_revision:
+        lines.extend(['', '## 16.8.1–16.8.4固定母體修訂（完成時快照）', '',
+            '四段研究工作完成，當時60/66；現行規劃進度以上方tracker為準。既有16.4–16.7及OPE留版，2024已重用診斷、2025封存，正式收益／推薦／17資格false。',
+            f"開發年選Q：{decision_revision['selection']['selected_q']}；權重ridge：{decision_revision['selection']['selected_ridge']}。",
+            '| 年份／角色／情境 | 權重 | 同母體N | 完整最大SMD | 換投ESS | 續投ESS |',
+            '| --- | --- | ---: | ---: | ---: | ---: |'])
+        for fold in decision_revision['folds']:
+            for row in fold['balance']:
+                lines.append(f"| {fold['year']}／{row['role']}／{row['phase']} | {row['scheme']} | {row['n']} | {row['max_smd']:.6f} | {row['change']['ess']:.1f} | {row['continue']['ess']:.1f} |")
+        lines.extend([''] + ['- ' + note for note in decision_revision['methodNotes']])
+        lines.extend(['', '來源`decision_revision_v1/`、`petehub_pitcher_decision_revision_v1.json`；重現build_decision_revision.py及export_decision_revision.py；Lab#decision-revision。'])
+    advantage_plan=[row for row in project['slices'] if row['id'].startswith('16.9.')]
+    if advantage_plan:
+        lines.extend(['', '## 16.9換投增益分支與時間前推整合（研究交付）' if advantage_study else '## 16.9換投增益分支與時間前推整合（規劃，待開始）', '',
+            ('八項研究交付完成，當時68/74；現行進度以上方tracker為準。A保留，B／C仍為研究分支，正式收益／推薦／17資格false。' if advantage_study else '最新已完成至16.8.4；八項planned，尚未訓練B或開始17。') + 'A為原特徵／風險／Q及策略流程，B為換投相對續投的收益分支，C為A與B前推分數的單向整合版。',
+            'WPA／RE24是固定終點結果標籤；實際結果正負不是換投正確與否。B需要雙行動、相容人選／觀測支持及未測可用性假設；模型反事實／pseudo-outcome不可作真實個別收益。',
+            '| Slice | 工作 | 交付 | 驗收條件 |', '| --- | --- | --- | --- |'])
+        for row in advantage_plan:
+            lines.append(f"| {row['id']} | {row['label'].split(' · ',1)[-1]} | {row['deliverable']} | {row['acceptance']} |")
+        lines.extend(['', '交付里程碑：16.9.4取得B連續增益結果；16.9.5條件與年度穩定性；16.9.6比較A／B／C；16.9.7策略收益；16.9.8研究燈號及17資格覆核。無增益仍保留A，不能因工作done晉升。',
+            '防洩漏：整場分組、rolling-origin前推與標籤窗口排除；上游Plus／WE／RE、補值、尺度與校準也限過去。B只把未看過該筆／同場未來結果的分數交給C；禁止雙向互造標籤／自我驗證。2024已使用診斷，2025維持共同封存治理。',
+            '後續：17只測通過覆核後鎖定的完整流程；18歷史部署；19同場WPA時間軸／Personal／In game；20狀態與收益支持雙層燈號；21用凍結後新資料前瞻追加監測。'])
+    if advantage_study:
+        lines.extend(['', '### 16.9 A／B／C同目標策略診斷', '',
+            '| 年份 | 策略 | 共同支持N | 提示點 | DR ΔWPA pp | DR95% pp |', '| --- | --- | ---: | ---: | ---: | --- |'])
+        for fold in advantage_study['folds']:
+            for row in fold['values']:
+                if row['policy'] in ['A','B','C'] and row['metric']=='wpa':
+                    lines.append(f"| {fold['year']} | {row['policy']} | {fold['n']} | {row['change_points']} | {100*row['estimates']['DR']:.6f} | {[round(100*x,6) for x in row['intervals95']['DR']]} |")
+        lines.extend(['']+['- '+note for note in advantage_study['methodNotes']])
+        lines.extend(['', '來源`decision_advantage_v1/`、`petehub_pitcher_decision_advantage_v1.json`；重現build_decision_advantage.py與export_decision_advantage.py；Lab#decision-advantage。'])
+    if baseline_improvement:
+        lines.extend(['', '## 16.10.1–16.10.4歷史實際基準與D有限介入（完成時快照）', '',
+            '研究交付72/78；零介入身份與baseline bridge分開。D保留基準機率，介入時25%目標／75%基準；收益仍不確定，17研究與推薦資格false，2025封存。',
+            '| 年份 | 截點 | 偏向換人／續投 | D DR ΔWPA pp | DR95% pp | 17篩選 |', '| --- | ---: | --- | ---: | --- | --- |'])
+        for fold in baseline_improvement['folds']:
+            row=next(x for x in fold['values'] if x['policy']=='D' and x['metric']=='wpa')
+            flow=next(x for x in baseline_improvement['flows'] if x['year']==fold['year'])
+            lines.append(f"| {fold['year']} | {fold['n']} | {flow['intervention_pool']}／{flow['intervention_continue']} | {100*row['estimates']['DR']:.6f} | {[round(100*x,6) for x in row['intervals95']['DR']]} | {fold['entry_screen_passed']} |")
+        lines.extend(['', '17門檻：整條流程凍結、D0增量0、active SMD<=.1／ESS>=500／最大normalized權重<=20、bridge90在±.05pp；兩年DR均值>=+.05pp且95%下界>0，估計方向與權重／不利情境穩定。這是受限研究測試資格，不等於實戰推薦。'])
+        lines.extend(['']+['- '+note for note in baseline_improvement['methodNotes']])
+        lines.extend(['', '來源`decision_baseline_improvement_v1/`及`petehub_pitcher_decision_baseline_improvement_v1.json`；重現build_decision_baseline_improvement.py與export_decision_baseline_improvement.py；Lab#baseline-improvement。'])
+    if feasibility_audit:
+        lines.extend(['', '## 16.11可行性與停止裁決（完成時快照，後續已移至21）', '',
+            '完成16.11.1；73/82。固定D換人端連介入數也小於原ESS500門檻，停止以重加權／換模型讓同一版過關。是否存在可行的新受限收益問題仍未決，17未開、2025封存。',
+            '| 年份 | 固定D偏向換人點 | 觀測對應 | Kish ESS | 較寬情境觀測對應 | 較寬情境Kish ESS |',
+            '| --- | ---: | ---: | ---: | ---: | ---: |'])
+        for fold in feasibility_audit['folds']:
+            pool=fold['ceilings'][0]
+            broad=next(row for row in fold['funnel'] if row['stage']=='broader_pool_context_without_B_or_replay')
+            lines.append(f"| {fold['year']} | {pool['interventions']} | {pool['n']} | {pool['ess']:.2f} | {broad['actual_D_pool_matches']} | {broad['pool_weights']['ess']:.2f} |")
+        lines.extend(['', 'ESS≤正權重觀測數≤介入點；Kish ESS尚未處理群聚依賴。較寬情境移除B符號與回放篩選，只是既有支持診斷，不是新策略、收益／平衡／獨立性證據。'])
+        lines.extend(['']+['- '+note for note in feasibility_audit['methodNotes']])
+        for item in project['slices']:
+            if item['id'].startswith('16.11.'):
+                lines.extend(['', f"### {item['label']}（{item['status']}）", '', item['deliverable'], '', item['acceptance']])
+        lines.extend(['', '來源`decision_feasibility_v1/`及`petehub_pitcher_decision_feasibility_v1.json`；重現audit_decision_feasibility freeze→year_audit2023/24→publish→export_decision_feasibility→export_pitcher_decision_plan→sync_project_tracker；Lab#feasibility-audit。舊16.10發布器保留72/78歷史斷言，不能覆寫當前規劃。'])
+    if battery_prototype:
+        lines.extend(['', '## 2026-11-23重排：17.1–17.5體力prototype（完成時快照）', '',
+            '研究交付79/92；完成歷史0–16.11.1保留，尚未執行16.11.2–4移21.1–3，原17保留測試移22。歷史研究中的slice17_entry_allowed=false仍指原收益資格，不能改成prototype已通過收益。',
+            '本輪17使用固定雙負荷動態模型，沒有fit；只讀2021–2024實際投球及官方明星賽事件，2025／26結果封存。官方DOB按歷史日期換算年齡，不用currentAge。畫面人工驗收pending_user。',
+            '| 2024例行賽角色 | 登板 | 有開場刻度 | 有退場刻度 | 開場中位% | 退場中位% |',
+            '| --- | ---: | ---: | ---: | ---: | ---: |'])
+        for row in battery_prototype['summary']:
+            if row['game_type']=='R':
+                lines.append(f"| {row['role']} | {row['n']} | {row['numeric_opening']} | {row['numeric_exit']} | {row['opening_median']:.2f} | {row['exit_median']:.2f} |")
+        lines.extend(['', '計算：battery=clip(100−慢性債務−短期債務,0,100)；上限=clip(100−慢性債務,0,100)。短期依角色線性按時間恢復，慢性半衰期45日；基準28歲SP每日20點／RP24點，年齡係數clip(1−.012×(age−28),.8,1.1)。每球依角色正常消耗與過去自身正常用量扣除，首次實際投球另加.1點慢性負荷。',
+            '正常用量：SP90／RP20球角色先驗，至少5次過去同角色已閉合登板後取最近10次正球數中位數（SP60–110、RP12–40限制）；不是最大耐力真值。初始零債務只為內部邊界假設，未滿28日與3次過去閉合登板不顯示分數。恢復是連續時鐘v0假設，含少量場中信用；17未研究生理恢復率。'])
+        lines.extend(['']+['- '+note for note in battery_prototype['methodNotes']])
+        lines.extend(['', '來源`pitcher_battery_prototype_v1/`及`petehub_pitcher_battery_prototype_v1.json`。重現build_pitcher_battery_prototype freeze→sources→build→publish→audit，export_pitcher_battery_prototype start／finish僅控制規劃。全部2024投手逐人JSON分片按需載入，6個MD5固定示例內嵌；完整分片為忽略版本控制的可再生產物。',
+            '18校準、19預測增益、20研究／In game整合、21受限收益可行性及停止裁決、22保留測試分流、23歷史部署、24前瞻、25其他決策。未自動開始18，2025未開。'])
+    if battery_diagnostic:
+        lines.extend(['', '## 17原型後援觸底的唯讀診斷（2026-11-23）', '',
+            '只分析既有2024 RP有效例行賽15201次登板，未改參數／模型／UI／進度；9030次退場0中，4871次開場已是0。月別為原型輸出，不是實測疲勞。',
+            '| 月份 | 有效登板 | 退場0 | 比例 |', '| --- | ---: | ---: | ---: |'])
+        for row in battery_diagnostic['monthly']:
+            lines.append(f"| {row['month']} | {row['n']} | {row['zero_exit']} | {100*row['zero_exit_rate']:.2f}% |")
+        lines.extend(['', '| 過去用法代理分組 | 登板 | 退場0比例 |', '| --- | ---: | ---: |'])
+        for row in battery_diagnostic['usage']:
+            lines.append(f"| {row['usage_proxy']} | {row['n']} | {100*row['zero_exit_rate']:.2f}% |")
+        lines.extend(['', '分組只讀當時之前已閉合最近10次RP，長中繼看>=35球／>=6出局的比例及BF，終結者／setup型看9局+或7–8局進場比例；這不是正式角色認證。歷史長先發的診斷門檻為至少5次過去>=60球且>=12出局且>=15BF，僅2021起觀測窗，非完整生涯。',
+            '關鍵缺口：目前RP正常用量只取同角色最近10次中位數，沒有跨角色承接先發耐力。平常單局球數不是最大耐力；正常一次扣60／每日回24時，每兩日正常出賽會累加約12點短期債務（不計少量場中信用），造成機械性觸底。角色分組與公式同依用量，不能視為獨立驗證。',
+            '建議18先分開底層負荷容量與當日恢復比例，加入可追溯的重複長先發／多局後援證據與時效；連投恢復獨立校準。未因曾先發永久加成、未將Senzatela2026公開案例回流調參，2025測試仍封存。19再驗預測增益。本輪不開始18。',
+            '來源`petehub_pitcher_battery_role_diagnostic_v1.json`、`audit_pitcher_battery_roles.py`；完整逐登板過去用法於`pitcher_battery_role_diagnostic_v1/past_usage_profiles_2024.parquet`。'])
+    calibration_slices=[item for item in project['slices'] if item['id'].startswith('18.')]
+    if calibration_slices:
+        count_done=sum(item['status']=='done' for item in project['slices'])
+        lines.extend(['', '## Slice18分配與執行進度（最新）', '',
+            f'目前{count_done}/{len(project["slices"])}；各子項狀態以下表為準。19依賴18.8交接，預測增益與換投收益分開。17固定對照留版，2025封存。',
+            '| 順序 | 項目 | 狀態 | 交付 |', '| --- | --- | --- | --- |'])
+        for item in calibration_slices:
+            lines.append(f"| {item['id']} | {item['label'].split(' · ',1)[-1]} | {item['status']} | {item['deliverable']} |")
+        lines.extend(['', '18.1–18.3先把資料、角色與容量來源釐清；18.4–18.6才處理恢復／累積與有限校準；18.7–18.8交付同案例v0/v1診斷與畫面。0變少或曲線好看不是唯一驗收目標；資料無法識別的生理參數保留先驗與敏感度範圍。',
+            '主交付是可解釋規則v1；僅觀測支持及識別足夠時，才研究一種受限GAM／階層收縮對照。2021–23內層時間前推、2024已暴露診斷，2025保留給22一次事先分配的測試。',
+            '規劃發布器`backend/scripts/plan_pitcher_battery_calibration.py`；之後export_pitcher_decision_plan→sync_project_tracker。舊17及診斷發布器可能覆寫18或整個未來規劃，不可直接重跑其planning update。'])
+    if battery_foundation:
+        lines.extend(['', '## 18.1–18.5基礎交付（完成當時快照）', '',
+            '本節記錄當時五項資料／尺度契約、嚴格過去的動態用法與容量、固定短期／慢性恢復規則及合成情境；當時18.6–18.8尚未開始，最新狀態以下方18.6–18.8與進度表為準。',
+            f"共{battery_foundation['capacity']['rows']}個開場容量特徵；2024例行賽{battery_foundation['capacity']['year2024_rows']}筆，與v0同一組身分。額外較早履歷按純2017–20資料與ID排序有界取{battery_foundation['older_history']['selected_pitchers']}人、{battery_foundation['older_history']['requests']}個逐季請求、{battery_foundation['older_history']['rows']}筆登板，仍不是完整生涯。",
+            '| 2024角色 | 已觀測重複長先發證據 | 登板 | 中位容量單位 | 高於角色先驗筆數 |', '| --- | --- | ---: | ---: | ---: |'])
+        for row in battery_foundation['capacity']['groups']:
+            lines.append(f"| {row['role']} | {row['sustained_SP_observed']} | {row['n']} | {row['capacity_median']:.2f} | {row['above_prior_n']} |")
+        lines.extend(['', '容量單位是固定成本下的模型緩衝，不是真實最大球數或剩餘體力。每顆記錄球成本固定1；容量由角色先驗與重複長先發／多局RP證據單向收縮提高，730日窗與365日時效，不用一局中位數壓低容量。實際投球／進場日期用來排序與衰減，完整負荷可用時點另作嚴格ASOF；年度保守可用界線不能拿來冒充較新的投球日期。',
+            '短期改以已知角色／單次負荷比例調整的指數半衰期恢復（SP24h、RP18h基準）；保留超額債務，角色切換或零球進場不清空。慢性同源投球記憶45日，年齡只調恢復速率，不另扣容量／月份／重複負荷。明星賽依時距及實際投球，季外負荷仍未知。',
+            '合成例：RP每48小時15球的短期負荷會收斂；這不代表真實觸底率或預測改善。18.6最多三個預定快恢復時間倍率0.8／1／1.25，其餘刻度先固定；沒有按2024結果選參。主要校準代理量先定為進場後首10實際球的Stuff+相對進場前同球種／量測版本參考偏離，至少8球有效及20球過去參考，否則未知；不是生理疲勞真值。'])
+        lines.extend(['']+['- '+note for note in battery_foundation['methodNotes']])
+        lines.extend(['', '來源`pitcher_battery_foundation_v1/`及`petehub_pitcher_battery_foundation_v1.json`；build_pitcher_battery_foundation freeze→older_sources→features→scenarios→publish，再export_pitcher_battery_foundation finish→export_pitcher_decision_plan→sync_project_tracker。來源選取與歷史時鐘初版修正均留attempt0紀錄，參數未改；不是18.6校準或18.7完整重播。'])
+    if battery_revision:
+        r=battery_revision
+        lines.extend(['', '## 18.6–18.8有限校準、共同回放與比較交付（最新）', '',
+            f"18研究交付完成，恢復倍率保留{r['calibration']['selected_scale']}；{r['calibration']['model_fits']}次固定Ridge擬合，非生理參數校準，19仍planned。v0及18.1–5凍結資料完全保留。UI pending_user。",
+            '| 2024例行賽 | 共同可用退場 | 開場中位 v0→v1 | 退場中位 v0→v1 | 退場0次數 v0→v1 |', '| --- | ---: | ---: | ---: | ---: |'])
+        for d in r['comparison']:
+            a,b=d['v0'],d['v1']
+            lines.append(f"| {d['role']} | {b['numeric_exit']} | {a['opening_median']:.2f}→{b['opening_median']:.2f} | {a['exit_median']:.2f}→{b['exit_median']:.2f} | {a['exit_floor_count']}→{b['exit_floor_count']} |")
+        lines.extend(['', '開發時間折2021→2022、2021–22→2023；2024僅已暴露診斷。登板前同球種／量測版本至少20球參考，未來首10球至少8球有效；短登板與缺值不補正常。訓練中位數、缺值旗標、標準化及Ridge只fit過去整場已完成資料。',
+            '選參比較0.8／1／1.25，容量／每球成本／慢性／年齡係數固定。兩個替代候選均未通過至少0.5%誤差改善及比賽×投手群聚bootstrap500次、Bonferroni97.5%區間等門檻；保留1。這是可觀測球質代理量的受限檢查，不識別真實疲勞／恢復率。',
+            '| 診斷年份／角色 | 共同有標籤個案 | 原始負荷 MSE | 加狀態 MSE |', '| --- | ---: | ---: | ---: |'])
+        for m in r['calibration']['metrics']:
+            if m['variant']=='1.0' and m['status']=='fitted':
+                raw=next(x for x in r['calibration']['metrics'] if x['year']==m['year'] and x['role']==m['role'] and x['variant']=='raw')
+                lines.append(f"| {m['year']}／{m['role']} | {m['n']} | {raw['mse']:.6f} | {m['mse']:.6f} |")
+        lines.extend(['', '所有2021–24共83,836個身分、數值／未知遮罩與v0一致；含明星賽負荷，未刪除難例。診斷按月份、用法、連投、休息、年齡、容量來源、長先發轉RP分層，三倍率完整保留。2024共855人，沿用相同6固定示例，頁面可同投手／登板切換v0/v1。',
+            '觸底減少是尺度／角色容量改善；2024誤差僅微降，2022–23先發反而較差，不能宣稱穩定預測增益，更不是勝過歷史實際換投。仍有存續／退場選擇、季間量測版差、容量及年齡係數未識別、未觀測熱身／傷病等限制。',
+            '19交接：先凍結同目標同樣本、球數基線／完整原始負荷／加入體力三組消融與群聚區間；不要以本輪選擇後的2024再調參。開場變數白名單FIELDS與opening_fast_debt/opening_slow_debt/opening_readiness；退出／本場最終球數／未來標籤不可作特徵。本輪未執行19。',
+            '重現：build_pitcher_battery_revision.py freeze→replay→labels→calibrate→publish→audit；完整資料pitcher_battery_revision_v1，摘要petehub_pitcher_battery_revision_v1.json；/lab/decision-support#battery-prototype。畫面／互動由使用者驗收，無browser／DOM／截圖／server／build。'])
+    integration_slices=[s for s in project['slices'] if s['id'].startswith('19.')]
+    if integration_slices:
+        lines.extend(['', '## Slice19執行分配（最新狀態以下表為準）', '',
+            f"目前{sum(s['status']=='done' for s in project['slices'])}/{len(project['slices'])}；20／21明確依賴19.6，2025封存。規劃及各階段結果分開記錄。", '',
+            '| 順序 | 工作 | 狀態 | 依賴 |', '| --- | --- | --- | --- |'])
+        for item in integration_slices:
+            lines.append(f"| {item['id']} | {item['label'].split(' · ',1)[-1]} | {item['status']} | {', '.join(item['depends_on'])} |")
+        lines.extend(['', '主任務擬接15.5原模型的實際續投可觀測下一PA失分風險；18開場前十球球質、13場中下滑及PA九分類均需各自定義，不能互換成功標準。19.1先正式凍結母體／時點／主要指標／停止門檻，19.2才重建每個PA開始前的體力狀態。',
+            '對照以R0原特徵、R1完整原始負荷、Rcap加容量、R2再加恢復／慢性及餘裕，使用同等容量HGB與相同案例／任務；先核對15.5 hgb_base／hgb_full凍結預測。主比較R2對R1，R2對Rcap另辨識恢復的作用，不以演算法搜尋代替特徵驗證。',
+            '19.1門檻須在訓練前凍結；19結果存在時以該protocol為準。規劃建議Brier相對完整負荷改善至少1%，搭配開發折方向、校準與比賽×投手區間／多重比較。警示預算只由開發資料固定，次要指標不能救回失敗主指標。',
+            '19接回13球質／控球歷史、14.2.4多燈負荷、15.5風險模型與16持續／冷卻回放；原16.8–16.10候補／收益及A/B/C/D只留後續接口，不在19宣告SMD改善、xWPA／xRE24或換投收益成立。候補採自己的已知歷史，當日熱身／健康仍未知。'])
+        for item in integration_slices:
+            lines.extend(['', f"### {item['label']}（{item['status']}）", '', item['deliverable'], '', '驗收：'+item['acceptance']])
+        lines.extend(['', '19.6允許採用新版、只補原始負荷、限於預先定義角色／母體，或只保留展示；沒有增益同樣可完成研究交付。UI仍由使用者驗收，不自動開始20／21。',
+            '規劃發布器：backend/scripts/plan_pitcher_battery_integration.py→export_pitcher_decision_plan.py→sync_project_tracker.py。較早17／18發布器含歷史完成數與總數斷言，不可直接重跑覆寫當前規劃。'])
+    if battery_integration:
+        r=battery_integration
+        lines.extend(['', '## 19.1–19.6預測整合與採用裁決（原版結果留存）', '',
+            '已完成研究交付，止於19.6；20／21未執行。主任務為實際續投且原投手結果可觀測的下一PA是否失分，不能外推被換下者的反事實。18前十球球質／13下滑與九分類PA不是本輪新增擬合目標。',
+            f"逐PA重建共{sum(x['n'] for x in r['coverage']):,}筆，原始案例及標籤均不變；{r['model_fits']}次新HGB擬合，{r['old_prediction_reproductions']}組原base/full PA及run預測重現。候選R0原版、R1完整負荷、Rcap加容量、R2再加恢復／慢性／餘裕；共同原訓練／校準ID，同等HGB容量。", '',
+            '| 年份／角色 | 可觀測主要PA | R0 Brier | R1 Brier | Rcap Brier | R2 Brier | R2對R1相對差 |', '| --- | ---: | ---: | ---: | ---: | ---: | ---: |'])
+        for f in r['folds']:
+            c=next(c for c in f['contrasts'] if c['new']=='R2' and c['base']=='R1')
+            lines.append(f"| {f['year']}／{f['role']} | {f['observed_n']} | "+' | '.join(f"{f['metrics'][v]['brier']:.8f}" for v in ['R0','R1','Rcap','R2'])+f" | {100*c['relative_brier_delta']:+.5f}% |")
+        lines.extend(['', '19.1正式凍結：兩開發年各角色主比較R2對R1的相對Brier至少降低1%，配對比賽×投手Poisson bootstrap500次、角色家族97.5%區間上界<0，ECE<=.03及足夠案例／比賽／投手／正例；2024僅已暴露方向診斷，不能重新選擇。候選及開發選擇hash先於2024保存。', '',
+            '| 角色 | 開發採用候選 | 最終保留 | 體力預測增益通過 |', '| --- | --- | --- | --- |'])
+        for d in r['decisions']:lines.append(f"| {d['role']} | {d['selected']} | {d['adopted']} | {d['battery_increment_passed']} |")
+        lines.extend(['', 'RP主要母體沿15.5為局中short_profile，SP為原全部主要PA；完整RP／局間／長中繼僅描述，不能挑事後子群救回主要門檻。未確認生理容量／真實疲勞，資料缺值及資訊性換投仍存在。', '',
+            '| 2024角色／版本 | 主要母體警示 | 早局<=3 | 未知結果警示 | 可觀測PPV |', '| --- | ---: | ---: | ---: | ---: |'])
+        for w in r['warnings']:
+            if w['year']==2024 and w['variant'] in ['R0','R1','R2']:
+                ppv=f"{100*w['precision_observed']:.2f}%" if w['precision_observed'] is not None else '未知'
+                lines.append(f"| {w['role']}／{w['variant']} | {w['alerts']} | {w['early_alerts']} | {w['unknown_alerts']} | {ppv} |")
+        lines.extend(['', '警示閾值用各模型過去晚校準全部截點風險90分位；相同10%高風險截點預算，不保證實際持續警示數相同。沿兩相鄰同半局同登板、一次／登板及隊伍2PA冷卻的原角色stream回放，先完整回放才計主要母體。未知非負例，早局不直接刪；實際換投匹配為事後參考，不是正確真值。',
+            '20交接：沿保留風險模型呈現提示；新版負荷／體力可另作描述欄位，未通過增益不得提高負荷燈或決策權重。21仍須獨立評估可比性、ESS、SMD與策略效益；本輪未建立xWPA／xRE24、未晉升推薦、未開2025。',
+            '完整資料pitcher_battery_integration_v1；摘要petehub_pitcher_battery_integration_v1.json；build_pitcher_battery_integration freeze→features→train2022/23→development→train2024→warnings→finish→audit，再export_pitcher_battery_integration finish→export_pitcher_decision_plan→sync_project_tracker。訓練固定模型／校準，群聚區間不含重擬合不確定性。UI pending_user，/lab/decision-support#battery-integration。'])
+    if battery_clarification:
+        r=battery_clarification
+        lines.extend(['', '## 19.7–19.9三疑點釐清（最新）', '',
+            '本輪只釐清開場／本場表達、直接球質／控球下滑與容量／恢復支持；原19 R0採用與失敗資格完全保留，20／21未開始，2025封存。',
+            f"546,880截點的承接與本場負荷分解相加符合原19狀態，最大標準化誤差{max(d['max_fraction_identity_error'] for d in r['decomposition']):.3g}；{r['model_fits']}次固定新HGB，沒有超參／目標／群組搜尋。", '',
+            '| 顯式開場／本場分解對原19 R2 | 2022相對Brier差 | 2023 | 2024診斷 |', '| --- | ---: | ---: | ---: |'])
+        for role in ['SP','RP']:
+            rr=[next(x for x in r['run'] if x['year']==y and x['role']==role) for y in [2022,2023,2024]]
+            lines.append(f"| {role} | "+' | '.join(f"{100*x['contrast']['relative_brier_delta']:+.5f}%" for x in rr)+' |')
+        lines.extend(['', '缺少顯式分解不是目前失分任務失敗的充分解釋：補入後未達預定穩定增益，不能改寫原19。', '',
+            '| 2024下一十球相對前十球下降>=5研究Plus點 | 可觀測／監測 | 既有觀測O Brier | 加體力OB Brier | 相對差 |', '| --- | ---: | ---: | ---: | ---: |'])
+        for q in r['quality']:
+            if q['year']==2024:
+                lines.append(f"| {q['role']}／{q['target']} | {q['observed']}／{q['monitors']} | {q['metrics']['O']['brier']:.8f} | {q['metrics']['OB']['brier']:.8f} | {100*q['contrast']['relative_brier_delta']:+.5f}% |")
+        lines.extend(['', '每窗10實際球、至少8有效值，進場前同精確球種／模型版本至少20球參考；監測只依已投球數，以>=10球步幅避免未來窗口重疊，標籤可用時點另存。新的quality任務涵蓋原全部RP監測，不限舊19局中short_profile；同失分任務仍沿舊主要母體。',
+            'B只有負荷／體力與基本局面，O有既有觀測及前十球，OB再加體力分解。四角色×目標主比較用98.75%固定模型群聚區間，仍無兩開發折穩定增益；目前不能證明體力比既有觀測更早且更準。提前秒數只到未來十球量測完成的延遲，不是實證預警價值。',
+            '2024先發可觀測約73.6%、後援24.5%，未來被換下／不足十球保持未知；2022 RP實際品質任務訓練僅817單位，限制泛化解讀。短後援窗口與稀疏早期研究版分數仍是重要資料限制。',
+            '目標可靠度補充：變化量=後窗−前窗，與前窗預測特徵共用同一量測，含回歸均值。2024相鄰Stuff窗口相關約.44–.51，Location只有.014–.024；前窗與Location變化相關約−.73至−.74。這是事後描述性代數檢查，非新增選擇／疲勞真值，不能把短窗下降一概當體力耗損。', '',
+            '| 2024角色 | 開場中位 | 同人年內每低10模型刻度點的首十球Stuff關聯 | 描述95%區間 |', '| --- | ---: | ---: | --- |'])
+        for g in r['roles']:
+            if g['scope']=='diagnostic2024':
+                a=g['association']
+                lines.append(f"| {g['role']} | {g['opening_quantiles'][2]:.2f} | {a.get('plus_change_per10pp_deficit',0):+.4f} | {a.get('interval95','支持不足')} |")
+        lines.extend(['', '後援存在小幅同方向描述關聯，但不是條件於所有情境的獨立效果；先發2024區間跨0且開場分布集中。個人年內置中不消除月份／排班／教練選擇／健康等混雜，不能反推真實容量、年齡係數或恢復半衰期。',
+            '裁決：排除整段漏接與單純缺少開場分解作為主要解釋；目前證據更支持先處理量測目標穩定性、原始／觀測訊息重疊、短後援可觀測性。保留描述體力與原風險模型，不先換大模型或調恢復率追成功。',
+            '來源pitcher_battery_clarification_v1與petehub_pitcher_battery_clarification_v1.json；freeze→features→labels→train2022/23→development→train2024→roles→finish→audit→export_pitcher_battery_clarification finish→export_pitcher_decision_plan→sync_project_tracker。監測效能修正與2021檢查點身分完全一致，未改選取規則。'])
     lines.extend(["", "## 現有盤點與後續驗證", "",
                   "data/research/decision_support_audit_20261112/ 保存觀測資料與來源限制；資料涵蓋不等於嚴格時點可用。",
                   "研究設計細節：data/research/decision_support_audit_20261112/research_notes.md。",

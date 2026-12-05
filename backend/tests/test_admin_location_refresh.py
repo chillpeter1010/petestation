@@ -66,6 +66,7 @@ def test_pitch_refresh_rebuilds_location_scores(monkeypatch) -> None:
         {"job": "stamina_dataset", "year": 2026},
         {"job": "batter_lineup_scenarios", "year": 2026},
         {"job": "batter_timing", "year": 2026},
+        {"job": "batter_expected_stats", "year": 2026},
     ]
     assert result["location_plus"]["outing_rows"] == 1
 

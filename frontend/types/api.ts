@@ -697,6 +697,19 @@ export interface BatterOption {
 
 export interface BatterLeaderboardRow {
   player_id: number
+  expected_stats_source?: {
+    kind: 'official_season_summary'
+    fields: string[]
+    year: number
+    source_url: string
+    snapshot_id: string
+    fetched_at: string
+    source_through: string | null
+    official_pa: number
+    official_bbe: number
+    local_pa: number | null
+    pa_difference: number | null
+  } | null
   name: string
   team: string
   games: number

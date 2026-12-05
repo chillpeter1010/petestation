@@ -1,0 +1,860 @@
+{
+  "generated_at": "2026-12-04T03:59:50+00:00",
+  "year": 2026,
+  "dataset_version": "8201e6396ffeeff43df97d0d010313306d4cdd00df85384b9277d8346a38bae8",
+  "catalog_concepts": 117,
+  "counts": {
+    "event_recomputable_active": 67,
+    "published_summary_only": 26,
+    "background_metadata": 1,
+    "event_based_alias_or_conditioned_scope": 2,
+    "event_based_spatial_not_season_scalar": 16,
+    "source_or_denominator_unavailable": 5
+  },
+  "groups": {
+    "event_recomputable_active": [
+      {
+        "key": "games",
+        "label": "games",
+        "published_source": "local",
+        "admitted_in_season_mode": true,
+        "unit": "games"
+      },
+      {
+        "key": "plate_appearances",
+        "label": "plate appearances",
+        "published_source": "local",
+        "admitted_in_season_mode": true,
+        "unit": "PA"
+      },
+      {
+        "key": "pitches",
+        "label": "pitches",
+        "published_source": "local",
+        "admitted_in_season_mode": true,
+        "unit": "pitches"
+      },
+      {
+        "key": "at_bats",
+        "label": "at bats",
+        "published_source": "local",
+        "admitted_in_season_mode": true,
+        "unit": "AB"
+      },
+      {
+        "key": "hits",
+        "label": "hits",
+        "published_source": "local",
+        "admitted_in_season_mode": true,
+        "unit": "hits"
+      },
+      {
+        "key": "home_runs",
+        "label": "home runs",
+        "published_source": "local",
+        "admitted_in_season_mode": true,
+        "unit": "HR"
+      },
+      {
+        "key": "walks",
+        "label": "walks",
+        "published_source": "local",
+        "admitted_in_season_mode": true,
+        "unit": "BB"
+      },
+      {
+        "key": "strikeouts",
+        "label": "strikeouts",
+        "published_source": "local",
+        "admitted_in_season_mode": true,
+        "unit": "K"
+      },
+      {
+        "key": "avg",
+        "label": "avg",
+        "published_source": "local",
+        "admitted_in_season_mode": true,
+        "unit": "rate"
+      },
+      {
+        "key": "obp",
+        "label": "obp",
+        "published_source": "local",
+        "admitted_in_season_mode": true,
+        "unit": "rate"
+      },
+      {
+        "key": "slg",
+        "label": "slg",
+        "published_source": "local",
+        "admitted_in_season_mode": true,
+        "unit": "rate"
+      },
+      {
+        "key": "ops",
+        "label": "ops",
+        "published_source": "local",
+        "admitted_in_season_mode": true,
+        "unit": "rate"
+      },
+      {
+        "key": "woba",
+        "label": "woba",
+        "published_source": "local",
+        "admitted_in_season_mode": true,
+        "unit": "rate"
+      },
+      {
+        "key": "avg_ev",
+        "label": "avg ev",
+        "published_source": "local",
+        "admitted_in_season_mode": true,
+        "unit": "mph"
+      },
+      {
+        "key": "max_ev",
+        "label": "max ev",
+        "published_source": "local",
+        "admitted_in_season_mode": true,
+        "unit": "mph"
+      },
+      {
+        "key": "avg_bat_speed",
+        "label": "avg bat speed",
+        "published_source": "local",
+        "admitted_in_season_mode": true,
+        "unit": "mph"
+      },
+      {
+        "key": "batting_run_value",
+        "label": "batting run value",
+        "published_source": "local",
+        "admitted_in_season_mode": true,
+        "unit": "runs"
+      },
+      {
+        "key": "sweet_spot_rate",
+        "label": "sweet spot rate",
+        "published_source": "local",
+        "admitted_in_season_mode": true,
+        "unit": "%"
+      },
+      {
+        "key": "chase_rate",
+        "label": "chase rate",
+        "published_source": "local",
+        "admitted_in_season_mode": true,
+        "unit": "%"
+      },
+      {
+        "key": "hard_hit_rate",
+        "label": "hard hit rate",
+        "published_source": "local",
+        "admitted_in_season_mode": true,
+        "unit": "%"
+      },
+      {
+        "key": "barrel_rate",
+        "label": "barrel rate",
+        "published_source": "local",
+        "admitted_in_season_mode": true,
+        "unit": "%"
+      },
+      {
+        "key": "whiff_rate",
+        "label": "whiff rate",
+        "published_source": "local",
+        "admitted_in_season_mode": true,
+        "unit": "%"
+      },
+      {
+        "key": "strikeout_rate",
+        "label": "strikeout rate",
+        "published_source": "local",
+        "admitted_in_season_mode": true,
+        "unit": "%"
+      },
+      {
+        "key": "walk_rate",
+        "label": "walk rate",
+        "published_source": "local",
+        "admitted_in_season_mode": true,
+        "unit": "%"
+      },
+      {
+        "key": "adjusted_swing_pct",
+        "label": "Adjusted Swing%",
+        "published_source": "local",
+        "admitted_in_season_mode": true,
+        "unit": "%"
+      },
+      {
+        "key": "swing_pct",
+        "label": "Swing%",
+        "published_source": "local",
+        "admitted_in_season_mode": true,
+        "unit": "%"
+      },
+      {
+        "key": "chase_pct",
+        "label": "Chase%",
+        "published_source": "local",
+        "admitted_in_season_mode": true,
+        "unit": "%"
+      },
+      {
+        "key": "adjusted_contact_pct",
+        "label": "Adjusted Contact%",
+        "published_source": "local",
+        "admitted_in_season_mode": true,
+        "unit": "%"
+      },
+      {
+        "key": "contact_pct",
+        "label": "Contact%",
+        "published_source": "local",
+        "admitted_in_season_mode": true,
+        "unit": "%"
+      },
+      {
+        "key": "adjusted_rv_per_100_swings",
+        "label": "Adjusted RV / 100 swings",
+        "published_source": "local",
+        "admitted_in_season_mode": true,
+        "unit": "RV"
+      },
+      {
+        "key": "rv_per_100_swings",
+        "label": "RV / 100 swings",
+        "published_source": "local",
+        "admitted_in_season_mode": true,
+        "unit": "RV"
+      },
+      {
+        "key": "fast_swing_pct",
+        "label": "Fast Swing Rate",
+        "published_source": "local",
+        "admitted_in_season_mode": true,
+        "unit": "%"
+      },
+      {
+        "key": "avg_swing_length",
+        "label": "Avg Swing Length",
+        "published_source": "local",
+        "admitted_in_season_mode": true,
+        "unit": "ft"
+      },
+      {
+        "key": "avg_attack_angle",
+        "label": "Avg Attack Angle",
+        "published_source": "local",
+        "admitted_in_season_mode": true,
+        "unit": "deg"
+      },
+      {
+        "key": "ideal_attack_angle_pct",
+        "label": "Ideal Attack Angle Rate",
+        "published_source": "local",
+        "admitted_in_season_mode": true,
+        "unit": "%"
+      },
+      {
+        "key": "avg_swing_path_tilt",
+        "label": "Avg Swing Path Tilt",
+        "published_source": "local",
+        "admitted_in_season_mode": true,
+        "unit": "deg"
+      },
+      {
+        "key": "xwoba_contact",
+        "label": "xwOBA on Contact",
+        "published_source": "local",
+        "admitted_in_season_mode": true,
+        "unit": "rate"
+      },
+      {
+        "key": "avg_launch_angle",
+        "label": "Avg Launch Angle",
+        "published_source": "local",
+        "admitted_in_season_mode": true,
+        "unit": "deg"
+      },
+      {
+        "key": "avg_miss_distance",
+        "label": "Avg Miss Distance",
+        "published_source": "local",
+        "admitted_in_season_mode": true,
+        "unit": "in"
+      },
+      {
+        "key": "context_pa",
+        "label": "Filtered Terminal PA",
+        "published_source": "local",
+        "admitted_in_season_mode": true,
+        "unit": "PA"
+      },
+      {
+        "key": "k_bb_pct",
+        "label": "K−BB%",
+        "published_source": "local",
+        "admitted_in_season_mode": true,
+        "unit": "%"
+      },
+      {
+        "key": "swings",
+        "label": "Swings",
+        "published_source": "local",
+        "admitted_in_season_mode": true,
+        "unit": "count"
+      },
+      {
+        "key": "batted_balls",
+        "label": "BBE · local",
+        "published_source": "local",
+        "admitted_in_season_mode": true,
+        "unit": "count"
+      },
+      {
+        "key": "zone_swing_pct",
+        "label": "Zone Swing%",
+        "published_source": "local",
+        "admitted_in_season_mode": true,
+        "unit": "%"
+      },
+      {
+        "key": "rv_per_100_seen",
+        "label": "RV / 100 seen",
+        "published_source": "local",
+        "admitted_in_season_mode": true,
+        "unit": "runs/100 pitches"
+      },
+      {
+        "key": "adjusted_rv_per_100_seen",
+        "label": "Adjusted RV / 100 seen",
+        "published_source": "local",
+        "admitted_in_season_mode": true,
+        "unit": "runs/100 pitches"
+      },
+      {
+        "key": "avg_attack_direction",
+        "label": "Avg Bat Attack Direction",
+        "published_source": "local",
+        "admitted_in_season_mode": true,
+        "unit": "deg"
+      },
+      {
+        "key": "iso",
+        "label": "ISO · local",
+        "published_source": "local",
+        "admitted_in_season_mode": true,
+        "unit": "rate"
+      },
+      {
+        "key": "babip",
+        "label": "BABIP · local",
+        "published_source": "local",
+        "admitted_in_season_mode": true,
+        "unit": "rate"
+      },
+      {
+        "key": "ev50",
+        "label": "EV50 · local top half",
+        "published_source": "local",
+        "admitted_in_season_mode": true,
+        "unit": "mph"
+      },
+      {
+        "key": "avg_hyper_speed",
+        "label": "Avg Hyper Speed · source",
+        "published_source": "local",
+        "admitted_in_season_mode": true,
+        "unit": "mph"
+      },
+      {
+        "key": "avg_intercept_x",
+        "label": "Avg Intercept X · source",
+        "published_source": "local",
+        "admitted_in_season_mode": true,
+        "unit": "in"
+      },
+      {
+        "key": "avg_intercept_y",
+        "label": "Avg Intercept Y · source",
+        "published_source": "local",
+        "admitted_in_season_mode": true,
+        "unit": "in"
+      },
+      {
+        "key": "gb_pct",
+        "label": "gb_pct",
+        "published_source": "batted_ball",
+        "admitted_in_season_mode": true,
+        "unit": "%"
+      },
+      {
+        "key": "air_pct",
+        "label": "air_pct",
+        "published_source": "batted_ball",
+        "admitted_in_season_mode": true,
+        "unit": "%"
+      },
+      {
+        "key": "fb_pct",
+        "label": "fb_pct",
+        "published_source": "batted_ball",
+        "admitted_in_season_mode": true,
+        "unit": "%"
+      },
+      {
+        "key": "ld_pct",
+        "label": "ld_pct",
+        "published_source": "batted_ball",
+        "admitted_in_season_mode": true,
+        "unit": "%"
+      },
+      {
+        "key": "pu_pct",
+        "label": "pu_pct",
+        "published_source": "batted_ball",
+        "admitted_in_season_mode": true,
+        "unit": "%"
+      },
+      {
+        "key": "pull_pct",
+        "label": "pull_pct",
+        "published_source": "batted_ball",
+        "admitted_in_season_mode": true,
+        "unit": "%"
+      },
+      {
+        "key": "straight_pct",
+        "label": "straight_pct",
+        "published_source": "batted_ball",
+        "admitted_in_season_mode": true,
+        "unit": "%"
+      },
+      {
+        "key": "oppo_pct",
+        "label": "oppo_pct",
+        "published_source": "batted_ball",
+        "admitted_in_season_mode": true,
+        "unit": "%"
+      },
+      {
+        "key": "pull_gb_pct",
+        "label": "pull_gb_pct",
+        "published_source": "batted_ball",
+        "admitted_in_season_mode": true,
+        "unit": "%"
+      },
+      {
+        "key": "straight_gb_pct",
+        "label": "straight_gb_pct",
+        "published_source": "batted_ball",
+        "admitted_in_season_mode": true,
+        "unit": "%"
+      },
+      {
+        "key": "oppo_gb_pct",
+        "label": "oppo_gb_pct",
+        "published_source": "batted_ball",
+        "admitted_in_season_mode": true,
+        "unit": "%"
+      },
+      {
+        "key": "pull_air_pct",
+        "label": "pull_air_pct",
+        "published_source": "batted_ball",
+        "admitted_in_season_mode": true,
+        "unit": "%"
+      },
+      {
+        "key": "straight_air_pct",
+        "label": "straight_air_pct",
+        "published_source": "batted_ball",
+        "admitted_in_season_mode": true,
+        "unit": "%"
+      },
+      {
+        "key": "oppo_air_pct",
+        "label": "oppo_air_pct",
+        "published_source": "batted_ball",
+        "admitted_in_season_mode": true,
+        "unit": "%"
+      }
+    ],
+    "published_summary_only": [
+      {
+        "key": "xba",
+        "label": "xba",
+        "published_source": "expected",
+        "admitted_in_season_mode": true,
+        "unit": "rate"
+      },
+      {
+        "key": "xslg",
+        "label": "xslg",
+        "published_source": "expected",
+        "admitted_in_season_mode": true,
+        "unit": "rate"
+      },
+      {
+        "key": "xwoba",
+        "label": "xwoba",
+        "published_source": "expected",
+        "admitted_in_season_mode": true,
+        "unit": "rate"
+      },
+      {
+        "key": "n_swings",
+        "label": "Filtered Swings",
+        "published_source": "timing",
+        "admitted_in_season_mode": true,
+        "unit": "swings"
+      },
+      {
+        "key": "flawed_pct",
+        "label": "Flawed Swing%",
+        "published_source": "timing",
+        "admitted_in_season_mode": true,
+        "unit": "%"
+      },
+      {
+        "key": "perfect_pct",
+        "label": "Perfect Contact%",
+        "published_source": "timing",
+        "admitted_in_season_mode": true,
+        "unit": "%"
+      },
+      {
+        "key": "competitive_pct",
+        "label": "Competitive%",
+        "published_source": "timing",
+        "admitted_in_season_mode": true,
+        "unit": "%"
+      },
+      {
+        "key": "tied_up_pct",
+        "label": "Tied Up%",
+        "published_source": "timing",
+        "admitted_in_season_mode": true,
+        "unit": "%"
+      },
+      {
+        "key": "avg_tied_up_distance",
+        "label": "Avg Tied-up Distance",
+        "published_source": "timing",
+        "admitted_in_season_mode": true,
+        "unit": "in"
+      },
+      {
+        "key": "centered_pct",
+        "label": "Centered%",
+        "published_source": "timing",
+        "admitted_in_season_mode": true,
+        "unit": "%"
+      },
+      {
+        "key": "flail_pct",
+        "label": "Flail%",
+        "published_source": "timing",
+        "admitted_in_season_mode": true,
+        "unit": "%"
+      },
+      {
+        "key": "avg_flail_distance",
+        "label": "Avg Flail Distance",
+        "published_source": "timing",
+        "admitted_in_season_mode": true,
+        "unit": "in"
+      },
+      {
+        "key": "late_pct",
+        "label": "Late%",
+        "published_source": "timing",
+        "admitted_in_season_mode": true,
+        "unit": "%"
+      },
+      {
+        "key": "avg_late_ms",
+        "label": "Avg Late",
+        "published_source": "timing",
+        "admitted_in_season_mode": true,
+        "unit": "ms"
+      },
+      {
+        "key": "on_time_pct",
+        "label": "On Time%",
+        "published_source": "timing",
+        "admitted_in_season_mode": true,
+        "unit": "%"
+      },
+      {
+        "key": "early_pct",
+        "label": "Early%",
+        "published_source": "timing",
+        "admitted_in_season_mode": true,
+        "unit": "%"
+      },
+      {
+        "key": "avg_early_ms",
+        "label": "Avg Early",
+        "published_source": "timing",
+        "admitted_in_season_mode": true,
+        "unit": "ms"
+      },
+      {
+        "key": "over_pct",
+        "label": "Over%",
+        "published_source": "timing",
+        "admitted_in_season_mode": true,
+        "unit": "%"
+      },
+      {
+        "key": "avg_over_distance",
+        "label": "Avg Over Distance",
+        "published_source": "timing",
+        "admitted_in_season_mode": true,
+        "unit": "in"
+      },
+      {
+        "key": "lined_up_pct",
+        "label": "Lined Up%",
+        "published_source": "timing",
+        "admitted_in_season_mode": true,
+        "unit": "%"
+      },
+      {
+        "key": "under_pct",
+        "label": "Under%",
+        "published_source": "timing",
+        "admitted_in_season_mode": true,
+        "unit": "%"
+      },
+      {
+        "key": "avg_under_distance",
+        "label": "Avg Under Distance",
+        "published_source": "timing",
+        "admitted_in_season_mode": true,
+        "unit": "in"
+      },
+      {
+        "key": "timing_summary_whiff_pct",
+        "label": "Official Timing Whiff%",
+        "published_source": "timing",
+        "admitted_in_season_mode": true,
+        "unit": "%"
+      },
+      {
+        "key": "squared_up_pct",
+        "label": "Squared-Up% · official swings",
+        "published_source": "bat_tracking_reference",
+        "admitted_in_season_mode": true,
+        "unit": "%"
+      },
+      {
+        "key": "blast_pct",
+        "label": "Blast% · official swings",
+        "published_source": "bat_tracking_reference",
+        "admitted_in_season_mode": true,
+        "unit": "%"
+      },
+      {
+        "key": "swords",
+        "label": "Swords · official count",
+        "published_source": "bat_tracking_reference",
+        "admitted_in_season_mode": true,
+        "unit": "count"
+      }
+    ],
+    "background_metadata": [
+      {
+        "key": "age",
+        "label": "Age",
+        "published_source": "local",
+        "admitted_in_season_mode": true,
+        "unit": "years"
+      }
+    ],
+    "event_based_alias_or_conditioned_scope": [
+      {
+        "key": "season_bat_speed",
+        "label": "season_bat_speed",
+        "published_source": "candidate",
+        "admitted_in_season_mode": false,
+        "unit": "mph"
+      },
+      {
+        "key": "bat_speed_delta",
+        "label": "bat_speed_delta",
+        "published_source": "candidate",
+        "admitted_in_season_mode": false,
+        "unit": "mph"
+      }
+    ],
+    "event_based_spatial_not_season_scalar": [
+      {
+        "key": "zone_cell_swing",
+        "label": "Swing%",
+        "published_source": "candidate",
+        "admitted_in_season_mode": false,
+        "unit": "%"
+      },
+      {
+        "key": "zone_cell_contact",
+        "label": "Contact%",
+        "published_source": "candidate",
+        "admitted_in_season_mode": false,
+        "unit": "%"
+      },
+      {
+        "key": "zone_cell_whiff",
+        "label": "Whiff%",
+        "published_source": "candidate",
+        "admitted_in_season_mode": false,
+        "unit": "%"
+      },
+      {
+        "key": "zone_cell_swstr",
+        "label": "SwStr%",
+        "published_source": "candidate",
+        "admitted_in_season_mode": false,
+        "unit": "%"
+      },
+      {
+        "key": "zone_cell_called_strike",
+        "label": "Called Strike%",
+        "published_source": "candidate",
+        "admitted_in_season_mode": false,
+        "unit": "%"
+      },
+      {
+        "key": "zone_cell_strike",
+        "label": "Strike%",
+        "published_source": "candidate",
+        "admitted_in_season_mode": false,
+        "unit": "%"
+      },
+      {
+        "key": "zone_cell_csw",
+        "label": "CSW%",
+        "published_source": "candidate",
+        "admitted_in_season_mode": false,
+        "unit": "%"
+      },
+      {
+        "key": "zone_cell_z_swing",
+        "label": "Z-Swing%",
+        "published_source": "candidate",
+        "admitted_in_season_mode": false,
+        "unit": "%"
+      },
+      {
+        "key": "zone_cell_z_contact",
+        "label": "Z-Contact%",
+        "published_source": "candidate",
+        "admitted_in_season_mode": false,
+        "unit": "%"
+      },
+      {
+        "key": "zone_cell_o_swing",
+        "label": "O-Swing%",
+        "published_source": "candidate",
+        "admitted_in_season_mode": false,
+        "unit": "%"
+      },
+      {
+        "key": "zone_cell_o_contact",
+        "label": "O-Contact%",
+        "published_source": "candidate",
+        "admitted_in_season_mode": false,
+        "unit": "%"
+      },
+      {
+        "key": "zone_cell_foul",
+        "label": "Foul%",
+        "published_source": "candidate",
+        "admitted_in_season_mode": false,
+        "unit": "%"
+      },
+      {
+        "key": "zone_cell_in_play",
+        "label": "In-play%",
+        "published_source": "candidate",
+        "admitted_in_season_mode": false,
+        "unit": "%"
+      },
+      {
+        "key": "zone_cell_avg",
+        "label": "AVG",
+        "published_source": "candidate",
+        "admitted_in_season_mode": false,
+        "unit": "rate"
+      },
+      {
+        "key": "zone_cell_woba",
+        "label": "wOBA",
+        "published_source": "candidate",
+        "admitted_in_season_mode": false,
+        "unit": "rate"
+      },
+      {
+        "key": "zone_cell_hard_hit",
+        "label": "HardHit%",
+        "published_source": "candidate",
+        "admitted_in_season_mode": false,
+        "unit": "%"
+      }
+    ],
+    "source_or_denominator_unavailable": [
+      {
+        "key": "official_batting_run_value",
+        "label": "official_batting_run_value",
+        "published_source": "candidate",
+        "admitted_in_season_mode": false,
+        "unit": "runs"
+      },
+      {
+        "key": "swords_pct",
+        "label": "swords_pct",
+        "published_source": "candidate",
+        "admitted_in_season_mode": false,
+        "unit": "%"
+      },
+      {
+        "key": "sprint_speed",
+        "label": "sprint_speed",
+        "published_source": "candidate",
+        "admitted_in_season_mode": false,
+        "unit": "ft/s"
+      },
+      {
+        "key": "wrc_plus",
+        "label": "wrc_plus",
+        "published_source": "candidate",
+        "admitted_in_season_mode": false,
+        "unit": "index"
+      },
+      {
+        "key": "war",
+        "label": "war",
+        "published_source": "candidate",
+        "admitted_in_season_mode": false,
+        "unit": "wins"
+      }
+    ]
+  },
+  "event_based_concepts": 85,
+  "summary_only_by_source": {
+    "timing": 20,
+    "expected": 3,
+    "bat_tracking_reference": 3
+  },
+  "notes": [
+    "Counts are metric concepts, not independent raw columns or measurement coverage for every pitch.",
+    "A rate/mean/count can be recomputed on a supported event subset; a single pitch does not have a season rate.",
+    "The14 batted-ball concepts can use local types and official per-event direction membership. Published season references stay official; source revisions/missing labels can change parity.",
+    "Official season xBA/xSLG/xwOBA are summary-only here. Local per-BBE estimated_* values exist but are not interchangeable with those full-season published values.",
+    "All figures refer to the2026 Batter registry, not a completed Pitcher E1 inventory."
+  ]
+}

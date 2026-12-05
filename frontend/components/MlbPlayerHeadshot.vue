@@ -1,11 +1,11 @@
 <template>
   <span
     class="mlb-headshot"
-    :class="[`mlb-headshot--${shape}`, { 'mlb-headshot--fallback': !canLoadPhoto || failed }]"
+    :class="[`mlb-headshot--${shape}`, { 'mlb-headshot--fallback': !photoUrl }]"
     :style="{ '--headshot-size': `${size}px` }"
   >
     <img
-      v-if="canLoadPhoto && !failed"
+      v-if="photoUrl"
       :src="photoUrl"
       :alt="decorative ? '' : `${name || 'MLB player'} headshot`"
       :width="size"
@@ -13,13 +13,15 @@
       :loading="priority ? 'eager' : 'lazy'"
       :fetchpriority="priority ? 'high' : 'auto'"
       decoding="async"
-      @error="failed = true"
+      @error="sourceIndex++"
     >
     <span v-else aria-hidden="true">{{ initials }}</span>
   </span>
 </template>
 
 <script setup lang="ts">
+import headshotManifest from '~/data/playerHeadshots.json'
+import { playerHeadshotSources } from '~/utils/playerHeadshots'
 const props = withDefaults(defineProps<{
   playerId: number | null | undefined
   name: string
@@ -36,16 +38,16 @@ const props = withDefaults(defineProps<{
   shape: 'rounded'
 })
 
-const failed = ref(false)
+const sourceIndex = ref(0)
 const numericPlayerId = computed(() => Number(props.playerId))
-const canLoadPhoto = computed(() => Number.isInteger(numericPlayerId.value) && numericPlayerId.value > 0)
-const photoUrl = computed(() => `https://img.mlbstatic.com/mlb-photos/image/upload/w_${props.sourceWidth},q_auto:best,f_auto/v1/people/${numericPlayerId.value}/headshot/silo/current`)
+const sources = computed(() => playerHeadshotSources(numericPlayerId.value, props.sourceWidth, headshotManifest))
+const photoUrl = computed(() => sources.value[sourceIndex.value] || '')
 const initials = computed(() => {
   const parts = props.name.trim().split(/\s+/).filter(Boolean)
   return (parts.length ? parts.slice(-2).map(part => part[0]) : ['?']).join('').toUpperCase()
 })
 
-watch(() => props.playerId, () => { failed.value = false })
+watch([() => props.playerId, () => props.sourceWidth], () => { sourceIndex.value = 0 })
 </script>
 
 <style scoped>

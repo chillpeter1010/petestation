@@ -1,0 +1,220 @@
+{
+  "schema": "ballpark_audit_v1",
+  "manifest_version": "c365f17d68ebef8562e8d56ae0a0a4f085cc1473c6401561b52188dd2f6da906",
+  "years": [
+    {
+      "year": 2021,
+      "bbe": 121707,
+      "raw_xy": 121624,
+      "play_id": 0,
+      "actual_venue": 121581,
+      "games": 2429,
+      "primary_teams": 30,
+      "dimensions_venues": 33,
+      "actual_schedule_venues": 34,
+      "missing_venue_game_ids": [
+        633224,
+        633246,
+        632208
+      ],
+      "missing_venue_reason": "official_schedule_conflicting_venues_for_resumed_game",
+      "source_has_play_id": false,
+      "source_has_video_url": false,
+      "source_has_raw_xy": true,
+      "special_venue_dimension_gaps": [
+        2735
+      ]
+    },
+    {
+      "year": 2022,
+      "bbe": 124275,
+      "raw_xy": 124221,
+      "play_id": 0,
+      "actual_venue": 124275,
+      "games": 2430,
+      "primary_teams": 30,
+      "dimensions_venues": 31,
+      "actual_schedule_venues": 32,
+      "missing_venue_game_ids": [],
+      "missing_venue_reason": null,
+      "source_has_play_id": false,
+      "source_has_video_url": false,
+      "source_has_raw_xy": true,
+      "special_venue_dimension_gaps": [
+        2735
+      ]
+    },
+    {
+      "year": 2023,
+      "bbe": 124246,
+      "raw_xy": 124179,
+      "play_id": 0,
+      "actual_venue": 124246,
+      "games": 2430,
+      "primary_teams": 30,
+      "dimensions_venues": 30,
+      "actual_schedule_venues": 33,
+      "missing_venue_game_ids": [],
+      "missing_venue_reason": null,
+      "source_has_play_id": false,
+      "source_has_video_url": false,
+      "source_has_raw_xy": true,
+      "special_venue_dimension_gaps": [
+        2735,
+        5340,
+        5381
+      ]
+    },
+    {
+      "year": 2024,
+      "bbe": 124207,
+      "raw_xy": 124154,
+      "play_id": 123906,
+      "actual_venue": 124207,
+      "games": 2429,
+      "primary_teams": 30,
+      "dimensions_venues": 31,
+      "actual_schedule_venues": 35,
+      "missing_venue_game_ids": [],
+      "missing_venue_reason": null,
+      "source_has_play_id": true,
+      "source_has_video_url": true,
+      "source_has_raw_xy": true,
+      "special_venue_dimension_gaps": [
+        2735,
+        5150,
+        5340,
+        5381
+      ]
+    },
+    {
+      "year": 2025,
+      "bbe": 124899,
+      "raw_xy": 124842,
+      "play_id": 124666,
+      "actual_venue": 124899,
+      "games": 2430,
+      "primary_teams": 30,
+      "dimensions_venues": 32,
+      "actual_schedule_venues": 33,
+      "missing_venue_game_ids": [],
+      "missing_venue_reason": null,
+      "source_has_play_id": true,
+      "source_has_video_url": true,
+      "source_has_raw_xy": true,
+      "special_venue_dimension_gaps": [
+        2397
+      ]
+    },
+    {
+      "year": 2026,
+      "bbe": 124620,
+      "raw_xy": 124548,
+      "play_id": 124420,
+      "actual_venue": 124620,
+      "games": 2429,
+      "primary_teams": 30,
+      "dimensions_venues": 33,
+      "actual_schedule_venues": 34,
+      "missing_venue_game_ids": [],
+      "missing_venue_reason": null,
+      "source_has_play_id": true,
+      "source_has_video_url": true,
+      "source_has_raw_xy": true,
+      "special_venue_dimension_gaps": [
+        5340
+      ]
+    }
+  ],
+  "anchor_checks": [
+    {
+      "key": "lf_line",
+      "angle_deg": -45,
+      "x_ft": -229.26070620000002,
+      "y_ft": 229.26070620000002,
+      "outline_distance_ft": 324.2236000272735,
+      "savant_distance_ft": 324.40866798223624,
+      "residual_ft": -0.18506795496273298,
+      "height_ft": 4.83,
+      "comparison_status": "direct_lf_cf_rf_anchor_check"
+    },
+    {
+      "key": "lf_gap",
+      "angle_deg": -22.5,
+      "x_ft": -148.75811475883052,
+      "y_ft": 359.1338581638219,
+      "outline_distance_ft": 388.72368693743573,
+      "savant_distance_ft": 399.86531454624344,
+      "residual_ft": -11.14162760880771,
+      "height_ft": 4.81,
+      "comparison_status": "angle_not_specified_by_dimensions_source_diagnostic_only"
+    },
+    {
+      "key": "cf",
+      "angle_deg": 0,
+      "x_ft": 0.0,
+      "y_ft": 398.183,
+      "outline_distance_ft": 398.183,
+      "savant_distance_ft": 398.2721497652496,
+      "residual_ft": -0.08914976524960139,
+      "height_ft": 9.59,
+      "comparison_status": "direct_lf_cf_rf_anchor_check"
+    },
+    {
+      "key": "rf_gap",
+      "angle_deg": 22.5,
+      "x_ft": 142.99479967804612,
+      "y_ft": 345.2199847315628,
+      "outline_distance_ft": 373.66341885850295,
+      "savant_distance_ft": 377.91169034105275,
+      "residual_ft": -4.2482714825497965,
+      "height_ft": 9.58,
+      "comparison_status": "angle_not_specified_by_dimensions_source_diagnostic_only"
+    },
+    {
+      "key": "rf_line",
+      "angle_deg": 45,
+      "x_ft": 226.2033886,
+      "y_ft": 226.2033886,
+      "outline_distance_ft": 319.89990001287157,
+      "savant_distance_ft": 319.4623496551226,
+      "residual_ft": 0.4375503577489894,
+      "height_ft": 22.05,
+      "comparison_status": "direct_lf_cf_rf_anchor_check"
+    }
+  ],
+  "pilot": {
+    "year": 2026,
+    "batter_id": 680779,
+    "bbe": 198,
+    "official_feet_joined": 184,
+    "validated_coverage": {
+      "bbe": 198,
+      "raw_xy": 198,
+      "official_feet": 184,
+      "actual_venue": 198,
+      "video_identity": 198,
+      "coordinate_missing_reasons": {
+        "official_point_missing": 14
+      },
+      "official_player_snapshot": true
+    },
+    "pnc_bbe": 112,
+    "pnc_official_feet": 103,
+    "coordinate_source": "official full_spray hc_x_ft/hc_y_ft joined by validated play_id",
+    "legacy_affine": {
+      "status": "rejected",
+      "pairs": 184,
+      "rmse_ft": 21.324265060881537,
+      "max_abs_error_ft": 123.3254343380095
+    },
+    "enabled_geometry_years": [
+      2026
+    ],
+    "direction_lines": "visual reference only; official event labels are authoritative"
+  },
+  "outline_anchor_tolerance_ft": 1.0,
+  "direct_anchor_checks_pass": true,
+  "gap_note": "±22.5deg rays are diagnostic only. Source does not specify the LF/RF gap measurement angles; differences are not silently warped away.",
+  "manual_acceptance": "pending; source checks do not certify alignment or interactions"
+}

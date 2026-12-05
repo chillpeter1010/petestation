@@ -1,0 +1,28 @@
+{
+  "version": "research_workbench_eg_v2",
+  "revision": "v2 adds a mandatory previous-season player-wOBA persistence baseline after initial v1 smoke diagnostics. v1 protocol and job artifacts retained; 2024 diagnostics are already exposed and remain exploratory. No target/year/hyperparameter retuning.",
+  "frozen_at": "2026-12-05",
+  "scope": "Batter and pitcher research tooling; no Decision/Plus model replacement",
+  "descriptive": {"grain": "player_season", "years": [2021,2022,2023,2024,2025,2026], "max_rows": 2000, "max_features": 8, "minimum_cases": "max(30,10*(features+1))", "methods": ["ols","ridge","elastic_net","spline","binomial","poisson","negative_binomial"], "ols_uncertainty": "HC3 95% conditional intervals; exploratory multiple testing, no causal interpretation", "regularization": "descriptive fixed user alpha; no predictive tuning or holdout claim"},
+  "prediction": {
+    "task": "next-season wOBA using prior full-season local event aggregates, separately by role",
+    "train": {"feature_year":2021,"label_year":2022},
+    "validation": {"feature_year":2022,"label_year":2023},
+    "test": {"feature_year":2023,"label_year":2024},
+    "minimum_feature_pa":100,"minimum_label_pa":100,
+    "minimum_cases_per_split":30,
+    "feature_whitelist":["avg_ev","avg_la","hard_hit_pct","barrel_pct","whiff_pct","chase_pct","k_pct","bb_pct","avg_velocity","avg_spin","gb_pct","pull_pct"],
+    "default_features":["avg_ev","hard_hit_pct","whiff_pct","k_pct","bb_pct"],
+    "models":["mean","persistence","ridge","elastic_net","random_forest","hist_gradient_boosting"],
+    "persistence_baseline":"previous season same-player local wOBA. Require finite prior target for all candidates on a common cohort; report missing_prior_target exclusions. Primary paired test difference is versus persistence, mean comparison also retained.",
+    "seed":42,"ridge_alphas":[0.1,1,10],"elastic_alphas":[0.001,0.01,0.1],
+    "selection":"validation MAE, deterministic tie order; save selection before test evaluation; test is descriptive exploratory diagnostic, never used in fitting/tuning",
+    "preprocessing":"complete cases common to all candidates; StandardScaler fitted only on training; no target imputation",
+    "dependencies":"same player may recur across years by design; test intervals group by player; feature/label years are non-overlapping full seasons; no within-season window overlap",
+    "coverage":"conditional on >=100 PA in both seasons; non-returners excluded and counted; survivor selection is explicit",
+    "exposure":"all years have had descriptive website exposure; current revised snapshots are not certified historical as-of vintages; repeated experiments do not create an untouched holdout",
+    "closed_years":[2025,2026],"publication":"research only; no automatic Plus/grade/ranking changes"
+  },
+  "jobs":{"max_active_global":1,"max_queued_global":2,"max_live_per_user":2,"wall_seconds":55,"max_features":8,"max_rows_per_split":2000,"max_artifact_bytes":5000000,"worker_threads":1,"retain_per_user":20,"max_retained_global":200},
+  "future_e":{"E3":"Pitcher Personal overview and annual standard content design","E4":"Pitcher allowed-contact profile, spray and shared point/video integration","E5":"Pitcher Zone/Discipline independent filters, comparison and Treemap","E6":"Pitcher leaderboard/content consistency and user acceptance; no automatic redesign in core E1-E2/F/G batch"}
+}

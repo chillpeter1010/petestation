@@ -1,0 +1,4 @@
+interface:
+  display_name: "petehub-ingame-integration"
+  short_description: "Shared Petehub workflow and data contracts"
+  default_prompt: "Use $petehub-ingame-integration for this Petehub task."

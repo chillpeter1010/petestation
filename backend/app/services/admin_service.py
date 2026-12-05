@@ -75,6 +75,10 @@ def main() -> int:
             from app.services.starter_reference_service import refresh_starter_reference_data
 
             result = refresh_starter_reference_data(data_dir=settings.data_dir, **payload)
+        elif job == "batter_expected_stats":
+            from app.services.batter_expected_stats_service import refresh_batter_expected_stats
+
+            result = refresh_batter_expected_stats(year=int(payload["year"]), data_dir=settings.data_dir)
         elif job == "batter_timing":
             from app.services.batter_swing_timing_service import refresh_batter_timing_cache
 
@@ -299,6 +303,9 @@ def run_pitcher_data_refresh(year: int = 2026, include_pitch_stuff: bool = False
         result["batter_timing"] = _run_optional_refresh_child(
             {"job": "batter_timing", "year": int(year)}
         )
+        result["batter_expected_stats"] = _run_optional_refresh_child(
+            {"job": "batter_expected_stats", "year": int(year)}
+        )
         return result
 
 
@@ -314,6 +321,12 @@ DAILY_GAME_PIPELINE_STEPS = (
     "stamina_dataset",
     "batter_lineup_scenarios",
     "batter_timing",
+    "batter_expected_stats",
+    "ballpark_sources",
+    "batter_spray_sources",
+    "batter_supplement_sources",
+    "batter_direction_labels",
+    "batter_research_artifacts",
 )
 DAILY_ALWAYS_PIPELINE_STEPS = (
     "transactions",
@@ -358,6 +371,15 @@ def run_daily_pipeline_step(name: str, year: int = 2026) -> dict[str, object]:
     if target == "batter_timing":
         with _DUCKDB_WRITE_LOCK:
             return _run_optional_refresh_child({"job": "batter_timing", "year": season})
+    if target == "batter_expected_stats":
+        return _run_duckdb_write_child({"job": "batter_expected_stats", "year": season})
+    if target in {"ballpark_sources", "batter_spray_sources", "batter_research_artifacts"}:
+        from app.services.ballpark_refresh_service import refresh_ballpark_sources, refresh_batter_spray_sources, refresh_batter_research
+        return {"ballpark_sources": refresh_ballpark_sources, "batter_spray_sources": refresh_batter_spray_sources,
+                "batter_research_artifacts": refresh_batter_research}[target](season)
+    if target in {"batter_supplement_sources", "batter_direction_labels"}:
+        from app.services.ballpark_refresh_service import refresh_batter_supplements, refresh_batter_directions
+        return {"batter_supplement_sources":refresh_batter_supplements,"batter_direction_labels":refresh_batter_directions}[target](season)
     if target == "transactions":
         return run_transaction_refresh(year=season)
     if target == "data_freshness":

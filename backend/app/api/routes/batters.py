@@ -1,7 +1,11 @@
 from typing import Literal
 from datetime import date
 
-from fastapi import APIRouter, Query
+from fastapi import APIRouter, Query, Request, HTTPException
+from app.api.schemas.research_workbench import ResearchDataset
+from app.services.batter_regression_service import get_batter_regression
+from app.services.batter_batted_ball_service import get_batted_ball_dataset
+from app.services.batter_swing_path_source_service import read as read_swing_path
 from app.api.schemas.batter_zone_rates import BatterZoneRatesResponse
 from app.api.schemas.pitch_scout import PitchScoutResponse
 from app.services.batter_zone_rates_service import get_batter_zone_rates
@@ -16,9 +20,40 @@ from app.services.batter_service import (
     get_batter_personal_overview,
     list_batter_leaderboard,
     list_batter_options,
+    get_batter_seasons,
 )
 
 router = APIRouter()
+
+
+@router.get('/personal/standard')
+def read_batter_standard(year: int = Query(2026, ge=2021, le=2026), batter_id: int = Query(..., gt=0)):
+    from app.services.batter_standard_service import get_batter_standard
+    return get_batter_standard(batter_id, year)
+
+
+@router.get('/personal/spray')
+def read_batter_spray(year: int = Query(2026, ge=2021, le=2026), batter_id: int = Query(..., gt=0)):
+    from app.services.batter_spray_service import get_batter_spray
+    try:
+        return get_batter_spray(year, batter_id)
+    except FileNotFoundError as error:
+        raise HTTPException(status_code=404, detail=str(error)) from error
+
+
+@router.get('/personal/pitch-dataset')
+def read_batter_pitch_dataset(year: int = Query(2026, ge=2021, le=2026),
+                             batter_id: int = Query(..., gt=0)):
+    from app.services.batter_pitch_dataset_service import get_batter_pitch_dataset
+    try:
+        return get_batter_pitch_dataset(year, batter_id)
+    except FileNotFoundError as error:
+        raise HTTPException(status_code=404, detail=str(error)) from error
+
+
+@router.get("/personal/seasons")
+def read_batter_seasons(batter_id: int = Query(..., gt=0)) -> dict[str, list[int]]:
+    return get_batter_seasons(batter_id)
 
 
 @router.get("/personal/pitch-scout", response_model=PitchScoutResponse)
@@ -64,6 +99,32 @@ def read_batter_stuff_attack(
         minimum_pitches=minimum_pitches,
         batter_id=batter_id,
     )
+
+
+@router.get("/lab/regression", response_model=ResearchDataset)
+def read_batter_regression(request: Request, year: int = Query(2026, ge=2021, le=2026),
+                          mode: Literal["player_season"] = Query("player_season")) -> ResearchDataset:
+    if set(request.query_params) - {"year", "mode"}:
+        raise HTTPException(status_code=422, detail="Only whole-season year/mode are supported; no date/opponent/pitch filters")
+    try:
+        return get_batter_regression(year)
+    except RuntimeError as error:
+        raise HTTPException(status_code=503, detail=str(error)) from error
+
+
+@router.get("/lab/batted-ball")
+def read_batter_batted_ball(request: Request,year: int=Query(2026,ge=2021,le=2026)):
+    if set(request.query_params)-{'year'}:
+        raise HTTPException(status_code=422,detail='Only whole-season year is supported')
+    try:
+        return get_batted_ball_dataset(year)
+    except RuntimeError as error:
+        raise HTTPException(status_code=503,detail=str(error)) from error
+
+
+@router.get('/lab/swing-path')
+def get_batter_swing_path(year:int=Query(2026,ge=2021,le=2026),pitcher_hand:Literal['R','L']=Query('R')):
+    return read_swing_path(year,pitcher_hand)
 
 
 @router.get("/lab/swing-timing", response_model=SwingTimingResponse)
@@ -127,7 +188,12 @@ def get_batter_discipline(
     pitch_result: str = Query("All"),
     start_date: str | None = Query(None),
     end_date: str | None = Query(None),
+    pitcher_hand: str = Query("All"),
+    batted_ball: str = Query("All"),
 ) -> AnalysisResponse:
+    from app.services.batter_direction_service import BATTED_FILTERS
+    if set(pitcher_hand.split(',')) - {'All','R','L'} or set(batted_ball.split(',')) - BATTED_FILTERS:
+        raise HTTPException(status_code=422,detail='Unsupported pitcher hand or batted-ball event class')
     return get_batter_personal_discipline(
         year=year,
         batter_id=batter_id,
@@ -137,4 +203,6 @@ def get_batter_discipline(
         pitch_result=pitch_result,
         start_date=start_date,
         end_date=end_date,
+        pitcher_hand=pitcher_hand,
+        batted_ball=batted_ball,
     )

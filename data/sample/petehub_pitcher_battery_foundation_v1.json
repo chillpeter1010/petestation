@@ -1,0 +1,1657 @@
+{
+  "version": "pitcher_battery_foundation_v1",
+  "date": "2026-11-23",
+  "completed_slices": [
+    "18.1",
+    "18.2",
+    "18.3",
+    "18.4",
+    "18.5"
+  ],
+  "stop": "18.5",
+  "protocol": {
+    "version": "pitcher_battery_foundation_v1",
+    "date": "2026-11-23",
+    "slices": [
+      "18.1",
+      "18.2",
+      "18.3",
+      "18.4",
+      "18.5"
+    ],
+    "rules": {
+      "capacity_prior": {
+        "SP": 110.0,
+        "RP": 35.0
+      },
+      "capacity_bounds": {
+        "SP": [
+          90.0,
+          150.0
+        ],
+        "RP": [
+          30.0,
+          90.0
+        ]
+      },
+      "long_start": {
+        "pitches": 60,
+        "outs": 12,
+        "bf": 15,
+        "repeat": 5
+      },
+      "bulk": {
+        "pitches": 30,
+        "outs": 6
+      },
+      "role_window": 10,
+      "capacity_history_days": 730.0,
+      "history_half_life_days": 365.0,
+      "capacity_shrink_n": 5.0,
+      "SP_to_RP_fraction": 0.6,
+      "bulk_reserve_factor": 1.25,
+      "SP_reserve_factor": 1.2,
+      "fast_half_life_hours": {
+        "SP": 24.0,
+        "RP": 18.0
+      },
+      "dose_recovery_penalty": 0.5,
+      "dose_reference_fraction": 0.5,
+      "max_dose_penalty": 2.0,
+      "slow_half_life_days": 45.0,
+      "slow_fraction_per_pitch": 6e-05,
+      "slow_fraction_max": 0.25,
+      "age_reference": 28.0,
+      "age_rate_per_year": 0.012,
+      "age_factor_bounds": [
+        0.8,
+        1.1
+      ],
+      "unit_cost_per_recorded_pitch": 1.0,
+      "warmup_days": 28.0,
+      "warmup_closed_appearances": 3
+    },
+    "scope": "2021–24 recorded regular/All-Star opening contexts. Older MLB2017–20 workload summaries select at most24 pitchers using only pre2021 GS for at most2 older game-log seasons each; no2025/26 requests, WPA/RE outcomes or named-player tuning.",
+    "time": "Profile at entry uses only appearances whose complete-load available_at is strictly earlier. Older game logs get conservative availability Jan1 of following year; this is historical workload reconstruction, not proven contemporaneous publication metadata. Failed/missing source is unknown, never career-never-SP.",
+    "scale": "One recorded pitch=one fixed workload unit. Capacity C is a rule-scale exposure buffer, not observed maximum endurance. Fraction=clip(1-fast_units/C,0,1); battery=100*(1-slow_fraction)*fraction. Capacity, cost and recovery are not freely jointly estimated.",
+    "capacity": "Role priorsSP110/RP35, plus one-sided shrunk evidence from repeated substantial SP or multi-inning RP. No usual short-outing median as maximum.730-day window,365-day recency weighting; SP-to-RP retains60% of observed upper workload as a candidate, shrunk to role prior. All coefficients assumed, no human name bonus.",
+    "roles": "Continuous prior-last10 bulk/late/setup/short-opening shares with support, proxy labels only. Substantial SP>=60 pitches AND12 outs AND15BF, repeated>=5. Opener-like>=5 prior starts,60% short(<=6outs AND40p),<3 long in recent10 and<5 sustained in observed history; early bad start alone does not relabel role.",
+    "fast": "Nonnegative workload debt decays exponentially using last-known role and known dose fraction; base half-lifeSP24h/RP18h, longer after large known dose, age affects rate only. Role change/zero-pitch entry cannot erase dose or debt; no automatic refill.",
+    "slow": "Same physical pitch stream feeds a separate45-day chronic-memory state; slow_fraction=min(.25,.00006*chronic_units). No extra duplicate deduction from season/3game/3day/5day summaries, no calendar-month penalty; age modifies rates once, never capacity+multiple extra penalties.",
+    "holidays": "Elapsed time, not All-Star date, controls recovery; official four-year All-Star workloads from frozen17 feed remain explicit. Winter/spring/minor/postseason/warmup/training/health unknown. Never infer complete rest or measured physiological state from absent recorded games.",
+    "identification": {
+      "fixed": [
+        "pitch-unit cost1",
+        "v1 capacity rule",
+        "v1 scenario rates"
+      ],
+      "not_identified": [
+        "physiological capacity",
+        "true remaining endurance percent",
+        "independent capacity/cost/recovery latent parameters from pitch usage alone"
+      ],
+      "later18_6": "Only limited identifiable parameters may be calibrated on predefined observable quality/control goals in2021–23 whole-game temporal folds; otherwise retain prior/scenario ranges.2024 exposed diagnostic,2025 sealed."
+    },
+    "source_plan": {
+      "summary_seasons": [
+        2017,
+        2018,
+        2019,
+        2020
+      ],
+      "max_pitchers": 24,
+      "max_game_log_seasons_each": 2,
+      "selection": "Some2017–20 seasonGS>=5; deterministic pitcher-ID MD5 among ALL such older pitchers, latest two qualifying older seasons. No post2020 participation/role/outcome eligibility. Retired/noncurrent selected pitchers remain in the source audit."
+    },
+    "scenarios": "Synthetic known-initial-state checks only: routine RP48h, consecutive24h, long RP72h, SP120h, capacity35/60, age24/38, long break with/without exhibition dose. No actual v1 opening/exit replay or floor-rate optimization;18.7 owns that.",
+    "model_fits": 0,
+    "test2025_outcomes_examined": false,
+    "calibrated": false,
+    "predictive_validation_passed": false,
+    "recommendation_allowed": false,
+    "stop": "18.5;18.6–18.8/19 not started; old v0 files and UI unchanged"
+  },
+  "field_audit": {
+    "fields": [
+      "previous_pitches",
+      "recent3_pitches",
+      "pitches_3d",
+      "pitches_5d",
+      "rest_hours",
+      "prior_consecutive_days",
+      "season_pitches_before",
+      "season_appearances_before",
+      "age"
+    ],
+    "opening_read_allowlist": [
+      "appearance_id",
+      "pitcher_id",
+      "game_pk",
+      "year",
+      "game_type",
+      "role",
+      "date",
+      "entry_at",
+      "previous_pitches",
+      "recent3_pitches",
+      "pitches_3d",
+      "pitches_5d",
+      "rest_hours",
+      "prior_consecutive_days",
+      "season_pitches_before",
+      "season_appearances_before",
+      "age"
+    ],
+    "forbidden_entry_inputs": [
+      "pitches",
+      "exit",
+      "exit_status",
+      "expected_pitches",
+      "future_role",
+      "full_season_statistics"
+    ],
+    "coverage": [
+      {
+        "year": 2021,
+        "role": "RP",
+        "n": 16687,
+        "previous_pitches": 16031,
+        "recent3_pitches": 16687,
+        "pitches_3d": 16687,
+        "pitches_5d": 16687,
+        "rest_hours": 16031,
+        "prior_consecutive_days": 16687,
+        "season_pitches_before": 16687,
+        "season_appearances_before": 16687,
+        "age": 16687
+      },
+      {
+        "year": 2021,
+        "role": "SP",
+        "n": 4858,
+        "previous_pitches": 4605,
+        "recent3_pitches": 4858,
+        "pitches_3d": 4858,
+        "pitches_5d": 4858,
+        "rest_hours": 4605,
+        "prior_consecutive_days": 4858,
+        "season_pitches_before": 4858,
+        "season_appearances_before": 4858,
+        "age": 4858
+      },
+      {
+        "year": 2022,
+        "role": "RP",
+        "n": 16023,
+        "previous_pitches": 15816,
+        "recent3_pitches": 16023,
+        "pitches_3d": 16023,
+        "pitches_5d": 16023,
+        "rest_hours": 15816,
+        "prior_consecutive_days": 16023,
+        "season_pitches_before": 16023,
+        "season_appearances_before": 16023,
+        "age": 16023
+      },
+      {
+        "year": 2022,
+        "role": "SP",
+        "n": 4860,
+        "previous_pitches": 4808,
+        "recent3_pitches": 4860,
+        "pitches_3d": 4860,
+        "pitches_5d": 4860,
+        "rest_hours": 4808,
+        "prior_consecutive_days": 4860,
+        "season_pitches_before": 4860,
+        "season_appearances_before": 4860,
+        "age": 4860
+      },
+      {
+        "year": 2023,
+        "role": "RP",
+        "n": 15774,
+        "previous_pitches": 15612,
+        "recent3_pitches": 15774,
+        "pitches_3d": 15774,
+        "pitches_5d": 15774,
+        "rest_hours": 15612,
+        "prior_consecutive_days": 15774,
+        "season_pitches_before": 15774,
+        "season_appearances_before": 15774,
+        "age": 15774
+      },
+      {
+        "year": 2023,
+        "role": "SP",
+        "n": 4860,
+        "previous_pitches": 4807,
+        "recent3_pitches": 4860,
+        "pitches_3d": 4860,
+        "pitches_5d": 4860,
+        "rest_hours": 4807,
+        "prior_consecutive_days": 4860,
+        "season_pitches_before": 4860,
+        "season_appearances_before": 4860,
+        "age": 4860
+      },
+      {
+        "year": 2024,
+        "role": "RP",
+        "n": 15837,
+        "previous_pitches": 15703,
+        "recent3_pitches": 15837,
+        "pitches_3d": 15837,
+        "pitches_5d": 15837,
+        "rest_hours": 15703,
+        "prior_consecutive_days": 15837,
+        "season_pitches_before": 15837,
+        "season_appearances_before": 15837,
+        "age": 15837
+      },
+      {
+        "year": 2024,
+        "role": "SP",
+        "n": 4858,
+        "previous_pitches": 4806,
+        "recent3_pitches": 4858,
+        "pitches_3d": 4858,
+        "pitches_5d": 4858,
+        "rest_hours": 4806,
+        "prior_consecutive_days": 4858,
+        "season_pitches_before": 4858,
+        "season_appearances_before": 4858,
+        "age": 4858
+      }
+    ],
+    "historical15_5_16_9_direct_input_gap": [
+      "previous_pitches",
+      "season_pitches_before",
+      "season_appearance_number",
+      "consecutive_days"
+    ],
+    "target_contract": "No physiologic label. Later calibration may use strictly future observed quality/control, with removed pitchers unknown; not coach removal or v0 floor. Prediction/incremental benefit belongs19."
+  },
+  "older_history": {
+    "selected_pitchers": 24,
+    "requests": 39,
+    "retrieved_requests": 39,
+    "rows": 792,
+    "usable_role_and_pitch_records": 792,
+    "complete_career": false,
+    "failures": []
+  },
+  "capacity": {
+    "groups": [
+      {
+        "role": "RP",
+        "sustained_SP_observed": false,
+        "n": 13728,
+        "capacity_median": 35.0,
+        "capacity_min": 35.0,
+        "capacity_max": 79.05525,
+        "above_prior_n": 5194,
+        "role_prior_only_n": 8534,
+        "opener_like_n": 662
+      },
+      {
+        "role": "RP",
+        "sustained_SP_observed": true,
+        "n": 2109,
+        "capacity_median": 49.27144,
+        "capacity_min": 35.0,
+        "capacity_max": 86.60489,
+        "above_prior_n": 1880,
+        "role_prior_only_n": 229,
+        "opener_like_n": 0
+      },
+      {
+        "role": "SP",
+        "sustained_SP_observed": false,
+        "n": 519,
+        "capacity_median": 110.0,
+        "capacity_min": 35.0,
+        "capacity_max": 113.95606,
+        "above_prior_n": 27,
+        "role_prior_only_n": 492,
+        "opener_like_n": 25
+      },
+      {
+        "role": "SP",
+        "sustained_SP_observed": true,
+        "n": 4339,
+        "capacity_median": 115.41974,
+        "capacity_min": 110.0,
+        "capacity_max": 127.55026,
+        "above_prior_n": 3905,
+        "role_prior_only_n": 434,
+        "opener_like_n": 0
+      }
+    ],
+    "sources": [
+      {
+        "role": "RP",
+        "capacity_source": "multi_inning_RP_evidence",
+        "n": 6577
+      },
+      {
+        "role": "RP",
+        "capacity_source": "role_prior",
+        "n": 8763
+      },
+      {
+        "role": "RP",
+        "capacity_source": "sustained_SP_evidence",
+        "n": 497
+      },
+      {
+        "role": "SP",
+        "capacity_source": "multi_inning_RP_evidence",
+        "n": 79
+      },
+      {
+        "role": "SP",
+        "capacity_source": "opener_role_prior",
+        "n": 5
+      },
+      {
+        "role": "SP",
+        "capacity_source": "role_prior",
+        "n": 921
+      },
+      {
+        "role": "SP",
+        "capacity_source": "sustained_SP_evidence",
+        "n": 3853
+      }
+    ],
+    "rows": 83836,
+    "year2024_rows": 20695,
+    "opener_like_2024": 687,
+    "older_selected_pitchers": 24,
+    "no_real_battery_replay": true,
+    "interpretation": "Capacity is a fixed-rule buffer scale, not measured maximal pitch count;2024 report not used to select parameters."
+  },
+  "scenarios": {
+    "kind": "synthetic_assumed_initial_states_not_actual_replay",
+    "cases": [
+      {
+        "role": "RP",
+        "capacity": 35.0,
+        "dose": 15,
+        "gap_hours": 48,
+        "age": 24.0,
+        "series": [
+          {
+            "index": 1,
+            "opening": 100.0,
+            "exit": 57.091428571428565,
+            "ceiling": 99.91,
+            "fast_units": 15.0
+          },
+          {
+            "index": 2,
+            "opening": 93.74170919756153,
+            "exit": 50.87604267587997,
+            "ceiling": 99.82285926851785,
+            "fast_units": 17.16178632124812
+          },
+          {
+            "index": 3,
+            "opening": 92.7739187037194,
+            "exit": 49.94521288016543,
+            "ceiling": 99.73848696759289,
+            "fast_units": 17.473340994497153
+          },
+          {
+            "index": 4,
+            "opening": 92.57003611952805,
+            "exit": 49.776456536670025,
+            "ceiling": 99.65679514515475,
+            "fast_units": 17.518241969893865
+          },
+          {
+            "index": 5,
+            "opening": 92.47820320968192,
+            "exit": 49.718538767541474,
+            "ceiling": 99.5776986433395,
+            "fast_units": 17.524713057522085
+          },
+          {
+            "index": 6,
+            "opening": 92.40449021332161,
+            "exit": 49.67764972658007,
+            "ceiling": 99.50111500971886,
+            "fast_units": 17.52564566476997
+          },
+          {
+            "index": 7,
+            "opening": 92.33530825523277,
+            "exit": 49.640246941980664,
+            "ceiling": 99.42696441134925,
+            "fast_units": 17.525780071276078
+          },
+          {
+            "index": 8,
+            "opening": 92.26863944455401,
+            "exit": 49.60434740673936,
+            "ceiling": 99.3551695515518,
+            "fast_units": 17.525799441819167
+          },
+          {
+            "index": 9,
+            "opening": 92.20413407957905,
+            "exit": 49.56963374703536,
+            "ceiling": 99.28565558933617,
+            "fast_units": 17.525802233484175
+          },
+          {
+            "index": 10,
+            "opening": 92.14168456585202,
+            "exit": 49.536029460608106,
+            "ceiling": 99.21835006138403,
+            "fast_units": 17.52580263581639
+          },
+          {
+            "index": 11,
+            "opening": 92.08121999296887,
+            "exit": 49.50349371139092,
+            "ceiling": 99.15318280651132,
+            "fast_units": 17.52580269380014
+          },
+          {
+            "index": 12,
+            "opening": 92.02267649403068,
+            "exit": 49.47199174703752,
+            "ceiling": 99.09008589253031,
+            "fast_units": 17.525802702156707
+          },
+          {
+            "index": 13,
+            "opening": 91.96599292110689,
+            "exit": 49.441490608586214,
+            "ceiling": 99.02899354543506,
+            "fast_units": 17.525802703361048
+          },
+          {
+            "index": 14,
+            "opening": 91.91111016827996,
+            "exit": 49.41195848344471,
+            "ceiling": 98.96984208083681,
+            "fast_units": 17.525802703534616
+          },
+          {
+            "index": 15,
+            "opening": 91.85797102171745,
+            "exit": 49.38336458399335,
+            "ceiling": 98.91256983757756,
+            "fast_units": 17.52580270355963
+          },
+          {
+            "index": 16,
+            "opening": 91.8065200873114,
+            "exit": 49.35567910278367,
+            "ceiling": 98.85711711345274,
+            "fast_units": 17.525802703563237
+          },
+          {
+            "index": 17,
+            "opening": 91.7567037311022,
+            "exit": 49.32887317963599,
+            "ceiling": 98.80342610297589,
+            "fast_units": 17.525802703563755
+          },
+          {
+            "index": 18,
+            "opening": 91.70847002310515,
+            "exit": 49.302918871291155,
+            "ceiling": 98.75144083712068,
+            "fast_units": 17.52580270356383
+          },
+          {
+            "index": 19,
+            "opening": 91.66176868313909,
+            "exit": 49.27778912224376,
+            "ceiling": 98.70110712497716,
+            "fast_units": 17.52580270356384
+          },
+          {
+            "index": 20,
+            "opening": 91.61655102840757,
+            "exit": 49.2534577365332,
+            "ceiling": 98.65237249726161,
+            "fast_units": 17.52580270356384
+          },
+          {
+            "index": 21,
+            "opening": 91.57276992274966,
+            "exit": 49.229899350435495,
+            "ceiling": 98.60518615162113,
+            "fast_units": 17.52580270356384
+          },
+          {
+            "index": 22,
+            "opening": 91.53037972750379,
+            "exit": 49.20708940602335,
+            "ceiling": 98.55949889967577,
+            "fast_units": 17.52580270356384
+          },
+          {
+            "index": 23,
+            "opening": 91.48933625393272,
+            "exit": 49.18500412556622,
+            "ceiling": 98.51526311574325,
+            "fast_units": 17.52580270356384
+          },
+          {
+            "index": 24,
+            "opening": 91.44959671715992,
+            "exit": 49.16362048674374,
+            "ceiling": 98.4724326871925,
+            "fast_units": 17.52580270356384
+          },
+          {
+            "index": 25,
+            "opening": 91.41111969156945,
+            "exit": 49.142916198646624,
+            "ceiling": 98.43096296637465,
+            "fast_units": 17.52580270356384
+          },
+          {
+            "index": 26,
+            "opening": 91.37386506762263,
+            "exit": 49.12286967853995,
+            "ceiling": 98.39081072408099,
+            "fast_units": 17.52580270356384
+          },
+          {
+            "index": 27,
+            "opening": 91.33779401004688,
+            "exit": 49.103460029364754,
+            "ceiling": 98.35193410447968,
+            "fast_units": 17.52580270356384
+          },
+          {
+            "index": 28,
+            "opening": 91.3028689173526,
+            "exit": 49.08466701795433,
+            "ceiling": 98.31429258148401,
+            "fast_units": 17.52580270356384
+          },
+          {
+            "index": 29,
+            "opening": 91.26905338263634,
+            "exit": 49.066471053942585,
+            "ceiling": 98.27784691650683,
+            "fast_units": 17.52580270356384
+          },
+          {
+            "index": 30,
+            "opening": 91.23631215562929,
+            "exit": 49.048853169342514,
+            "ceiling": 98.24255911755722,
+            "fast_units": 17.52580270356384
+          }
+        ]
+      },
+      {
+        "role": "RP",
+        "capacity": 35.0,
+        "dose": 15,
+        "gap_hours": 48,
+        "age": 38.0,
+        "series": [
+          {
+            "index": 1,
+            "opening": 100.0,
+            "exit": 57.091428571428565,
+            "ceiling": 99.91,
+            "fast_units": 15.0
+          },
+          {
+            "index": 2,
+            "opening": 91.49408419281282,
+            "exit": 48.63063571028705,
+            "ceiling": 99.82240710267108,
+            "fast_units": 17.948996129602428
+          },
+          {
+            "index": 3,
+            "opening": 89.76238899505088,
+            "exit": 46.93696714336646,
+            "ceiling": 99.73715692864359,
+            "fast_units": 18.5287680077631
+          },
+          {
+            "index": 4,
+            "opening": 89.36295147117944,
+            "exit": 46.57338133645574,
+            "ceiling": 99.65418682041177,
+            "fast_units": 18.64275100941298
+          },
+          {
+            "index": 5,
+            "opening": 89.2267945921976,
+            "exit": 46.4718896624607,
+            "ceiling": 99.57343579628157,
+            "fast_units": 18.66516003812671
+          },
+          {
+            "index": 6,
+            "opening": 89.1438980941725,
+            "exit": 46.42268647488722,
+            "ceiling": 99.49484450554998,
+            "fast_units": 18.669565647389707
+          },
+          {
+            "index": 7,
+            "opening": 89.07296575216657,
+            "exit": 46.384537497531234,
+            "ceiling": 99.41835518488334,
+            "fast_units": 18.670431789034048
+          },
+          {
+            "index": 8,
+            "opening": 89.00584527215106,
+            "exit": 46.349321842110264,
+            "ceiling": 99.34391161586208,
+            "fast_units": 18.670602072257836
+          },
+          {
+            "index": 9,
+            "opening": 88.94089611217571,
+            "exit": 46.31542385344919,
+            "ceiling": 99.27145908366123,
+            "fast_units": 18.670635549895696
+          },
+          {
+            "index": 10,
+            "opening": 88.87775794917258,
+            "exit": 46.28250631315276,
+            "ceiling": 99.20094433683579,
+            "fast_units": 18.67064213159066
+          },
+          {
+            "index": 11,
+            "opening": 88.8163229700447,
+            "exit": 46.250483675346736,
+            "ceiling": 99.13231554818184,
+            "fast_units": 18.670643425550193
+          },
+          {
+            "index": 12,
+            "opening": 88.756533957326,
+            "exit": 46.21932035108397,
+            "ceiling": 99.06552227664436,
+            "fast_units": 18.670643679942305
+          },
+          {
+            "index": 13,
+            "opening": 88.69834459704083,
+            "exit": 46.1889910679562,
+            "ceiling": 99.00051543024385,
+            "fast_units": 18.670643729955728
+          },
+          {
+            "index": 14,
+            "opening": 88.64171165533018,
+            "exit": 46.15947306923483,
+            "ceiling": 98.93724722999455,
+            "fast_units": 18.670643739788353
+          },
+          {
+            "index": 15,
+            "opening": 88.58659341641632,
+            "exit": 46.13074456827175,
+            "ceiling": 98.87567117478766,
+            "fast_units": 18.670643741721445
+          },
+          {
+            "index": 16,
+            "opening": 88.53294935130842,
+            "exit": 46.10278443212512,
+            "ceiling": 98.81574200721366,
+            "fast_units": 18.67064374210149
+          },
+          {
+            "index": 17,
+            "opening": 88.48074002895105,
+            "exit": 46.07557210701706,
+            "ceiling": 98.75741568029905,
+            "fast_units": 18.670643742176207
+          },
+          {
+            "index": 18,
+            "opening": 88.42992707563883,
+            "exit": 46.049087591633466,
+            "ceiling": 98.70064932513232,
+            "fast_units": 18.670643742190897
+          },
+          {
+            "index": 19,
+            "opening": 88.38047314453264,
+            "exit": 46.02331142014565,
+            "ceiling": 98.64540121935613,
+            "fast_units": 18.670643742193786
+          },
+          {
+            "index": 20,
+            "opening": 88.33234188776237,
+            "exit": 45.99822464745571,
+            "ceiling": 98.59163075650203,
+            "fast_units": 18.670643742194354
+          },
+          {
+            "index": 21,
+            "opening": 88.28549792962372,
+            "exit": 45.97380883518425,
+            "ceiling": 98.53929841614526,
+            "fast_units": 18.670643742194464
+          },
+          {
+            "index": 22,
+            "opening": 88.23990684056042,
+            "exit": 45.950046038101206,
+            "ceiling": 98.48836573485802,
+            "fast_units": 18.670643742194486
+          },
+          {
+            "index": 23,
+            "opening": 88.19553511185563,
+            "exit": 45.92691879093299,
+            "ceiling": 98.43879527793935,
+            "fast_units": 18.67064374219449
+          },
+          {
+            "index": 24,
+            "opening": 88.15235013100292,
+            "exit": 45.904410095525144,
+            "ceiling": 98.39055061190129,
+            "fast_units": 18.670643742194493
+          },
+          {
+            "index": 25,
+            "opening": 88.11032015773644,
+            "exit": 45.88250340834885,
+            "ceiling": 98.34359627769086,
+            "fast_units": 18.670643742194493
+          },
+          {
+            "index": 26,
+            "opening": 88.06941430070236,
+            "exit": 45.86118262834163,
+            "ceiling": 98.29789776462817,
+            "fast_units": 18.670643742194493
+          },
+          {
+            "index": 27,
+            "opening": 88.02960249475414,
+            "exit": 45.84043208507335,
+            "ceiling": 98.25342148504167,
+            "fast_units": 18.670643742194493
+          },
+          {
+            "index": 28,
+            "opening": 87.99085547885527,
+            "exit": 45.820236527228715,
+            "ceiling": 98.21013474958175,
+            "fast_units": 18.670643742194493
+          },
+          {
+            "index": 29,
+            "opening": 87.95314477457268,
+            "exit": 45.80058111139777,
+            "ceiling": 98.1680057431946,
+            "fast_units": 18.670643742194493
+          },
+          {
+            "index": 30,
+            "opening": 87.91644266514571,
+            "exit": 45.781451391166236,
+            "ceiling": 98.1270035017386,
+            "fast_units": 18.670643742194493
+          }
+        ]
+      },
+      {
+        "role": "RP",
+        "capacity": 35.0,
+        "dose": 15,
+        "gap_hours": 24,
+        "age": 24.0,
+        "series": [
+          {
+            "index": 1,
+            "opening": 100.0,
+            "exit": 57.091428571428565,
+            "ceiling": 99.91,
+            "fast_units": 15.0
+          },
+          {
+            "index": 2,
+            "opening": 83.65598389869413,
+            "exit": 40.80000913221654,
+            "ceiling": 99.82144117303513,
+            "fast_units": 20.69445298678651
+          },
+          {
+            "index": 3,
+            "opening": 77.41734064081048,
+            "exit": 34.60427078122273,
+            "ceiling": 99.73430044155297,
+            "fast_units": 22.85623930803463
+          },
+          {
+            "index": 4,
+            "opening": 75.0121741888434,
+            "exit": 32.23796265221556,
+            "ceiling": 99.64855509754274,
+            "fast_units": 23.676918679623
+          },
+          {
+            "index": 5,
+            "opening": 74.06164089462813,
+            "exit": 31.3243900561279,
+            "ceiling": 99.56418279661779,
+            "fast_units": 23.988473352872035
+          }
+        ]
+      },
+      {
+        "role": "RP",
+        "capacity": 35.0,
+        "dose": 15,
+        "gap_hours": 24,
+        "age": 38.0,
+        "series": [
+          {
+            "index": 1,
+            "opening": 100.0,
+            "exit": 57.091428571428565,
+            "ceiling": 99.91,
+            "fast_units": 15.0
+          },
+          {
+            "index": 2,
+            "opening": 80.9254112316998,
+            "exit": 38.07199433354514,
+            "ceiling": 99.82121170820652,
+            "fast_units": 21.65093541872393
+          },
+          {
+            "index": 3,
+            "opening": 72.44362145400196,
+            "exit": 29.635327501892938,
+            "ceiling": 99.73361881087762,
+            "fast_units": 24.59993154832636
+          },
+          {
+            "index": 4,
+            "opening": 68.65480697270917,
+            "exit": 25.8869097477819,
+            "ceiling": 99.6472052139101,
+            "fast_units": 25.907503735529865
+          },
+          {
+            "index": 5,
+            "opening": 66.94539866884749,
+            "exit": 24.215528074761576,
+            "ceiling": 99.5619550398826,
+            "fast_units": 26.487275613690535
+          }
+        ]
+      },
+      {
+        "role": "RP",
+        "capacity": 60.0,
+        "dose": 40,
+        "gap_hours": 72,
+        "age": 24.0,
+        "series": [
+          {
+            "index": 1,
+            "opening": 100.0,
+            "exit": 33.25333333333334,
+            "ceiling": 99.76,
+            "fast_units": 40.0
+          },
+          {
+            "index": 2,
+            "opening": 95.22075871777679,
+            "exit": 28.637474656611747,
+            "ceiling": 99.53134574930604,
+            "fast_units": 42.73660959307701
+          },
+          {
+            "index": 3,
+            "opening": 94.70220006335538,
+            "exit": 28.2648948119535,
+            "ceiling": 99.31350088947099,
+            "fast_units": 42.92383539470004
+          },
+          {
+            "index": 4,
+            "opening": 94.48355858574861,
+            "exit": 28.184668885164555,
+            "ceiling": 99.105954417833,
+            "fast_units": 42.93664449281987
+          },
+          {
+            "index": 5,
+            "opening": 94.29405348818766,
+            "exit": 28.126990578944103,
+            "ceiling": 98.90821948884737,
+            "fast_units": 42.93752083033971
+          },
+          {
+            "index": 6,
+            "opening": 94.11479057562993,
+            "exit": 28.07331938404806,
+            "ceiling": 98.71983227208388,
+            "fast_units": 42.9375807851813
+          },
+          {
+            "index": 7,
+            "opening": 93.94408976701358,
+            "exit": 28.022272863753955,
+            "ceiling": 98.54035086421148,
+            "fast_units": 42.93758488700616
+          },
+          {
+            "index": 8,
+            "opening": 93.78146464505384,
+            "exit": 27.973645484112716,
+            "ceiling": 98.36935425241748,
+            "fast_units": 42.93758516763349
+          },
+          {
+            "index": 9,
+            "opening": 93.62652786452867,
+            "exit": 27.92731732072257,
+            "ceiling": 98.20644132683015,
+            "fast_units": 42.93758518683268
+          },
+          {
+            "index": 10,
+            "opening": 93.47891558637255,
+            "exit": 27.883179300706516,
+            "ceiling": 98.05122993962793,
+            "fast_units": 42.937585188146194
+          },
+          {
+            "index": 11,
+            "opening": 93.33828152638296,
+            "exit": 27.841127861383658,
+            "ceiling": 97.90335600862838,
+            "fast_units": 42.937585188236056
+          },
+          {
+            "index": 12,
+            "opening": 93.20429579480914,
+            "exit": 27.801064360059488,
+            "ceiling": 97.7624726632539,
+            "fast_units": 42.93758518824221
+          }
+        ]
+      },
+      {
+        "role": "RP",
+        "capacity": 60.0,
+        "dose": 40,
+        "gap_hours": 72,
+        "age": 38.0,
+        "series": [
+          {
+            "index": 1,
+            "opening": 100.0,
+            "exit": 33.25333333333334,
+            "ceiling": 99.76,
+            "fast_units": 40.0
+          },
+          {
+            "index": 2,
+            "opening": 92.77451266817528,
+            "exit": 26.198297071744932,
+            "ceiling": 99.52956374141998,
+            "fast_units": 44.206724462406754
+          },
+          {
+            "index": 3,
+            "opening": 91.83474671061218,
+            "exit": 25.407803181886408,
+            "ceiling": 99.30831011946847,
+            "fast_units": 44.64913772997204
+          },
+          {
+            "index": 4,
+            "opening": 91.56173933998384,
+            "exit": 25.276606524662323,
+            "ceiling": 99.09587321596939,
+            "fast_units": 44.69566549785104
+          },
+          {
+            "index": 5,
+            "opening": 91.36564625320995,
+            "exit": 25.216514025356847,
+            "ceiling": 98.89190169419166,
+            "fast_units": 44.700558735333985
+          },
+          {
+            "index": 6,
+            "opening": 91.18429711059565,
+            "exit": 25.16572925879089,
+            "ceiling": 98.69605821779443,
+            "fast_units": 44.701073347879486
+          },
+          {
+            "index": 7,
+            "opening": 91.01090182462426,
+            "exit": 25.1176937392147,
+            "ceiling": 98.50801889292659,
+            "fast_units": 44.701127468709075
+          },
+          {
+            "index": 8,
+            "opening": 90.84449248907187,
+            "exit": 25.071648533341843,
+            "ceiling": 98.32747273255801,
+            "fast_units": 44.70113316049452
+          },
+          {
+            "index": 9,
+            "opening": 90.68472239886881,
+            "exit": 25.027446172467407,
+            "ceiling": 98.15412114215665,
+            "fast_units": 44.70113375908885
+          },
+          {
+            "index": 10,
+            "opening": 90.53131981573864,
+            "exit": 24.98500606711956,
+            "ceiling": 97.9876774258609,
+            "fast_units": 44.70113382204188
+          },
+          {
+            "index": 11,
+            "opening": 90.38403024856942,
+            "exit": 24.94425724233056,
+            "ceiling": 97.82786631233026,
+            "fast_units": 44.701133828662535
+          },
+          {
+            "index": 12,
+            "opening": 90.24261002123029,
+            "exit": 24.905132223553966,
+            "ceiling": 97.67442349949066,
+            "fast_units": 44.70113382935882
+          }
+        ]
+      },
+      {
+        "role": "SP",
+        "capacity": 110.0,
+        "dose": 100,
+        "gap_hours": 120,
+        "age": 24.0,
+        "series": [
+          {
+            "index": 1,
+            "opening": 100.0,
+            "exit": 9.03636363636364,
+            "ceiling": 99.4,
+            "fast_units": 100.0
+          },
+          {
+            "index": 2,
+            "opening": 95.01391375259199,
+            "exit": 4.580180133397142,
+            "ceiling": 98.84652503716734,
+            "fast_units": 104.90300934216712
+          },
+          {
+            "index": 3,
+            "opening": 94.30989761301929,
+            "exit": 4.341618473376803,
+            "ceiling": 98.33596747969628,
+            "fast_units": 105.14340434826092
+          },
+          {
+            "index": 4,
+            "opening": 93.85040059416175,
+            "exit": 4.3103385103796095,
+            "ceiling": 97.86499943778757,
+            "fast_units": 105.15519093786779
+          },
+          {
+            "index": 5,
+            "opening": 93.43579779797348,
+            "exit": 4.290691926194547,
+            "ceiling": 97.43055107196956,
+            "fast_units": 105.15576883545734
+          },
+          {
+            "index": 6,
+            "opening": 93.05379605632841,
+            "exit": 4.2730180559548945,
+            "ceiling": 97.02979058342984,
+            "fast_units": 105.15579716983015
+          },
+          {
+            "index": 7,
+            "opening": 92.7014374549206,
+            "exit": 4.2567365780327995,
+            "ceiling": 96.66010575593096,
+            "fast_units": 105.1557985590671
+          },
+          {
+            "index": 8,
+            "opening": 92.37640242594158,
+            "exit": 4.241718664818868,
+            "ceiling": 96.31908692899806,
+            "fast_units": 105.15579862718151
+          },
+          {
+            "index": 9,
+            "opening": 92.07657122759174,
+            "exit": 4.227865318853836,
+            "ceiling": 96.00451129139482,
+            "fast_units": 105.15579863052116
+          },
+          {
+            "index": 10,
+            "opening": 91.79998946122481,
+            "exit": 4.215086187837037,
+            "ceiling": 95.71432839251065,
+            "fast_units": 105.15579863068491
+          },
+          {
+            "index": 11,
+            "opening": 91.54485432325022,
+            "exit": 4.203297972854308,
+            "ceiling": 95.44664677721966,
+            "fast_units": 105.15579863069294
+          },
+          {
+            "index": 12,
+            "opening": 91.30950280491005,
+            "exit": 4.192423836444715,
+            "ceiling": 95.19972165709602,
+            "fast_units": 105.15579863069333
+          },
+          {
+            "index": 13,
+            "opening": 91.09240085013379,
+            "exit": 4.18239289936977,
+            "ceiling": 94.97194353762457,
+            "fast_units": 105.15579863069335
+          },
+          {
+            "index": 14,
+            "opening": 90.89213335621596,
+            "exit": 4.173139778495235,
+            "ceiling": 94.76182772727697,
+            "fast_units": 105.15579863069335
+          },
+          {
+            "index": 15,
+            "opening": 90.70739494996137,
+            "exit": 4.164604160608369,
+            "ceiling": 94.56800466007248,
+            "fast_units": 105.15579863069335
+          },
+          {
+            "index": 16,
+            "opening": 90.53698147906883,
+            "exit": 4.156730409287224,
+            "ceiling": 94.38921096854392,
+            "fast_units": 105.15579863069335
+          },
+          {
+            "index": 17,
+            "opening": 90.3797821632881,
+            "exit": 4.149467202254184,
+            "ceiling": 94.22428124892147,
+            "fast_units": 105.15579863069335
+          },
+          {
+            "index": 18,
+            "opening": 90.23477235418967,
+            "exit": 4.1427671968497535,
+            "ceiling": 94.07214046485807,
+            "fast_units": 105.15579863069335
+          },
+          {
+            "index": 19,
+            "opening": 90.10100685635445,
+            "exit": 4.136586721446093,
+            "ceiling": 93.93179694018336,
+            "fast_units": 105.15579863069335
+          },
+          {
+            "index": 20,
+            "opening": 89.97761376645006,
+            "exit": 4.130885490788879,
+            "ceiling": 93.80233589501145,
+            "fast_units": 105.15579863069335
+          },
+          {
+            "index": 21,
+            "opening": 89.86378879003566,
+            "exit": 4.1256263434120415,
+            "ceiling": 93.68291348307012,
+            "fast_units": 105.15579863069335
+          },
+          {
+            "index": 22,
+            "opening": 89.75878999905166,
+            "exit": 4.120774999413832,
+            "ceiling": 93.57275129138577,
+            "fast_units": 105.15579863069335
+          },
+          {
+            "index": 23,
+            "opening": 89.66193299582277,
+            "exit": 4.116299837015334,
+            "ceiling": 93.47113126647233,
+            "fast_units": 105.15579863069335
+          },
+          {
+            "index": 24,
+            "opening": 89.57258645205242,
+            "exit": 4.112171686445037,
+            "ceiling": 93.37739103395228,
+            "fast_units": 105.15579863069335
+          },
+          {
+            "index": 25,
+            "opening": 89.49016799373157,
+            "exit": 4.1083636398059316,
+            "ceiling": 93.29091958110236,
+            "fast_units": 105.15579863069335
+          },
+          {
+            "index": 26,
+            "opening": 89.41414040513845,
+            "exit": 4.104850875685859,
+            "ceiling": 93.21115327418202,
+            "fast_units": 105.15579863069335
+          },
+          {
+            "index": 27,
+            "opening": 89.3440081271871,
+            "exit": 4.101610497367863,
+            "ceiling": 93.13757218458531,
+            "fast_units": 105.15579863069335
+          },
+          {
+            "index": 28,
+            "opening": 89.27931402729958,
+            "exit": 4.0986213835860035,
+            "ceiling": 93.0696966998691,
+            "fast_units": 105.15579863069335
+          },
+          {
+            "index": 29,
+            "opening": 89.21963641974835,
+            "exit": 4.095864050853807,
+            "ceiling": 93.00708439756816,
+            "fast_units": 105.15579863069335
+          },
+          {
+            "index": 30,
+            "opening": 89.16458631704609,
+            "exit": 4.093320526468023,
+            "ceiling": 92.94932716142003,
+            "fast_units": 105.15579863069335
+          }
+        ]
+      },
+      {
+        "role": "SP",
+        "capacity": 110.0,
+        "dose": 100,
+        "gap_hours": 120,
+        "age": 38.0,
+        "series": [
+          {
+            "index": 1,
+            "opening": 100.0,
+            "exit": 9.03636363636364,
+            "ceiling": 99.4,
+            "fast_units": 100.0
+          },
+          {
+            "index": 2,
+            "opening": 92.25221218590663,
+            "exit": 1.8416532015014062,
+            "ceiling": 98.83931723503721,
+            "fast_units": 107.95039203191357
+          },
+          {
+            "index": 3,
+            "opening": 91.19774650121701,
+            "exit": 1.2669461188283542,
+            "ceiling": 98.31537529682669,
+            "fast_units": 108.58247936652471
+          },
+          {
+            "index": 4,
+            "opening": 90.70137258288939,
+            "exit": 1.215945120063971,
+            "ceiling": 97.82576660583362,
+            "fast_units": 108.63273278761037
+          },
+          {
+            "index": 5,
+            "opening": 90.27619529309986,
+            "exit": 1.2067216755079866,
+            "ceiling": 97.36824134814061,
+            "fast_units": 108.63672813159613
+          },
+          {
+            "index": 6,
+            "opening": 89.8819383526732,
+            "exit": 1.2011430230320643,
+            "ceiling": 96.94069713726789,
+            "fast_units": 108.63704577710601
+          },
+          {
+            "index": 7,
+            "opening": 89.51375862838205,
+            "exit": 1.1961705126962978,
+            "ceiling": 96.54116935344132,
+            "fast_units": 108.63707103116933
+          },
+          {
+            "index": 8,
+            "opening": 89.16972441194423,
+            "exit": 1.191542886778809,
+            "ceiling": 96.16782211591575,
+            "fast_units": 108.63707303896636
+          },
+          {
+            "index": 9,
+            "opening": 88.84823583606828,
+            "exit": 1.187220010905452,
+            "ceiling": 95.81893984687068,
+            "fast_units": 108.6370731985941
+          },
+          {
+            "index": 10,
+            "opening": 88.54781411682875,
+            "exit": 1.1831805269695386,
+            "ceiling": 95.49291938811287,
+            "fast_units": 108.63707321128513
+          },
+          {
+            "index": 11,
+            "opening": 88.2670786593485,
+            "exit": 1.179405754723222,
+            "ceiling": 95.18826263436158,
+            "fast_units": 108.63707321229411
+          },
+          {
+            "index": 12,
+            "opening": 88.00473943923065,
+            "exit": 1.1758783392389291,
+            "ceiling": 94.90356964926515,
+            "fast_units": 108.63707321237433
+          },
+          {
+            "index": 13,
+            "opening": 87.75959097380064,
+            "exit": 1.1725820708534531,
+            "ceiling": 94.63753223251618,
+            "fast_units": 108.63707321238071
+          },
+          {
+            "index": 14,
+            "opening": 87.53050677476591,
+            "exit": 1.1695018027374595,
+            "ceiling": 94.38892790850558,
+            "fast_units": 108.63707321238121
+          },
+          {
+            "index": 15,
+            "opening": 87.31643417122616,
+            "exit": 1.1666233806643274,
+            "ceiling": 94.1566143088923,
+            "fast_units": 108.63707321238125
+          },
+          {
+            "index": 16,
+            "opening": 87.1163894724671,
+            "exit": 1.1639335779198567,
+            "ceiling": 93.93952392327624,
+            "fast_units": 108.63707321238127
+          },
+          {
+            "index": 17,
+            "opening": 86.92945344777314,
+            "exit": 1.1614200345199097,
+            "ceiling": 93.73665919385283,
+            "fast_units": 108.63707321238127
+          },
+          {
+            "index": 18,
+            "opening": 86.75476710244554,
+            "exit": 1.159071200414349,
+            "ceiling": 93.54708793150859,
+            "fast_units": 108.63707321238127
+          },
+          {
+            "index": 19,
+            "opening": 86.59152773061301,
+            "exit": 1.156876282413108,
+            "ceiling": 93.36993903229416,
+            "fast_units": 108.63707321238127
+          },
+          {
+            "index": 20,
+            "opening": 86.43898522669657,
+            "exit": 1.1548251945901038,
+            "ceiling": 93.20439847459139,
+            "fast_units": 108.63707321238127
+          },
+          {
+            "index": 21,
+            "opening": 86.29643863857956,
+            "exit": 1.1529085119371316,
+            "ceiling": 93.04970557858094,
+            "fast_units": 108.63707321238127
+          },
+          {
+            "index": 22,
+            "opening": 86.16323294664379,
+            "exit": 1.1511174270547568,
+            "ceiling": 92.9051495108222,
+            "fast_units": 108.63707321238127
+          },
+          {
+            "index": 23,
+            "opening": 86.03875605387157,
+            "exit": 1.149443709681202,
+            "ceiling": 92.77006601788368,
+            "fast_units": 108.63707321238127
+          },
+          {
+            "index": 24,
+            "opening": 85.9224359731824,
+            "exit": 1.1478796688732507,
+            "ceiling": 92.64383437401435,
+            "fast_units": 108.63707321238127
+          },
+          {
+            "index": 25,
+            "opening": 85.8137381990799,
+            "exit": 1.1464181176653894,
+            "ceiling": 92.52587452883026,
+            "fast_units": 108.63707321238127
+          },
+          {
+            "index": 26,
+            "opening": 85.71216325153142,
+            "exit": 1.1450523400447916,
+            "ceiling": 92.41564444190958,
+            "fast_units": 108.63707321238127
+          },
+          {
+            "index": 27,
+            "opening": 85.61724438079405,
+            "exit": 1.1437760600903901,
+            "ceiling": 92.31263759204829,
+            "fast_units": 108.63707321238127
+          },
+          {
+            "index": 28,
+            "opening": 85.5285454226404,
+            "exit": 1.142583413134223,
+            "ceiling": 92.21638064973108,
+            "fast_units": 108.63707321238127
+          },
+          {
+            "index": 29,
+            "opening": 85.4456587941289,
+            "exit": 1.1414689188125424,
+            "ceiling": 92.12643130212228,
+            "fast_units": 108.63707321238127
+          },
+          {
+            "index": 30,
+            "opening": 85.36820362070846,
+            "exit": 1.1404274558828502,
+            "ceiling": 92.04237622058244,
+            "fast_units": 108.63707321238127
+          }
+        ]
+      }
+    ],
+    "long_break": [
+      {
+        "known_exhibition_pitches": 0,
+        "before": {
+          "battery": 47.0,
+          "ceiling": 94.0,
+          "readiness_fraction": 0.5,
+          "fast_units": 30,
+          "chronic_units": 1000
+        },
+        "after_5days": {
+          "battery": 93.97993559052614,
+          "ceiling": 94.44475172627625,
+          "readiness_fraction": 0.9950784333988482,
+          "fast_units": 0.2952939960691109,
+          "chronic_units": 925.8747122872904
+        }
+      },
+      {
+        "known_exhibition_pitches": 20,
+        "before": {
+          "battery": 47.0,
+          "ceiling": 94.0,
+          "readiness_fraction": 0.5,
+          "fast_units": 30,
+          "chronic_units": 1000
+        },
+        "after_5days": {
+          "battery": 91.9007066257549,
+          "ceiling": 94.33017073380701,
+          "readiness_fraction": 0.9742451000655148,
+          "fast_units": 1.5452939960691108,
+          "chronic_units": 944.9715443654987
+        }
+      }
+    ],
+    "sensitivity": [
+      {
+        "fast_time_scale": 0.8,
+        "role": "RP",
+        "dose": 15,
+        "gap_hours": 48,
+        "after30": {
+          "battery": 51.484551854226666,
+          "ceiling": 98.21064260950689,
+          "readiness_fraction": 0.5242257914850759,
+          "fast_units": 16.652097298022344,
+          "chronic_units": 298.22623174885086
+        },
+        "selected": false,
+        "selection_reason": "sensitivity only"
+      },
+      {
+        "fast_time_scale": 1.0,
+        "role": "RP",
+        "dose": 15,
+        "gap_hours": 48,
+        "after30": {
+          "battery": 48.25244394072971,
+          "ceiling": 98.21064260950689,
+          "readiness_fraction": 0.49131583562267445,
+          "fast_units": 17.803945753206396,
+          "chronic_units": 298.22623174885086
+        },
+        "selected": true,
+        "selection_reason": "base fixed rule, not selected from measured outcomes"
+      },
+      {
+        "fast_time_scale": 1.25,
+        "role": "RP",
+        "dose": 15,
+        "gap_hours": 48,
+        "after30": {
+          "battery": 43.69445972356636,
+          "ceiling": 98.21064260950689,
+          "readiness_fraction": 0.44490554753112566,
+          "fast_units": 19.4283058364106,
+          "chronic_units": 298.22623174885086
+        },
+        "selected": false,
+        "selection_reason": "sensitivity only"
+      }
+    ],
+    "selection": "predeclared examples, no parameter selection, no true-fatigue labels"
+  },
+  "calibration_target_contract": {
+    "phase": "18.1 contract only; labels/fits not generated",
+    "primary": "At appearance entry, predict future first10 actual pitches mean research Stuff+ deviation from entry-frozen same-exact-type personal reference.",
+    "support": "At least8/10 valid quality values; same temporal measurement-model version and at least20 prior valid same-type pitches before entry. Otherwise unknown, not normal. Short outings lacking a complete future10 stay censored.",
+    "secondary_diagnostics_only": [
+      "same-window research Location+ deviation",
+      "raw type-adjusted release-speed deviation"
+    ],
+    "time": "Features strictly pre-entry; target availability after future window, whole-game fit/cal date separation;2021–23 temporal internal selection only,2024 exposed diagnostics,2025 sealed.",
+    "interpretation": "Observed pitch-quality/control proxies, not fatigue truth, medical state or causal substitution benefit. Informative removal and missingness remain; primary target cannot be switched after seeing results.",
+    "scope_gate": "If support, nuisance-model chronology or capacity/recovery identifiability cannot be established in18.6, retain assumed rules and sensitivities; no forced fit."
+  },
+  "candidate_catalog": {
+    "stage": "predeclared for18.6, no fits executed",
+    "max_rule_candidates": 3,
+    "fast_time_scales": [
+      0.8,
+      1.0,
+      1.25
+    ],
+    "primary_fixed_scale": 1.0,
+    "locked": [
+      "one physical pitch=one unit",
+      "capacity rules",
+      "chronic coefficient",
+      "age coefficient"
+    ],
+    "selection": "Only predefined observed target in2021–23 temporal folds; otherwise retain1 and report sensitivity. No2024 outcome/floor-rate selection."
+  },
+  "model_fits": 0,
+  "calibrated": false,
+  "full_v1_battery_replay": false,
+  "test2025_outcomes_examined": false,
+  "recommendation_allowed": false,
+  "ui_changed": false,
+  "methodNotes": [
+    "18.1–18.5只交付資料／尺度、過去用法與容量特徵、固定恢復規則及合成情境；18.6校準、18.7完整重播、18.8畫面均未開始。",
+    "容量為假設負荷單位緩衝，不是真實最大球數；每球成本固定1，不能同時自由fit容量／耗損／恢復。",
+    "重複長先發與多局RP證據經時效、部分池化及上限限制，不用一局中位數當耐力、不按姓名加成；資料不足保留先驗與unknown履歷。",
+    "短期債務改用有限半衰期恢復，例行排班情境不再無界累債；真實觸底率是否改善須18.7，預測增益須19。",
+    "年齡只修恢復速率，賽季累積來自同一投球流慢性記憶，摘要不重複扣球；明星賽按實際投球及時距處理，季外負荷未知。",
+    "2024容量分布只作已暴露診斷，未看結果挑參數；官方較早履歷補取有界，缺漏不代表生涯從未先發，2025／26未讀。"
+  ]
+}

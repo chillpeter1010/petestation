@@ -1,0 +1,289 @@
+{
+  "version": "petehub_research_eg_core_v1",
+  "date": "2026-12-05",
+  "timezone": "Asia/Taipei",
+  "scope": "Authorized E1-E2, F1-F3, G1-G3 core; E3-E6 planned; H1 not started",
+  "ui_acceptance": "pending_user",
+  "protocol": {
+    "path": "data\\research\\research_workbench_eg_v1\\protocol.json",
+    "sha256": "78c0410dff7bd44d54326994082550c3a5b113212ab303e0d868513b7ec59a0c",
+    "version": "research_workbench_eg_v2"
+  },
+  "inventory": [
+    {
+      "year": 2021,
+      "players": 909,
+      "catalog_entries": 101,
+      "entries_with_any_value": 67,
+      "path": "data\\research\\research_workbench_eg_v1\\pitcher_inventory_2021.json",
+      "sha256": "53fbd2103e820b0e75f6ffbcfb14126709a9a12426dd316d56d4c43c50e5ad93",
+      "dataset_version": "71b80c7a7043aa86a3e2fe06989bd999dcfe4889964ce1bc8a7be9fde277248d"
+    },
+    {
+      "year": 2022,
+      "players": 871,
+      "catalog_entries": 101,
+      "entries_with_any_value": 67,
+      "path": "data\\research\\research_workbench_eg_v1\\pitcher_inventory_2022.json",
+      "sha256": "907b00c05ea675b1998ab9994cd7d64218b65b04b4204b5d5470d33cbd957929",
+      "dataset_version": "625a59e76cbe9570eec12f971678cf89d3c7e9ef29ea996bb2e8780a0034f803"
+    },
+    {
+      "year": 2023,
+      "players": 863,
+      "catalog_entries": 101,
+      "entries_with_any_value": 68,
+      "path": "data\\research\\research_workbench_eg_v1\\pitcher_inventory_2023.json",
+      "sha256": "634d018989c213dff2a91f258925cb988a3f2be0addbc4a947f459e73f508a27",
+      "dataset_version": "4197357a9bf2bb763d8082f93384351c402913e9176e392c8c744f136b5b4186"
+    },
+    {
+      "year": 2024,
+      "players": 855,
+      "catalog_entries": 101,
+      "entries_with_any_value": 68,
+      "path": "data\\research\\research_workbench_eg_v1\\pitcher_inventory_2024.json",
+      "sha256": "04f47a4896f13806fd5438e57a484e4cca1e68f289e8db5efb43cc872fdb03ab",
+      "dataset_version": "ad633b1f05981aca0514050104d289132f793b5728ef0ac39e4c4ce3a4c76073"
+    },
+    {
+      "year": 2025,
+      "players": 873,
+      "catalog_entries": 101,
+      "entries_with_any_value": 68,
+      "path": "data\\research\\research_workbench_eg_v1\\pitcher_inventory_2025.json",
+      "sha256": "46d54066ae9f203d48715d38696ad11e721c3e6046c73a07b1fc0dfe0293a3bb",
+      "dataset_version": "9919a35362c11079becb565d7ff33060fcb6a8120f347b32494e750200286a02"
+    },
+    {
+      "year": 2026,
+      "players": 868,
+      "catalog_entries": 101,
+      "entries_with_any_value": 95,
+      "path": "data\\research\\research_workbench_eg_v1\\pitcher_inventory_2026.json",
+      "sha256": "a8bcf6828617e3620b24e40fdcc32e65cbaf090fbbe1ed4a5ec09794414ab8e3",
+      "dataset_version": "39b5b2e09fd798e51bf0cfb33011ef6f6d48a0d50c7d0f346b902b9bd7ac1f59"
+    }
+  ],
+  "fit_checks": {
+    "batter": {
+      "path": "data\\research\\research_workbench_eg_v1\\fits\\checks-batter.json",
+      "sha256": "9de93196e7ac8fb87e50014ca9f52c039289e74c1dc719191f8911a4956c4116",
+      "role": "batter",
+      "status": "passed",
+      "dataset_version": "4459b870bac098abe0db5093f206b2d9b32fe3ff59825afbe5b69104a126f063",
+      "methods": [
+        {
+          "method": "ols",
+          "fit_id": "98e3752713c39f8fe3cd918dfe4136a2c4bcb76183cf55e1447c2b6a52acdf93",
+          "n": 656,
+          "mae": 0.04359954016709967,
+          "rmse": 0.06545061999488526
+        },
+        {
+          "method": "ridge",
+          "fit_id": "cf0ceef22895b71c699a4862b44bac07e6b44cb361fb0fcfca74d56c91860d0b",
+          "n": 656,
+          "mae": 0.043599774347101654,
+          "rmse": 0.06545064862803118
+        },
+        {
+          "method": "elastic_net",
+          "fit_id": "a395c8898c9082993ca00ea2081281ba541aca86eda4fbf2aaeeedd0eedbbdd8",
+          "n": 656,
+          "mae": 0.04413778670911566,
+          "rmse": 0.06594832036365264
+        },
+        {
+          "method": "spline",
+          "fit_id": "552bccdafae9b99b67d1f84965cdbb901ac9947c1e6027d1e97e38b639637a2d",
+          "n": 656,
+          "mae": 0.04334861732383358,
+          "rmse": 0.06542077791946446
+        },
+        {
+          "method": "binomial",
+          "fit_id": "d74bc7bbef79da1341d262a5bc7b533273d62e95165a5f5808da43a7a474b76d",
+          "n": 656,
+          "mae": 6.402972865903468,
+          "rmse": 9.363368442618048
+        },
+        {
+          "method": "poisson",
+          "fit_id": "8023a82aa3f7f3aba7b54239585402d193e3810fe99bbc7c0f2e4951be43b187",
+          "n": 656,
+          "mae": 6.591528015780286,
+          "rmse": 9.659580510334374
+        },
+        {
+          "method": "negative_binomial",
+          "fit_id": "85a4880765b15aec433da24d0aed7d3d1f8c78fd738da5d02773feba4b340c05",
+          "n": 656,
+          "mae": 6.842895762520734,
+          "rmse": 10.179784968027098
+        }
+      ],
+      "elapsed_seconds": 1.3089031999697909,
+      "note": "Source-only actual data fits, no UI acceptance or predictive publication."
+    },
+    "pitcher": {
+      "path": "data\\research\\research_workbench_eg_v1\\fits\\checks-pitcher.json",
+      "sha256": "ef8809f8e08530b15ecc21ac8190e9aa0b5e99524832b8e1426a35a6d094bd4f",
+      "role": "pitcher",
+      "status": "passed",
+      "dataset_version": "39b5b2e09fd798e51bf0cfb33011ef6f6d48a0d50c7d0f346b902b9bd7ac1f59",
+      "methods": [
+        {
+          "method": "ols",
+          "fit_id": "8645b9bb6c0951114e2bf7a0e63c7d64d68666c85fb9ed57854174ddf1fed1a4",
+          "n": 579,
+          "mae": 0.07215643449591869,
+          "rmse": 0.11168383070880306
+        },
+        {
+          "method": "ridge",
+          "fit_id": "9b0464ee8e06814a8bd8d57a59f2f54219174ecdb93a2af05bfc5a5e1a47cb7a",
+          "n": 579,
+          "mae": 0.07216423915662964,
+          "rmse": 0.11168385635165752
+        },
+        {
+          "method": "elastic_net",
+          "fit_id": "e15bd59e328bf79911e266b9c18e8761851f07a43e4ea7a71c0916b7bc1f5a19",
+          "n": 579,
+          "mae": 0.07302761605613502,
+          "rmse": 0.11191552447886444
+        },
+        {
+          "method": "spline",
+          "fit_id": "bb110a7c458699720d0572d1554bed8943175840465730e53113970bd32e995c",
+          "n": 579,
+          "mae": 0.07132075681174475,
+          "rmse": 0.1108554773985042
+        },
+        {
+          "method": "binomial",
+          "fit_id": "78c07b5ad6aaf4cd0df35e0a96061fcdb3c3a13417d800c79592a060a2670437",
+          "n": 868,
+          "mae": 7.910904852188594,
+          "rmse": 12.827388062254604
+        },
+        {
+          "method": "poisson",
+          "fit_id": "23c5c3a29bbaf31ba3a368aa2e3ecfb5001fa789ab950b20fd1ecb32c289cd98",
+          "n": 868,
+          "mae": 7.921686635959463,
+          "rmse": 12.82214962130335
+        },
+        {
+          "method": "negative_binomial",
+          "fit_id": "2d978f40e032d54f558f18f449dbe0f4718ba7478db7210c6ec70a6d89286978",
+          "n": 868,
+          "mae": 8.244759569490137,
+          "rmse": 13.663034773123115
+        }
+      ],
+      "elapsed_seconds": 0.7190938999410719,
+      "note": "Source-only actual data fits, no UI acceptance or predictive publication."
+    }
+  },
+  "worker_checks": {
+    "batter": {
+      "path": "data\\research\\research_workbench_eg_v1\\worker_check_batter.json",
+      "sha256": "20ba172ac1955168ddc18a281b64ef63b39f087288255ad480ff36338f3114fc",
+      "job_id": "4c11050592d44ee2ae0478c75c5131c9",
+      "status": "completed",
+      "selected": "ridge_alpha_0.1",
+      "coverage": {
+        "train": {
+          "prior_players": 1049,
+          "low_prior_pa": 586,
+          "missing_or_low_next_season": 109,
+          "missing_target": 218,
+          "missing_prior_target": 53,
+          "missing_features": 0,
+          "included": 83
+        },
+        "validation": {
+          "prior_players": 693,
+          "low_prior_pa": 224,
+          "missing_or_low_next_season": 116,
+          "missing_target": 177,
+          "missing_prior_target": 109,
+          "missing_features": 0,
+          "included": 67
+        },
+        "test": {
+          "prior_players": 656,
+          "low_prior_pa": 195,
+          "missing_or_low_next_season": 103,
+          "missing_target": 192,
+          "missing_prior_target": 65,
+          "missing_features": 0,
+          "included": 101
+        }
+      },
+      "data_sha256": "f44f35990a59881cf86fbf170d43e9032e2758bc9a78a187a5610986e6343317",
+      "code_sha256": "52ddd81fe5dec2b8d418225d52f6ab168bcf5d2303f400ac0165c6978830dc09"
+    },
+    "pitcher": {
+      "path": "data\\research\\research_workbench_eg_v1\\worker_check_pitcher.json",
+      "sha256": "64fb9dee1742598bf81739c86fe8e17182438bb9741cda28660dc3cc81369bf0",
+      "job_id": "9f7656d2e80345cebb84047d646c45ea",
+      "status": "completed",
+      "selected": "ridge_alpha_0.1",
+      "coverage": {
+        "train": {
+          "prior_players": 909,
+          "low_prior_pa": 362,
+          "missing_or_low_next_season": 188,
+          "missing_target": 197,
+          "missing_prior_target": 65,
+          "missing_features": 0,
+          "included": 97
+        },
+        "validation": {
+          "prior_players": 871,
+          "low_prior_pa": 349,
+          "missing_or_low_next_season": 159,
+          "missing_target": 140,
+          "missing_prior_target": 106,
+          "missing_features": 0,
+          "included": 117
+        },
+        "test": {
+          "prior_players": 863,
+          "low_prior_pa": 336,
+          "missing_or_low_next_season": 177,
+          "missing_target": 153,
+          "missing_prior_target": 73,
+          "missing_features": 0,
+          "included": 124
+        }
+      },
+      "data_sha256": "4f64f30030af1945b1608a1e01f227d6d39d52375ef7e5aa57061c12840fa6a5",
+      "code_sha256": "52ddd81fe5dec2b8d418225d52f6ab168bcf5d2303f400ac0165c6978830dc09"
+    }
+  },
+  "checks": {
+    "focused_pytest": "36 passed",
+    "vue_typecheck": "passed",
+    "node_research_models": "passed",
+    "node_research_workbench": "passed"
+  },
+  "runtime": {
+    "backend_worker": 48844,
+    "backend_launcher": 35556,
+    "log": "backend/uvicorn-research-eg-20261205-022521.stderr.log",
+    "direct_health": 200,
+    "frontend_proxy_health": 200,
+    "unauthenticated_research_tasks": 401
+  },
+  "limitations": [
+    "101 catalog entries include counts, source variants and unavailable candidates, not independent advanced measurements.",
+    "F models use single-season complete player cases; exploratory association, not causal effect.",
+    "ML is frozen next-season local wOBA only; revised snapshots, prior historical exposure, common complete-case selection and no unseen-player generalization claim.",
+    "2024 exploratory diagnostics were exposed before protocol v2 persistence-baseline revision; no fresh blind-test or production-model publication claim.",
+    "No browser, UI fixture, separate frontend server or automated visual acceptance."
+  ]
+}

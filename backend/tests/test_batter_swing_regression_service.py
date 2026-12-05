@@ -69,3 +69,35 @@ def test_unavailable_event_axes_stay_missing_but_timing_summary_remains(tmp_path
     result = service.add_swing_timing_regression(SwingTimingResponse(year=1999, leaderboard=[row]), tmp_path)
     assert result.leaderboard[0].axis_metrics['perfect_pct'] == 30
     assert result.leaderboard[0].axis_metrics.get('avg_exit_velocity') is None
+
+
+def test_seen_rv_adjustment_uses_paired_known_observations_only():
+    frame=_frame().iloc[:4].copy()
+    frame['batter']=[1,1,2,2]
+    frame['delta_run_exp']=[.4,None,.2,-.2]
+    frame['balls']=[0,1,0,1]
+    frame['plate_x']=.1
+    frame['stand']='L'
+    data=_add_metric_flags(frame)
+    axes,samples=service._grouped_axes(data)[1]
+    assert axes['rv_per_100_seen']==40
+    # League mean=.133333; same-context observed mean=.3.
+    # The missing RV in the other context must not enter the adjusted denominator.
+    assert axes['adjusted_rv_per_100_seen']==pytest.approx(23.333,abs=.001)
+    assert samples['rv_per_100_seen']==samples['adjusted_rv_per_100_seen']==1
+
+
+def test_derived_tracking_means_preserve_support_missing_bunts_and_odd_half_rule():
+    frame=_frame().iloc[:5].copy()
+    frame['batter']=1
+    frame['description']='hit_into_play'
+    frame['launch_speed']=[60.,80.,100.,200.,None]
+    frame['hyper_speed']=[88.,88.,100.,200.,None]
+    frame['des']=['','','','bunt','']
+    frame['intercept_ball_minus_batter_pos_x_inches']=[-2.,2.,0.,999.,None]
+    frame['intercept_ball_minus_batter_pos_y_inches']=[10.,20.,30.,999.,None]
+    axes,samples=service._grouped_axes(_add_metric_flags(frame))[1]
+    assert axes['ev50']==90 and samples['ev50']==2 # Top ceil(3/2), not a quantile/tie expansion.
+    assert axes['avg_hyper_speed']==92 and samples['avg_hyper_speed']==3
+    assert axes['avg_intercept_x']==0 and samples['avg_intercept_x']==3
+    assert axes['avg_intercept_y']==20 and samples['avg_intercept_y']==3

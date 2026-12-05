@@ -64,31 +64,13 @@
       </button>
     </div>
 
-    <DialogRoot v-model:open="dialogOpen">
-      <DialogPortal>
-        <DialogOverlay class="home-video-dialog__overlay" />
-        <DialogContent class="home-video-dialog__content">
-          <div class="home-video-dialog__header">
-            <div>
-              <DialogTitle class="home-video-dialog__title">{{ selected?.batter_name }} vs {{ selected?.pitcher_name }}</DialogTitle>
-              <DialogDescription class="home-video-dialog__description">{{ selected?.description }}</DialogDescription>
-            </div>
-            <DialogClose class="home-video-dialog__close" aria-label="Close video"><X :size="20" /></DialogClose>
-          </div>
-          <div class="home-video-dialog__player">
-            <LoaderCircle v-if="dialogLoading" :size="30" class="is-spinning" />
-            <video v-else-if="dialogVideoUrl" :src="dialogVideoUrl" controls autoplay playsinline />
-            <p v-else>This video preview is currently unavailable.</p>
-          </div>
-        </DialogContent>
-      </DialogPortal>
-    </DialogRoot>
+    <PitchVideoDialog v-model:open="dialogOpen" :url="dialogVideoUrl || (selected?.play_id ? `https://baseballsavant.mlb.com/sporty-videos?playId=${encodeURIComponent(selected.play_id)}` : '')" :title="`${selected?.batter_name || ''} vs ${selected?.pitcher_name || ''}`" :description="selected?.description || ''" />
   </section>
 </template>
 
 <script setup lang="ts">
-import { LoaderCircle, Play, RefreshCw, X } from '@lucide/vue'
-import { DialogClose, DialogContent, DialogDescription, DialogOverlay, DialogPortal, DialogRoot, DialogTitle } from 'reka-ui'
+import { LoaderCircle, Play, RefreshCw } from '@lucide/vue'
+import PitchVideoDialog from '~/components/charts/PitchVideoDialog.vue'
 import type { HomeVideoRecommendation } from '~/types/api'
 
 const props = defineProps<{
@@ -103,7 +85,6 @@ const api = useApi()
 const directVideos = reactive<Record<string, string>>({})
 const previewLoading = reactive(new Set<string>())
 const dialogOpen = ref(false)
-const dialogLoading = ref(false)
 const dialogVideoUrl = ref('')
 const selected = ref<HomeVideoRecommendation | null>(null)
 
@@ -143,15 +124,10 @@ function stopPreview(event: Event) {
   player.currentTime = 0
 }
 
-async function openVideo(video: HomeVideoRecommendation) {
+function openVideo(video: HomeVideoRecommendation) {
   selected.value = video
   dialogVideoUrl.value = directVideos[video.play_id] || ''
   dialogOpen.value = true
-  if (dialogVideoUrl.value) return
-  dialogLoading.value = true
-  await resolvePreview(video)
-  dialogVideoUrl.value = directVideos[video.play_id] || ''
-  dialogLoading.value = false
 }
 
 function cleanValue(value: unknown) {

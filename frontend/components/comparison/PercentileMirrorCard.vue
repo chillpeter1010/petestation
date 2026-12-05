@@ -19,8 +19,9 @@
       <div v-for="metric in metrics" :key="metric.key" class="metric-row">
         <span class="metric-value">{{ metric.formatted_value }}</span>
         <div class="metric-track">
-          <div class="metric-fill" :style="fillStyle(metric)" />
-          <i class="metric-dot" :style="dotStyle(metric)">{{ roundedPercentile(metric) }}</i>
+          <div v-if="metric.percentile != null" class="metric-fill" :style="fillStyle(metric)" />
+          <i v-if="metric.percentile != null" class="metric-dot" :style="dotStyle(metric)">{{ roundedPercentile(metric) }}</i>
+          <span v-else>—</span>
         </div>
         <span class="metric-label">{{ metric.label }}</span>
       </div>

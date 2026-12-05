@@ -1,50 +1,59 @@
 <template>
-  <section class="discipline-filters-bar wide-panel" aria-label="Discipline filters">
+  <PitchFilterPanel v-if="groups" v-model="filters" :groups="groups" :filtered-total="filteredTotal || 0" :total="total" :focus-group="focusGroup" @compare="emit('compare',$event)" />
+  <section v-else class="discipline-filters-bar wide-panel" aria-label="逐球篩選器">
     <label>
-      <span>Stand</span>
+      <span>打擊側</span>
       <CheckboxDropdown v-model="stand" :options="standOptions" />
     </label>
     <label>
-      <span>Count</span>
+      <span>球數（壞球－好球）</span>
       <CheckboxDropdown v-model="count" :options="countOptions" />
     </label>
     <label>
-      <span>Pitch</span>
+      <span>球種</span>
       <CheckboxDropdown v-model="pitch" :options="pitchOptions" />
     </label>
     <label v-if="secondaryLabel">
       <span>{{ secondaryLabel }}</span>
       <CheckboxDropdown v-model="secondary" :options="secondaryOptions" />
     </label>
+    <slot name="extra-filters" />
     <label v-if="showDates" class="date-filter">
-      <span>Start date</span>
+      <span>開始日期</span>
       <input v-model="startDate" type="date">
     </label>
     <label v-if="showDates" class="date-filter">
-      <span>End date</span>
+      <span>結束日期</span>
       <input v-model="endDate" type="date">
     </label>
-    <button v-if="showDates" class="clear-dates" type="button" @click="clearDates">Clear dates</button>
-    <span class="filter-status">{{ loading ? 'Updating discipline' : `${(filteredTotal || 0).toLocaleString()} filtered pitches` }}</span>
+    <button v-if="showDates" class="clear-dates" type="button" @click="clearDates">清除日期</button>
+    <span class="filter-status">{{ loading ? '更新中…' : `篩選 ${(filteredTotal || 0).toLocaleString()} 球` }}</span>
     <HeatmapBlendControl v-if="showHeatmap" v-model="heatmapBlend" class="heatmap-control" />
   </section>
 </template>
 
 <script setup lang="ts">
+import PitchFilterPanel from './PitchFilterPanel.vue'
+import { emptyPitchFilters, type FilterGroup, type FilterKey, type PitchFilters } from '~/utils/pitchFilterDataset'
+const filters=defineModel<PitchFilters>('filters',{default:()=>emptyPitchFilters()})
+const emit=defineEmits<{'compare':[key:FilterKey]}>()
 type FilterOption = string | { value: string; label: string }
 
-const stand = defineModel<string>('stand', { required: true })
-const count = defineModel<string>('count', { required: true })
-const pitch = defineModel<string>('pitch', { required: true })
+const stand = defineModel<string>('stand', { default: 'All' })
+const count = defineModel<string>('count', { default: 'All' })
+const pitch = defineModel<string>('pitch', { default: 'All' })
 const secondary = defineModel<string>('secondary', { default: 'All' })
 const startDate = defineModel<string>('startDate', { default: '' })
 const endDate = defineModel<string>('endDate', { default: '' })
-const heatmapBlend = defineModel<number>('heatmapBlend', { required: true })
+const heatmapBlend = defineModel<number>('heatmapBlend', { default: 0 })
 
 withDefaults(defineProps<{
-  standOptions: FilterOption[]
-  countOptions: FilterOption[]
-  pitchOptions: FilterOption[]
+  standOptions?: FilterOption[]
+  countOptions?: FilterOption[]
+  pitchOptions?: FilterOption[]
+  groups?: FilterGroup[]
+  total?: number
+  focusGroup?: FilterKey|null
   secondaryLabel?: string
   secondaryOptions?: FilterOption[]
   showDates?: boolean
@@ -57,7 +66,11 @@ withDefaults(defineProps<{
   showDates: false,
   showHeatmap: true,
   loading: false,
-  filteredTotal: 0
+  filteredTotal: 0,
+  total: 0,
+  standOptions:()=>['All'],
+  countOptions:()=>['All'],
+  pitchOptions:()=>['All']
 })
 
 function clearDates() {

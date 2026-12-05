@@ -33,6 +33,7 @@
 
 <script setup lang="ts">
 import { defineComponent, h, type PropType } from 'vue'
+import PitchVideoPlayer from '~/components/charts/PitchVideoPlayer.vue'
 
 const props = defineProps<{
   left: { rows: Record<string, unknown>[]; total: number }
@@ -52,6 +53,7 @@ type VideoState = {
 
 const leftVideo = reactive<VideoState>(createVideoState())
 const rightVideo = reactive<VideoState>(createVideoState())
+const videoRequests=new WeakMap<VideoState,number>()
 
 watch(
   () => [
@@ -104,22 +106,8 @@ const VideoPanel = defineComponent({
         content = h('div', { class: 'empty-state' }, [h('strong', panelProps.emptyLabel), h('span', panelProps.emptyHelp)])
       } else if (state.loadingVideo) {
         content = h('div', { class: 'empty-state' }, [h('strong', 'Loading video'), h('span', 'Resolving the direct MLB clip URL.')])
-      } else if (state.directVideoUrl && !state.directVideoFailed) {
-        content = h('video', {
-          key: state.directVideoUrl,
-          src: state.directVideoUrl,
-          controls: true,
-          playsinline: true,
-          onError: () => {
-            state.directVideoFailed = true
-          }
-        })
-      } else if (state.sportyVideoUrl) {
-        content = h('iframe', {
-          key: state.sportyVideoUrl,
-          src: state.sportyVideoUrl,
-          title: panelProps.title
-        })
+      } else if (state.directVideoUrl || state.sportyVideoUrl) {
+        content = h(PitchVideoPlayer, {key:state.directVideoUrl || state.sportyVideoUrl,url:state.directVideoUrl || state.sportyVideoUrl})
       } else {
         content = h('div', { class: 'empty-state' }, [h('strong', 'No video mapping'), h('span', 'This pitch has no video URL or play ID available yet.')])
       }
@@ -143,6 +131,8 @@ async function resolveVideo(
   point: Record<string, unknown> | null | undefined,
   fields: { playId: string; sourceUrl: string; gamePk: string; atBatNumber: string; pitchNumber: string }
 ) {
+  const request=(videoRequests.get(state)||0)+1
+  videoRequests.set(state,request)
   state.directVideoUrl = ''
   state.sportyVideoUrl = ''
   state.directVideoFailed = false
@@ -167,13 +157,15 @@ async function resolveVideo(
         atBatNumber: Number(fields.atBatNumber),
         pitchNumber: Number(fields.pitchNumber)
       })
+      if(videoRequests.get(state)!==request)return
       resolvedPlayId = cleanValue(pitchMeta.play_id)
       state.sportyVideoUrl = cleanValue(pitchMeta.video_url)
       state.directVideoUrl = cleanValue(pitchMeta.direct_video_url)
     } catch {
+      if(videoRequests.get(state)!==request)return
       resolvedPlayId = ''
     } finally {
-      state.loadingVideo = false
+      if(videoRequests.get(state)===request)state.loadingVideo = false
     }
   }
   if (!state.sportyVideoUrl && resolvedPlayId) {
@@ -185,12 +177,13 @@ async function resolveVideo(
   state.loadingVideo = true
   try {
     const meta = await api.comparisonDirectVideo(resolvedPlayId)
+    if(videoRequests.get(state)!==request)return
     state.directVideoUrl = cleanValue(meta.direct_video_url)
     state.sportyVideoUrl ||= cleanValue(meta.video_url)
   } catch {
-    state.directVideoUrl = ''
+    if(videoRequests.get(state)===request)state.directVideoUrl = ''
   } finally {
-    state.loadingVideo = false
+    if(videoRequests.get(state)===request)state.loadingVideo = false
   }
 }
 

@@ -25,12 +25,15 @@
       :count-situation-panels="countPanels"
       :count-swing-panels="countSwingPanels"
       :exact-count-panels="exactCountPanels"
+      @select-point="emit('select-point', $event)"
     />
   </section>
 </template>
 
 <script setup lang="ts">
 import type { AnalysisResponse, MetricItem } from '~/types/api'
+
+const emit = defineEmits<{ 'select-point': [point: Record<string, unknown>] }>()
 
 type Panel = {
   key: string

@@ -1,0 +1,13 @@
+{
+  "generated_at": "2026-12-04T03:33:21+00:00",
+  "year": 2026,
+  "prepare_seconds": 0.568,
+  "disk_load_seconds": 0.53,
+  "rows": 662,
+  "catalog": 117,
+  "dataset_version": "8201e6396ffeeff43df97d0d010313306d4cdd00df85384b9277d8346a38bae8",
+  "same_version_after_memory_clear": true,
+  "available_axes": 94,
+  "cache_path": "C:\\intern\\project_transfer\\data\\Batter\\regression_cache\\2026.json",
+  "visual_acceptance": "pending_user"
+}

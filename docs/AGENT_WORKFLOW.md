@@ -1,5 +1,16 @@
 # Agent Workflow
 
+## Shared skills
+
+Repository skills live under `.codex/skills/`. Read the matching entrypoint when its workflow applies. The active project's document and protocol supply current scope, parameters and status.
+
+- [Research display](../.codex/skills/petehub-research-display/SKILL.md) covers leaderboards, PR/color, research tables, chart units and uncertainty. `RESEARCH_DISPLAY_CONTRACT.md` remains the presentation authority.
+- [Research evaluation](../.codex/skills/petehub-research-evaluation/SKILL.md) covers temporal datasets, predictive comparisons, decision evaluation and versioned publication.
+- [In game integration](../.codex/skills/petehub-ingame-integration/SKILL.md) covers shared replay consumers, pitch identity, past-only overlays and bounded request caches.
+- [Data operations](../.codex/skills/petehub-data-operations/SKILL.md) covers stage diagnosis, retries, source date caps and backfills.
+
+The existing Ballpark architecture, baseball motion, art pipeline and performance skills remain scoped to their respective workflows. User-owned visual acceptance follows `AGENTS.md`.
+
 ## Ballpark manual acceptance assignment · 2026-11-02（最高優先）
 
 - Petehub Ballpark 的所有畫面、瀏覽器、碰撞手感與互動驗收一律由使用者本人執行。

@@ -16,6 +16,7 @@
       :heatmap-blend="heatmapBlend"
       :heatmap-mode="metric"
       :selected-key="selectedKey"
+      :highlighted-rows="highlightedRows"
       :title="metric === 'bat-speed' ? 'Average bat speed by location' : 'Swing choice by location'"
       @select-point="emit('select-point', $event)"
     />
@@ -23,6 +24,7 @@
       <span>Lower</span><i aria-hidden="true" /><span>Higher</span>
       <small v-if="metric === 'choice'">Blue = more takes · red = more swings; this is frequency, not a good/bad grade.</small>
       <small v-else>Competitive and tracked swings only; low-sample areas remain faint.</small>
+      <small v-if="highlightedRows!==null && highlightedRows!==undefined" class="focus-note">亮點與熱圖：所選情境 {{ highlightedRows.size }} 球；淡點保留目前篩選的其餘投球。</small>
     </footer>
   </section>
 </template>
@@ -32,11 +34,12 @@ const props = defineProps<{
   points: Record<string, unknown>[]
   heatmapBlend: number
   selectedKey?: string | null
+  highlightedRows?: ReadonlySet<Record<string,unknown>> | null
 }>()
 
 const emit = defineEmits<{ 'select-point': [point: Record<string, unknown>] }>()
 
-const metric = ref<'bat-speed' | 'choice'>('bat-speed')
+const metric = ref<'bat-speed' | 'choice'>('choice')
 const description = computed(() => metric.value === 'bat-speed'
   ? 'Average tracked bat speed at each pitch location.'
   : 'Swing frequency at each pitch location.')
@@ -113,6 +116,7 @@ footer i {
 }
 
 footer small { justify-self: end; text-align: right; }
+.focus-note{grid-column:1/-1;justify-self:start;text-align:left}
 
 @media (max-width: 700px) {
   .batter-zone-heatmap > header { align-items: flex-start; flex-direction: column; }

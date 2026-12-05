@@ -1,0 +1,4 @@
+interface:
+  display_name: "petehub-research-display"
+  short_description: "Shared Petehub workflow and data contracts"
+  default_prompt: "Use $petehub-research-display for this Petehub task."

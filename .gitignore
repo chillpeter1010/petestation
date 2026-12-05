@@ -40,7 +40,7 @@ output/playwright/d2-scenes-*
 .codex/
 .playwright-cli/
 
-# Version the four Petehub project skills while keeping installed/local skills ignored.
+# Version Petehub project skills while keeping installed/local skills ignored.
 !.codex/
 .codex/*
 !.codex/skills/
@@ -53,6 +53,14 @@ output/playwright/d2-scenes-*
 !.codex/skills/petehub-game-art-pipeline/**
 !.codex/skills/petehub-game-performance-audit/
 !.codex/skills/petehub-game-performance-audit/**
+!.codex/skills/petehub-research-display/
+!.codex/skills/petehub-research-display/**
+!.codex/skills/petehub-research-evaluation/
+!.codex/skills/petehub-research-evaluation/**
+!.codex/skills/petehub-ingame-integration/
+!.codex/skills/petehub-ingame-integration/**
+!.codex/skills/petehub-data-operations/
+!.codex/skills/petehub-data-operations/**
 
 # Baseball data artifacts
 # The portfolio repository should document the data contract, not commit full
@@ -73,8 +81,12 @@ data/**
 *.7z
 *.zip
 
+# Generated full battery-prototype player shards; compact fixed examples stay in data/sample.
+frontend/public/research/pitcher-battery-v1/
+
 # OS / editor
 .DS_Store
 Thumbs.db
 .vscode/
 .idea/
+/frontend/public/research/pitcher-battery-v2/

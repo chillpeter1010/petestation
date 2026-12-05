@@ -6,6 +6,7 @@ from app.api.dependencies.auth import require_backstage_admin
 from app.api.routes import admin, auth, batter_comparison, batters, catchers, comparison, derived, discipline, games, home, leverage, location, models, performance_state, personal, pitchers, pitching, rotation, similarity, stamina, stuff, teams
 from app.api.routes.auth import SESSION_COOKIE, get_auth_store
 from app.core.config import settings
+from app.api.routes import research
 
 app = FastAPI(title=settings.app_name, version="0.1.0")
 
@@ -40,6 +41,7 @@ app.include_router(auth.router, prefix="/api/auth", tags=["auth"])
 
 app.include_router(pitchers.router, prefix="/api/pitchers", tags=["pitchers"])
 app.include_router(batters.router, prefix="/api/batters", tags=["batters"])
+app.include_router(research.router, prefix="/api/research", tags=["research"])
 app.include_router(catchers.router, prefix="/api/catchers", tags=["catchers"])
 app.include_router(personal.router, prefix="/api/personal", tags=["personal"])
 app.include_router(stuff.router, prefix="/api/stuff", tags=["stuff"])

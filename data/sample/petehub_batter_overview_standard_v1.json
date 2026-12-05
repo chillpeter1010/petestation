@@ -1,0 +1,15 @@
+{
+  "schema": "batter_standard_audit_v1",
+  "player_id": 680779,
+  "year": 2026,
+  "players_collected": 1667,
+  "source": "MLB StatsAPI yearByYear/career, gameType=R, sportId=1",
+  "source_version": "559dda60acd644d720622695ce83f9ce3184a857b984f0d8df5f78e5405305f9",
+  "savant_reference": "https://baseballsavant.mlb.com/player-services/stats?statType=career&leagueType=mlb&playerId=680779&gameType=R",
+  "savant_raw_sha256": "ce2f57ad5d5ebd038226cc93a55912390fec064577bcccacedd56770eb129495",
+  "savant_player_page_sha256": "7bdcaef6317f150d8f234b22642ac831e0e2dc26c41152c0b51dbfbde7dd868e",
+  "matched_values": 90,
+  "years": 4,
+  "status": "passed_source_comparison",
+  "ui_acceptance": "pending"
+}

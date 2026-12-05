@@ -11,10 +11,11 @@ from app.api.schemas.batter_swing_timing import SwingTimingLeaderboardRow, Swing
 from app.core.config import settings
 from app.repositories.pitch_repository import get_season_duckdb_path
 from app.services.batter_service import list_batter_leaderboard
+from app.services.batter_metric_contract import (
+    WHIFF_DESCRIPTIONS, TRACKING_DESCRIPTIONS, bunt_sql, sql_values,
+)
 
 
-WHIFF_DESCRIPTIONS = {"swinging_strike", "swinging_strike_blocked", "swinging_pitchout"}
-BUNT_DESCRIPTIONS = {"foul_bunt", "missed_bunt", "bunt_foul_tip"}
 
 
 def filtered_batting_metrics(
@@ -62,14 +63,11 @@ def _cached_filtered_batting_metrics(
             WITH season AS (
                 SELECT CAST({batter_column} AS BIGINT) AS batter_id, game_pk, at_bat_number, pitch_number,
                        pitch_type, LOWER(TRIM(COALESCE(description, ''))) AS description,
-                       LOWER(TRIM(COALESCE(events, ''))) AS events, {fields}
+                       LOWER(TRIM(COALESCE(events, ''))) AS events, {fields}, {bunt_sql(columns)} AS is_bunt
                 FROM {table} WHERE game_type = 'R'
                 QUALIFY ROW_NUMBER() OVER (PARTITION BY game_pk, at_bat_number, pitch_number ORDER BY {batter_column}) = 1
             ), swings AS (
-                SELECT * FROM season WHERE description IN (
-                    'swinging_strike', 'swinging_strike_blocked', 'swinging_pitchout',
-                    'foul', 'foul_tip', 'hit_into_play', 'hit_into_play_no_out', 'hit_into_play_score'
-                )
+                SELECT * FROM season WHERE NOT is_bunt AND description IN ({sql_values(TRACKING_DESCRIPTIONS)})
             ), baseline AS (
                 SELECT batter_id, QUANTILE_CONT(bat_speed, 0.10) AS p10 FROM swings GROUP BY batter_id
             ), tracked AS (
@@ -141,7 +139,8 @@ def build_matchup_rows(
     )
     if frame.empty:
         return [], None, 0, warnings
-    baselines = _season_bat_speed_baselines(year, str(Path(data_dir or settings.data_dir).resolve()))
+    root = str(Path(data_dir or settings.data_dir).resolve())
+    baselines = _season_bat_speed_baselines(year, root, _baseline_stamp(year, root))
     identities = _identity_map(year)
     rows = [
         _aggregate_event_group(group, int(player_id), identities.get(int(player_id)), baselines.get(int(player_id)))
@@ -172,7 +171,8 @@ def build_matchup_pitch_profiles(
     )
     if frame.empty:
         return [], warnings
-    baseline = _season_bat_speed_baselines(year, str(Path(data_dir or settings.data_dir).resolve())).get(int(batter_id))
+    root = str(Path(data_dir or settings.data_dir).resolve())
+    baseline = _season_bat_speed_baselines(year, root, _baseline_stamp(year, root)).get(int(batter_id))
     profiles = []
     for pitch_type, group in frame.groupby("pitch_type", sort=False):
         row = _aggregate_event_group(group, int(batter_id), None, baseline)
@@ -215,10 +215,13 @@ def _load_swings(
         if not table or not required.issubset(columns):
             return pd.DataFrame(), [f"The {year} pitch cache does not contain the required Bat Tracking fields."]
         batter_column = "batter_id" if "batter_id" in columns else "batter"
-        optional = ["miss_distance", "swing_length", "attack_angle", "attack_direction", "swing_path_tilt", "launch_speed", "pitch_name"]
+        optional = ["miss_distance", "swing_length", "attack_angle", "attack_direction", "swing_path_tilt", "launch_speed", "pitch_name", "game_type"]
         select_optional = [f"{column}" if column in columns else f"NULL AS {column}" for column in optional]
-        conditions = ["bat_speed IS NOT NULL", f"description NOT IN ({','.join('?' for _ in BUNT_DESCRIPTIONS)})"]
-        params: list[object] = list(BUNT_DESCRIPTIONS)
+        conditions = ["bat_speed IS NOT NULL", f"NOT {bunt_sql(columns)}",
+                      f"description IN ({sql_values(TRACKING_DESCRIPTIONS)})"]
+        if "game_type" in columns:
+            conditions.append("game_type = 'R'")
+        params: list[object] = []
         if pitch_codes:
             conditions.append(f"pitch_type IN ({','.join('?' for _ in pitch_codes)})")
             params.extend(sorted(pitch_codes))
@@ -242,8 +245,14 @@ def _load_swings(
     return frame, warnings
 
 
+def _baseline_stamp(year: int, data_root: str) -> tuple[int, int, int]:
+    path = get_season_duckdb_path(year, Path(data_root))
+    wal = path.with_suffix(path.suffix + ".wal")
+    return (path.stat().st_mtime_ns, path.stat().st_size, wal.stat().st_mtime_ns if wal.exists() else 0) if path.exists() else (0, 0, 0)
+
+
 @lru_cache(maxsize=8)
-def _season_bat_speed_baselines(year: int, data_root: str) -> dict[int, tuple[float, float]]:
+def _season_bat_speed_baselines(year: int, data_root: str, _source_stamp: tuple = ()) -> dict[int, tuple[float, float]]:
     path = get_season_duckdb_path(year, Path(data_root))
     if not path.exists():
         return {}
@@ -253,13 +262,14 @@ def _season_bat_speed_baselines(year: int, data_root: str) -> dict[int, tuple[fl
         if not table or "bat_speed" not in columns:
             return {}
         batter_column = "batter_id" if "batter_id" in columns else "batter"
+        regular = "AND game_type = 'R'" if "game_type" in columns else ""
         rows = conn.execute(f"""
             WITH tracked AS (
                 SELECT CAST({batter_column} AS BIGINT) AS batter_id, bat_speed, launch_speed,
                        QUANTILE_CONT(bat_speed, 0.10) OVER (PARTITION BY {batter_column}) AS p10_speed
                 FROM {table}
-                WHERE bat_speed IS NOT NULL
-                  AND description NOT IN ('foul_bunt', 'missed_bunt', 'bunt_foul_tip')
+                WHERE bat_speed IS NOT NULL AND NOT {bunt_sql(columns)}
+                  AND description IN ({sql_values(TRACKING_DESCRIPTIONS)}) {regular}
             )
             SELECT batter_id, p10_speed,
                    AVG(bat_speed) FILTER (WHERE bat_speed >= p10_speed OR (bat_speed >= 60 AND launch_speed >= 90)) AS competitive_avg

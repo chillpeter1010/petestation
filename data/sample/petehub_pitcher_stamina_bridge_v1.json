@@ -1,0 +1,3991 @@
+{
+  "version": "pitcher_stamina_bridge_v1",
+  "date": "2026-11-23",
+  "completed_slices": [
+    "20.1",
+    "20.2",
+    "20.3",
+    "20.4",
+    "20.5"
+  ],
+  "source_audit": {
+    "years": [
+      {
+        "year": 2021,
+        "rows": 709852,
+        "first_at": 1617297034.765,
+        "last_at": 1633302425.764,
+        "spin_axis": 706172,
+        "arm_angle": 686556,
+        "prior_raw_years": [
+          "2021 preJuly"
+        ],
+        "model_id": "2021_h2",
+        "model_available_at": 1625097600.0,
+        "official_stamina_dataset_exists": false
+      },
+      {
+        "year": 2022,
+        "rows": 708540,
+        "first_at": 1649355745.667,
+        "last_at": 1665017128.617,
+        "spin_axis": 703834,
+        "arm_angle": 701598,
+        "prior_raw_years": [
+          2021
+        ],
+        "model_id": "2022",
+        "model_available_at": 1640995200.0,
+        "official_stamina_dataset_exists": true
+      },
+      {
+        "year": 2023,
+        "rows": 717945,
+        "first_at": 1680195977.385,
+        "last_at": 1696198858.767,
+        "spin_axis": 711325,
+        "arm_angle": 708858,
+        "prior_raw_years": [
+          2021,
+          2022
+        ],
+        "model_id": "2023",
+        "model_available_at": 1672531200.0,
+        "official_stamina_dataset_exists": true
+      },
+      {
+        "year": 2024,
+        "rows": 709512,
+        "first_at": 1710929282.125,
+        "last_at": 1727737468.677,
+        "spin_axis": 702428,
+        "arm_angle": 702756,
+        "prior_raw_years": [
+          2022,
+          2023
+        ],
+        "model_id": "frozen_2024",
+        "model_available_at": 1704067200.0,
+        "official_stamina_dataset_exists": true
+      }
+    ],
+    "pre2021_raw_available": false,
+    "network_backfill": false,
+    "existing_inputs": "13–19 have reconstructed research quality/physical/command and raw/smoothed signals;19 selected columns do not contain published stamina_plus_trait or all three final product scores.",
+    "external_exposure": "Stamina used2025 training/2026 validation; Performance State has prior2025 development. Decision Support2025 outcomes remain sealed; any later global untouched-test claim needs usage audit.",
+    "method_inventory": "Research Plus differs from formal Peter score. Exact-type fixed opening mix is stricter than old family mix. RP early5/unit5/minlate5 is an explicit research extension of SP-only Physical/Game Quality. No pre2021 raw source: one/partial-season slopes provisional, two completed seasons separately flagged.",
+    "production_untouched": true
+  },
+  "reference_metadata": [
+    {
+      "year": 2021,
+      "role": "SP",
+      "reference_pitches": 198289,
+      "curve_pitches": 142341,
+      "traits": 685,
+      "two_season_traits": 0,
+      "curve_reference_last_at": 1625096706.581,
+      "available_at": 1625097600.0
+    },
+    {
+      "year": 2021,
+      "role": "RP",
+      "reference_pitches": 147653,
+      "curve_pitches": 89950,
+      "traits": 738,
+      "two_season_traits": 0,
+      "curve_reference_last_at": 1625096706.581,
+      "available_at": 1625097600.0
+    },
+    {
+      "year": 2022,
+      "role": "SP",
+      "reference_pitches": 401670,
+      "curve_pitches": 287924,
+      "traits": 970,
+      "two_season_traits": 0,
+      "curve_reference_last_at": 1633302425.764,
+      "available_at": 1640995200.0
+    },
+    {
+      "year": 2022,
+      "role": "RP",
+      "reference_pitches": 308182,
+      "curve_pitches": 186931,
+      "traits": 1159,
+      "two_season_traits": 0,
+      "curve_reference_last_at": 1633302425.764,
+      "available_at": 1640995200.0
+    },
+    {
+      "year": 2023,
+      "role": "SP",
+      "reference_pitches": 814232,
+      "curve_pitches": 582596,
+      "traits": 1362,
+      "two_season_traits": 929,
+      "curve_reference_last_at": 1665017128.617,
+      "available_at": 1672531200.0
+    },
+    {
+      "year": 2023,
+      "role": "RP",
+      "reference_pitches": 604160,
+      "curve_pitches": 364738,
+      "traits": 1759,
+      "two_season_traits": 1054,
+      "curve_reference_last_at": 1665017128.617,
+      "available_at": 1672531200.0
+    },
+    {
+      "year": 2024,
+      "role": "SP",
+      "reference_pitches": 826159,
+      "curve_pitches": 591894,
+      "traits": 1396,
+      "two_season_traits": 871,
+      "curve_reference_last_at": 1696198858.767,
+      "available_at": 1704067200.0
+    },
+    {
+      "year": 2024,
+      "role": "RP",
+      "reference_pitches": 600326,
+      "curve_pitches": 360344,
+      "traits": 1739,
+      "two_season_traits": 1051,
+      "curve_reference_last_at": 1696198858.767,
+      "available_at": 1704067200.0
+    }
+  ],
+  "measurement": {
+    "coverage": [
+      {
+        "year": 2021,
+        "role": "SP",
+        "population": "full",
+        "all_pa": 92403,
+        "monitors": 5497,
+        "observed": 3412,
+        "unknown": 2085,
+        "quality_known": 4183,
+        "physical_known": 2461,
+        "command_known": 4182,
+        "trait_known": 3853,
+        "two_season_trait": 0,
+        "quality_se_median": 1.3575712371453965,
+        "physical_se_median": 2.0382518121020348,
+        "command_se_median": 2.0885360773805584,
+        "quality_reliability_median": 0.7417405858783388,
+        "physical_reliability_median": 0.9601124134988516,
+        "command_reliability_median": 0.699053724693754,
+        "median_age_minutes": 1.666545867919922e-05,
+        "out_of_domain_monitors": 7383
+      },
+      {
+        "year": 2021,
+        "role": "SP",
+        "population": "primary",
+        "all_pa": 92403,
+        "monitors": 5497,
+        "observed": 3412,
+        "unknown": 2085,
+        "quality_known": 4183,
+        "physical_known": 2461,
+        "command_known": 4182,
+        "trait_known": 3853,
+        "two_season_trait": 0,
+        "quality_se_median": 1.3575712371453965,
+        "physical_se_median": 2.0382518121020348,
+        "command_se_median": 2.0885360773805584,
+        "quality_reliability_median": 0.7417405858783388,
+        "physical_reliability_median": 0.9601124134988516,
+        "command_reliability_median": 0.699053724693754,
+        "median_age_minutes": 1.666545867919922e-05,
+        "out_of_domain_monitors": 7383
+      },
+      {
+        "year": 2021,
+        "role": "RP",
+        "population": "full",
+        "all_pa": 39515,
+        "monitors": 11869,
+        "observed": 4477,
+        "unknown": 7392,
+        "quality_known": 3426,
+        "physical_known": 1664,
+        "command_known": 3426,
+        "trait_known": 6118,
+        "two_season_trait": 0,
+        "quality_se_median": 3.4240056279225612,
+        "physical_se_median": 2.0815457554296906,
+        "command_se_median": 4.827379893209006,
+        "quality_reliability_median": 0.393666112929089,
+        "physical_reliability_median": 0.9584710479482383,
+        "command_reliability_median": 0.3731393925888565,
+        "median_age_minutes": 1.2614416658878325,
+        "out_of_domain_monitors": 11460
+      },
+      {
+        "year": 2021,
+        "role": "RP",
+        "population": "primary",
+        "all_pa": 16198,
+        "monitors": 5588,
+        "observed": 2329,
+        "unknown": 3259,
+        "quality_known": 1768,
+        "physical_known": 878,
+        "command_known": 1768,
+        "trait_known": 3819,
+        "two_season_trait": 0,
+        "quality_se_median": 3.409068041307011,
+        "physical_se_median": 2.043878196907216,
+        "command_se_median": 4.806087858829935,
+        "quality_reliability_median": 0.39575524504410764,
+        "physical_reliability_median": 0.9599007386194081,
+        "command_reliability_median": 0.3752096481505487,
+        "median_age_minutes": 1.2858583350976307,
+        "out_of_domain_monitors": 4076
+      },
+      {
+        "year": 2022,
+        "role": "SP",
+        "population": "full",
+        "all_pa": 96351,
+        "monitors": 11197,
+        "observed": 6530,
+        "unknown": 4667,
+        "quality_known": 8455,
+        "physical_known": 5133,
+        "command_known": 8457,
+        "trait_known": 7909,
+        "two_season_trait": 0,
+        "quality_se_median": 1.482404865659229,
+        "physical_se_median": 2.05198899812735,
+        "command_se_median": 2.107022257445549,
+        "quality_reliability_median": 0.7160915984482706,
+        "physical_reliability_median": 0.95959473920456,
+        "command_reliability_median": 0.6984639414202176,
+        "median_age_minutes": 1.666545867919922e-05,
+        "out_of_domain_monitors": 2323
+      },
+      {
+        "year": 2022,
+        "role": "SP",
+        "population": "primary",
+        "all_pa": 96351,
+        "monitors": 11197,
+        "observed": 6530,
+        "unknown": 4667,
+        "quality_known": 8455,
+        "physical_known": 5133,
+        "command_known": 8457,
+        "trait_known": 7909,
+        "two_season_trait": 0,
+        "quality_se_median": 1.482404865659229,
+        "physical_se_median": 2.05198899812735,
+        "command_se_median": 2.107022257445549,
+        "quality_reliability_median": 0.7160915984482706,
+        "physical_reliability_median": 0.95959473920456,
+        "command_reliability_median": 0.6984639414202176,
+        "median_age_minutes": 1.666545867919922e-05,
+        "out_of_domain_monitors": 2323
+      },
+      {
+        "year": 2022,
+        "role": "RP",
+        "population": "full",
+        "all_pa": 40972,
+        "monitors": 23580,
+        "observed": 7797,
+        "unknown": 15783,
+        "quality_known": 6666,
+        "physical_known": 3227,
+        "command_known": 6660,
+        "trait_known": 11972,
+        "two_season_trait": 0,
+        "quality_se_median": 3.388478129257556,
+        "physical_se_median": 2.041258373781319,
+        "command_se_median": 4.883960824778288,
+        "quality_reliability_median": 0.37729801860218365,
+        "physical_reliability_median": 0.9599993633419481,
+        "command_reliability_median": 0.366257024037873,
+        "median_age_minutes": 1.2892083326975503,
+        "out_of_domain_monitors": 382
+      },
+      {
+        "year": 2022,
+        "role": "RP",
+        "population": "primary",
+        "all_pa": 19172,
+        "monitors": 11304,
+        "observed": 3913,
+        "unknown": 7391,
+        "quality_known": 3557,
+        "physical_known": 1751,
+        "command_known": 3554,
+        "trait_known": 7413,
+        "two_season_trait": 0,
+        "quality_se_median": 3.325986050226501,
+        "physical_se_median": 2.0525272367511778,
+        "command_se_median": 4.77789132900402,
+        "quality_reliability_median": 0.3860839737949963,
+        "physical_reliability_median": 0.9595743967503447,
+        "command_reliability_median": 0.3765086973046027,
+        "median_age_minutes": 1.3706333319346111,
+        "out_of_domain_monitors": 9
+      },
+      {
+        "year": 2023,
+        "role": "SP",
+        "population": "full",
+        "all_pa": 95865,
+        "monitors": 11114,
+        "observed": 6746,
+        "unknown": 4368,
+        "quality_known": 8273,
+        "physical_known": 4822,
+        "command_known": 8272,
+        "trait_known": 8126,
+        "two_season_trait": 4646,
+        "quality_se_median": 1.384602914426392,
+        "physical_se_median": 2.082001361182921,
+        "command_se_median": 2.152255356328648,
+        "quality_reliability_median": 0.7365911155967342,
+        "physical_reliability_median": 0.9584536262609832,
+        "command_reliability_median": 0.6902582799800112,
+        "median_age_minutes": 1.666545867919922e-05,
+        "out_of_domain_monitors": 2427
+      },
+      {
+        "year": 2023,
+        "role": "SP",
+        "population": "primary",
+        "all_pa": 95865,
+        "monitors": 11114,
+        "observed": 6746,
+        "unknown": 4368,
+        "quality_known": 8273,
+        "physical_known": 4822,
+        "command_known": 8272,
+        "trait_known": 8126,
+        "two_season_trait": 4646,
+        "quality_se_median": 1.384602914426392,
+        "physical_se_median": 2.082001361182921,
+        "command_se_median": 2.152255356328648,
+        "quality_reliability_median": 0.7365911155967342,
+        "physical_reliability_median": 0.9584536262609832,
+        "command_reliability_median": 0.6902582799800112,
+        "median_age_minutes": 1.666545867919922e-05,
+        "out_of_domain_monitors": 2427
+      },
+      {
+        "year": 2023,
+        "role": "RP",
+        "population": "full",
+        "all_pa": 43700,
+        "monitors": 24665,
+        "observed": 8807,
+        "unknown": 15858,
+        "quality_known": 6399,
+        "physical_known": 3038,
+        "command_known": 6397,
+        "trait_known": 13808,
+        "two_season_trait": 8118,
+        "quality_se_median": 3.4709571920390307,
+        "physical_se_median": 2.0979747831412974,
+        "command_se_median": 5.096790974976374,
+        "quality_reliability_median": 0.375481959782621,
+        "physical_reliability_median": 0.9578406594958817,
+        "command_reliability_median": 0.3464401051663717,
+        "median_age_minutes": 1.0693999965985617,
+        "out_of_domain_monitors": 775
+      },
+      {
+        "year": 2023,
+        "role": "RP",
+        "population": "primary",
+        "all_pa": 18506,
+        "monitors": 10900,
+        "observed": 4196,
+        "unknown": 6704,
+        "quality_known": 3184,
+        "physical_known": 1540,
+        "command_known": 3183,
+        "trait_known": 8284,
+        "two_season_trait": 5194,
+        "quality_se_median": 3.4067526144888216,
+        "physical_se_median": 2.133555730721285,
+        "command_se_median": 4.916398718438984,
+        "quality_reliability_median": 0.38427830373641236,
+        "physical_reliability_median": 0.9564612965951403,
+        "command_reliability_median": 0.36293346367740054,
+        "median_age_minutes": 1.100933333237966,
+        "out_of_domain_monitors": 15
+      },
+      {
+        "year": 2024,
+        "role": "SP",
+        "population": "full",
+        "all_pa": 96627,
+        "monitors": 11224,
+        "observed": 6748,
+        "unknown": 4476,
+        "quality_known": 8243,
+        "physical_known": 4621,
+        "command_known": 8240,
+        "trait_known": 7843,
+        "two_season_trait": 3467,
+        "quality_se_median": 1.4242647395648593,
+        "physical_se_median": 2.051157869023073,
+        "command_se_median": 2.148738769179746,
+        "quality_reliability_median": 0.7163989083104525,
+        "physical_reliability_median": 0.9596261425185763,
+        "command_reliability_median": 0.6857642155070236,
+        "median_age_minutes": 1.666545867919922e-05,
+        "out_of_domain_monitors": 2362
+      },
+      {
+        "year": 2024,
+        "role": "SP",
+        "population": "primary",
+        "all_pa": 96627,
+        "monitors": 11224,
+        "observed": 6748,
+        "unknown": 4476,
+        "quality_known": 8243,
+        "physical_known": 4621,
+        "command_known": 8240,
+        "trait_known": 7843,
+        "two_season_trait": 3467,
+        "quality_se_median": 1.4242647395648593,
+        "physical_se_median": 2.051157869023073,
+        "command_se_median": 2.148738769179746,
+        "quality_reliability_median": 0.7163989083104525,
+        "physical_reliability_median": 0.9596261425185763,
+        "command_reliability_median": 0.6857642155070236,
+        "median_age_minutes": 1.666545867919922e-05,
+        "out_of_domain_monitors": 2362
+      },
+      {
+        "year": 2024,
+        "role": "RP",
+        "population": "full",
+        "all_pa": 41447,
+        "monitors": 23339,
+        "observed": 8847,
+        "unknown": 14492,
+        "quality_known": 5619,
+        "physical_known": 2586,
+        "command_known": 5618,
+        "trait_known": 13508,
+        "two_season_trait": 8015,
+        "quality_se_median": 3.7454784345869103,
+        "physical_se_median": 2.0597122193507076,
+        "command_se_median": 5.265031258898442,
+        "quality_reliability_median": 0.36859215502894527,
+        "physical_reliability_median": 0.9593024158999823,
+        "command_reliability_median": 0.3273753344950354,
+        "median_age_minutes": 1.0683333317438761,
+        "out_of_domain_monitors": 503
+      },
+      {
+        "year": 2024,
+        "role": "RP",
+        "population": "primary",
+        "all_pa": 18580,
+        "monitors": 10774,
+        "observed": 3893,
+        "unknown": 6881,
+        "quality_known": 2973,
+        "physical_known": 1415,
+        "command_known": 2972,
+        "trait_known": 7741,
+        "two_season_trait": 5125,
+        "quality_se_median": 3.6029689503000286,
+        "physical_se_median": 2.0767015306708867,
+        "command_se_median": 4.959002982647033,
+        "quality_reliability_median": 0.38682477699806705,
+        "physical_reliability_median": 0.9586561397409804,
+        "command_reliability_median": 0.3542715397422028,
+        "median_age_minutes": 1.1176083306471507,
+        "out_of_domain_monitors": 9
+      }
+    ],
+    "repeatability": [
+      {
+        "role": "SP",
+        "pairs": 16681,
+        "games": 5440,
+        "pitchers": 289,
+        "pearson": 0.711180467512004,
+        "centered_diagnostics": {
+          "pitcher_year": 0.5463853059069631,
+          "appearance": -0.3448223463484915
+        },
+        "forecast_eligible": true
+      },
+      {
+        "role": "RP",
+        "pairs": 18681,
+        "games": 4856,
+        "pitchers": 454,
+        "pearson": 0.5450642026167931,
+        "centered_diagnostics": {
+          "pitcher_year": 0.34976856029577935,
+          "appearance": -0.28757741183507995
+        },
+        "forecast_eligible": true
+      }
+    ],
+    "channel_repeatability": [
+      {
+        "year": 2021,
+        "role": "SP",
+        "channel": "bridge_quality",
+        "pairs": 3650,
+        "pearson": 0.5213732720513029
+      },
+      {
+        "year": 2021,
+        "role": "SP",
+        "channel": "bridge_physical",
+        "pairs": 2267,
+        "pearson": 0.6524073617970643
+      },
+      {
+        "year": 2021,
+        "role": "SP",
+        "channel": "bridge_command",
+        "pairs": 3649,
+        "pearson": 0.06494915752169825
+      },
+      {
+        "year": 2021,
+        "role": "RP",
+        "channel": "bridge_quality",
+        "pairs": 1709,
+        "pearson": 0.4643941662843281
+      },
+      {
+        "year": 2021,
+        "role": "RP",
+        "channel": "bridge_physical",
+        "pairs": 634,
+        "pearson": 0.6439345419760567
+      },
+      {
+        "year": 2021,
+        "role": "RP",
+        "channel": "bridge_command",
+        "pairs": 1709,
+        "pearson": 0.043039486904024774
+      },
+      {
+        "year": 2022,
+        "role": "SP",
+        "channel": "bridge_quality",
+        "pairs": 7635,
+        "pearson": 0.5309208413857995
+      },
+      {
+        "year": 2022,
+        "role": "SP",
+        "channel": "bridge_physical",
+        "pairs": 4853,
+        "pearson": 0.6621973613297109
+      },
+      {
+        "year": 2022,
+        "role": "SP",
+        "channel": "bridge_command",
+        "pairs": 7636,
+        "pearson": 0.056304700811245265
+      },
+      {
+        "year": 2022,
+        "role": "RP",
+        "channel": "bridge_quality",
+        "pairs": 2968,
+        "pearson": 0.5043192835587794
+      },
+      {
+        "year": 2022,
+        "role": "RP",
+        "channel": "bridge_physical",
+        "pairs": 1095,
+        "pearson": 0.729055684055103
+      },
+      {
+        "year": 2022,
+        "role": "RP",
+        "channel": "bridge_command",
+        "pairs": 2966,
+        "pearson": 0.06798558132126316
+      },
+      {
+        "year": 2023,
+        "role": "SP",
+        "channel": "bridge_quality",
+        "pairs": 7620,
+        "pearson": 0.5400768162589411
+      },
+      {
+        "year": 2023,
+        "role": "SP",
+        "channel": "bridge_physical",
+        "pairs": 4696,
+        "pearson": 0.6270182108862847
+      },
+      {
+        "year": 2023,
+        "role": "SP",
+        "channel": "bridge_command",
+        "pairs": 7620,
+        "pearson": 0.04856040905545406
+      },
+      {
+        "year": 2023,
+        "role": "RP",
+        "channel": "bridge_quality",
+        "pairs": 2913,
+        "pearson": 0.48719460545131893
+      },
+      {
+        "year": 2023,
+        "role": "RP",
+        "channel": "bridge_physical",
+        "pairs": 1033,
+        "pearson": 0.7087415542548519
+      },
+      {
+        "year": 2023,
+        "role": "RP",
+        "channel": "bridge_command",
+        "pairs": 2912,
+        "pearson": 0.034460505270261614
+      },
+      {
+        "year": 2024,
+        "role": "SP",
+        "channel": "bridge_quality",
+        "pairs": 7488,
+        "pearson": 0.5307932973851456
+      },
+      {
+        "year": 2024,
+        "role": "SP",
+        "channel": "bridge_physical",
+        "pairs": 4397,
+        "pearson": 0.6407498500920134
+      },
+      {
+        "year": 2024,
+        "role": "SP",
+        "channel": "bridge_command",
+        "pairs": 7488,
+        "pearson": 0.06537434803571665
+      },
+      {
+        "year": 2024,
+        "role": "RP",
+        "channel": "bridge_quality",
+        "pairs": 2499,
+        "pearson": 0.5192010027797958
+      },
+      {
+        "year": 2024,
+        "role": "RP",
+        "channel": "bridge_physical",
+        "pairs": 868,
+        "pearson": 0.7036083799508427
+      },
+      {
+        "year": 2024,
+        "role": "RP",
+        "channel": "bridge_command",
+        "pairs": 2496,
+        "pearson": 0.05018840390619126
+      }
+    ],
+    "uncertainty": "Conditional approximate SE and heuristic reliability only, omits fitted curve/trait/early-baseline uncertainty; no calibrated biological percentage.",
+    "windows_selected_by_2024": false,
+    "shared_prior_difference_target": false
+  },
+  "folds": [
+    {
+      "year": 2022,
+      "role": "SP",
+      "forecast_eligible": true,
+      "primary": "all SP",
+      "monitors": 11197,
+      "observed": 6530,
+      "unknown": 4667,
+      "games": 2217,
+      "pitchers": 203,
+      "supported": true,
+      "metrics": {
+        "S0": {
+          "n": 6530,
+          "rmse": 2.820983998176242,
+          "mae": 2.1204394350129907,
+          "bias": -0.6549323169259212,
+          "calibration_slope": 1.1981471969850868,
+          "r2": 0.27525438800417334
+        },
+        "S1": {
+          "n": 6530,
+          "rmse": 2.7293035699920534,
+          "mae": 2.049553195647418,
+          "bias": -0.5994300178488097,
+          "calibration_slope": 1.1777075497127993,
+          "r2": 0.3215965688134437
+        },
+        "S2": {
+          "n": 6530,
+          "rmse": 2.730910433655987,
+          "mae": 2.048353178594806,
+          "bias": -0.6043394374546545,
+          "calibration_slope": 1.179876414466037,
+          "r2": 0.3207975204913618
+        },
+        "S2P": {
+          "n": 6530,
+          "rmse": 2.7329881615587843,
+          "mae": 2.051103536910233,
+          "bias": -0.6051309411736248,
+          "calibration_slope": 1.1736057080175288,
+          "r2": 0.3197636273553115
+        },
+        "S2C": {
+          "n": 6530,
+          "rmse": 2.730910433655987,
+          "mae": 2.048353178594806,
+          "bias": -0.6043394374546545,
+          "calibration_slope": 1.179876414466037,
+          "r2": 0.3207975204913618
+        },
+        "S2PC": {
+          "n": 6530,
+          "rmse": 2.7329881615587843,
+          "mae": 2.051103536910233,
+          "bias": -0.6051309411736248,
+          "calibration_slope": 1.1736057080175288,
+          "r2": 0.3197636273553115
+        }
+      },
+      "references": {
+        "current_level": {
+          "n": 6530,
+          "rmse": 2.92419591178358,
+          "mae": 2.2310591399849566,
+          "bias": 0.1259894769553182,
+          "calibration_slope": 0.6088658663302458,
+          "r2": 0.22125139720928766
+        },
+        "historical_level": {
+          "n": 6530,
+          "rmse": 3.3309565763293274,
+          "mae": 2.5469807639044797,
+          "bias": -0.3390209196019209,
+          "calibration_slope": null,
+          "r2": -0.010467364421784753
+        }
+      },
+      "contrasts": [
+        {
+          "new": "S1",
+          "base": "S0",
+          "relative_mse_delta": -0.06394268560198912,
+          "relative_rmse_delta": -0.032499449923664936,
+          "interval": [
+            -0.08389117358724968,
+            -0.04114205848287576
+          ],
+          "confidence": 0.95,
+          "fixed_models": true
+        },
+        {
+          "new": "S2",
+          "base": "S0",
+          "relative_mse_delta": -0.06284016313223384,
+          "relative_rmse_delta": -0.031929838871290195,
+          "interval": [
+            -0.08765561171644988,
+            -0.032479853584019634
+          ],
+          "confidence": 0.9916666666666667,
+          "fixed_models": true
+        },
+        {
+          "new": "S2P",
+          "base": "S2",
+          "relative_mse_delta": 0.001522216374707952,
+          "relative_rmse_delta": 0.0007608187647576425,
+          "interval": [
+            -0.001570332406691202,
+            0.00449183442583922
+          ],
+          "confidence": 0.9916666666666667,
+          "fixed_models": true
+        },
+        {
+          "new": "S2C",
+          "base": "S2",
+          "relative_mse_delta": 0.0,
+          "relative_rmse_delta": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "confidence": 0.9916666666666667,
+          "fixed_models": true
+        },
+        {
+          "new": "S2PC",
+          "base": "S2",
+          "relative_mse_delta": 0.001522216374707952,
+          "relative_rmse_delta": 0.0007608187647576425,
+          "interval": [
+            -0.0008217862753996348,
+            0.003976963351635682
+          ],
+          "confidence": 0.95,
+          "fixed_models": true
+        }
+      ],
+      "diagnostics": [
+        {
+          "population": "full_role",
+          "n": 6530,
+          "metrics": {
+            "S0": {
+              "n": 6530,
+              "rmse": 2.820983998176242,
+              "mae": 2.1204394350129907,
+              "bias": -0.6549323169259212,
+              "calibration_slope": 1.1981471969850868,
+              "r2": 0.27525438800417334
+            },
+            "S1": {
+              "n": 6530,
+              "rmse": 2.7293035699920534,
+              "mae": 2.049553195647418,
+              "bias": -0.5994300178488097,
+              "calibration_slope": 1.1777075497127993,
+              "r2": 0.3215965688134437
+            },
+            "S2": {
+              "n": 6530,
+              "rmse": 2.730910433655987,
+              "mae": 2.048353178594806,
+              "bias": -0.6043394374546545,
+              "calibration_slope": 1.179876414466037,
+              "r2": 0.3207975204913618
+            },
+            "S2P": {
+              "n": 6530,
+              "rmse": 2.7329881615587843,
+              "mae": 2.051103536910233,
+              "bias": -0.6051309411736248,
+              "calibration_slope": 1.1736057080175288,
+              "r2": 0.3197636273553115
+            },
+            "S2C": {
+              "n": 6530,
+              "rmse": 2.730910433655987,
+              "mae": 2.048353178594806,
+              "bias": -0.6043394374546545,
+              "calibration_slope": 1.179876414466037,
+              "r2": 0.3207975204913618
+            },
+            "S2PC": {
+              "n": 6530,
+              "rmse": 2.7329881615587843,
+              "mae": 2.051103536910233,
+              "bias": -0.6051309411736248,
+              "calibration_slope": 1.1736057080175288,
+              "r2": 0.3197636273553115
+            }
+          }
+        },
+        {
+          "population": "extended_profile",
+          "n": 0,
+          "metrics": null
+        },
+        {
+          "population": "within_inning",
+          "n": 4969,
+          "metrics": {
+            "S0": {
+              "n": 4969,
+              "rmse": 2.847086804532577,
+              "mae": 2.137052262045901,
+              "bias": -0.7001981112479447,
+              "calibration_slope": 1.214632378328843,
+              "r2": 0.2714066568067719
+            },
+            "S1": {
+              "n": 4969,
+              "rmse": 2.7474301763921276,
+              "mae": 2.061535181331927,
+              "bias": -0.6373464375673357,
+              "calibration_slope": 1.1999061476227226,
+              "r2": 0.32151990659736185
+            },
+            "S2": {
+              "n": 4969,
+              "rmse": 2.7493729726269303,
+              "mae": 2.061224162339046,
+              "bias": -0.64024651617354,
+              "calibration_slope": 1.1999924434236844,
+              "r2": 0.32056001714517135
+            },
+            "S2P": {
+              "n": 4969,
+              "rmse": 2.751050819168622,
+              "mae": 2.063154604790755,
+              "bias": -0.6411827310700601,
+              "calibration_slope": 1.1941133623144407,
+              "r2": 0.3197304870037152
+            },
+            "S2C": {
+              "n": 4969,
+              "rmse": 2.7493729726269303,
+              "mae": 2.061224162339046,
+              "bias": -0.64024651617354,
+              "calibration_slope": 1.1999924434236844,
+              "r2": 0.32056001714517135
+            },
+            "S2PC": {
+              "n": 4969,
+              "rmse": 2.751050819168622,
+              "mae": 2.063154604790755,
+              "bias": -0.6411827310700601,
+              "calibration_slope": 1.1941133623144407,
+              "r2": 0.3197304870037152
+            }
+          }
+        },
+        {
+          "population": "quality_known",
+          "n": 4934,
+          "metrics": {
+            "S0": {
+              "n": 4934,
+              "rmse": 2.7041195308194723,
+              "mae": 2.0341491521016253,
+              "bias": -0.589127941803585,
+              "calibration_slope": 1.2522407116527907,
+              "r2": 0.34574336024851526
+            },
+            "S1": {
+              "n": 4934,
+              "rmse": 2.600137015631005,
+              "mae": 1.9559048968370785,
+              "bias": -0.5363070960447047,
+              "calibration_slope": 1.213254296207971,
+              "r2": 0.39509268427586
+            },
+            "S2": {
+              "n": 4934,
+              "rmse": 2.6009621058136894,
+              "mae": 1.9534276705087188,
+              "bias": -0.5377825308335601,
+              "calibration_slope": 1.2125831896335102,
+              "r2": 0.39470871814350306
+            },
+            "S2P": {
+              "n": 4934,
+              "rmse": 2.604510467883259,
+              "mae": 1.957354028821415,
+              "bias": -0.5409429595916468,
+              "calibration_slope": 1.2059887190484377,
+              "r2": 0.3930560545513483
+            },
+            "S2C": {
+              "n": 4934,
+              "rmse": 2.6009621058136894,
+              "mae": 1.9534276705087188,
+              "bias": -0.5377825308335601,
+              "calibration_slope": 1.2125831896335102,
+              "r2": 0.39470871814350306
+            },
+            "S2PC": {
+              "n": 4934,
+              "rmse": 2.604510467883259,
+              "mae": 1.957354028821415,
+              "bias": -0.5409429595916468,
+              "calibration_slope": 1.2059887190484377,
+              "r2": 0.3930560545513483
+            }
+          }
+        },
+        {
+          "population": "physical_known",
+          "n": 2946,
+          "metrics": {
+            "S0": {
+              "n": 2946,
+              "rmse": 2.7238099484240985,
+              "mae": 2.037545393970232,
+              "bias": -0.556594755782646,
+              "calibration_slope": 1.278581500757188,
+              "r2": 0.35175758968495574
+            },
+            "S1": {
+              "n": 2946,
+              "rmse": 2.6179942970747185,
+              "mae": 1.9632628494373483,
+              "bias": -0.4979128092056038,
+              "calibration_slope": 1.2434797098929626,
+              "r2": 0.4011456210974568
+            },
+            "S2": {
+              "n": 2946,
+              "rmse": 2.618696646471685,
+              "mae": 1.9597102258800292,
+              "bias": -0.5011436258329419,
+              "calibration_slope": 1.2430299899026707,
+              "r2": 0.4008242594872896
+            },
+            "S2P": {
+              "n": 2946,
+              "rmse": 2.620754410543729,
+              "mae": 1.9628166403663645,
+              "bias": -0.49890113121032276,
+              "calibration_slope": 1.2367893254896063,
+              "r2": 0.3998822284640351
+            },
+            "S2C": {
+              "n": 2946,
+              "rmse": 2.618696646471685,
+              "mae": 1.9597102258800292,
+              "bias": -0.5011436258329419,
+              "calibration_slope": 1.2430299899026707,
+              "r2": 0.4008242594872896
+            },
+            "S2PC": {
+              "n": 2946,
+              "rmse": 2.620754410543729,
+              "mae": 1.9628166403663645,
+              "bias": -0.49890113121032276,
+              "calibration_slope": 1.2367893254896063,
+              "r2": 0.3998822284640351
+            }
+          }
+        },
+        {
+          "population": "command_known",
+          "n": 4933,
+          "metrics": {
+            "S0": {
+              "n": 4933,
+              "rmse": 2.7040505935443493,
+              "mae": 2.033756394273368,
+              "bias": -0.5885577362778809,
+              "calibration_slope": 1.252507347686723,
+              "r2": 0.34567347071229737
+            },
+            "S1": {
+              "n": 4933,
+              "rmse": 2.6001702171939844,
+              "mae": 1.9557298580009075,
+              "bias": -0.5362223735801491,
+              "calibration_slope": 1.2131377952183844,
+              "r2": 0.39498176872552326
+            },
+            "S2": {
+              "n": 4933,
+              "rmse": 2.600995569365655,
+              "mae": 1.9533127512271284,
+              "bias": -0.5377017842166286,
+              "calibration_slope": 1.2124658124515644,
+              "r2": 0.39459761513380687
+            },
+            "S2P": {
+              "n": 4933,
+              "rmse": 2.604552706500542,
+              "mae": 1.9572785975799616,
+              "bias": -0.5408967280753848,
+              "calibration_slope": 1.2058459474654242,
+              "r2": 0.3929405789593373
+            },
+            "S2C": {
+              "n": 4933,
+              "rmse": 2.600995569365655,
+              "mae": 1.9533127512271284,
+              "bias": -0.5377017842166286,
+              "calibration_slope": 1.2124658124515644,
+              "r2": 0.39459761513380687
+            },
+            "S2PC": {
+              "n": 4933,
+              "rmse": 2.604552706500542,
+              "mae": 1.9572785975799616,
+              "bias": -0.5408967280753848,
+              "calibration_slope": 1.2058459474654242,
+              "r2": 0.3929405789593373
+            }
+          }
+        }
+      ]
+    },
+    {
+      "year": 2022,
+      "role": "RP",
+      "forecast_eligible": true,
+      "primary": "short_profile RP all phases",
+      "monitors": 11304,
+      "observed": 3913,
+      "unknown": 7391,
+      "games": 1641,
+      "pitchers": 284,
+      "supported": true,
+      "metrics": {
+        "S0": {
+          "n": 3913,
+          "rmse": 5.3292628186911655,
+          "mae": 3.9937606204675835,
+          "bias": -0.7670441625190262,
+          "calibration_slope": 1.152496582384611,
+          "r2": 0.10376575095190166
+        },
+        "S1": {
+          "n": 3913,
+          "rmse": 5.281033784014562,
+          "mae": 3.9483511236460247,
+          "bias": -0.887174588188307,
+          "calibration_slope": 1.2210653522789745,
+          "r2": 0.11991392244917987
+        },
+        "S2": {
+          "n": 3913,
+          "rmse": 5.28031178762186,
+          "mae": 3.9471186232973805,
+          "bias": -0.8849995566783269,
+          "calibration_slope": 1.22216788941851,
+          "r2": 0.12015454788866775
+        },
+        "S2P": {
+          "n": 3913,
+          "rmse": 5.28031178762186,
+          "mae": 3.9471186232973805,
+          "bias": -0.8849995566783269,
+          "calibration_slope": 1.22216788941851,
+          "r2": 0.12015454788866775
+        },
+        "S2C": {
+          "n": 3913,
+          "rmse": 5.28031178762186,
+          "mae": 3.9471186232973805,
+          "bias": -0.8849995566783269,
+          "calibration_slope": 1.22216788941851,
+          "r2": 0.12015454788866775
+        },
+        "S2PC": {
+          "n": 3913,
+          "rmse": 5.28031178762186,
+          "mae": 3.9471186232973805,
+          "bias": -0.8849995566783269,
+          "calibration_slope": 1.22216788941851,
+          "r2": 0.12015454788866775
+        }
+      },
+      "references": {
+        "current_level": {
+          "n": 3913,
+          "rmse": 5.49773459469946,
+          "mae": 4.128491534775565,
+          "bias": -0.33357495734078574,
+          "calibration_slope": 0.5483813505230877,
+          "r2": 0.04620553079147549
+        },
+        "historical_level": {
+          "n": 3913,
+          "rmse": 5.663343772937663,
+          "mae": 4.255855603905703,
+          "bias": -0.6198030090635505,
+          "calibration_slope": null,
+          "r2": -0.012122567748447555
+        }
+      },
+      "contrasts": [
+        {
+          "new": "S1",
+          "base": "S0",
+          "relative_mse_delta": -0.018017802281523387,
+          "relative_rmse_delta": -0.009049851042709278,
+          "interval": [
+            -0.03300168120315396,
+            -0.0015539727255037244
+          ],
+          "confidence": 0.95,
+          "fixed_models": true
+        },
+        {
+          "new": "S2",
+          "base": "S0",
+          "relative_mse_delta": -0.018286287267165857,
+          "relative_rmse_delta": -0.00918532876585132,
+          "interval": [
+            -0.037218233190885505,
+            0.0028777494371552553
+          ],
+          "confidence": 0.9916666666666667,
+          "fixed_models": true
+        },
+        {
+          "new": "S2P",
+          "base": "S2",
+          "relative_mse_delta": 0.0,
+          "relative_rmse_delta": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "confidence": 0.9916666666666667,
+          "fixed_models": true
+        },
+        {
+          "new": "S2C",
+          "base": "S2",
+          "relative_mse_delta": 0.0,
+          "relative_rmse_delta": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "confidence": 0.9916666666666667,
+          "fixed_models": true
+        },
+        {
+          "new": "S2PC",
+          "base": "S2",
+          "relative_mse_delta": 0.0,
+          "relative_rmse_delta": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "confidence": 0.95,
+          "fixed_models": true
+        }
+      ],
+      "diagnostics": [
+        {
+          "population": "full_role",
+          "n": 7797,
+          "metrics": {
+            "S0": {
+              "n": 7797,
+              "rmse": 5.425076447326182,
+              "mae": 4.060373972745962,
+              "bias": -0.9305232462831756,
+              "calibration_slope": 1.1489684048104238,
+              "r2": 0.08883680145651285
+            },
+            "S1": {
+              "n": 7797,
+              "rmse": 5.380366880183918,
+              "mae": 4.024474096413518,
+              "bias": -1.0513269712022164,
+              "calibration_slope": 1.209291651271188,
+              "r2": 0.1037932162374553
+            },
+            "S2": {
+              "n": 7797,
+              "rmse": 5.377920903744567,
+              "mae": 4.02355253982948,
+              "bias": -1.0475404559184256,
+              "calibration_slope": 1.2108578502492193,
+              "r2": 0.104607882764713
+            },
+            "S2P": {
+              "n": 7797,
+              "rmse": 5.377920903744567,
+              "mae": 4.02355253982948,
+              "bias": -1.0475404559184256,
+              "calibration_slope": 1.2108578502492193,
+              "r2": 0.104607882764713
+            },
+            "S2C": {
+              "n": 7797,
+              "rmse": 5.377920903744567,
+              "mae": 4.02355253982948,
+              "bias": -1.0475404559184256,
+              "calibration_slope": 1.2108578502492193,
+              "r2": 0.104607882764713
+            },
+            "S2PC": {
+              "n": 7797,
+              "rmse": 5.377920903744567,
+              "mae": 4.02355253982948,
+              "bias": -1.0475404559184256,
+              "calibration_slope": 1.2108578502492193,
+              "r2": 0.104607882764713
+            }
+          }
+        },
+        {
+          "population": "extended_profile",
+          "n": 3756,
+          "metrics": {
+            "S0": {
+              "n": 3756,
+              "rmse": 5.3850363675932424,
+              "mae": 4.0605425289211095,
+              "bias": -1.0695122307350418,
+              "calibration_slope": 1.0823143893331426,
+              "r2": 0.06600761752985229
+            },
+            "S1": {
+              "n": 3756,
+              "rmse": 5.35586975906668,
+              "mae": 4.041877832920045,
+              "bias": -1.2061490062503109,
+              "calibration_slope": 1.1309273894299992,
+              "r2": 0.07609765796097057
+            },
+            "S2": {
+              "n": 3756,
+              "rmse": 5.353075463722287,
+              "mae": 4.041587347294679,
+              "bias": -1.2008110134143086,
+              "calibration_slope": 1.1314407261884463,
+              "r2": 0.07706145382266483
+            },
+            "S2P": {
+              "n": 3756,
+              "rmse": 5.353075463722287,
+              "mae": 4.041587347294679,
+              "bias": -1.2008110134143086,
+              "calibration_slope": 1.1314407261884463,
+              "r2": 0.07706145382266483
+            },
+            "S2C": {
+              "n": 3756,
+              "rmse": 5.353075463722287,
+              "mae": 4.041587347294679,
+              "bias": -1.2008110134143086,
+              "calibration_slope": 1.1314407261884463,
+              "r2": 0.07706145382266483
+            },
+            "S2PC": {
+              "n": 3756,
+              "rmse": 5.353075463722287,
+              "mae": 4.041587347294679,
+              "bias": -1.2008110134143086,
+              "calibration_slope": 1.1314407261884463,
+              "r2": 0.07706145382266483
+            }
+          }
+        },
+        {
+          "population": "within_inning",
+          "n": 6642,
+          "metrics": {
+            "S0": {
+              "n": 6642,
+              "rmse": 5.451013939306133,
+              "mae": 4.072551718316198,
+              "bias": -0.9482063118984506,
+              "calibration_slope": 1.193948154882729,
+              "r2": 0.09345959511048574
+            },
+            "S1": {
+              "n": 6642,
+              "rmse": 5.408592871323195,
+              "mae": 4.035978056817336,
+              "bias": -1.0811542304404185,
+              "calibration_slope": 1.2525950664400414,
+              "r2": 0.10751451192618844
+            },
+            "S2": {
+              "n": 6642,
+              "rmse": 5.404720156975161,
+              "mae": 4.033770050626685,
+              "bias": -1.0761392069122988,
+              "calibration_slope": 1.2565613734637284,
+              "r2": 0.10879214698408857
+            },
+            "S2P": {
+              "n": 6642,
+              "rmse": 5.404720156975161,
+              "mae": 4.033770050626685,
+              "bias": -1.0761392069122988,
+              "calibration_slope": 1.2565613734637284,
+              "r2": 0.10879214698408857
+            },
+            "S2C": {
+              "n": 6642,
+              "rmse": 5.404720156975161,
+              "mae": 4.033770050626685,
+              "bias": -1.0761392069122988,
+              "calibration_slope": 1.2565613734637284,
+              "r2": 0.10879214698408857
+            },
+            "S2PC": {
+              "n": 6642,
+              "rmse": 5.404720156975161,
+              "mae": 4.033770050626685,
+              "bias": -1.0761392069122988,
+              "calibration_slope": 1.2565613734637284,
+              "r2": 0.10879214698408857
+            }
+          }
+        },
+        {
+          "population": "quality_known",
+          "n": 2264,
+          "metrics": {
+            "S0": {
+              "n": 2264,
+              "rmse": 5.240587937605331,
+              "mae": 3.878383705169911,
+              "bias": -0.5926942327790374,
+              "calibration_slope": 1.3161526232125849,
+              "r2": 0.22860995573030318
+            },
+            "S1": {
+              "n": 2264,
+              "rmse": 5.145620151594831,
+              "mae": 3.7964715375167963,
+              "bias": -0.6815279175634579,
+              "calibration_slope": 1.3330887435890797,
+              "r2": 0.2563142656303228
+            },
+            "S2": {
+              "n": 2264,
+              "rmse": 5.14225982277379,
+              "mae": 3.7956106966808174,
+              "bias": -0.6893945894780391,
+              "calibration_slope": 1.3332158168555617,
+              "r2": 0.25728527108449795
+            },
+            "S2P": {
+              "n": 2264,
+              "rmse": 5.14225982277379,
+              "mae": 3.7956106966808174,
+              "bias": -0.6893945894780391,
+              "calibration_slope": 1.3332158168555617,
+              "r2": 0.25728527108449795
+            },
+            "S2C": {
+              "n": 2264,
+              "rmse": 5.14225982277379,
+              "mae": 3.7956106966808174,
+              "bias": -0.6893945894780391,
+              "calibration_slope": 1.3332158168555617,
+              "r2": 0.25728527108449795
+            },
+            "S2PC": {
+              "n": 2264,
+              "rmse": 5.14225982277379,
+              "mae": 3.7956106966808174,
+              "bias": -0.6893945894780391,
+              "calibration_slope": 1.3332158168555617,
+              "r2": 0.25728527108449795
+            }
+          }
+        },
+        {
+          "population": "physical_known",
+          "n": 1098,
+          "metrics": {
+            "S0": {
+              "n": 1098,
+              "rmse": 5.504204598478066,
+              "mae": 4.012077411867635,
+              "bias": -0.4588445966134259,
+              "calibration_slope": 1.3596970202803926,
+              "r2": 0.2314593197904794
+            },
+            "S1": {
+              "n": 1098,
+              "rmse": 5.382851668780602,
+              "mae": 3.91339421366771,
+              "bias": -0.5442456110033072,
+              "calibration_slope": 1.3961001904808863,
+              "r2": 0.2649742605257883
+            },
+            "S2": {
+              "n": 1098,
+              "rmse": 5.379050121952281,
+              "mae": 3.9146414689528894,
+              "bias": -0.5515264473733129,
+              "calibration_slope": 1.3946968308777665,
+              "r2": 0.26601209260821446
+            },
+            "S2P": {
+              "n": 1098,
+              "rmse": 5.379050121952281,
+              "mae": 3.9146414689528894,
+              "bias": -0.5515264473733129,
+              "calibration_slope": 1.3946968308777665,
+              "r2": 0.26601209260821446
+            },
+            "S2C": {
+              "n": 1098,
+              "rmse": 5.379050121952281,
+              "mae": 3.9146414689528894,
+              "bias": -0.5515264473733129,
+              "calibration_slope": 1.3946968308777665,
+              "r2": 0.26601209260821446
+            },
+            "S2PC": {
+              "n": 1098,
+              "rmse": 5.379050121952281,
+              "mae": 3.9146414689528894,
+              "bias": -0.5515264473733129,
+              "calibration_slope": 1.3946968308777665,
+              "r2": 0.26601209260821446
+            }
+          }
+        },
+        {
+          "population": "command_known",
+          "n": 2263,
+          "metrics": {
+            "S0": {
+              "n": 2263,
+              "rmse": 5.240797753326408,
+              "mae": 3.8780020573511074,
+              "bias": -0.5950516110167308,
+              "calibration_slope": 1.3175906741658836,
+              "r2": 0.2288239692900732
+            },
+            "S1": {
+              "n": 2263,
+              "rmse": 5.145757900364799,
+              "mae": 3.796017557385343,
+              "bias": -0.6839606866719684,
+              "calibration_slope": 1.3345305554725775,
+              "r2": 0.2565403188687666
+            },
+            "S2": {
+              "n": 2263,
+              "rmse": 5.142383059069642,
+              "mae": 3.7951423983337707,
+              "bias": -0.6918447726179093,
+              "calibration_slope": 1.3346824785051858,
+              "r2": 0.2575151939793825
+            },
+            "S2P": {
+              "n": 2263,
+              "rmse": 5.142383059069642,
+              "mae": 3.7951423983337707,
+              "bias": -0.6918447726179093,
+              "calibration_slope": 1.3346824785051858,
+              "r2": 0.2575151939793825
+            },
+            "S2C": {
+              "n": 2263,
+              "rmse": 5.142383059069642,
+              "mae": 3.7951423983337707,
+              "bias": -0.6918447726179093,
+              "calibration_slope": 1.3346824785051858,
+              "r2": 0.2575151939793825
+            },
+            "S2PC": {
+              "n": 2263,
+              "rmse": 5.142383059069642,
+              "mae": 3.7951423983337707,
+              "bias": -0.6918447726179093,
+              "calibration_slope": 1.3346824785051858,
+              "r2": 0.2575151939793825
+            }
+          }
+        }
+      ]
+    },
+    {
+      "year": 2023,
+      "role": "SP",
+      "forecast_eligible": true,
+      "primary": "all SP",
+      "monitors": 11114,
+      "observed": 6746,
+      "unknown": 4368,
+      "games": 2224,
+      "pitchers": 207,
+      "supported": true,
+      "metrics": {
+        "S0": {
+          "n": 6746,
+          "rmse": 2.6182615310132,
+          "mae": 1.9711683871553778,
+          "bias": 0.18781331349488925,
+          "calibration_slope": 1.2028492306386793,
+          "r2": 0.35661068584810063
+        },
+        "S1": {
+          "n": 6746,
+          "rmse": 2.5318531722247766,
+          "mae": 1.8886078592613782,
+          "bias": 0.15865347873027202,
+          "calibration_slope": 1.1721517193782232,
+          "r2": 0.3983764519435493
+        },
+        "S2": {
+          "n": 6746,
+          "rmse": 2.5302502991523497,
+          "mae": 1.8877207552281408,
+          "bias": 0.15382083265315544,
+          "calibration_slope": 1.1715629918000352,
+          "r2": 0.3991379660362787
+        },
+        "S2P": {
+          "n": 6746,
+          "rmse": 2.5302502991523497,
+          "mae": 1.8877207552281408,
+          "bias": 0.15382083265315544,
+          "calibration_slope": 1.1715629918000352,
+          "r2": 0.3991379660362787
+        },
+        "S2C": {
+          "n": 6746,
+          "rmse": 2.5302502991523497,
+          "mae": 1.8877207552281408,
+          "bias": 0.15382083265315544,
+          "calibration_slope": 1.1715629918000352,
+          "r2": 0.3991379660362787
+        },
+        "S2PC": {
+          "n": 6746,
+          "rmse": 2.5302502991523497,
+          "mae": 1.8877207552281408,
+          "bias": 0.15382083265315544,
+          "calibration_slope": 1.1715629918000352,
+          "r2": 0.3991379660362787
+        }
+      },
+      "references": {
+        "current_level": {
+          "n": 6746,
+          "rmse": 2.768663822536109,
+          "mae": 2.0849980288033763,
+          "bias": 0.01374918926221468,
+          "calibration_slope": 0.6632949197174571,
+          "r2": 0.28057049387965194
+        },
+        "historical_level": {
+          "n": 6746,
+          "rmse": 3.2678718446027406,
+          "mae": 2.501885568426085,
+          "bias": 0.15497421710253842,
+          "calibration_slope": null,
+          "r2": -0.002254066351504491
+        }
+      },
+      "contrasts": [
+        {
+          "new": "S1",
+          "base": "S0",
+          "relative_mse_delta": -0.0649152312243535,
+          "relative_rmse_delta": -0.033002187812378514,
+          "interval": [
+            -0.08690599995645261,
+            -0.04106542016729128
+          ],
+          "confidence": 0.95,
+          "fixed_models": true
+        },
+        {
+          "new": "S2",
+          "base": "S0",
+          "relative_mse_delta": -0.06609882889372609,
+          "relative_rmse_delta": -0.03361437763888797,
+          "interval": [
+            -0.09670459246315899,
+            -0.03493148081413913
+          ],
+          "confidence": 0.9916666666666667,
+          "fixed_models": true
+        },
+        {
+          "new": "S2P",
+          "base": "S2",
+          "relative_mse_delta": 0.0,
+          "relative_rmse_delta": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "confidence": 0.9916666666666667,
+          "fixed_models": true
+        },
+        {
+          "new": "S2C",
+          "base": "S2",
+          "relative_mse_delta": 0.0,
+          "relative_rmse_delta": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "confidence": 0.9916666666666667,
+          "fixed_models": true
+        },
+        {
+          "new": "S2PC",
+          "base": "S2",
+          "relative_mse_delta": 0.0,
+          "relative_rmse_delta": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "confidence": 0.95,
+          "fixed_models": true
+        }
+      ],
+      "diagnostics": [
+        {
+          "population": "full_role",
+          "n": 6746,
+          "metrics": {
+            "S0": {
+              "n": 6746,
+              "rmse": 2.6182615310132,
+              "mae": 1.9711683871553778,
+              "bias": 0.18781331349488925,
+              "calibration_slope": 1.2028492306386793,
+              "r2": 0.35661068584810063
+            },
+            "S1": {
+              "n": 6746,
+              "rmse": 2.5318531722247766,
+              "mae": 1.8886078592613782,
+              "bias": 0.15865347873027202,
+              "calibration_slope": 1.1721517193782232,
+              "r2": 0.3983764519435493
+            },
+            "S2": {
+              "n": 6746,
+              "rmse": 2.5302502991523497,
+              "mae": 1.8877207552281408,
+              "bias": 0.15382083265315544,
+              "calibration_slope": 1.1715629918000352,
+              "r2": 0.3991379660362787
+            },
+            "S2P": {
+              "n": 6746,
+              "rmse": 2.5302502991523497,
+              "mae": 1.8877207552281408,
+              "bias": 0.15382083265315544,
+              "calibration_slope": 1.1715629918000352,
+              "r2": 0.3991379660362787
+            },
+            "S2C": {
+              "n": 6746,
+              "rmse": 2.5302502991523497,
+              "mae": 1.8877207552281408,
+              "bias": 0.15382083265315544,
+              "calibration_slope": 1.1715629918000352,
+              "r2": 0.3991379660362787
+            },
+            "S2PC": {
+              "n": 6746,
+              "rmse": 2.5302502991523497,
+              "mae": 1.8877207552281408,
+              "bias": 0.15382083265315544,
+              "calibration_slope": 1.1715629918000352,
+              "r2": 0.3991379660362787
+            }
+          }
+        },
+        {
+          "population": "extended_profile",
+          "n": 0,
+          "metrics": null
+        },
+        {
+          "population": "within_inning",
+          "n": 5169,
+          "metrics": {
+            "S0": {
+              "n": 5169,
+              "rmse": 2.586626148449934,
+              "mae": 1.946683366978849,
+              "bias": 0.15314481260553292,
+              "calibration_slope": 1.2082275089723395,
+              "r2": 0.3658939294194631
+            },
+            "S1": {
+              "n": 5169,
+              "rmse": 2.5094725954654886,
+              "mae": 1.872579832664759,
+              "bias": 0.12446253374707458,
+              "calibration_slope": 1.1623360162759617,
+              "r2": 0.40315783310353603
+            },
+            "S2": {
+              "n": 5169,
+              "rmse": 2.508219672649146,
+              "mae": 1.8718678167977316,
+              "bias": 0.11789482271370222,
+              "calibration_slope": 1.1619746831389703,
+              "r2": 0.4037536638696644
+            },
+            "S2P": {
+              "n": 5169,
+              "rmse": 2.508219672649146,
+              "mae": 1.8718678167977316,
+              "bias": 0.11789482271370222,
+              "calibration_slope": 1.1619746831389703,
+              "r2": 0.4037536638696644
+            },
+            "S2C": {
+              "n": 5169,
+              "rmse": 2.508219672649146,
+              "mae": 1.8718678167977316,
+              "bias": 0.11789482271370222,
+              "calibration_slope": 1.1619746831389703,
+              "r2": 0.4037536638696644
+            },
+            "S2PC": {
+              "n": 5169,
+              "rmse": 2.508219672649146,
+              "mae": 1.8718678167977316,
+              "bias": 0.11789482271370222,
+              "calibration_slope": 1.1619746831389703,
+              "r2": 0.4037536638696644
+            }
+          }
+        },
+        {
+          "population": "quality_known",
+          "n": 5102,
+          "metrics": {
+            "S0": {
+              "n": 5102,
+              "rmse": 2.5568077070662056,
+              "mae": 1.915712143631109,
+              "bias": 0.20422807782851246,
+              "calibration_slope": 1.2125464126330068,
+              "r2": 0.4107119129431859
+            },
+            "S1": {
+              "n": 5102,
+              "rmse": 2.4535833838079784,
+              "mae": 1.8217003320468277,
+              "bias": 0.169446847211915,
+              "calibration_slope": 1.1792159397180064,
+              "r2": 0.4573333009181111
+            },
+            "S2": {
+              "n": 5102,
+              "rmse": 2.4515770907373704,
+              "mae": 1.8205492734892912,
+              "bias": 0.15854598572605794,
+              "calibration_slope": 1.1786565020979298,
+              "r2": 0.4582204142812505
+            },
+            "S2P": {
+              "n": 5102,
+              "rmse": 2.4515770907373704,
+              "mae": 1.8205492734892912,
+              "bias": 0.15854598572605794,
+              "calibration_slope": 1.1786565020979298,
+              "r2": 0.4582204142812505
+            },
+            "S2C": {
+              "n": 5102,
+              "rmse": 2.4515770907373704,
+              "mae": 1.8205492734892912,
+              "bias": 0.15854598572605794,
+              "calibration_slope": 1.1786565020979298,
+              "r2": 0.4582204142812505
+            },
+            "S2PC": {
+              "n": 5102,
+              "rmse": 2.4515770907373704,
+              "mae": 1.8205492734892912,
+              "bias": 0.15854598572605794,
+              "calibration_slope": 1.1786565020979298,
+              "r2": 0.4582204142812505
+            }
+          }
+        },
+        {
+          "population": "physical_known",
+          "n": 2995,
+          "metrics": {
+            "S0": {
+              "n": 2995,
+              "rmse": 2.591776655017046,
+              "mae": 1.95739209290458,
+              "bias": 0.275725373488557,
+              "calibration_slope": 1.273923269985185,
+              "r2": 0.4364105563525231
+            },
+            "S1": {
+              "n": 2995,
+              "rmse": 2.482910174906275,
+              "mae": 1.8539596058550856,
+              "bias": 0.23197801920346806,
+              "calibration_slope": 1.223524721130459,
+              "r2": 0.48276283942685483
+            },
+            "S2": {
+              "n": 2995,
+              "rmse": 2.4790361362123403,
+              "mae": 1.8511583707961683,
+              "bias": 0.2207788971779291,
+              "calibration_slope": 1.2237002273273065,
+              "r2": 0.4843756513205485
+            },
+            "S2P": {
+              "n": 2995,
+              "rmse": 2.4790361362123403,
+              "mae": 1.8511583707961683,
+              "bias": 0.2207788971779291,
+              "calibration_slope": 1.2237002273273065,
+              "r2": 0.4843756513205485
+            },
+            "S2C": {
+              "n": 2995,
+              "rmse": 2.4790361362123403,
+              "mae": 1.8511583707961683,
+              "bias": 0.2207788971779291,
+              "calibration_slope": 1.2237002273273065,
+              "r2": 0.4843756513205485
+            },
+            "S2PC": {
+              "n": 2995,
+              "rmse": 2.4790361362123403,
+              "mae": 1.8511583707961683,
+              "bias": 0.2207788971779291,
+              "calibration_slope": 1.2237002273273065,
+              "r2": 0.4843756513205485
+            }
+          }
+        },
+        {
+          "population": "command_known",
+          "n": 5102,
+          "metrics": {
+            "S0": {
+              "n": 5102,
+              "rmse": 2.5568077070662056,
+              "mae": 1.915712143631109,
+              "bias": 0.20422807782851246,
+              "calibration_slope": 1.2125464126330068,
+              "r2": 0.4107119129431859
+            },
+            "S1": {
+              "n": 5102,
+              "rmse": 2.4535833838079784,
+              "mae": 1.8217003320468277,
+              "bias": 0.169446847211915,
+              "calibration_slope": 1.1792159397180064,
+              "r2": 0.4573333009181111
+            },
+            "S2": {
+              "n": 5102,
+              "rmse": 2.4515770907373704,
+              "mae": 1.8205492734892912,
+              "bias": 0.15854598572605794,
+              "calibration_slope": 1.1786565020979298,
+              "r2": 0.4582204142812505
+            },
+            "S2P": {
+              "n": 5102,
+              "rmse": 2.4515770907373704,
+              "mae": 1.8205492734892912,
+              "bias": 0.15854598572605794,
+              "calibration_slope": 1.1786565020979298,
+              "r2": 0.4582204142812505
+            },
+            "S2C": {
+              "n": 5102,
+              "rmse": 2.4515770907373704,
+              "mae": 1.8205492734892912,
+              "bias": 0.15854598572605794,
+              "calibration_slope": 1.1786565020979298,
+              "r2": 0.4582204142812505
+            },
+            "S2PC": {
+              "n": 5102,
+              "rmse": 2.4515770907373704,
+              "mae": 1.8205492734892912,
+              "bias": 0.15854598572605794,
+              "calibration_slope": 1.1786565020979298,
+              "r2": 0.4582204142812505
+            }
+          }
+        }
+      ]
+    },
+    {
+      "year": 2023,
+      "role": "RP",
+      "forecast_eligible": true,
+      "primary": "short_profile RP all phases",
+      "monitors": 10900,
+      "observed": 4196,
+      "unknown": 6704,
+      "games": 1670,
+      "pitchers": 308,
+      "supported": true,
+      "metrics": {
+        "S0": {
+          "n": 4196,
+          "rmse": 4.803149777830022,
+          "mae": 3.5282589914473594,
+          "bias": 0.08457578778974216,
+          "calibration_slope": 1.117987391575873,
+          "r2": 0.14910947639719352
+        },
+        "S1": {
+          "n": 4196,
+          "rmse": 4.7731878102485314,
+          "mae": 3.4962626506038696,
+          "bias": -0.05831973555507314,
+          "calibration_slope": 1.1173383582481522,
+          "r2": 0.15969204774407908
+        },
+        "S2": {
+          "n": 4196,
+          "rmse": 4.7731878102485314,
+          "mae": 3.4962626506038696,
+          "bias": -0.05831973555507314,
+          "calibration_slope": 1.1173383582481522,
+          "r2": 0.15969204774407908
+        },
+        "S2P": {
+          "n": 4196,
+          "rmse": 4.7731878102485314,
+          "mae": 3.4962626506038696,
+          "bias": -0.05831973555507314,
+          "calibration_slope": 1.1173383582481522,
+          "r2": 0.15969204774407908
+        },
+        "S2C": {
+          "n": 4196,
+          "rmse": 4.7731878102485314,
+          "mae": 3.4962626506038696,
+          "bias": -0.05831973555507314,
+          "calibration_slope": 1.1173383582481522,
+          "r2": 0.15969204774407908
+        },
+        "S2PC": {
+          "n": 4196,
+          "rmse": 4.7731878102485314,
+          "mae": 3.4962626506038696,
+          "bias": -0.05831973555507314,
+          "calibration_slope": 1.1173383582481522,
+          "r2": 0.15969204774407908
+        }
+      },
+      "references": {
+        "current_level": {
+          "n": 4196,
+          "rmse": 5.178624072282846,
+          "mae": 3.8035203730529825,
+          "bias": -0.4404003685259882,
+          "calibration_slope": 0.518113296203008,
+          "r2": 0.010877230609319555
+        },
+        "historical_level": {
+          "n": 4196,
+          "rmse": 5.23735153054111,
+          "mae": 3.813646190183201,
+          "bias": -0.5628398894241193,
+          "calibration_slope": null,
+          "r2": -0.011683989711894549
+        }
+      },
+      "contrasts": [
+        {
+          "new": "S1",
+          "base": "S0",
+          "relative_mse_delta": -0.01243705394916994,
+          "relative_rmse_delta": -0.006237983191735186,
+          "interval": [
+            -0.032453883840529885,
+            0.008114592391684841
+          ],
+          "confidence": 0.95,
+          "fixed_models": true
+        },
+        {
+          "new": "S2",
+          "base": "S0",
+          "relative_mse_delta": -0.01243705394916994,
+          "relative_rmse_delta": -0.006237983191735186,
+          "interval": [
+            -0.04484040124336991,
+            0.014765807389539443
+          ],
+          "confidence": 0.9916666666666667,
+          "fixed_models": true
+        },
+        {
+          "new": "S2P",
+          "base": "S2",
+          "relative_mse_delta": 0.0,
+          "relative_rmse_delta": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "confidence": 0.9916666666666667,
+          "fixed_models": true
+        },
+        {
+          "new": "S2C",
+          "base": "S2",
+          "relative_mse_delta": 0.0,
+          "relative_rmse_delta": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "confidence": 0.9916666666666667,
+          "fixed_models": true
+        },
+        {
+          "new": "S2PC",
+          "base": "S2",
+          "relative_mse_delta": 0.0,
+          "relative_rmse_delta": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "confidence": 0.95,
+          "fixed_models": true
+        }
+      ],
+      "diagnostics": [
+        {
+          "population": "full_role",
+          "n": 8807,
+          "metrics": {
+            "S0": {
+              "n": 8807,
+              "rmse": 4.771018314908535,
+              "mae": 3.5075795001248764,
+              "bias": 0.2310340390304243,
+              "calibration_slope": 1.1733067326611126,
+              "r2": 0.14485340790605572
+            },
+            "S1": {
+              "n": 8807,
+              "rmse": 4.746366225310869,
+              "mae": 3.482330719896883,
+              "bias": 0.15885735668705622,
+              "calibration_slope": 1.1419969983009226,
+              "r2": 0.1536677470436455
+            },
+            "S2": {
+              "n": 8807,
+              "rmse": 4.746366225310869,
+              "mae": 3.482330719896883,
+              "bias": 0.15885735668705622,
+              "calibration_slope": 1.1419969983009226,
+              "r2": 0.1536677470436455
+            },
+            "S2P": {
+              "n": 8807,
+              "rmse": 4.746366225310869,
+              "mae": 3.482330719896883,
+              "bias": 0.15885735668705622,
+              "calibration_slope": 1.1419969983009226,
+              "r2": 0.1536677470436455
+            },
+            "S2C": {
+              "n": 8807,
+              "rmse": 4.746366225310869,
+              "mae": 3.482330719896883,
+              "bias": 0.15885735668705622,
+              "calibration_slope": 1.1419969983009226,
+              "r2": 0.1536677470436455
+            },
+            "S2PC": {
+              "n": 8807,
+              "rmse": 4.746366225310869,
+              "mae": 3.482330719896883,
+              "bias": 0.15885735668705622,
+              "calibration_slope": 1.1419969983009226,
+              "r2": 0.1536677470436455
+            }
+          }
+        },
+        {
+          "population": "extended_profile",
+          "n": 4417,
+          "metrics": {
+            "S0": {
+              "n": 4417,
+              "rmse": 4.632799249337232,
+              "mae": 3.4530753978739965,
+              "bias": 0.3962112476875407,
+              "calibration_slope": 1.2044919211201757,
+              "r2": 0.13944457075608507
+            },
+            "S1": {
+              "n": 4417,
+              "rmse": 4.623686258149213,
+              "mae": 3.4376813590935633,
+              "bias": 0.36431821853016616,
+              "calibration_slope": 1.145850651672563,
+              "r2": 0.1428267682362071
+            },
+            "S2": {
+              "n": 4417,
+              "rmse": 4.623686258149213,
+              "mae": 3.4376813590935633,
+              "bias": 0.36431821853016616,
+              "calibration_slope": 1.145850651672563,
+              "r2": 0.1428267682362071
+            },
+            "S2P": {
+              "n": 4417,
+              "rmse": 4.623686258149213,
+              "mae": 3.4376813590935633,
+              "bias": 0.36431821853016616,
+              "calibration_slope": 1.145850651672563,
+              "r2": 0.1428267682362071
+            },
+            "S2C": {
+              "n": 4417,
+              "rmse": 4.623686258149213,
+              "mae": 3.4376813590935633,
+              "bias": 0.36431821853016616,
+              "calibration_slope": 1.145850651672563,
+              "r2": 0.1428267682362071
+            },
+            "S2PC": {
+              "n": 4417,
+              "rmse": 4.623686258149213,
+              "mae": 3.4376813590935633,
+              "bias": 0.36431821853016616,
+              "calibration_slope": 1.145850651672563,
+              "r2": 0.1428267682362071
+            }
+          }
+        },
+        {
+          "population": "within_inning",
+          "n": 7506,
+          "metrics": {
+            "S0": {
+              "n": 7506,
+              "rmse": 4.792407039092576,
+              "mae": 3.527105392373217,
+              "bias": 0.15149925418989466,
+              "calibration_slope": 1.18556631474724,
+              "r2": 0.14824403846962042
+            },
+            "S1": {
+              "n": 7506,
+              "rmse": 4.775098443688182,
+              "mae": 3.5077850556363073,
+              "bias": 0.07769863929571316,
+              "calibration_slope": 1.1456837378900617,
+              "r2": 0.1543854518824741
+            },
+            "S2": {
+              "n": 7506,
+              "rmse": 4.775098443688182,
+              "mae": 3.5077850556363073,
+              "bias": 0.07769863929571316,
+              "calibration_slope": 1.1456837378900617,
+              "r2": 0.1543854518824741
+            },
+            "S2P": {
+              "n": 7506,
+              "rmse": 4.775098443688182,
+              "mae": 3.5077850556363073,
+              "bias": 0.07769863929571316,
+              "calibration_slope": 1.1456837378900617,
+              "r2": 0.1543854518824741
+            },
+            "S2C": {
+              "n": 7506,
+              "rmse": 4.775098443688182,
+              "mae": 3.5077850556363073,
+              "bias": 0.07769863929571316,
+              "calibration_slope": 1.1456837378900617,
+              "r2": 0.1543854518824741
+            },
+            "S2PC": {
+              "n": 7506,
+              "rmse": 4.775098443688182,
+              "mae": 3.5077850556363073,
+              "bias": 0.07769863929571316,
+              "calibration_slope": 1.1456837378900617,
+              "r2": 0.1543854518824741
+            }
+          }
+        },
+        {
+          "population": "quality_known",
+          "n": 2326,
+          "metrics": {
+            "S0": {
+              "n": 2326,
+              "rmse": 4.92613613716363,
+              "mae": 3.5666081297745813,
+              "bias": 0.33773236715744054,
+              "calibration_slope": 1.206052539630145,
+              "r2": 0.2442604173529166
+            },
+            "S1": {
+              "n": 2326,
+              "rmse": 4.844701020030737,
+              "mae": 3.5034460185096274,
+              "bias": 0.21720541107991753,
+              "calibration_slope": 1.1817414822335301,
+              "r2": 0.26904050571846705
+            },
+            "S2": {
+              "n": 2326,
+              "rmse": 4.844701020030737,
+              "mae": 3.5034460185096274,
+              "bias": 0.21720541107991753,
+              "calibration_slope": 1.1817414822335301,
+              "r2": 0.26904050571846705
+            },
+            "S2P": {
+              "n": 2326,
+              "rmse": 4.844701020030737,
+              "mae": 3.5034460185096274,
+              "bias": 0.21720541107991753,
+              "calibration_slope": 1.1817414822335301,
+              "r2": 0.26904050571846705
+            },
+            "S2C": {
+              "n": 2326,
+              "rmse": 4.844701020030737,
+              "mae": 3.5034460185096274,
+              "bias": 0.21720541107991753,
+              "calibration_slope": 1.1817414822335301,
+              "r2": 0.26904050571846705
+            },
+            "S2PC": {
+              "n": 2326,
+              "rmse": 4.844701020030737,
+              "mae": 3.5034460185096274,
+              "bias": 0.21720541107991753,
+              "calibration_slope": 1.1817414822335301,
+              "r2": 0.26904050571846705
+            }
+          }
+        },
+        {
+          "population": "physical_known",
+          "n": 1090,
+          "metrics": {
+            "S0": {
+              "n": 1090,
+              "rmse": 5.048061892455478,
+              "mae": 3.61793052224312,
+              "bias": 0.12937464272425683,
+              "calibration_slope": 1.2569562398675416,
+              "r2": 0.2600609967713605
+            },
+            "S1": {
+              "n": 1090,
+              "rmse": 4.914160618692186,
+              "mae": 3.5178688035358396,
+              "bias": -0.04884436877238924,
+              "calibration_slope": 1.2596829267806404,
+              "r2": 0.298794566531257
+            },
+            "S2": {
+              "n": 1090,
+              "rmse": 4.914160618692186,
+              "mae": 3.5178688035358396,
+              "bias": -0.04884436877238924,
+              "calibration_slope": 1.2596829267806404,
+              "r2": 0.298794566531257
+            },
+            "S2P": {
+              "n": 1090,
+              "rmse": 4.914160618692186,
+              "mae": 3.5178688035358396,
+              "bias": -0.04884436877238924,
+              "calibration_slope": 1.2596829267806404,
+              "r2": 0.298794566531257
+            },
+            "S2C": {
+              "n": 1090,
+              "rmse": 4.914160618692186,
+              "mae": 3.5178688035358396,
+              "bias": -0.04884436877238924,
+              "calibration_slope": 1.2596829267806404,
+              "r2": 0.298794566531257
+            },
+            "S2PC": {
+              "n": 1090,
+              "rmse": 4.914160618692186,
+              "mae": 3.5178688035358396,
+              "bias": -0.04884436877238924,
+              "calibration_slope": 1.2596829267806404,
+              "r2": 0.298794566531257
+            }
+          }
+        },
+        {
+          "population": "command_known",
+          "n": 2325,
+          "metrics": {
+            "S0": {
+              "n": 2325,
+              "rmse": 4.925812872772498,
+              "mae": 3.565721622084231,
+              "bias": 0.3354570956982238,
+              "calibration_slope": 1.2049892312110242,
+              "r2": 0.2439924129140567
+            },
+            "S1": {
+              "n": 2325,
+              "rmse": 4.844256401428913,
+              "mae": 3.5024639337629746,
+              "bias": 0.21480988951286537,
+              "calibration_slope": 1.1808160434553072,
+              "r2": 0.26881953646514745
+            },
+            "S2": {
+              "n": 2325,
+              "rmse": 4.844256401428913,
+              "mae": 3.5024639337629746,
+              "bias": 0.21480988951286537,
+              "calibration_slope": 1.1808160434553072,
+              "r2": 0.26881953646514745
+            },
+            "S2P": {
+              "n": 2325,
+              "rmse": 4.844256401428913,
+              "mae": 3.5024639337629746,
+              "bias": 0.21480988951286537,
+              "calibration_slope": 1.1808160434553072,
+              "r2": 0.26881953646514745
+            },
+            "S2C": {
+              "n": 2325,
+              "rmse": 4.844256401428913,
+              "mae": 3.5024639337629746,
+              "bias": 0.21480988951286537,
+              "calibration_slope": 1.1808160434553072,
+              "r2": 0.26881953646514745
+            },
+            "S2PC": {
+              "n": 2325,
+              "rmse": 4.844256401428913,
+              "mae": 3.5024639337629746,
+              "bias": 0.21480988951286537,
+              "calibration_slope": 1.1808160434553072,
+              "r2": 0.26881953646514745
+            }
+          }
+        }
+      ]
+    },
+    {
+      "year": 2024,
+      "role": "SP",
+      "forecast_eligible": true,
+      "primary": "all SP",
+      "monitors": 11224,
+      "observed": 6748,
+      "unknown": 4476,
+      "games": 2250,
+      "pitchers": 222,
+      "supported": true,
+      "metrics": {
+        "S0": {
+          "n": 6748,
+          "rmse": 2.4936495155783476,
+          "mae": 1.886440154116746,
+          "bias": 0.05678566312670119,
+          "calibration_slope": 1.1040508800291815,
+          "r2": 0.34446881670684204
+        },
+        "S1": {
+          "n": 6748,
+          "rmse": 2.4159166391890072,
+          "mae": 1.8201673198081687,
+          "bias": 0.06025527648849106,
+          "calibration_slope": 1.1420851408922847,
+          "r2": 0.3847007020108477
+        },
+        "S2": {
+          "n": 6748,
+          "rmse": 2.416130735079363,
+          "mae": 1.819772266155453,
+          "bias": 0.06003350933271491,
+          "calibration_slope": 1.1417138335928219,
+          "r2": 0.384591642877001
+        },
+        "S2P": {
+          "n": 6748,
+          "rmse": 2.4152868232094034,
+          "mae": 1.8195791339919565,
+          "bias": 0.06257271883179347,
+          "calibration_slope": 1.1426701886434616,
+          "r2": 0.3850214703775887
+        },
+        "S2C": {
+          "n": 6748,
+          "rmse": 2.416130735079363,
+          "mae": 1.819772266155453,
+          "bias": 0.06003350933271491,
+          "calibration_slope": 1.1417138335928219,
+          "r2": 0.384591642877001
+        },
+        "S2PC": {
+          "n": 6748,
+          "rmse": 2.4152868232094034,
+          "mae": 1.8195791339919565,
+          "bias": 0.06257271883179347,
+          "calibration_slope": 1.1426701886434616,
+          "r2": 0.3850214703775887
+        }
+      },
+      "references": {
+        "current_level": {
+          "n": 6748,
+          "rmse": 2.71274902262127,
+          "mae": 2.0580992264433178,
+          "bias": 0.16869173169019422,
+          "calibration_slope": 0.6323539543382278,
+          "r2": 0.22421431600832664
+        },
+        "historical_level": {
+          "n": 6748,
+          "rmse": 3.0823161076607573,
+          "mae": 2.3433706896129602,
+          "bias": 0.12163879368218573,
+          "calibration_slope": null,
+          "r2": -0.0015597921800760695
+        }
+      },
+      "contrasts": [
+        {
+          "new": "S1",
+          "base": "S0",
+          "relative_mse_delta": -0.0613729542230087,
+          "relative_rmse_delta": -0.031172334325143658,
+          "interval": [
+            -0.08014703163472647,
+            -0.04050550750686918
+          ],
+          "confidence": 0.95,
+          "fixed_models": true
+        },
+        {
+          "new": "S2",
+          "base": "S0",
+          "relative_mse_delta": -0.0612065866471766,
+          "relative_rmse_delta": -0.031086477876986485,
+          "interval": [
+            -0.08645069998901597,
+            -0.03459989138477139
+          ],
+          "confidence": 0.9916666666666667,
+          "fixed_models": true
+        },
+        {
+          "new": "S2P",
+          "base": "S2",
+          "relative_mse_delta": -0.000698442742307237,
+          "relative_rmse_delta": -0.00034928237024067776,
+          "interval": [
+            -0.0036379988965437875,
+            0.0022794403274887048
+          ],
+          "confidence": 0.9916666666666667,
+          "fixed_models": true
+        },
+        {
+          "new": "S2C",
+          "base": "S2",
+          "relative_mse_delta": 0.0,
+          "relative_rmse_delta": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "confidence": 0.9916666666666667,
+          "fixed_models": true
+        },
+        {
+          "new": "S2PC",
+          "base": "S2",
+          "relative_mse_delta": -0.000698442742307237,
+          "relative_rmse_delta": -0.00034928237024067776,
+          "interval": [
+            -0.0025717119875628834,
+            0.00139156415678176
+          ],
+          "confidence": 0.95,
+          "fixed_models": true
+        }
+      ],
+      "diagnostics": [
+        {
+          "population": "full_role",
+          "n": 6748,
+          "metrics": {
+            "S0": {
+              "n": 6748,
+              "rmse": 2.4936495155783476,
+              "mae": 1.886440154116746,
+              "bias": 0.05678566312670119,
+              "calibration_slope": 1.1040508800291815,
+              "r2": 0.34446881670684204
+            },
+            "S1": {
+              "n": 6748,
+              "rmse": 2.4159166391890072,
+              "mae": 1.8201673198081687,
+              "bias": 0.06025527648849106,
+              "calibration_slope": 1.1420851408922847,
+              "r2": 0.3847007020108477
+            },
+            "S2": {
+              "n": 6748,
+              "rmse": 2.416130735079363,
+              "mae": 1.819772266155453,
+              "bias": 0.06003350933271491,
+              "calibration_slope": 1.1417138335928219,
+              "r2": 0.384591642877001
+            },
+            "S2P": {
+              "n": 6748,
+              "rmse": 2.4152868232094034,
+              "mae": 1.8195791339919565,
+              "bias": 0.06257271883179347,
+              "calibration_slope": 1.1426701886434616,
+              "r2": 0.3850214703775887
+            },
+            "S2C": {
+              "n": 6748,
+              "rmse": 2.416130735079363,
+              "mae": 1.819772266155453,
+              "bias": 0.06003350933271491,
+              "calibration_slope": 1.1417138335928219,
+              "r2": 0.384591642877001
+            },
+            "S2PC": {
+              "n": 6748,
+              "rmse": 2.4152868232094034,
+              "mae": 1.8195791339919565,
+              "bias": 0.06257271883179347,
+              "calibration_slope": 1.1426701886434616,
+              "r2": 0.3850214703775887
+            }
+          }
+        },
+        {
+          "population": "extended_profile",
+          "n": 0,
+          "metrics": null
+        },
+        {
+          "population": "within_inning",
+          "n": 5126,
+          "metrics": {
+            "S0": {
+              "n": 5126,
+              "rmse": 2.484269178912595,
+              "mae": 1.8815975242141094,
+              "bias": -0.021215906813274395,
+              "calibration_slope": 1.1119637855152626,
+              "r2": 0.34943975694934637
+            },
+            "S1": {
+              "n": 5126,
+              "rmse": 2.4049976411628347,
+              "mae": 1.817014760844889,
+              "bias": -0.008739981731139844,
+              "calibration_slope": 1.1487623974746326,
+              "r2": 0.3902953235658755
+            },
+            "S2": {
+              "n": 5126,
+              "rmse": 2.405386648843044,
+              "mae": 1.8166630453503294,
+              "bias": -0.007828128185071987,
+              "calibration_slope": 1.146318877139885,
+              "r2": 0.3900980685003276
+            },
+            "S2P": {
+              "n": 5126,
+              "rmse": 2.4046048255982035,
+              "mae": 1.8166865487738069,
+              "bias": -0.006660100108179011,
+              "calibration_slope": 1.149600495040813,
+              "r2": 0.3904944771312516
+            },
+            "S2C": {
+              "n": 5126,
+              "rmse": 2.405386648843044,
+              "mae": 1.8166630453503294,
+              "bias": -0.007828128185071987,
+              "calibration_slope": 1.146318877139885,
+              "r2": 0.3900980685003276
+            },
+            "S2PC": {
+              "n": 5126,
+              "rmse": 2.4046048255982035,
+              "mae": 1.8166865487738069,
+              "bias": -0.006660100108179011,
+              "calibration_slope": 1.149600495040813,
+              "r2": 0.3904944771312516
+            }
+          }
+        },
+        {
+          "population": "quality_known",
+          "n": 4971,
+          "metrics": {
+            "S0": {
+              "n": 4971,
+              "rmse": 2.4092634782821,
+              "mae": 1.825625743159006,
+              "bias": 0.06468461629524472,
+              "calibration_slope": 1.1221507759619653,
+              "r2": 0.4109175298969452
+            },
+            "S1": {
+              "n": 4971,
+              "rmse": 2.3155738824996135,
+              "mae": 1.7502357032949996,
+              "bias": 0.06987723829171187,
+              "calibration_slope": 1.1537692302100648,
+              "r2": 0.45584228658378056
+            },
+            "S2": {
+              "n": 4971,
+              "rmse": 2.3159753736011512,
+              "mae": 1.7500572947637583,
+              "bias": 0.06837554972595493,
+              "calibration_slope": 1.1535232294080968,
+              "r2": 0.45565357015216856
+            },
+            "S2P": {
+              "n": 4971,
+              "rmse": 2.315581263990728,
+              "mae": 1.7501494214901265,
+              "bias": 0.07222432771286846,
+              "calibration_slope": 1.1533817689124741,
+              "r2": 0.4558388172911281
+            },
+            "S2C": {
+              "n": 4971,
+              "rmse": 2.3159753736011512,
+              "mae": 1.7500572947637583,
+              "bias": 0.06837554972595493,
+              "calibration_slope": 1.1535232294080968,
+              "r2": 0.45565357015216856
+            },
+            "S2PC": {
+              "n": 4971,
+              "rmse": 2.315581263990728,
+              "mae": 1.7501494214901265,
+              "bias": 0.07222432771286846,
+              "calibration_slope": 1.1533817689124741,
+              "r2": 0.4558388172911281
+            }
+          }
+        },
+        {
+          "population": "physical_known",
+          "n": 2705,
+          "metrics": {
+            "S0": {
+              "n": 2705,
+              "rmse": 2.3912699724125472,
+              "mae": 1.8222363605283691,
+              "bias": 0.1027066859255715,
+              "calibration_slope": 1.1536785627099746,
+              "r2": 0.4315383777641798
+            },
+            "S1": {
+              "n": 2705,
+              "rmse": 2.3051024854390394,
+              "mae": 1.7530639005897353,
+              "bias": 0.08993364298624121,
+              "calibration_slope": 1.1662697896402103,
+              "r2": 0.4717683644610535
+            },
+            "S2": {
+              "n": 2705,
+              "rmse": 2.3055177296662652,
+              "mae": 1.752586773042543,
+              "bias": 0.0884919328931268,
+              "calibration_slope": 1.1663115940191373,
+              "r2": 0.4715780346208459
+            },
+            "S2P": {
+              "n": 2705,
+              "rmse": 2.3044400778169405,
+              "mae": 1.7526419951141163,
+              "bias": 0.09573196558076738,
+              "calibration_slope": 1.1632689010107873,
+              "r2": 0.47207191225427136
+            },
+            "S2C": {
+              "n": 2705,
+              "rmse": 2.3055177296662652,
+              "mae": 1.752586773042543,
+              "bias": 0.0884919328931268,
+              "calibration_slope": 1.1663115940191373,
+              "r2": 0.4715780346208459
+            },
+            "S2PC": {
+              "n": 2705,
+              "rmse": 2.3044400778169405,
+              "mae": 1.7526419951141163,
+              "bias": 0.09573196558076738,
+              "calibration_slope": 1.1632689010107873,
+              "r2": 0.47207191225427136
+            }
+          }
+        },
+        {
+          "population": "command_known",
+          "n": 4968,
+          "metrics": {
+            "S0": {
+              "n": 4968,
+              "rmse": 2.4098753768740484,
+              "mae": 1.8262560351323067,
+              "bias": 0.0648887804043903,
+              "calibration_slope": 1.122284635530559,
+              "r2": 0.4108902307188994
+            },
+            "S1": {
+              "n": 4968,
+              "rmse": 2.31623777805149,
+              "mae": 1.7510536610610594,
+              "bias": 0.07006524460503455,
+              "calibration_slope": 1.1537828802279224,
+              "r2": 0.455781454012983
+            },
+            "S2": {
+              "n": 4968,
+              "rmse": 2.316639003284688,
+              "mae": 1.7508740794029363,
+              "bias": 0.06855738272027656,
+              "calibration_slope": 1.1535399575709278,
+              "r2": 0.4555928955436759
+            },
+            "S2P": {
+              "n": 4968,
+              "rmse": 2.3162427343720196,
+              "mae": 1.7509616765683502,
+              "bias": 0.07240098280102165,
+              "calibration_slope": 1.1534031998639949,
+              "r2": 0.4557791249563865
+            },
+            "S2C": {
+              "n": 4968,
+              "rmse": 2.316639003284688,
+              "mae": 1.7508740794029363,
+              "bias": 0.06855738272027656,
+              "calibration_slope": 1.1535399575709278,
+              "r2": 0.4555928955436759
+            },
+            "S2PC": {
+              "n": 4968,
+              "rmse": 2.3162427343720196,
+              "mae": 1.7509616765683502,
+              "bias": 0.07240098280102165,
+              "calibration_slope": 1.1534031998639949,
+              "r2": 0.4557791249563865
+            }
+          }
+        }
+      ]
+    },
+    {
+      "year": 2024,
+      "role": "RP",
+      "forecast_eligible": true,
+      "primary": "short_profile RP all phases",
+      "monitors": 10774,
+      "observed": 3893,
+      "unknown": 6881,
+      "games": 1677,
+      "pitchers": 296,
+      "supported": true,
+      "metrics": {
+        "S0": {
+          "n": 3893,
+          "rmse": 4.863848262407226,
+          "mae": 3.5213766401221065,
+          "bias": 0.11819389473284893,
+          "calibration_slope": 1.167206169505552,
+          "r2": 0.1656510088799299
+        },
+        "S1": {
+          "n": 3893,
+          "rmse": 4.7981882568305805,
+          "mae": 3.480497891020783,
+          "bias": 0.0795031149207696,
+          "calibration_slope": 1.1712581155695676,
+          "r2": 0.18802571292381765
+        },
+        "S2": {
+          "n": 3893,
+          "rmse": 4.7981882568305805,
+          "mae": 3.480497891020783,
+          "bias": 0.0795031149207696,
+          "calibration_slope": 1.1712581155695676,
+          "r2": 0.18802571292381765
+        },
+        "S2P": {
+          "n": 3893,
+          "rmse": 4.7981882568305805,
+          "mae": 3.480497891020783,
+          "bias": 0.0795031149207696,
+          "calibration_slope": 1.1712581155695676,
+          "r2": 0.18802571292381765
+        },
+        "S2C": {
+          "n": 3893,
+          "rmse": 4.7981882568305805,
+          "mae": 3.480497891020783,
+          "bias": 0.0795031149207696,
+          "calibration_slope": 1.1712581155695676,
+          "r2": 0.18802571292381765
+        },
+        "S2PC": {
+          "n": 3893,
+          "rmse": 4.7981882568305805,
+          "mae": 3.480497891020783,
+          "bias": 0.0795031149207696,
+          "calibration_slope": 1.1712581155695676,
+          "r2": 0.18802571292381765
+        }
+      },
+      "references": {
+        "current_level": {
+          "n": 3893,
+          "rmse": 5.17208036050746,
+          "mae": 3.7855799132031973,
+          "bias": -0.24578550151461742,
+          "calibration_slope": 0.5545807907035755,
+          "r2": 0.05655141449570078
+        },
+        "historical_level": {
+          "n": 3893,
+          "rmse": 5.326953186297902,
+          "mae": 3.806744271480922,
+          "bias": -0.15021230213672443,
+          "calibration_slope": null,
+          "r2": -0.0007957904331190591
+        }
+      },
+      "contrasts": [
+        {
+          "new": "S1",
+          "base": "S0",
+          "relative_mse_delta": -0.026816960626812714,
+          "relative_rmse_delta": -0.013499599912302429,
+          "interval": [
+            -0.04848432862015745,
+            -0.005564318761194165
+          ],
+          "confidence": 0.95,
+          "fixed_models": true
+        },
+        {
+          "new": "S2",
+          "base": "S0",
+          "relative_mse_delta": -0.026816960626812714,
+          "relative_rmse_delta": -0.013499599912302429,
+          "interval": [
+            -0.057371494748487434,
+            -0.0008729910551601424
+          ],
+          "confidence": 0.9916666666666667,
+          "fixed_models": true
+        },
+        {
+          "new": "S2P",
+          "base": "S2",
+          "relative_mse_delta": 0.0,
+          "relative_rmse_delta": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "confidence": 0.9916666666666667,
+          "fixed_models": true
+        },
+        {
+          "new": "S2C",
+          "base": "S2",
+          "relative_mse_delta": 0.0,
+          "relative_rmse_delta": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "confidence": 0.9916666666666667,
+          "fixed_models": true
+        },
+        {
+          "new": "S2PC",
+          "base": "S2",
+          "relative_mse_delta": 0.0,
+          "relative_rmse_delta": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "confidence": 0.95,
+          "fixed_models": true
+        }
+      ],
+      "diagnostics": [
+        {
+          "population": "full_role",
+          "n": 8847,
+          "metrics": {
+            "S0": {
+              "n": 8847,
+              "rmse": 4.858689362554563,
+              "mae": 3.5101374330482487,
+              "bias": 0.08751261848279665,
+              "calibration_slope": 1.1622967581927732,
+              "r2": 0.14960399903021449
+            },
+            "S1": {
+              "n": 8847,
+              "rmse": 4.7992937621455765,
+              "mae": 3.4708783268424477,
+              "bias": 0.08490590620362543,
+              "calibration_slope": 1.164830351074346,
+              "r2": 0.17026844000881391
+            },
+            "S2": {
+              "n": 8847,
+              "rmse": 4.7992937621455765,
+              "mae": 3.4708783268424477,
+              "bias": 0.08490590620362543,
+              "calibration_slope": 1.164830351074346,
+              "r2": 0.17026844000881391
+            },
+            "S2P": {
+              "n": 8847,
+              "rmse": 4.7992937621455765,
+              "mae": 3.4708783268424477,
+              "bias": 0.08490590620362543,
+              "calibration_slope": 1.164830351074346,
+              "r2": 0.17026844000881391
+            },
+            "S2C": {
+              "n": 8847,
+              "rmse": 4.7992937621455765,
+              "mae": 3.4708783268424477,
+              "bias": 0.08490590620362543,
+              "calibration_slope": 1.164830351074346,
+              "r2": 0.17026844000881391
+            },
+            "S2PC": {
+              "n": 8847,
+              "rmse": 4.7992937621455765,
+              "mae": 3.4708783268424477,
+              "bias": 0.08490590620362543,
+              "calibration_slope": 1.164830351074346,
+              "r2": 0.17026844000881391
+            }
+          }
+        },
+        {
+          "population": "extended_profile",
+          "n": 4870,
+          "metrics": {
+            "S0": {
+              "n": 4870,
+              "rmse": 4.862679172943398,
+              "mae": 3.502123985517223,
+              "bias": 0.08094724898653745,
+              "calibration_slope": 1.1572987615856116,
+              "r2": 0.1356488789903023
+            },
+            "S1": {
+              "n": 4870,
+              "rmse": 4.811412590474595,
+              "mae": 3.467051585522361,
+              "bias": 0.1018020000144271,
+              "calibration_slope": 1.1590713185571109,
+              "r2": 0.1537782833605711
+            },
+            "S2": {
+              "n": 4870,
+              "rmse": 4.811412590474595,
+              "mae": 3.467051585522361,
+              "bias": 0.1018020000144271,
+              "calibration_slope": 1.1590713185571109,
+              "r2": 0.1537782833605711
+            },
+            "S2P": {
+              "n": 4870,
+              "rmse": 4.811412590474595,
+              "mae": 3.467051585522361,
+              "bias": 0.1018020000144271,
+              "calibration_slope": 1.1590713185571109,
+              "r2": 0.1537782833605711
+            },
+            "S2C": {
+              "n": 4870,
+              "rmse": 4.811412590474595,
+              "mae": 3.467051585522361,
+              "bias": 0.1018020000144271,
+              "calibration_slope": 1.1590713185571109,
+              "r2": 0.1537782833605711
+            },
+            "S2PC": {
+              "n": 4870,
+              "rmse": 4.811412590474595,
+              "mae": 3.467051585522361,
+              "bias": 0.1018020000144271,
+              "calibration_slope": 1.1590713185571109,
+              "r2": 0.1537782833605711
+            }
+          }
+        },
+        {
+          "population": "within_inning",
+          "n": 7488,
+          "metrics": {
+            "S0": {
+              "n": 7488,
+              "rmse": 4.897596194026551,
+              "mae": 3.5307032288096463,
+              "bias": 0.028717692107866066,
+              "calibration_slope": 1.1772554173011862,
+              "r2": 0.1544378784902446
+            },
+            "S1": {
+              "n": 7488,
+              "rmse": 4.837051077215321,
+              "mae": 3.4896878371636815,
+              "bias": 0.028607558139906387,
+              "calibration_slope": 1.1781553753474683,
+              "r2": 0.175214690553805
+            },
+            "S2": {
+              "n": 7488,
+              "rmse": 4.837051077215321,
+              "mae": 3.4896878371636815,
+              "bias": 0.028607558139906387,
+              "calibration_slope": 1.1781553753474683,
+              "r2": 0.175214690553805
+            },
+            "S2P": {
+              "n": 7488,
+              "rmse": 4.837051077215321,
+              "mae": 3.4896878371636815,
+              "bias": 0.028607558139906387,
+              "calibration_slope": 1.1781553753474683,
+              "r2": 0.175214690553805
+            },
+            "S2C": {
+              "n": 7488,
+              "rmse": 4.837051077215321,
+              "mae": 3.4896878371636815,
+              "bias": 0.028607558139906387,
+              "calibration_slope": 1.1781553753474683,
+              "r2": 0.175214690553805
+            },
+            "S2PC": {
+              "n": 7488,
+              "rmse": 4.837051077215321,
+              "mae": 3.4896878371636815,
+              "bias": 0.028607558139906387,
+              "calibration_slope": 1.1781553753474683,
+              "r2": 0.175214690553805
+            }
+          }
+        },
+        {
+          "population": "quality_known",
+          "n": 2129,
+          "metrics": {
+            "S0": {
+              "n": 2129,
+              "rmse": 4.730195628619962,
+              "mae": 3.4910680588542706,
+              "bias": 0.27008335636255265,
+              "calibration_slope": 1.2363982499491768,
+              "r2": 0.30126075035738165
+            },
+            "S1": {
+              "n": 2129,
+              "rmse": 4.56137816935109,
+              "mae": 3.390781193376557,
+              "bias": 0.2038950501645333,
+              "calibration_slope": 1.222325924504104,
+              "r2": 0.3502458025088734
+            },
+            "S2": {
+              "n": 2129,
+              "rmse": 4.56137816935109,
+              "mae": 3.390781193376557,
+              "bias": 0.2038950501645333,
+              "calibration_slope": 1.222325924504104,
+              "r2": 0.3502458025088734
+            },
+            "S2P": {
+              "n": 2129,
+              "rmse": 4.56137816935109,
+              "mae": 3.390781193376557,
+              "bias": 0.2038950501645333,
+              "calibration_slope": 1.222325924504104,
+              "r2": 0.3502458025088734
+            },
+            "S2C": {
+              "n": 2129,
+              "rmse": 4.56137816935109,
+              "mae": 3.390781193376557,
+              "bias": 0.2038950501645333,
+              "calibration_slope": 1.222325924504104,
+              "r2": 0.3502458025088734
+            },
+            "S2PC": {
+              "n": 2129,
+              "rmse": 4.56137816935109,
+              "mae": 3.390781193376557,
+              "bias": 0.2038950501645333,
+              "calibration_slope": 1.222325924504104,
+              "r2": 0.3502458025088734
+            }
+          }
+        },
+        {
+          "population": "physical_known",
+          "n": 990,
+          "metrics": {
+            "S0": {
+              "n": 990,
+              "rmse": 4.896241106625565,
+              "mae": 3.555284339952805,
+              "bias": 0.04604187494988552,
+              "calibration_slope": 1.3737548562907247,
+              "r2": 0.3262608463130967
+            },
+            "S1": {
+              "n": 990,
+              "rmse": 4.682603038589843,
+              "mae": 3.4159621947839853,
+              "bias": 0.015684481665977044,
+              "calibration_slope": 1.355170034277613,
+              "r2": 0.38377277660246023
+            },
+            "S2": {
+              "n": 990,
+              "rmse": 4.682603038589843,
+              "mae": 3.4159621947839853,
+              "bias": 0.015684481665977044,
+              "calibration_slope": 1.355170034277613,
+              "r2": 0.38377277660246023
+            },
+            "S2P": {
+              "n": 990,
+              "rmse": 4.682603038589843,
+              "mae": 3.4159621947839853,
+              "bias": 0.015684481665977044,
+              "calibration_slope": 1.355170034277613,
+              "r2": 0.38377277660246023
+            },
+            "S2C": {
+              "n": 990,
+              "rmse": 4.682603038589843,
+              "mae": 3.4159621947839853,
+              "bias": 0.015684481665977044,
+              "calibration_slope": 1.355170034277613,
+              "r2": 0.38377277660246023
+            },
+            "S2PC": {
+              "n": 990,
+              "rmse": 4.682603038589843,
+              "mae": 3.4159621947839853,
+              "bias": 0.015684481665977044,
+              "calibration_slope": 1.355170034277613,
+              "r2": 0.38377277660246023
+            }
+          }
+        },
+        {
+          "population": "command_known",
+          "n": 2129,
+          "metrics": {
+            "S0": {
+              "n": 2129,
+              "rmse": 4.730195628619962,
+              "mae": 3.4910680588542706,
+              "bias": 0.27008335636255265,
+              "calibration_slope": 1.2363982499491768,
+              "r2": 0.30126075035738165
+            },
+            "S1": {
+              "n": 2129,
+              "rmse": 4.56137816935109,
+              "mae": 3.390781193376557,
+              "bias": 0.2038950501645333,
+              "calibration_slope": 1.222325924504104,
+              "r2": 0.3502458025088734
+            },
+            "S2": {
+              "n": 2129,
+              "rmse": 4.56137816935109,
+              "mae": 3.390781193376557,
+              "bias": 0.2038950501645333,
+              "calibration_slope": 1.222325924504104,
+              "r2": 0.3502458025088734
+            },
+            "S2P": {
+              "n": 2129,
+              "rmse": 4.56137816935109,
+              "mae": 3.390781193376557,
+              "bias": 0.2038950501645333,
+              "calibration_slope": 1.222325924504104,
+              "r2": 0.3502458025088734
+            },
+            "S2C": {
+              "n": 2129,
+              "rmse": 4.56137816935109,
+              "mae": 3.390781193376557,
+              "bias": 0.2038950501645333,
+              "calibration_slope": 1.222325924504104,
+              "r2": 0.3502458025088734
+            },
+            "S2PC": {
+              "n": 2129,
+              "rmse": 4.56137816935109,
+              "mae": 3.390781193376557,
+              "bias": 0.2038950501645333,
+              "calibration_slope": 1.222325924504104,
+              "r2": 0.3502458025088734
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "development": {
+    "decisions": [
+      {
+        "role": "SP",
+        "development_gates": {
+          "S2_vs_S0": true,
+          "S2P_vs_S2": false,
+          "S2C_vs_S2": false
+        },
+        "adoption_decision": "pending20.7",
+        "selection_uses_2024": false
+      },
+      {
+        "role": "RP",
+        "development_gates": {
+          "S2_vs_S0": false,
+          "S2P_vs_S2": false,
+          "S2C_vs_S2": false
+        },
+        "adoption_decision": "pending20.7",
+        "selection_uses_2024": false
+      }
+    ],
+    "parameters_changed": false
+  },
+  "model_fits": 36,
+  "task": "Future observed quality level, not run risk, xWPA/xRE24, physiology or optimal substitution.",
+  "protocol": {
+    "version": "future_level_v1",
+    "frozen_before_forecast": true,
+    "primary": "SP all and RP short_profile, all phases. RP full/extended_profile descriptive; models fit all RP. Conditional observed continuation, not removed-pitcher or policy outcomes.",
+    "target": "Future SP20/RP5 physical pitches mean research Stuff minus exact-type pitcher reference mean from before year cutoff (>=20 valid reference pitches). >=80% future valid, strictly after anchor, completes within8h/game close. No subtraction of current window; unknown remains unknown.",
+    "domain": "Past-only greedy monitors; completed prefix>=early+minlate and <=max_pitch-unit, anchor-entry<=8h, measurement reference strictly before anchor. No extrapolation outside curve workload support.",
+    "repeatability_gate": "2021-23 adjacent nonoverlapping complete future-level windows; >=500 pairs,50games,30pitchers, Pearson>=.20 for each role. Channel repeatability descriptive, not a physiological measurement validation.2024 not used to choose windows or gates.",
+    "variants": {
+      "S0": [
+        "inning",
+        "defense_lead",
+        "current_pitches",
+        "current_bf",
+        "entry_rest_hours",
+        "pitch_rest_hours",
+        "prior_games_pitches_3d",
+        "prior_games_pitches_5d",
+        "load_relative",
+        "ability_log_n",
+        "pitcher_k_rate",
+        "pitcher_bb_rate",
+        "pitcher_hr_rate",
+        "pool_rp_count",
+        "pool_pitches3",
+        "pool_rest",
+        "smooth_stuff",
+        "smooth_velocity",
+        "smooth_location",
+        "smooth_contact",
+        "n_stuff",
+        "n_velocity",
+        "n_location",
+        "n_contact",
+        "block_age_minutes",
+        "pool_snapshot_age_minutes",
+        "pe_cumulative_observed",
+        "pe_cumulative_coverage",
+        "pe_last1",
+        "pe_last2",
+        "pe_last3",
+        "pe_slope3",
+        "prefix_strike_share",
+        "last3_whiff_rate",
+        "last3_hard_rate",
+        "ff_delta_prefix",
+        "pe_entry_mean",
+        "pe_entry_n",
+        "pe3_personal_delta",
+        "ff_entry_mean",
+        "ff_entry_n",
+        "ff_delta_entry",
+        "forecast1_log_n",
+        "forecast1_nonout",
+        "forecast1_extra_base",
+        "forecast1_k",
+        "forecast1_bb",
+        "forecast2_log_n",
+        "forecast2_nonout",
+        "forecast2_extra_base",
+        "forecast2_k",
+        "forecast2_bb",
+        "forecast3_log_n",
+        "forecast3_nonout",
+        "forecast3_extra_base",
+        "forecast3_k",
+        "forecast3_bb",
+        "load_age",
+        "load_previous",
+        "load_recent3",
+        "load_3d",
+        "load_5d",
+        "load_streak",
+        "load_season_pitches",
+        "load_season_appearances",
+        "load_entry_rest",
+        "load_prefix_pitches",
+        "load_idle_hours",
+        "bridge_observed",
+        "bridge_observed_n",
+        "bridge_observed_coverage",
+        "bridge_age_minutes",
+        "bridge_early_quality",
+        "bridge_early_location",
+        "bridge_early_velocity"
+      ],
+      "S1": [
+        "inning",
+        "defense_lead",
+        "current_pitches",
+        "current_bf",
+        "entry_rest_hours",
+        "pitch_rest_hours",
+        "prior_games_pitches_3d",
+        "prior_games_pitches_5d",
+        "load_relative",
+        "ability_log_n",
+        "pitcher_k_rate",
+        "pitcher_bb_rate",
+        "pitcher_hr_rate",
+        "pool_rp_count",
+        "pool_pitches3",
+        "pool_rest",
+        "smooth_stuff",
+        "smooth_velocity",
+        "smooth_location",
+        "smooth_contact",
+        "n_stuff",
+        "n_velocity",
+        "n_location",
+        "n_contact",
+        "block_age_minutes",
+        "pool_snapshot_age_minutes",
+        "pe_cumulative_observed",
+        "pe_cumulative_coverage",
+        "pe_last1",
+        "pe_last2",
+        "pe_last3",
+        "pe_slope3",
+        "prefix_strike_share",
+        "last3_whiff_rate",
+        "last3_hard_rate",
+        "ff_delta_prefix",
+        "pe_entry_mean",
+        "pe_entry_n",
+        "pe3_personal_delta",
+        "ff_entry_mean",
+        "ff_entry_n",
+        "ff_delta_entry",
+        "forecast1_log_n",
+        "forecast1_nonout",
+        "forecast1_extra_base",
+        "forecast1_k",
+        "forecast1_bb",
+        "forecast2_log_n",
+        "forecast2_nonout",
+        "forecast2_extra_base",
+        "forecast2_k",
+        "forecast2_bb",
+        "forecast3_log_n",
+        "forecast3_nonout",
+        "forecast3_extra_base",
+        "forecast3_k",
+        "forecast3_bb",
+        "load_age",
+        "load_previous",
+        "load_recent3",
+        "load_3d",
+        "load_5d",
+        "load_streak",
+        "load_season_pitches",
+        "load_season_appearances",
+        "load_entry_rest",
+        "load_prefix_pitches",
+        "load_idle_hours",
+        "bridge_observed",
+        "bridge_observed_n",
+        "bridge_observed_coverage",
+        "bridge_age_minutes",
+        "bridge_early_quality",
+        "bridge_early_location",
+        "bridge_early_velocity",
+        "bridge_expected",
+        "bridge_population_expected",
+        "bridge_trait_slope",
+        "bridge_trait_reliability",
+        "bridge_trait_n",
+        "bridge_trait_seasons",
+        "bridge_trait_known"
+      ],
+      "S2": [
+        "inning",
+        "defense_lead",
+        "current_pitches",
+        "current_bf",
+        "entry_rest_hours",
+        "pitch_rest_hours",
+        "prior_games_pitches_3d",
+        "prior_games_pitches_5d",
+        "load_relative",
+        "ability_log_n",
+        "pitcher_k_rate",
+        "pitcher_bb_rate",
+        "pitcher_hr_rate",
+        "pool_rp_count",
+        "pool_pitches3",
+        "pool_rest",
+        "smooth_stuff",
+        "smooth_velocity",
+        "smooth_location",
+        "smooth_contact",
+        "n_stuff",
+        "n_velocity",
+        "n_location",
+        "n_contact",
+        "block_age_minutes",
+        "pool_snapshot_age_minutes",
+        "pe_cumulative_observed",
+        "pe_cumulative_coverage",
+        "pe_last1",
+        "pe_last2",
+        "pe_last3",
+        "pe_slope3",
+        "prefix_strike_share",
+        "last3_whiff_rate",
+        "last3_hard_rate",
+        "ff_delta_prefix",
+        "pe_entry_mean",
+        "pe_entry_n",
+        "pe3_personal_delta",
+        "ff_entry_mean",
+        "ff_entry_n",
+        "ff_delta_entry",
+        "forecast1_log_n",
+        "forecast1_nonout",
+        "forecast1_extra_base",
+        "forecast1_k",
+        "forecast1_bb",
+        "forecast2_log_n",
+        "forecast2_nonout",
+        "forecast2_extra_base",
+        "forecast2_k",
+        "forecast2_bb",
+        "forecast3_log_n",
+        "forecast3_nonout",
+        "forecast3_extra_base",
+        "forecast3_k",
+        "forecast3_bb",
+        "load_age",
+        "load_previous",
+        "load_recent3",
+        "load_3d",
+        "load_5d",
+        "load_streak",
+        "load_season_pitches",
+        "load_season_appearances",
+        "load_entry_rest",
+        "load_prefix_pitches",
+        "load_idle_hours",
+        "bridge_observed",
+        "bridge_observed_n",
+        "bridge_observed_coverage",
+        "bridge_age_minutes",
+        "bridge_early_quality",
+        "bridge_early_location",
+        "bridge_early_velocity",
+        "bridge_expected",
+        "bridge_population_expected",
+        "bridge_trait_slope",
+        "bridge_trait_reliability",
+        "bridge_trait_n",
+        "bridge_trait_seasons",
+        "bridge_trait_known",
+        "bridge_quality",
+        "bridge_quality_se",
+        "bridge_quality_reliability",
+        "bridge_quality_coverage",
+        "bridge_quality_known"
+      ],
+      "S2P": [
+        "inning",
+        "defense_lead",
+        "current_pitches",
+        "current_bf",
+        "entry_rest_hours",
+        "pitch_rest_hours",
+        "prior_games_pitches_3d",
+        "prior_games_pitches_5d",
+        "load_relative",
+        "ability_log_n",
+        "pitcher_k_rate",
+        "pitcher_bb_rate",
+        "pitcher_hr_rate",
+        "pool_rp_count",
+        "pool_pitches3",
+        "pool_rest",
+        "smooth_stuff",
+        "smooth_velocity",
+        "smooth_location",
+        "smooth_contact",
+        "n_stuff",
+        "n_velocity",
+        "n_location",
+        "n_contact",
+        "block_age_minutes",
+        "pool_snapshot_age_minutes",
+        "pe_cumulative_observed",
+        "pe_cumulative_coverage",
+        "pe_last1",
+        "pe_last2",
+        "pe_last3",
+        "pe_slope3",
+        "prefix_strike_share",
+        "last3_whiff_rate",
+        "last3_hard_rate",
+        "ff_delta_prefix",
+        "pe_entry_mean",
+        "pe_entry_n",
+        "pe3_personal_delta",
+        "ff_entry_mean",
+        "ff_entry_n",
+        "ff_delta_entry",
+        "forecast1_log_n",
+        "forecast1_nonout",
+        "forecast1_extra_base",
+        "forecast1_k",
+        "forecast1_bb",
+        "forecast2_log_n",
+        "forecast2_nonout",
+        "forecast2_extra_base",
+        "forecast2_k",
+        "forecast2_bb",
+        "forecast3_log_n",
+        "forecast3_nonout",
+        "forecast3_extra_base",
+        "forecast3_k",
+        "forecast3_bb",
+        "load_age",
+        "load_previous",
+        "load_recent3",
+        "load_3d",
+        "load_5d",
+        "load_streak",
+        "load_season_pitches",
+        "load_season_appearances",
+        "load_entry_rest",
+        "load_prefix_pitches",
+        "load_idle_hours",
+        "bridge_observed",
+        "bridge_observed_n",
+        "bridge_observed_coverage",
+        "bridge_age_minutes",
+        "bridge_early_quality",
+        "bridge_early_location",
+        "bridge_early_velocity",
+        "bridge_expected",
+        "bridge_population_expected",
+        "bridge_trait_slope",
+        "bridge_trait_reliability",
+        "bridge_trait_n",
+        "bridge_trait_seasons",
+        "bridge_trait_known",
+        "bridge_quality",
+        "bridge_quality_se",
+        "bridge_quality_reliability",
+        "bridge_quality_coverage",
+        "bridge_quality_known",
+        "bridge_physical",
+        "bridge_physical_se",
+        "bridge_physical_reliability",
+        "bridge_physical_coverage",
+        "bridge_physical_known",
+        "bridge_phys_velocity",
+        "bridge_phys_spin",
+        "bridge_phys_movement",
+        "bridge_phys_release_point",
+        "bridge_phys_extension",
+        "bridge_phys_arm_angle"
+      ],
+      "S2C": [
+        "inning",
+        "defense_lead",
+        "current_pitches",
+        "current_bf",
+        "entry_rest_hours",
+        "pitch_rest_hours",
+        "prior_games_pitches_3d",
+        "prior_games_pitches_5d",
+        "load_relative",
+        "ability_log_n",
+        "pitcher_k_rate",
+        "pitcher_bb_rate",
+        "pitcher_hr_rate",
+        "pool_rp_count",
+        "pool_pitches3",
+        "pool_rest",
+        "smooth_stuff",
+        "smooth_velocity",
+        "smooth_location",
+        "smooth_contact",
+        "n_stuff",
+        "n_velocity",
+        "n_location",
+        "n_contact",
+        "block_age_minutes",
+        "pool_snapshot_age_minutes",
+        "pe_cumulative_observed",
+        "pe_cumulative_coverage",
+        "pe_last1",
+        "pe_last2",
+        "pe_last3",
+        "pe_slope3",
+        "prefix_strike_share",
+        "last3_whiff_rate",
+        "last3_hard_rate",
+        "ff_delta_prefix",
+        "pe_entry_mean",
+        "pe_entry_n",
+        "pe3_personal_delta",
+        "ff_entry_mean",
+        "ff_entry_n",
+        "ff_delta_entry",
+        "forecast1_log_n",
+        "forecast1_nonout",
+        "forecast1_extra_base",
+        "forecast1_k",
+        "forecast1_bb",
+        "forecast2_log_n",
+        "forecast2_nonout",
+        "forecast2_extra_base",
+        "forecast2_k",
+        "forecast2_bb",
+        "forecast3_log_n",
+        "forecast3_nonout",
+        "forecast3_extra_base",
+        "forecast3_k",
+        "forecast3_bb",
+        "load_age",
+        "load_previous",
+        "load_recent3",
+        "load_3d",
+        "load_5d",
+        "load_streak",
+        "load_season_pitches",
+        "load_season_appearances",
+        "load_entry_rest",
+        "load_prefix_pitches",
+        "load_idle_hours",
+        "bridge_observed",
+        "bridge_observed_n",
+        "bridge_observed_coverage",
+        "bridge_age_minutes",
+        "bridge_early_quality",
+        "bridge_early_location",
+        "bridge_early_velocity",
+        "bridge_expected",
+        "bridge_population_expected",
+        "bridge_trait_slope",
+        "bridge_trait_reliability",
+        "bridge_trait_n",
+        "bridge_trait_seasons",
+        "bridge_trait_known",
+        "bridge_quality",
+        "bridge_quality_se",
+        "bridge_quality_reliability",
+        "bridge_quality_coverage",
+        "bridge_quality_known",
+        "bridge_command",
+        "bridge_command_se",
+        "bridge_command_reliability",
+        "bridge_command_coverage",
+        "bridge_command_known"
+      ],
+      "S2PC": [
+        "inning",
+        "defense_lead",
+        "current_pitches",
+        "current_bf",
+        "entry_rest_hours",
+        "pitch_rest_hours",
+        "prior_games_pitches_3d",
+        "prior_games_pitches_5d",
+        "load_relative",
+        "ability_log_n",
+        "pitcher_k_rate",
+        "pitcher_bb_rate",
+        "pitcher_hr_rate",
+        "pool_rp_count",
+        "pool_pitches3",
+        "pool_rest",
+        "smooth_stuff",
+        "smooth_velocity",
+        "smooth_location",
+        "smooth_contact",
+        "n_stuff",
+        "n_velocity",
+        "n_location",
+        "n_contact",
+        "block_age_minutes",
+        "pool_snapshot_age_minutes",
+        "pe_cumulative_observed",
+        "pe_cumulative_coverage",
+        "pe_last1",
+        "pe_last2",
+        "pe_last3",
+        "pe_slope3",
+        "prefix_strike_share",
+        "last3_whiff_rate",
+        "last3_hard_rate",
+        "ff_delta_prefix",
+        "pe_entry_mean",
+        "pe_entry_n",
+        "pe3_personal_delta",
+        "ff_entry_mean",
+        "ff_entry_n",
+        "ff_delta_entry",
+        "forecast1_log_n",
+        "forecast1_nonout",
+        "forecast1_extra_base",
+        "forecast1_k",
+        "forecast1_bb",
+        "forecast2_log_n",
+        "forecast2_nonout",
+        "forecast2_extra_base",
+        "forecast2_k",
+        "forecast2_bb",
+        "forecast3_log_n",
+        "forecast3_nonout",
+        "forecast3_extra_base",
+        "forecast3_k",
+        "forecast3_bb",
+        "load_age",
+        "load_previous",
+        "load_recent3",
+        "load_3d",
+        "load_5d",
+        "load_streak",
+        "load_season_pitches",
+        "load_season_appearances",
+        "load_entry_rest",
+        "load_prefix_pitches",
+        "load_idle_hours",
+        "bridge_observed",
+        "bridge_observed_n",
+        "bridge_observed_coverage",
+        "bridge_age_minutes",
+        "bridge_early_quality",
+        "bridge_early_location",
+        "bridge_early_velocity",
+        "bridge_expected",
+        "bridge_population_expected",
+        "bridge_trait_slope",
+        "bridge_trait_reliability",
+        "bridge_trait_n",
+        "bridge_trait_seasons",
+        "bridge_trait_known",
+        "bridge_quality",
+        "bridge_quality_se",
+        "bridge_quality_reliability",
+        "bridge_quality_coverage",
+        "bridge_quality_known",
+        "bridge_physical",
+        "bridge_physical_se",
+        "bridge_physical_reliability",
+        "bridge_physical_coverage",
+        "bridge_physical_known",
+        "bridge_phys_velocity",
+        "bridge_phys_spin",
+        "bridge_phys_movement",
+        "bridge_phys_release_point",
+        "bridge_phys_extension",
+        "bridge_phys_arm_angle",
+        "bridge_command",
+        "bridge_command_se",
+        "bridge_command_reliability",
+        "bridge_command_coverage",
+        "bridge_command_known"
+      ]
+    },
+    "cats": [
+      "outs",
+      "base_state",
+      "pitcher_hand",
+      "scheduled_innings",
+      "state_support",
+      "pool_status",
+      "history_status",
+      "phase",
+      "lineup_status"
+    ],
+    "fit": "HGB regressor60/7leaves/minleaf200/L2=10/lr.05/bins63/seed1552026, native numeric missing, training-only categorical OHE. Natural60000 cap. Whole-game chronological80/20 fit/cal, fit game closes before calibration boundary, label clocks separate. Calibration intercept shrunk n/(n+2000); no tuning.",
+    "contrasts": "Primary S2-S0, Physical S2P-S2, Command S2C-S2, two roles =6 family. S1-S0 and S2PC-S2 diagnostic only; current observed level (missing fallback historical0) and historical0 persistence references. No best-subgroup rescue or automatic adoption.",
+    "evidence": "Both2022/23 development folds: RMSE improvement>=1%, paired relative MSE interval upper<0, calibration slope .8-1.2, n>=500,50games,30pitchers.99.1667% Bonferroni fixed-model game x pitcher Poisson intervals500 reps; diagnostics95%. Freeze development before exposed2024 direction diagnostic.20.7 adoption not executed.",
+    "caveats": "Year-specific research measurement coordinates; personal reference removes historic type mean, not all opponent/context effects. Observed survivors only; selection/MAR weighting cannot recover unobserved counterfactual outcomes. Approximate channel SE conditional on estimated reference/early baseline; not full clustered intervals or calibrated reliability probabilities.",
+    "test2025_outcomes_examined": false,
+    "recommendation_allowed": false
+  },
+  "old19_retained": "R0",
+  "adoption_pending": "20.7",
+  "warning_evaluation_pending": "20.6",
+  "formal_stamina_replaced": false,
+  "physiological_calibration_passed": false,
+  "causal_efficacy_passed": false,
+  "recommendation_allowed": false,
+  "test2025_outcomes_examined": false,
+  "ui_acceptance": "pending_user"
+}

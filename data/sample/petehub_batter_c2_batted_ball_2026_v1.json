@@ -1,0 +1,144 @@
+{
+  "generated_at": "2026-12-03T08:12:00+00:00",
+  "year": 2026,
+  "version": "58110a5445fbcd0780fffefdd4b4351df24670bdd53f35d442fb652f53cc250b",
+  "rows": 658,
+  "source": {
+    "snapshot_id": "6e5283b700231ee4f515363736203707defe04403f739f56fce1368a5a128d4d",
+    "source_url": "https://baseballsavant.mlb.com/leaderboard/batted-ball?type=batter&season%5B%5D=2026&gameType%5B%5D=R&min=1&minSplit=1&splitYear=1&csv=true",
+    "fetched_at": "2026-12-03T07:30:48+00:00",
+    "source_through": null,
+    "state": "available"
+  },
+  "audit": {
+    "local_players": 658,
+    "official_players": 658,
+    "bbe_mismatches": [
+      {
+        "player_id": 677800,
+        "local_bbe": 465,
+        "official_bbe": 464
+      },
+      {
+        "player_id": 643289,
+        "local_bbe": 505,
+        "official_bbe": 504
+      },
+      {
+        "player_id": 693307,
+        "local_bbe": 418,
+        "official_bbe": 417
+      },
+      {
+        "player_id": 668709,
+        "local_bbe": 349,
+        "official_bbe": 348
+      },
+      {
+        "player_id": 543807,
+        "local_bbe": 370,
+        "official_bbe": 369
+      },
+      {
+        "player_id": 656775,
+        "local_bbe": 354,
+        "official_bbe": 352
+      },
+      {
+        "player_id": 687093,
+        "local_bbe": 344,
+        "official_bbe": 343
+      },
+      {
+        "player_id": 686217,
+        "local_bbe": 308,
+        "official_bbe": 307
+      }
+    ],
+    "local_direction_formula": "atan2(hc_x-125.42,198.27-hc_y), mirrored by pitch stand; ±15deg candidate only",
+    "local_direction_status": "research_only_not_calibrated"
+  },
+  "type_parity": {
+    "gb_pct": {
+      "n": 658,
+      "exact": 650,
+      "maximum_percentage_points": 0.20584263742052755
+    },
+    "air_pct": {
+      "n": 658,
+      "exact": 649,
+      "maximum_percentage_points": 0.793650793650805
+    },
+    "fb_pct": {
+      "n": 658,
+      "exact": 650,
+      "maximum_percentage_points": 0.1797637390857787
+    },
+    "ld_pct": {
+      "n": 658,
+      "exact": 649,
+      "maximum_percentage_points": 0.7936507936507944
+    },
+    "pu_pct": {
+      "n": 658,
+      "exact": 650,
+      "maximum_percentage_points": 0.09469696969697594
+    }
+  },
+  "henry_davis": {
+    "player_id": 680779,
+    "name": "Henry Davis",
+    "team": "PIT",
+    "year": 2026,
+    "plate_appearances": 298,
+    "bbe": 198,
+    "source": "official_summary",
+    "values": {
+      "gb_pct": 36.868686868686865,
+      "air_pct": 63.13131313131315,
+      "fb_pct": 25.75757575757576,
+      "ld_pct": 19.6969696969697,
+      "pu_pct": 17.67676767676768,
+      "pull_pct": 52.52525252525251,
+      "straight_pct": 31.818181818181817,
+      "oppo_pct": 15.656565656565661,
+      "pull_gb_pct": 22.22222222222222,
+      "straight_gb_pct": 12.62626262626262,
+      "oppo_gb_pct": 2.02020202020202,
+      "pull_air_pct": 30.303030303030283,
+      "straight_air_pct": 19.191919191919197,
+      "oppo_air_pct": 13.63636363636363
+    },
+    "local": {
+      "bbe": 198,
+      "counts": {
+        "gb": 73,
+        "fb": 51,
+        "ld": 39,
+        "pu": 35,
+        "air": 125
+      },
+      "local_values": {
+        "gb_pct": 36.868686868686865,
+        "fb_pct": 25.757575757575758,
+        "ld_pct": 19.696969696969695,
+        "pu_pct": 17.67676767676768,
+        "air_pct": 63.13131313131313
+      },
+      "classified_bbe": 198,
+      "xy_stand_bbe": 198,
+      "research_direction_values": {
+        "pull_pct": 58.080808080808076,
+        "straight_pct": 22.22222222222222,
+        "oppo_pct": 19.696969696969695,
+        "pull_gb_pct": 27.27272727272727,
+        "pull_air_pct": 30.808080808080806,
+        "straight_gb_pct": 4.545454545454546,
+        "straight_air_pct": 17.67676767676768,
+        "oppo_gb_pct": 5.05050505050505,
+        "oppo_air_pct": 14.646464646464647
+      }
+    }
+  },
+  "direction_release": "official summary only; candidate hc bins failed Davis parity, not tuned to one player"
+}

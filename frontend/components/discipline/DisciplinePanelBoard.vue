@@ -75,10 +75,11 @@ const props = defineProps<{
   exactCountPanels: DisciplinePanel[]
   initialGroup?: PanelGroup | 'All'
 }>()
-const emit = defineEmits<{ 'select-point': [point: Record<string, unknown>] }>()
+const emit = defineEmits<{ 'select-point': [point: Record<string, unknown>]; 'update:group':[group:PanelGroup] }>()
 
 const activeGroup = ref<PanelGroup>('result')
 const sideMode = ref<'pitch' | 'info'>('pitch')
+watch(activeGroup,group=>emit('update:group',group))
 
 const availableGroups = [
   { key: 'result' as const, label: 'Result', description: 'Pitch result, PA result, and batted-ball panels.' },

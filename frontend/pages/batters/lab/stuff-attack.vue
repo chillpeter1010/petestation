@@ -34,52 +34,13 @@
         <article><span>League RV / 100</span><strong :class="valueTone(response.league.rv_per_100_seen)">{{ signed(response.league.rv_per_100_seen) }}</strong><small>{{ response.join_coverage_pct?.toFixed(1) }}% Stuff+ coverage</small></article>
       </section>
 
-      <section class="quadrant-card">
-        <header class="section-heading chart-heading"><div><span>Player trait explorer</span><h2>Build your own hitter lens</h2></div><div class="axis-controls"><label><span>X axis</span><select v-model="xMetric"><option v-for="option in axisOptions" :key="`x-${option.key}`" :value="option.key">{{ option.label }}</option></select></label><label><span>Y axis</span><select v-model="yMetric"><option v-for="option in axisOptions" :key="`y-${option.key}`" :value="option.key">{{ option.label }}</option></select></label><button type="button" class="regression-button" :disabled="plotRows.length < 3 || xMetric === yMetric" @click="runRegression"><Calculator :size="17" aria-hidden="true" />執行回歸</button></div></header>
-        <section v-if="regressionResult" class="regression-result" aria-live="polite">
-          <div><span>樣本</span><strong>{{ regressionResult.n }} 位打者</strong></div>
-          <div><span>Pearson r</span><strong>{{ regressionResult.correlation.toFixed(3) }}</strong></div>
-          <div><span>R²</span><strong>{{ regressionResult.rSquared.toFixed(3) }}</strong></div>
-          <div><span>斜率</span><strong>{{ regressionResult.slope.toFixed(3) }}</strong></div>
-          <div><span>p-value</span><strong>{{ pValueLabel(regressionResult.pValue) }}</strong></div>
-          <div class="significance" :class="{ significant: regressionResult.significant }"><span>雙尾檢定</span><strong>{{ regressionResult.significant ? '達統計顯著' : '未達統計顯著' }}</strong><small>門檻 p &lt; 0.05</small></div>
-          <p>每位打者等權重；相關不代表因果。重複嘗試許多軸會提高偽陽性的機率。</p>
-        </section>
-        <div class="chart-wrap">
-          <svg viewBox="0 0 760 420" role="img" aria-labelledby="quadrant-title quadrant-description">
-            <title id="quadrant-title">{{ xOption.label }} and {{ yOption.label }}</title>
-            <desc id="quadrant-description">Each headshot represents a qualified hitter. Right is higher on the selected X metric; up is higher on the selected Y metric.</desc>
-            <defs>
-              <clipPath id="attack-plot-area"><rect x="64" y="24" width="672" height="340" rx="10" /></clipPath>
-              <clipPath v-for="row in plotRows" :id="`attack-headshot-${row.batter_id}`" :key="`clip-${row.batter_id}`">
-                <circle :cx="xPosition(metricValue(row, xMetric))" :cy="yPosition(metricValue(row, yMetric))" :r="pointRadius(row.pitches_seen)" />
-              </clipPath>
-            </defs>
-            <rect x="64" y="24" width="672" height="340" rx="10" class="plot-bg" />
-            <line :x1="xPosition(leagueX)" y1="24" :x2="xPosition(leagueX)" y2="364" class="axis-reference" />
-            <line x1="64" :y1="yPosition(leagueY)" x2="736" :y2="yPosition(leagueY)" class="axis-reference" />
-            <line v-if="regressionLine" :x1="regressionLine.x1" :y1="regressionLine.y1" :x2="regressionLine.x2" :y2="regressionLine.y2" class="regression-line" clip-path="url(#attack-plot-area)" />
-            <text x="70" y="43">Lower X · higher Y</text><text x="730" y="43" text-anchor="end">Higher X · higher Y</text>
-            <text x="70" y="354">Lower X · lower Y</text><text x="730" y="354" text-anchor="end">Higher X · lower Y</text>
-            <g v-for="row in plotRows" :key="row.batter_id" class="plot-point" :class="{ selected: batterId === row.batter_id }" tabindex="0" role="button" @click="selectBatter(row.batter_id)" @keydown.enter="selectBatter(row.batter_id)">
-              <circle class="headshot-backdrop" :cx="xPosition(metricValue(row, xMetric))" :cy="yPosition(metricValue(row, yMetric))" :r="pointRadius(row.pitches_seen)" />
-              <image
-                :href="headshotUrl(row.batter_id)"
-                :x="xPosition(metricValue(row, xMetric)) - pointRadius(row.pitches_seen)"
-                :y="yPosition(metricValue(row, yMetric)) - pointRadius(row.pitches_seen)"
-                :width="pointRadius(row.pitches_seen) * 2"
-                :height="pointRadius(row.pitches_seen) * 2"
-                :clip-path="`url(#attack-headshot-${row.batter_id})`"
-                preserveAspectRatio="xMidYMid slice"
-              />
-              <title>{{ row.name }} — {{ xOption.label }} {{ formatMetric(metricValue(row, xMetric), xOption.unit) }}, {{ yOption.label }} {{ formatMetric(metricValue(row, yMetric), yOption.unit) }}</title>
-            </g>
-            <text x="400" y="405" text-anchor="middle" class="axis-label">{{ xOption.label }} →</text>
-            <text x="18" y="194" text-anchor="middle" class="axis-label" transform="rotate(-90 18 194)">{{ yOption.label }} →</text>
-          </svg>
-        </div>
-        <footer><span><i /> Top 200 by usable axis sample</span><span><i class="selected-dot" /> Selected hitter</span><small>X: {{ xOption.population }} · Y: {{ yOption.population }}. Dashed lines are league averages.</small></footer>
-      </section>
+      <RegressionWorkbench :dataset="regressionDataset" :loading="pending" :error="error ? 'Unable to load Stuff Attack.' : null"
+        chart-namespace="stuff-attack" :selected-observation-id="batterId ? `batter:${year}:${batterId}` : null"
+        initial-x-key="avg_bat_speed" initial-y-key="avg_exit_velocity" :reference-values="response.league_axis_metrics"
+        @select="selectBatter(Number($event.split(':').at(-1)))">
+        <template #context><p>保留本頁 Stuff+ band、球種、左右手與 Minimum seen；搜尋會改變回歸樣本。</p></template>
+        <template #selected="{ row }"><NuxtLink :to="{ path: '/batter-personal', query: { year, batter_id: row.player_id } }">開啟球員報告</NuxtLink></template>
+      </RegressionWorkbench>
 
       <section v-if="response.selected_batter" class="profile-card">
         <header class="section-heading"><div><span>Selected hitter</span><h2>{{ response.selected_batter.name }} <small>{{ response.selected_batter.team }}</small></h2></div><NuxtLink :to="personalLink(response.selected_batter)">Open player report</NuxtLink></header>
@@ -109,9 +70,9 @@
 </template>
 
 <script setup lang="ts">
-import { Calculator, ChevronDown, Search } from '@lucide/vue'
-import type { StuffAttackAxisOption, StuffAttackLeaderboardRow } from '~/types/api'
-import { linearRegression, type LinearRegressionResult } from '~/utils/linearRegression'
+import { ChevronDown, Search } from '@lucide/vue'
+import type { StuffAttackLeaderboardRow } from '~/types/api'
+import { stuffResearchDataset } from '~/utils/batterResearchAdapter'
 import { buildLeaderboardPercentiles, leaderboardHeatStyle, leaderboardMetricValue, type LeaderboardDisplayMode } from '~/utils/leaderboardDisplay'
 
 const api = useApi()
@@ -126,9 +87,6 @@ const searchText = ref('')
 const mode = ref<'raw' | 'adjusted'>('adjusted')
 const displayMode = ref<LeaderboardDisplayMode>('actual')
 const heatmapEnabled = ref(true)
-const xMetric = ref('avg_bat_speed')
-const yMetric = ref('avg_exit_velocity')
-const regressionResult = ref<LinearRegressionResult | null>(null)
 type PitchTypeGroup = { key: string; label: string; options: Array<{ value: string; label: string }> }
 const fallbackPitchTypeGroups: PitchTypeGroup[] = [
   { key: 'fastball', label: 'Fastball', options: [{ value: 'FF', label: 'Four-Seam Fastball' }, { value: 'SI', label: 'Sinker' }, { value: 'FC', label: 'Cutter' }] },
@@ -184,14 +142,9 @@ const { data: response, pending, error } = await useAsyncData(
 )
 
 watch([pitchSelectionKey, pitcherHand, stuffBin, minimumPitches], () => { batterId.value = null })
-watch([year, pitchSelectionKey, pitcherHand, stuffBin, minimumPitches, xMetric, yMetric], () => { regressionResult.value = null })
 const yearOptions = computed(() => response.value?.filters.available_years.length ? response.value.filters.available_years : [2026])
 const pitchTypeGroups = computed<PitchTypeGroup[]>(() => response.value?.filters.pitch_type_groups.length ? response.value.filters.pitch_type_groups : fallbackPitchTypeGroups)
 const stuffBinOptions = computed(() => response.value?.filters.stuff_bins.length ? response.value.filters.stuff_bins : fallbackStuffBins)
-const fallbackAxisOptions: StuffAttackAxisOption[] = [{ key: 'adjusted_swing_pct', label: 'Adjusted Swing%', unit: '%', population: 'Pitches seen', description: '' }, { key: 'adjusted_rv_per_100_swings', label: 'Adjusted RV / 100 swings', unit: 'RV', population: 'Swings', description: '' }]
-const axisOptions = computed(() => response.value?.filters.axis_options.length ? response.value.filters.axis_options : fallbackAxisOptions)
-const xOption = computed(() => axisOptions.value.find(option => option.key === xMetric.value) || axisOptions.value[0]!)
-const yOption = computed(() => axisOptions.value.find(option => option.key === yMetric.value) || axisOptions.value[1] || axisOptions.value[0]!)
 const activePitchLabel = computed(() => {
   const exactGroup = pitchTypeGroups.value.find(group => group.options.length === selectedPitchTypes.value.length && group.options.every(option => selectedPitchTypes.value.includes(option.value)))
   if (exactGroup) return exactGroup.label
@@ -216,24 +169,11 @@ const attackPercentiles = computed(() => buildLeaderboardPercentiles(
     'RV/100': { value: row => mode.value === 'adjusted' ? row.adjusted_rv_per_100_swings : row.rv_per_100_swings, direction: 'higher' }
   }
 ))
-const plotRows = computed(() => (response.value?.leaderboard || [])
-  .filter(row => metricValue(row, xMetric.value) !== null && metricValue(row, yMetric.value) !== null)
-  .slice()
-  .sort((left, right) => usableSample(right) - usableSample(left))
-  .slice(0, 200))
-const leagueX = computed(() => response.value?.league_axis_metrics[xMetric.value] ?? 0)
-const leagueY = computed(() => response.value?.league_axis_metrics[yMetric.value] ?? 0)
-const xDomain = computed(() => domain(plotRows.value.map(row => metricValue(row, xMetric.value) as number), leagueX.value))
-const yDomain = computed(() => domain(plotRows.value.map(row => metricValue(row, yMetric.value) as number), leagueY.value))
-const regressionLine = computed(() => {
-  if (!regressionResult.value) return null
-  const [minX, maxX] = xDomain.value
-  return { x1: xPosition(minX), y1: yPosition(regressionResult.value.intercept + regressionResult.value.slope * minX), x2: xPosition(maxX), y2: yPosition(regressionResult.value.intercept + regressionResult.value.slope * maxX) }
+const regressionDataset = computed(() => {
+  if (!response.value) return null
+  const data = stuffResearchDataset(response.value), ids = new Set(visibleRows.value.map(row => row.batter_id))
+  return { ...data, rows: data.rows.filter(row => ids.has(row.player_id)) }
 })
-
-function domain(values: number[], anchor: number): [number, number] { const min = Math.min(anchor, ...values); const max = Math.max(anchor, ...values); const span = Math.max(max - min, Math.abs(anchor) * 0.08, 1); const padding = span * 0.08; return [min - padding, max + padding] }
-function metricValue(row: StuffAttackLeaderboardRow, key: string) { return row.axis_metrics[key] ?? null }
-function usableSample(row: StuffAttackLeaderboardRow) { return Math.min(row.axis_samples[xMetric.value] || 0, row.axis_samples[yMetric.value] || 0) }
 function selectedInGroup(group: PitchTypeGroup) { return group.options.filter(option => selectedPitchTypes.value.includes(option.value)).length }
 function isGroupSelected(group: PitchTypeGroup) { return selectedInGroup(group) === group.options.length }
 function isGroupPartial(group: PitchTypeGroup) { const selected = selectedInGroup(group); return selected > 0 && selected < group.options.length }
@@ -253,21 +193,12 @@ function togglePitchType(value: string) {
     selectedPitchTypes.value = [...selectedPitchTypes.value, value]
   }
 }
-function runRegression() {
-  regressionResult.value = linearRegression(plotRows.value.map(row => ({ x: metricValue(row, xMetric.value) as number, y: metricValue(row, yMetric.value) as number })))
-}
-function xPosition(value: number | null) { const [min, max] = xDomain.value; return 64 + ((Number(value) - min) / Math.max(max - min, 1)) * 672 }
-function yPosition(value: number | null) { const [min, max] = yDomain.value; return 364 - ((Number(value) - min) / Math.max(max - min, 1)) * 340 }
-function pointRadius(pitches: number) { return Math.max(4.2, Math.min(9, 3.2 + Math.sqrt(pitches) / 3)) }
-function headshotUrl(playerId: number) { return `https://img.mlbstatic.com/mlb-photos/image/upload/w_160,q_auto:eco,f_auto/v1/people/${playerId}/headshot/silo/current` }
 function selectBatter(id: number) { batterId.value = id }
 function personalLink(row: StuffAttackLeaderboardRow) { return { path: '/batter-personal', query: { year: year.value, team: row.team, batter_id: row.batter_id } } }
 function integer(value: number) { return value.toLocaleString() }
 function percent(value: number | null | undefined) { return value == null ? '—' : `${value.toFixed(1)}%` }
 function signed(value: number | null | undefined) { return value == null ? '—' : `${value > 0 ? '+' : ''}${value.toFixed(2)}` }
 function rate(value: number | null | undefined) { return value == null ? '—' : value.toFixed(3) }
-function formatMetric(value: number | null, unit: string) { if (value == null) return '—'; if (unit === '%') return `${value.toFixed(1)}%`; if (unit === 'rate') return value.toFixed(3); if (unit === 'RV') return signed(value); return `${value.toFixed(1)} ${unit}` }
-function pValueLabel(value: number) { return value < 0.001 ? '< 0.001' : value.toFixed(3) }
 function valueTone(value: number | null | undefined) { return value == null ? '' : value > 0 ? 'positive' : value < 0 ? 'negative' : '' }
 function attackValue(row: StuffAttackLeaderboardRow, label: string, actual: string) { return leaderboardMetricValue(displayMode.value, attackPercentiles.value.get(String(row.batter_id)) || {}, label, actual) }
 function attackStyle(row: StuffAttackLeaderboardRow, label: string) { return leaderboardHeatStyle(attackPercentiles.value.get(String(row.batter_id))?.[label], heatmapEnabled.value) }
@@ -285,8 +216,6 @@ function curveWidth(value: number | null) { return `${Math.max(0, Math.min(100, 
 .filter-panel { display: grid; grid-template-columns: 105px 220px 125px 135px 135px minmax(190px, 1fr); gap: 11px; margin-top: 16px; border-radius: 14px; padding: 13px; }.filter-panel label { display: grid; gap: 6px; }.filter-panel label > span, .pitch-filter > span { color: var(--color-muted-text); font-size: 9px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; }.filter-panel select, .filter-panel input { width: 100%; min-height: 42px; border: 1px solid var(--color-border); border-radius: 8px; padding: 0 10px; color: var(--color-text); background: var(--color-background); font-weight: 700; }.pitch-filter { position: relative; display: grid; gap: 6px; min-width: 0; }.pitch-filter details { min-width: 0; }.pitch-filter summary { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 42px; overflow: hidden; border: 1px solid var(--color-border); border-radius: 8px; padding: 0 10px; color: var(--color-foreground); background: var(--color-background); cursor: pointer; font-size: 13px; font-weight: 800; list-style: none; white-space: nowrap; }.pitch-filter summary::-webkit-details-marker { display: none; }.pitch-filter summary svg { flex: 0 0 auto; transition: transform 150ms ease; }.pitch-filter details[open] summary svg { transform: rotate(180deg); }.pitch-menu { position: absolute; z-index: 18; top: calc(100% + 7px); left: 0; display: grid; grid-template-columns: repeat(2, minmax(210px, 1fr)); gap: 13px; width: min(520px, calc(100vw - 40px)); max-height: min(68vh, 600px); overflow-y: auto; border: 1px solid var(--color-border); border-radius: 12px; padding: 14px; background: var(--color-surface); box-shadow: 0 16px 45px rgb(0 0 0 / 35%); }.pitch-menu section { min-width: 0; }.filter-panel .pitch-group-option, .filter-panel .pitch-option { display: grid; grid-template-columns: 18px minmax(0, 1fr) auto; align-items: center; gap: 8px; min-height: 34px; color: var(--color-text); font-size: 12px; font-weight: 700; text-transform: none; cursor: pointer; }.filter-panel .pitch-group-option { border-bottom: 1px solid var(--color-border); margin-bottom: 3px; }.filter-panel .pitch-group-option strong { color: var(--color-primary); }.filter-panel .pitch-group-option small, .filter-panel .pitch-option small { color: var(--color-muted-text); font-size: 10px; }.filter-panel .pitch-option { padding-left: 5px; }.filter-panel .pitch-option span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }.filter-panel .pitch-group-option input, .filter-panel .pitch-option input { width: 16px; min-height: 16px; height: 16px; margin: 0; border-radius: 3px; padding: 0; accent-color: var(--color-primary); }.filter-panel .pitch-option input:disabled { opacity: .45; cursor: not-allowed; }.pitch-menu > p { grid-column: 1 / -1; margin: 0; border-top: 1px solid var(--color-border); padding-top: 9px; color: var(--color-muted-text); font-size: 10px; }.search div { position: relative; }.search svg { position: absolute; top: 13px; left: 11px; color: var(--color-muted-text); }.search input { padding-left: 35px; }
 .summary-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 11px; margin-top: 12px; }.summary-grid article { border-radius: 13px; padding: 15px; }.summary-grid span, .summary-grid small { display: block; color: var(--color-muted-text); }.summary-grid span { font-size: 11.9px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; }.summary-grid strong { display: block; margin: 7px 0 4px; color: var(--color-foreground); font-size: clamp(23.46px, 2.93vw, 33.24px); }.summary-grid small { font-size: 13.225px; }
 .quadrant-card, .profile-card, .leaderboard-card { margin-top: 12px; border-radius: 16px; overflow: hidden; }.section-heading { display: flex; align-items: end; justify-content: space-between; gap: 20px; padding: 19px 20px; }.section-heading h2 { margin: 5px 0 0; color: var(--color-foreground); font-size: clamp(25.3px, 3.45vw, 35.65px); }.section-heading h2 small { color: var(--color-muted-text); font-size: 14.95px; }.section-heading p { max-width: 560px; margin: 0; color: var(--color-muted-text); font-size: 12.65px; text-align: right; }.section-heading > a { border-radius: 999px; padding: 8px 13px; color: var(--color-on-primary); background: var(--color-primary); font-size: 12.65px; font-weight: 800; text-decoration: none; }
-.axis-controls { display: grid; grid-template-columns: repeat(2, minmax(190px, 1fr)) auto; gap: 10px; align-items: end; }.axis-controls label { display: grid; gap: 5px; }.axis-controls label > span { color: var(--color-muted-text); font-size: 10px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; }.axis-controls select { min-height: 42px; border: 1px solid var(--color-border); border-radius: 8px; padding: 0 34px 0 10px; color: var(--color-foreground); background: var(--color-background); font-size: 13px; font-weight: 800; }.regression-button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 42px; border: 0; border-radius: 8px; padding: 0 15px; color: var(--color-on-primary); background: var(--color-primary); cursor: pointer; font-size: 13px; font-weight: 900; white-space: nowrap; }.regression-button:disabled { opacity: .45; cursor: not-allowed; }.regression-result { display: grid; grid-template-columns: repeat(5, minmax(90px, 1fr)) minmax(150px, 1.25fr); gap: 1px; border-top: 1px solid var(--color-border); background: var(--color-border); }.regression-result > div { padding: 12px 15px; background: var(--color-surface); }.regression-result span, .regression-result small { display: block; color: var(--color-muted-text); font-size: 11.5px; font-weight: 800; text-transform: uppercase; }.regression-result strong { display: block; margin-top: 4px; color: var(--color-foreground); font-size: 19.55px; }.regression-result .significance.significant strong { color: #16834d; }.regression-result .significance:not(.significant) strong { color: #c2413b; }.regression-result > p { grid-column: 1 / -1; margin: 0; padding: 8px 15px; color: var(--color-muted-text); background: var(--color-background); font-size: 12.65px; }
-.chart-wrap { overflow-x: auto; border-top: 1px solid var(--color-border); border-bottom: 1px solid var(--color-border); padding: 8px 14px; background: var(--color-background); }.chart-wrap svg { display: block; min-width: 720px; width: 100%; height: auto; }.plot-bg { fill: var(--color-surface); stroke: var(--color-border); }.axis-reference { stroke: var(--color-muted-text); stroke-width: 1; stroke-dasharray: 5 5; opacity: .65; }.regression-line { stroke: var(--color-primary); stroke-width: 2.3; opacity: .95; }.chart-wrap text { fill: var(--color-muted-text); font-size: 11.5px; }.axis-label { font-weight: 800; }.plot-point { cursor: pointer; outline: none; transform-box: fill-box; transform-origin: center; transition: transform 150ms ease; }.plot-point .headshot-backdrop { fill: #b9def0; stroke: var(--color-surface); stroke-width: 1.2; }.plot-point image { pointer-events: none; }.plot-point:hover, .plot-point:focus { transform: scale(1.28); }.plot-point:hover .headshot-backdrop, .plot-point:focus .headshot-backdrop { stroke: var(--color-foreground); stroke-width: 2; }.plot-point.selected .headshot-backdrop { fill: var(--color-primary); stroke: var(--color-primary); stroke-width: 2.8; }.quadrant-card > footer { display: flex; align-items: center; gap: 16px; padding: 11px 18px; color: var(--color-muted-text); font-size: 11.5px; }.quadrant-card > footer span { display: flex; align-items: center; gap: 6px; }.quadrant-card > footer i { width: 10px; height: 10px; border-radius: 50%; background: #b9def0; }.quadrant-card > footer i.selected-dot { background: var(--color-primary); box-shadow: 0 0 0 2px var(--color-foreground); }.quadrant-card > footer small { margin-left: auto; }
 .profile-metrics { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--color-border); }.profile-metrics div { padding: 14px 20px; border-right: 1px solid var(--color-border); }.profile-metrics div:last-child { border-right: 0; }.profile-metrics span { display: block; color: var(--color-muted-text); font-size: 10.35px; font-weight: 900; text-transform: uppercase; }.profile-metrics strong { display: block; margin-top: 5px; color: var(--color-foreground); font-size: 26.45px; }.curve-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; border-top: 1px solid var(--color-border); padding: 14px; background: var(--color-background); }.curve-grid article { border: 1px solid var(--color-border); border-radius: 11px; padding: 13px; background: var(--color-surface); }.curve-grid article > header, .curve-grid article > footer { display: flex; justify-content: space-between; gap: 8px; }.curve-grid article > header { margin-bottom: 13px; }.curve-grid article > header span, .curve-grid small { color: var(--color-muted-text); font-size: 10.35px; }.curve-grid article > div { display: grid; grid-template-columns: 1fr auto; gap: 4px 8px; margin-top: 9px; font-size: 11.5px; }.curve-grid i { grid-column: 1 / -1; height: 4px; overflow: hidden; border-radius: 4px; background: var(--color-muted); }.curve-grid em { display: block; height: 100%; background: var(--color-primary); }.curve-grid article > footer { margin-top: 13px; border-top: 1px solid var(--color-border); padding-top: 10px; font-size: 11.5px; }
 .mode-toggle { display: flex; border: 1px solid var(--color-border); border-radius: 9px; padding: 3px; background: var(--color-background); }.mode-toggle button { border: 0; border-radius: 6px; padding: 7px 11px; color: var(--color-muted-text); background: transparent; cursor: pointer; font-size: 15px; font-weight: 800; }.mode-toggle button.active { color: var(--color-on-primary); background: var(--color-primary); }.table-scroll { overflow-x: auto; border-top: 1px solid var(--color-border); }table { width: 100%; min-width: 1120px; border-collapse: collapse; }th, td { border-bottom: 1px solid var(--color-border); padding: 12.65px 13.8px; text-align: right; white-space: nowrap; }th { color: var(--color-muted-text); background: var(--color-background); font-size: 10.35px; letter-spacing: .06em; text-transform: uppercase; }th:first-child, td:first-child { position: sticky; left: 0; z-index: 1; text-align: left; background: var(--color-surface); }tbody tr:hover td, tbody tr.selected td { background: color-mix(in srgb, var(--color-primary) 8%, var(--color-surface)); }td { font-size: 13.8px; }td button { border: 0; padding: 0; color: inherit; background: transparent; cursor: pointer; text-align: left; font-size: inherit; }td button strong, td button small { display: block; }td button strong { color: var(--color-foreground); }td button small { color: var(--color-muted-text); }.sample { border-radius: 999px; padding: 4px 8px; color: var(--color-muted-text); background: var(--color-muted); font-size: 10.35px; }.sample.stable { color: #166534; background: #dcfce7; }.positive { color: #16834d !important; }.negative { color: #c2413b !important; }
 .leaderboard-tools { display: flex; align-items: end; justify-content: flex-end; gap: 12px; flex-wrap: wrap; }

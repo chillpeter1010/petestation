@@ -1,0 +1,324 @@
+[
+  {
+    "contract_version": "research_workbench_v1",
+    "purpose": "contract_fixture",
+    "dataset_version": "synthetic_batter_v1",
+    "scope_id": "synthetic_batter_2026_season_all_v1",
+    "scope": {
+      "role": "batter",
+      "grain": "player_season",
+      "season": 2026,
+      "start_date": null,
+      "end_date": null,
+      "filters": {}
+    },
+    "sources": {
+      "example": {
+        "kind": "contract_fixture",
+        "locator": "synthetic://a1-contract-examples",
+        "version": "example_v1",
+        "input_fingerprint": "synthetic-not-an-official-source",
+        "source_through": null,
+        "fetched_at": null,
+        "scope": {
+          "role": "batter",
+          "grain": "player_season",
+          "season": 2026,
+          "start_date": null,
+          "end_date": null,
+          "filters": {}
+        }
+      }
+    },
+    "metrics": [
+      {
+        "key": "swing_pct",
+        "aliases": [],
+        "label": "Swing%",
+        "description": "Synthetic contract example: Swing%; not measured player data.",
+        "category": "contract_example",
+        "role": "batter",
+        "unit": "%",
+        "scale": "percent_100",
+        "kind": "rate",
+        "numerator": "swings",
+        "denominator": "pitches",
+        "formula": "100 * swings / pitches",
+        "formula_version": "example_v1",
+        "grains": [
+          "player_season"
+        ],
+        "aggregation": "recompute_from_sufficient_statistics",
+        "supported_filters": [],
+        "support_unit": "pitches",
+        "minimum_support": 1,
+        "source_id": "example",
+        "favorable_direction": null,
+        "lineage": [],
+        "research_only": true
+      },
+      {
+        "key": "xwoba",
+        "aliases": [],
+        "label": "xwOBA",
+        "description": "Synthetic contract example: xwOBA; not measured player data.",
+        "category": "contract_example",
+        "role": "batter",
+        "unit": "wOBA",
+        "scale": "native",
+        "kind": "model",
+        "numerator": null,
+        "denominator": "eligible PA",
+        "formula": "Use versioned compatible PA builder; not mean(non-null estimated_woba).",
+        "formula_version": "example_v1",
+        "grains": [
+          "player_season"
+        ],
+        "aggregation": "recompute_from_sufficient_statistics",
+        "supported_filters": [],
+        "support_unit": "PA",
+        "minimum_support": 1,
+        "source_id": "example",
+        "favorable_direction": null,
+        "lineage": [
+          "expected_pa_contributions"
+        ],
+        "research_only": true
+      },
+      {
+        "key": "squared_up_pct_official",
+        "aliases": [],
+        "label": "Squared-Up% (candidate)",
+        "description": "Synthetic contract example: Squared-Up% (candidate); not measured player data.",
+        "category": "contract_example",
+        "role": "batter",
+        "unit": "%",
+        "scale": "percent_100",
+        "kind": "rate",
+        "numerator": "official squared-up swings",
+        "denominator": "official tracked swings",
+        "formula": "Official summary definition; not reconstructed from EV and bat speed.",
+        "formula_version": "example_v1",
+        "grains": [
+          "player_season"
+        ],
+        "aggregation": "recompute_from_sufficient_statistics",
+        "supported_filters": [],
+        "support_unit": "tracked_swings",
+        "minimum_support": 1,
+        "source_id": "example",
+        "favorable_direction": null,
+        "lineage": [],
+        "research_only": true
+      }
+    ],
+    "rows": [
+      {
+        "observation_id": "synthetic:batter:2026:1",
+        "player_id": 900000001,
+        "name": "Synthetic batter A",
+        "teams": [
+          "AAA"
+        ],
+        "pitch_type": null,
+        "values": {
+          "swing_pct": {
+            "value": 0,
+            "status": "available",
+            "supported_n": 100,
+            "reason": null
+          },
+          "xwoba": {
+            "value": 0.32,
+            "status": "available",
+            "supported_n": 50,
+            "reason": null
+          },
+          "squared_up_pct_official": {
+            "value": null,
+            "status": "not_collected",
+            "supported_n": null,
+            "reason": "Candidate official source has not been collected."
+          }
+        }
+      },
+      {
+        "observation_id": "synthetic:batter:2026:2",
+        "player_id": 900000002,
+        "name": "Synthetic batter B",
+        "teams": [
+          "AAA",
+          "BBB"
+        ],
+        "pitch_type": null,
+        "values": {
+          "swing_pct": {
+            "value": 45,
+            "status": "available",
+            "supported_n": 100,
+            "reason": null
+          },
+          "xwoba": {
+            "value": null,
+            "status": "missing",
+            "supported_n": 0,
+            "reason": "No source-supported expected PA contributions."
+          },
+          "squared_up_pct_official": {
+            "value": null,
+            "status": "not_collected",
+            "supported_n": null,
+            "reason": "Candidate official source has not been collected."
+          }
+        }
+      }
+    ],
+    "warnings": [
+      "Synthetic A1 contract examples only; four artificial players. Never use for research fitting or rankings."
+    ]
+  },
+  {
+    "contract_version": "research_workbench_v1",
+    "purpose": "contract_fixture",
+    "dataset_version": "synthetic_pitcher_v1",
+    "scope_id": "synthetic_pitcher_2026_season_all_v1",
+    "scope": {
+      "role": "pitcher",
+      "grain": "player_season",
+      "season": 2026,
+      "start_date": null,
+      "end_date": null,
+      "filters": {}
+    },
+    "sources": {
+      "example": {
+        "kind": "contract_fixture",
+        "locator": "synthetic://a1-contract-examples",
+        "version": "example_v1",
+        "input_fingerprint": "synthetic-not-an-official-source",
+        "source_through": null,
+        "fetched_at": null,
+        "scope": {
+          "role": "pitcher",
+          "grain": "player_season",
+          "season": 2026,
+          "start_date": null,
+          "end_date": null,
+          "filters": {}
+        }
+      }
+    },
+    "metrics": [
+      {
+        "key": "innings_pitched",
+        "aliases": [],
+        "label": "IP",
+        "description": "Synthetic contract example: IP; not measured player data.",
+        "category": "contract_example",
+        "role": "pitcher",
+        "unit": "innings",
+        "scale": "native",
+        "kind": "count",
+        "numerator": "outs",
+        "denominator": null,
+        "formula": "outs / 3; baseball notation is display-only.",
+        "formula_version": "example_v1",
+        "grains": [
+          "player_season"
+        ],
+        "aggregation": "recompute_from_sufficient_statistics",
+        "supported_filters": [],
+        "support_unit": "outs",
+        "minimum_support": 1,
+        "source_id": "example",
+        "favorable_direction": null,
+        "lineage": [
+          "outs"
+        ],
+        "research_only": true
+      },
+      {
+        "key": "pull_air_pct_allowed",
+        "aliases": [],
+        "label": "Pull AIR% allowed",
+        "description": "Synthetic contract example: Pull AIR% allowed; not measured player data.",
+        "category": "contract_example",
+        "role": "pitcher",
+        "unit": "%",
+        "scale": "percent_100",
+        "kind": "rate",
+        "numerator": "pulled FB+LD+PU faced",
+        "denominator": "all BBE faced",
+        "formula": "100 * pull_air_bbe / all_bbe; direction uses each batter stand.",
+        "formula_version": "example_v1",
+        "grains": [
+          "player_season"
+        ],
+        "aggregation": "recompute_from_sufficient_statistics",
+        "supported_filters": [],
+        "support_unit": "BBE",
+        "minimum_support": 1,
+        "source_id": "example",
+        "favorable_direction": null,
+        "lineage": [
+          "bb_type",
+          "batter_stand",
+          "spray_direction"
+        ],
+        "research_only": true
+      }
+    ],
+    "rows": [
+      {
+        "observation_id": "synthetic:pitcher:2026:1",
+        "player_id": 900000003,
+        "name": "Synthetic pitcher A",
+        "teams": [
+          "AAA"
+        ],
+        "pitch_type": null,
+        "values": {
+          "innings_pitched": {
+            "value": 6.333333333333333,
+            "status": "available",
+            "supported_n": 19,
+            "reason": null
+          },
+          "pull_air_pct_allowed": {
+            "value": 30,
+            "status": "available",
+            "supported_n": 100,
+            "reason": null
+          }
+        }
+      },
+      {
+        "observation_id": "synthetic:pitcher:2026:2",
+        "player_id": 900000004,
+        "name": "Synthetic pitcher B",
+        "teams": [
+          "AAA",
+          "BBB"
+        ],
+        "pitch_type": null,
+        "values": {
+          "innings_pitched": {
+            "value": 6.666666666666667,
+            "status": "available",
+            "supported_n": 20,
+            "reason": null
+          },
+          "pull_air_pct_allowed": {
+            "value": 24,
+            "status": "available",
+            "supported_n": 100,
+            "reason": null
+          }
+        }
+      }
+    ],
+    "warnings": [
+      "Synthetic A1 contract examples only; four artificial players. Never use for research fitting or rankings."
+    ]
+  }
+]

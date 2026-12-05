@@ -1,3 +1,5 @@
+import type { ResearchDataset } from '~/types/researchWorkbench'
+import type { PitchDataset } from '~/utils/pitchFilterDataset'
 import type {
   BatterZoneRatesResponse,
   AnalysisResponse,
@@ -253,6 +255,15 @@ export function useApi() {
         query: { year, _ts: Date.now() },
         cache: 'no-store'
       }),
+    pitcherRegression: (year:number,signal?:AbortSignal) => $fetch<ResearchDataset>(`${apiBase}/pitchers/lab/regression`,{query:{year},signal}),
+    researchMethods: () => $fetch<import('~/types/researchModels').ResearchMethods>(`${apiBase}/research/methods`),
+    researchFit: (body:import('~/types/researchModels').ModelFitRequest,signal?:AbortSignal) => $fetch<import('~/types/researchModels').ModelFitResult>(`${apiBase}/research/fit`,{method:'POST',body,signal}),
+    researchTask: (role:'batter'|'pitcher',signal?:AbortSignal) => $fetch<import('~/types/researchModels').MLTask>(`${apiBase}/research/tasks`,{query:{role},signal}),
+    researchJobs: (signal?:AbortSignal) => $fetch<import('~/types/researchModels').ResearchJob[]>(`${apiBase}/research/jobs`,{signal}),
+    researchSubmitJob: (role:'batter'|'pitcher',feature_keys:string[]) => $fetch<import('~/types/researchModels').ResearchJob>(`${apiBase}/research/jobs`,{method:'POST',body:{role,feature_keys,task:'next_season_woba',seed:42}}),
+    researchCancelJob: (id:string) => $fetch<import('~/types/researchModels').ResearchJob>(`${apiBase}/research/jobs/${id}/cancel`,{method:'POST'}),
+    researchJobArtifact: (id:string) => $fetch<import('~/types/researchModels').MLResult>(`${apiBase}/research/jobs/${id}/artifact`),
+    researchRemoveJob: (id:string) => $fetch(`${apiBase}/research/jobs/${id}`,{method:'DELETE'}),
     batters: (params: { year: number; team?: string }) =>
       $fetch<BatterOption[]>(`${apiBase}/batters`, {
         query: { year: params.year, team: params.team || 'All', _ts: Date.now() },
@@ -262,6 +273,10 @@ export function useApi() {
       $fetch<BatterLeaderboardRow[]>(`${apiBase}/batters/leaderboard`, {
         query: { year: params.year, team: params.team || 'All' }
       }),
+    batterBattedBall: (year:number,signal?:AbortSignal) => $fetch<import('~/types/battedBall').BattedBallDataset>(`${apiBase}/batters/lab/batted-ball`,{query:{year},signal}),
+    batterSwingPath: (year:number,pitcherHand:'R'|'L') => $fetch<{rows:Record<string,unknown>[];status:string}>(`${apiBase}/batters/lab/swing-path`,{query:{year,pitcher_hand:pitcherHand}}),
+    batterRegression: (year: number, signal?: AbortSignal) =>
+      $fetch<ResearchDataset>(`${apiBase}/batters/lab/regression`, { query: { year, mode: 'player_season' }, signal }),
     batterStuffAttack: (params: { year: number; pitchGroup: string; pitchTypes?: string[]; pitcherHand?: 'All' | 'L' | 'R'; stuffBin: string; minimumPitches: number; batterId?: number | null }) =>
       $fetch<StuffAttackResponse>(`${apiBase}/batters/lab/stuff-attack`, {
         query: {
@@ -311,11 +326,19 @@ export function useApi() {
       $fetch<BatterZoneRatesResponse>(`${apiBase}/batters/personal/zone-rates`, {
         query: { year: params.year, batter_id: params.batterId, pitcher_hand: params.pitcherHand }
       }),
+    batterSeasons: (batterId: number) =>
+      $fetch<{ available_years: number[]; catcher_years: number[] }>(`${apiBase}/batters/personal/seasons`, { query: { batter_id: batterId } }),
     batterPersonalOverview: (params: { year: number; batterId: number }) =>
       $fetch<AnalysisResponse>(`${apiBase}/batters/personal/overview`, {
         query: { year: params.year, batter_id: params.batterId, _ts: Date.now() },
         cache: 'no-store'
       }),
+    batterStandard: (year:number,batterId:number,signal?:AbortSignal) =>
+      $fetch<import('~/types/batterStandard').BatterStandard>(`${apiBase}/batters/personal/standard`,{query:{year,batter_id:batterId},signal,cache:'no-store'}),
+    batterSpray: (year:number,batterId:number,signal?:AbortSignal) =>
+      $fetch<import('~/types/spray').SprayDataset>(`${apiBase}/batters/personal/spray`,{query:{year,batter_id:batterId},signal,cache:'no-store'}),
+    batterPitchDataset: (params: {year:number;batterId:number;signal?:AbortSignal}) =>
+      $fetch<PitchDataset>(`${apiBase}/batters/personal/pitch-dataset`, {query:{year:params.year,batter_id:params.batterId},signal:params.signal,cache:'no-store'}),
     batterPersonalDiscipline: (params: {
       year: number
       batterId: number
@@ -323,6 +346,8 @@ export function useApi() {
       count?: string
       pitch?: string
       pitchResult?: string
+      pitcherHand?: string
+      battedBall?: string
       startDate?: string
       endDate?: string
     }) =>
@@ -334,6 +359,8 @@ export function useApi() {
           count: params.count || 'All',
           pitch: params.pitch || 'All',
           pitch_result: params.pitchResult || 'All',
+          pitcher_hand: params.pitcherHand || 'All',
+          batted_ball: params.battedBall || 'All',
           start_date: params.startDate || undefined,
           end_date: params.endDate || undefined,
           _ts: Date.now()

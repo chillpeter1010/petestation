@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-19",
+  "updated_at": "2026-12-05",
   "instructions": "This is the authoritative project and slice tracker. Update project status, slice status, verification, next_step and updated_at whenever scoped work materially changes. Then run backend/scripts/sync_project_tracker.py to regenerate docs/PROJECT_TRACKER.md and the marked current-progress block in docs/NEXT_CHAT_HANDOFF.md. Keep one canonical human-readable Markdown document per small project; represent slices as sections inside it and keep exact generated evidence in machine-readable artifacts.",
   "status_legend": {
     "idea": "Captured but not scoped",
@@ -12,6 +12,354 @@
     "deferred": "Intentionally postponed"
   },
   "projects": [
+    {
+      "id": "player-similarity-migration",
+      "title": "Player Similarity Migration",
+      "area": "Pitcher / Batter Lab and Personal",
+      "status": "planned",
+      "updated_at": "2026-12-05",
+      "document": "docs/PLAYER_SIMILARITY_ROADMAP.md",
+      "route": "/pitcher-similarity",
+      "summary": "Planning only: 18 unstarted slices preserve legacy pitcher similarity, repair missingness and arsenal matching, restore manual tools, extend batter profiles and share Personal/Comparison integrations. Research Workbench E3-E6 and all existing acceptance remain separate; future browser-based 3D Ballpark work postponed until current plans are complete.",
+      "next_step": "Next implementation candidate is Similarity A1 legacy freeze and migration mapping. This turn authorized planning only, not A1 implementation. Then A2-A3 contracts, B1-B4 pitcher, C1-C3 manual, D1-D3 batter, E1-E2 integrations and F1-F3 evaluation/cache/user acceptance. No browser, new game engine or actor work.",
+      "slices": [
+        {
+          "id": "A1",
+          "label": "Similarity A1 舊功能凍結與搬遷對照",
+          "status": "planned",
+          "deliverable": "凍結舊程式／依賴hash、模式與現站入口對照，選代表性左右投／混合角色／缺資料／轉隊／不同球種數的基準案例，定API與URL ownership。",
+          "verification": "Planned; 不改舊站；不執行含副作用的頁面。記錄舊分數／排序語意及已知缺陷，區分相同模式parity與刻意修正；新端點先設計不冒充已發布。"
+        },
+        {
+          "id": "A2",
+          "label": "Similarity A2 六年資料與特徵契約",
+          "status": "planned",
+          "deliverable": "2021–2026投手×球種摘要與候選欄位盤點，定義逐球去重／賽事範圍、分母、usage、HB/IVB單位／視角、投手手別、arm angle／extension、旋轉及模型來源。",
+          "verification": "Planned; A1。逐年欄位與實際樣本支持量、缺值原因；同年轉隊不拆成不同人。已測量與估計／模型版本分開，缺檔不自動下載。"
+        },
+        {
+          "id": "A3",
+          "label": "Similarity A3 共用相似度核心與缺值規則",
+          "status": "planned",
+          "deliverable": "版本化距離／特徵家族權重、固定參考尺度、固定特徵資格、樣本門檻、手別標準化、角度環形差、解釋欄與分數語意。",
+          "verification": "Planned; A2。真0與缺值分開、零變異拒用、角度跨0正確、顯示篩選不變尺度、資料少不因跳項占便宜；家族避免大量相關欄重複加權。明訂query-directed與對稱距離用途。"
+        },
+        {
+          "id": "B1",
+          "label": "Similarity B1 真實投手基礎搜尋",
+          "status": "planned",
+          "deliverable": "保留GET搜尋邊界，接本地預建摘要，按HB／IVB／球速等已准入核心搜尋，列前N名及球數／覆蓋率，排除本人。",
+          "verification": "Planned; A3。明確year／mode／hands／候選資格；同條件可重現，沒有完整樣本時回不可用，不從空殼回應推斷有結果。每一筆保留原ID。"
+        },
+        {
+          "id": "B2",
+          "label": "Similarity B2 球種組合與最佳球形配對",
+          "status": "planned",
+          "deliverable": "明確分開「同球種匹配」與「純球形配對」，處理不同球種數、未配對球路、usage權重與組合差異，提供逐對解釋。",
+          "verification": "Planned; B1。保留舊named/manual／少於4與至少4球種基準對照，v2不暗中以exact arsenal插隊；dummy／未配對成本及雙側coverage先凍結再比，防止少一種球路假接近。"
+        },
+        {
+          "id": "B3",
+          "label": "Similarity B3 姿態、旋轉與子類型",
+          "status": "planned",
+          "deliverable": "加入完整來源支持的arm angle／extension、RPM、方向、ML Active Spin／deviation模式；恢復子類型Explorer與方向圖。",
+          "verification": "Planned; A2、B2。缺特徵模式明示；跨手比較與視覺／距離一致。Active Spin標示估計及既有模型版本，GET不訓練；子類型是描述，不悄悄加進距離。"
+        },
+        {
+          "id": "B4",
+          "label": "Similarity B4 投手Similarity工作台",
+          "status": "planned",
+          "deliverable": "搜尋／模式／條件、共用排行頭像、選定對象、位移對照、分數拆解／支持量／差異表、loading／empty／error與結果匯出。",
+          "verification": "Planned; B1–B3。網址可還原、跨球員／年度晚到保護；選中姓名／照片／目的ID一致；表格寬度、鍵盤與窄版交使用者。分析偏好不成第二份全域選人state。"
+        },
+        {
+          "id": "C1",
+          "label": "Similarity C1 手動球路與姿態輸入",
+          "status": "planned",
+          "deliverable": "HB、IVB、球速、旋轉軸／RPM及可用姿態輸入，保留in／cm、mph／kmh，標記synthetic query，重用同一搜尋核心。",
+          "verification": "Planned; A3、B2。單位來回、手別／負值／角度／邊界驗證，不製造真實球員ID或測量值；未提供usage採明示等權，不自動猜配球比例。"
+        },
+        {
+          "id": "C2",
+          "label": "Similarity C2 手動互動圖與即時查詢",
+          "status": "planned",
+          "deliverable": "圖上調整球形、表格與輸入雙向同步、重設與分享設定；沿用可解釋的一對一配對結果。",
+          "verification": "Planned; C1、B4。快速操作合併／取消請求，舊結果不覆蓋新設定；不每次掃整季或預載影片。拖曳精度／鍵盤與手感由使用者驗收。"
+        },
+        {
+          "id": "C3",
+          "label": "Similarity C3 旋轉與位移估計工具",
+          "status": "planned",
+          "deliverable": "盤點舊movement↔spin模型、來源及訓練適用範圍，再恢復有證據的估計方向；與直接輸入分開。",
+          "verification": "Planned; B3、C1。反推非唯一解、區間與域外提示、measured/estimated分明；需重訓時另凍結development／共同比較案例／允許年份／seed，不動Decision封存或正式Plus。來源不足保留不可用，手動搜尋不被阻塞。"
+        },
+        {
+          "id": "D1",
+          "label": "Similarity D1 打者輪廓與資料准入",
+          "status": "planned",
+          "deliverable": "定義擊球品質、紀律、揮棒、方向型態等分組；表現型可另選，先整季同年，盤點逐年支持量。",
+          "verification": "Planned; A2、A3。大量相關比率／同分母不重複放大權重；2021–22棒速與Timing等來源限制保留。summary不能被當逐球／左右投split，無可靠欄位不硬補。"
+        },
+        {
+          "id": "D2",
+          "label": "Similarity D2 打者相似搜尋API",
+          "status": "planned",
+          "deliverable": "以已准入輪廓共用距離／coverage規則，提供模式、候選、差異與排除原因，分開各問題的榜單。",
+          "verification": "Planned; D1、B1。自我排除、轉隊合併、null／0、固定尺度及模式版本可重現；不能只換role就套投手球形配對或姿態公式。"
+        },
+        {
+          "id": "D3",
+          "label": "Similarity D3 打者共用工作台",
+          "status": "planned",
+          "deliverable": "Batter Lab入口、球員搜尋與相似排名、輪廓／差異對照；沿用投手共用控制／來源／表格，角色專用圖分adapter。",
+          "verification": "Planned; D2、B4。可還原條件、照片／ID／年度正確、過期回應保護及人工視覺驗收；不複製整個投手頁。"
+        },
+        {
+          "id": "E1",
+          "label": "Similarity E1 個人頁相似球員摘要",
+          "status": "planned",
+          "deliverable": "投手／打者Personal顯示前幾名與主要相似原因，一鍵帶原球員／年份／模式進完整頁。",
+          "verification": "Planned; B4；打者部分需D3。重用相同摘要／分數，不在每張Personal額外跑全季聚合；新區塊局部懶載入，不拖慢Overview。現有選人與使用者已接受配置保留。"
+        },
+        {
+          "id": "E2",
+          "label": "Similarity E2 Comparison雙人接線",
+          "status": "planned",
+          "deliverable": "選相似對象後帶兩個ID／年度／角色／模式至現有對照；重用位移、數據、影片與回程條件，粒度不相容則明示。",
+          "verification": "Planned; E1、D3。Comparison可直接開啟、返回還原來源條件；結果／年份／手別對齊，不混用另一球員的資料。未提供逐球來源不出假影片或日期split。"
+        },
+        {
+          "id": "F1",
+          "label": "Similarity F1 算法與穩定性覆核",
+          "status": "planned",
+          "deliverable": "完成舊新基準差異帳、極端／缺值／未配對案例、依場次重抽樣檢查排名穩定性，記錄有效樣本與可用域。",
+          "verification": "Planned; A–D；各Slice自身檢查先做，此項為整體覆核。新權重以事先聲明目的／可用資料評估，不用漂亮名單倒調；分數不解讀為因果或未來成績保證。"
+        },
+        {
+          "id": "F2",
+          "label": "Similarity F2 快取、刷新與效能",
+          "status": "planned",
+          "deliverable": "年度摘要／來源與模型hash失效、按年度可恢復建置、選定條件cache、失敗保留舊有效產物、前端切換與卸載檢查。",
+          "verification": "Planned; B4、D3、E1–E2。GET不回填／訓練、不逐人重掃母表；冷暖計算／payload記錄真值，使用者操作量測另記。超過10分鐘的建置先拆小批告知，不承諾未測秒數。"
+        },
+        {
+          "id": "F3",
+          "label": "Similarity F3 人工驗收與交接",
+          "status": "planned",
+          "deliverable": "同步API／來源／算法／限制、舊入口、Lab／Personal／Comparison與可重現匯出，交付人工清單。",
+          "verification": "Planned; F1–F2。投手真實搜尋、球形／旋轉、手動輸入、打者、跨頁／效能五組分批驗收；使用者明示通過才結案，未支援來源保留原因。"
+        }
+      ]
+    },
+    {
+      "id": "research-workbench-expansion",
+      "title": "Research Workbenches & Batter Data Expansion",
+      "area": "Batter / Pitcher Lab",
+      "status": "in_progress",
+      "updated_at": "2026-12-05",
+      "document": "docs/RESEARCH_WORKBENCH_ROADMAP.md",
+      "route": "/batters/lab/regression",
+      "summary": "Authorized core batch E1-E2/F1-F3/G1-G3 implemented for both roles. Pitcher101-concept/seven-method shared research UI, role-aware sources and six-year inventory; independent bounded ML workflow with versioned temporal protocol, mean/persistence baselines, validation-first selection and reproducible user-owned jobs. E1/G1/G2 source deliverables done; E2/F1-F3/G3 active pending user UI acceptance. A1-D4 acceptance unchanged. New E3-E6 content-polish slices planned for later; H1 not started. No browser, separate UI server, or replacement/retraining of published Decision/Plus models.",
+      "next_step": "User checks: pitcher Regression data/role/IP/photos; both-role multiple-X fits and invalidation; compatible count GLMs and missingness; both-role ML submission/progress/cancel/history/export; model comparison/coverage/prediction scatter and contained responsive layout. Core implementation through G3 delivered, no visual acceptance inferred. Next detailed pitcher-content work is planned E3-E6, beginning with user-directed E3 overview design; do not auto-start H1.",
+      "slices": [
+        {
+          "id": "A1",
+          "label": "Slice A1 · Metric and observation contracts",
+          "status": "done",
+          "deliverable": "Freeze research_workbench_v1 metric metadata, role/scope/grain-aware observation schema, API design and component props/events; include two synthetic batter and two pitcher examples.",
+          "verification": "Source-only: 17 focused pytest cases and standalone strict TypeScript compilation passed; UTF-8/JSON/diff checks passed and tracker generated. Other 16 project objects unchanged. No route/UI/model implementation or visual acceptance claimed."
+        },
+        {
+          "id": "A2",
+          "label": "Slice A2 · Batter leaderboard density",
+          "status": "done",
+          "deliverable": "Bound player/numeric widths and reuse shared table density settings without changing PR populations.",
+          "verification": "User explicitly stated A2通過 on2026-12-03; manual acceptance complete. Earlier rejection and MLB200-placeholder diagnosis are historical. Approved ESPN fallback uses verified name+DOB identities; unmatched/failed sources use initials. Source checks are distinct from this user-owned acceptance. No agent browser verification performed."
+        },
+        {
+          "id": "A3",
+          "label": "Slice A3 · Batter source and field inventory",
+          "status": "done",
+          "deliverable": "Inventory all candidate 2021-2026 metrics across raw sources, builders, schema and UI with deduplicated coverage artifacts.",
+          "verification": "Read-only 2021-2026 raw-field and actual player-value coverage produced under data/research/batter_metric_inventory_v1, with catalog/schema-service-API-UI bindings and sample export data/sample/petehub_batter_metric_inventory_v1.json. 116 concepts classified; physical columns and filtered/summary populations remain distinct. No downloads or model fitting."
+        },
+        {
+          "id": "A4",
+          "label": "Slice A4 · Batter definition parity",
+          "status": "done",
+          "deliverable": "Reconcile whiff/contact taxonomy, in-play bunts, competitive cutoffs, BBE denominators and API exposure.",
+          "verification": "Original 76-case/common-case checks retained as history. Follow-up 46 targeted tests and vue-tsc pass: official expected-stat CSV/schema/year/identity validation, atomic previous-snapshot preservation, no GET downloads, cache invalidation, pipeline/freshness integration and API metadata. 2026 before: xBA/xSLG 265 null each, xwOBA 8/465; after: all three 0/465. Official x-stats carry PA/BBE/revision metadata; arbitrary splits do not use the season summary. UI acceptance remains with user."
+        },
+        {
+          "id": "B1",
+          "label": "Slice B1 · Shared Regression workbench",
+          "status": "done",
+          "deliverable": "Extract generic UI and observation adapters while retaining linearRegression.ts as the mathematical core.",
+          "verification": "User accepted recent UI on2026-12-03 and requested next C slices. Headshot points/source fallback restored after prior rejection; prior numeric/source checks and vue-tsc pass. Acceptance recorded from user, without agent browser automation."
+        },
+        {
+          "id": "B2",
+          "label": "Slice B2 · Batter Regression dataset",
+          "status": "done",
+          "deliverable": "Publish registry-driven compatible batter-season/context datasets with bounded versioned caches.",
+          "verification": "User explicitly said 過關 on2026-12-04; scoped B2 accepted.2026:662rows,94/117 available;23 user-approved unsupported/non-scalar/alias/context concepts retain reasons.35 prior source tests and v3 admission evidence retained. Later grain audit separates85 event-supported concepts(67active,16spatial,2alias/context) from26 summary-only,1age,5source-limited; no per-pitch raw-column count or full Pitcher inventory claimed. New pure-video work is separate pending acceptance; D1 not started."
+        },
+        {
+          "id": "B3",
+          "label": "Slice B3 · Standalone Batter Regression",
+          "status": "done",
+          "deliverable": "Add /batters/lab/regression with searchable axes, coverage, plots, results and Lab/Personal context links.",
+          "verification": "User accepted recent UI on2026-12-03. Standalone Regression with shared workbench, filters/query/generation protection; disliked plain Batter Lab link removed. Prior source/type checks retained. B2 unavailable axes remain an implementation limitation, not silently marked complete by UI acceptance."
+        },
+        {
+          "id": "B4",
+          "label": "Slice B4 · Migrate existing Regression consumers",
+          "status": "done",
+          "deliverable": "Use the shared workbench in Stuff Attack and Swing Timing while preserving each research question and filters.",
+          "verification": "User accepted recent UI on2026-12-03. Stuff/Timing use shared workbench while retaining context, curves/profile/3D/matrix; photos restored after earlier rejection. Prior12 service tests, adapter/source checks and vue-tsc retained; no agent visual acceptance substituted."
+        },
+        {
+          "id": "C1",
+          "label": "Slice C1 · Official summary source manifests",
+          "status": "done",
+          "deliverable": "Collect verified missing official summary/BBE references with source URLs, parameters, fingerprints and coverage.",
+          "verification": "First2026 batch complete: Bat Tracking660 rows(partial one player's undefined rates), Batted Ball658 rows(all14rates+BBE); every official ID matches local. URL/parameters/grain/field denominator/hash/year evidence/source-date-cap and unknown-through recorded.2021-2026 coverage explicitly distinguishes not-collected and pre2023 unavailable. Immutable raw+normalized snapshots, revision pointer and stale/unavailable failure states;3 focused tests pass including previous-snapshot preservation and revisions. Source data only, not UI admission; no historical backfill."
+        },
+        {
+          "id": "C2",
+          "label": "Slice C2 · Batted-ball calculations",
+          "status": "done",
+          "deliverable": "Create shared BBE plus 14 proportions and validated spray-direction classification builders.",
+          "verification": "Shared all-BBE accounting and official season14rates retained. Follow-up2026 official hfPull event membership joined by game/AB/pitch/batter:124611/124620 localBBE labeled,9 remain null. All658 player direction counts match summary;657 have all9 direction/cross counts exact,one player's one null bb_type remains unclassified. Davis104/63/31;GB/AIR cross44/60,25/38,4/27.13 focused tests and actual service checks passed; user accepted2026 filters. hc angle candidate remains diagnostic only; SVG/physical coordinate and boundary calibration not performed. Old8 local/summary BBE differences are historical evidence,not proof of revisions' causes."
+        },
+        {
+          "id": "C3",
+          "label": "Slice C3 · Batted-ball research page",
+          "status": "done",
+          "deliverable": "Add /batters/lab/batted-ball grouped table and context links, registering released metrics in Regression.",
+          "verification": "Implemented grouped /batters/lab/batted-ball table/API, year/BBE/team/player/search filters,null-last sorting,44px avatars,bounded columns and Personal context/Lab links. Distribution tendencies are neutral:no fabricated favorable PR/heatmap.14 official season metrics admitted into shared Regression with officialBBE support;2026 available axes65->79.13 backend tests and vue-tsc pass;2026 disk cache prepared26.389s,disk hit0.822s. UI/links/scroll/source display acceptance pending user. Superseding user acceptance2026-12-05: all outstanding A-D4 items from the preceding audit passed. This scoped UI/source-limitation acceptance closes this slice; no assistant browser test,per-device timing or precise30-park/historical-completeness certification inferred."
+        },
+        {
+          "id": "D1",
+          "label": "Slice D1 · Venue-year sources",
+          "status": "done",
+          "deliverable": "Inventory per-BBE coordinates, event identity and video mapping coverage; create actual-game venue mapping and versioned distance, wall-height and outline source manifests.",
+          "verification": "Source inventory complete:2021-26 official schedules and Savant dimensions with immutable SHA snapshots,30-team primary dimension coverage each year,31 current physical-outline source IDs and explicit special/historical gaps. All2022-26 local BBE map to actual game venues;2021 retains126 BBE across3 conflicting/resumed venues. No team inference or final-game venue forced onto all pitches. data/sample/petehub_ballpark_d1_d2_v1.json and roadmap28.1 preserve per-year rawXY/video identities. Only PNC2026 geometry enabled; source inventory does not certify visual alignment."
+        },
+        {
+          "id": "D2",
+          "label": "Slice D2 · PNC Spray Chart pilot",
+          "status": "done",
+          "deliverable": "Calibrate a shared PNC Spray Chart embedded in Batter Personal: common SVG coordinates, infield/outfield and venue anchors, handedness-aware direction reference lines, per-event information and existing video-player selection; retain explicit Hits-only/all-BBE and actual-venue scopes.",
+          "verification": "Implemented shared Personal/Lab PNC2026/Davis pilot with official full_spray feet validated by play_id/date/event/count/rawHC.198 BBE/184 points; PNC112/103. Legacy affine rejected(RMSE21.32ft); source LF/CF/RF anchor residuals<1ft,gap rays diagnostic only due unspecified angles. SharedSVG frame,90ft bases,reference lines,result colors,hover/select info,shared video,missing-point list,zoom/pan and actual-venue vs generic scopes.9 spray+4 dataset pytest,Nodegeometry/filters,7 old-stat/state parity cases and vue-tsc pass. User alignment/interaction acceptance pending; no browser or new UI server. Superseding user acceptance2026-12-05: all outstanding A-D4 items from the preceding audit passed. This scoped UI/source-limitation acceptance closes this slice; no assistant browser test,per-device timing or precise30-park/historical-completeness certification inferred."
+        },
+        {
+          "id": "D3",
+          "label": "Slice D3 · Multi-venue Spray Charts",
+          "status": "done",
+          "deliverable": "Expand the accepted pilot to source-supported venue-year configurations with explicit unavailable fallbacks.",
+          "verification": "Section31: user explicitly approved uncalibrated official artwork with error/year labels.2026 strict source-checked primary homes19->20 via correctly parsed/transformed Citi SVG;fixed1ft gate unchanged. Other10 primary homes use separate official reference paths,not marked enabled/precise. Historical years disclose current artwork and unverified configuration;8 special venue IDs retain generic.18 focused SVG/source/cache pytest,Node checks and Vue typecheck pass;Davis/Judge event/venue/point hashes unchanged. data/sample/petehub_ballpark_geometry_repair_v1.json lists per-year inventory. Visual/user acceptance pending;no browser. Superseding user acceptance2026-12-05: all outstanding A-D4 items from the preceding audit passed. This scoped UI/source-limitation acceptance closes this slice; no assistant browser test,per-device timing or precise30-park/historical-completeness certification inferred."
+        },
+        {
+          "id": "D4",
+          "label": "Slice D4 · Refresh and performance integration",
+          "status": "done",
+          "deliverable": "Attach datasets and venue artifacts to existing atomic/retry/freshness workflow with versioned invalidation.",
+          "verification": "Five stages integrated into existing daily_update lock/heartbeat/log/retry:ballpark_sources,batter_spray_sources,batter_supplement_sources,batter_direction_labels,batter_research_artifacts.2026 source/artifact/freshness runs completed;2 timeouts resumed with656 successful sources reused. Atomic previous-good snapshots,dependent-stage blocking,weekly static/revision checks,input/code/source cache invalidation,coalescing/boundedLRU and stale visibility implemented.26 focused pytest,Node checks and Vue typecheck pass. Historical jobs explicit-year/resumable,not automatically all backfilled;UI acceptance remains user-owned. Superseding user acceptance2026-12-05: all outstanding A-D4 items from the preceding audit passed. This scoped UI/source-limitation acceptance closes this slice; no assistant browser test,per-device timing or precise30-park/historical-completeness certification inferred."
+        },
+        {
+          "id": "E1",
+          "label": "Slice E1 · Pitcher full metric inventory",
+          "status": "done",
+          "deliverable": "Expand the existing 35-metric Explorer registry to all verified compatible pitcher measurements and aggregates. Include opponent results, expected stats allowed, batted-ball quality and directional profiles; retain PA/AB/BBE/swings denominators and source-specific taxonomy.",
+          "verification": "Six-year101-concept inventory plus every raw source column disposition; 2021-2026 per-field coverage, formulas/units/support/provenance, one player-season identity. Actual pitcher rows909/871/863/855/873/868; available concepts67/67/68/68/68/95. Legacy35 retained with correct outs/3 in new adapter; external/dashboard/Plus/Stamina/local/direction sources separated, no invented values. Evidence data/research/research_workbench_eg_v1/pitcher_inventory_YEAR.json. Full-year, mixed role and tracking-era constraints explicit."
+        },
+        {
+          "id": "E2",
+          "label": "Slice E2 · Pitcher Regression expansion",
+          "status": "active",
+          "deliverable": "Upgrade /lab/pitcher-metrics using the shared workbench and pitcher adapter, preserving existing URLs. Publish admitted contact-allowed metrics using the same role-aware registry.",
+          "verification": "Implemented on preserved /lab/pitcher-metrics URL using existing shared RegressionWorkbench, query/sample filters, role support, photos, source/missingness catalog and axis data table. Old metric-explorer API remains compatible. Source/Vue checks pass; new UI requires user acceptance."
+        },
+        {
+          "id": "E3",
+          "label": "Slice E3 - Pitcher Personal overview and standard detail",
+          "status": "planned",
+          "deliverable": "After core G3 review: inventory retained personal content, design overview/core metrics/annual Standard/trends and source parity; user directs visual arrangement.",
+          "verification": "Planned content-polish extension; not silently included in the current core tooling implementation or marked accepted."
+        },
+        {
+          "id": "E4",
+          "label": "Slice E4 - Pitcher allowed-contact and spray profile",
+          "status": "planned",
+          "deliverable": "After E3: deepen allowed outcomes/expected/contact quality/type-direction splits and supported shared actual-venue spray/point/video content.",
+          "verification": "Planned content-polish extension; not silently included in the current core tooling implementation or marked accepted."
+        },
+        {
+          "id": "E5",
+          "label": "Slice E5 - Pitcher Zone and Discipline detail",
+          "status": "planned",
+          "deliverable": "After E3: role-aware shared pitch filtering, independent Zone/Discipline state, A/B/Treemap/context metrics, source support and performance.",
+          "verification": "Planned content-polish extension; not silently included in the current core tooling implementation or marked accepted."
+        },
+        {
+          "id": "E6",
+          "label": "Slice E6 - Pitcher leaderboard and cross-page consistency",
+          "status": "planned",
+          "deliverable": "After E3-E5: shared density/avatar/PR rules, source/formula parity across Personal/Lab/leaderboards and user-owned acceptance.",
+          "verification": "Planned content-polish extension; not silently included in the current core tooling implementation or marked accepted."
+        },
+        {
+          "id": "F1",
+          "label": "Slice F1 · Multivariable OLS",
+          "status": "active",
+          "deliverable": "Add multiple X / one Y to the shared workbench with backend fitting, coefficients, adjusted R-squared, residuals and declared robust uncertainty; initially one season/player and equal weighting.",
+          "verification": "Server-versioned multiple-X OLS with HC3 intervals, rank/VIF/condition, complete-case exclusions, adjusted R2/residuals and source/data/code export. Known coefficient/source tests and actual both-role fits passed. Conditional adapters not submitted as season fits. Shared panel implemented; manual UI pending."
+        },
+        {
+          "id": "F2",
+          "label": "Slice F2 · Regularized regression",
+          "status": "active",
+          "deliverable": "Add Ridge then Elastic Net with separate descriptive/predictive use, development-only preprocessing and tuning, fixed task/split/seed and reproducible comparison artifacts.",
+          "verification": "Fixed-alpha descriptive Ridge/Elastic Net in shared panel; temporal prediction tuning is separated in G2, train-only preprocessing and fixed validation grid. Coefficients in native units, no ordinary OLS p-values. Numeric and actual both-role fits pass; manual UI pending."
+        },
+        {
+          "id": "F3",
+          "label": "Slice F3 · Eligible GLM and nonlinear models",
+          "status": "active",
+          "deliverable": "Admit compatible Binomial/count GLM and spline/GAM one by one; extend grain/group/uncertainty contracts before supporting repeated or pitch-level observations.",
+          "verification": "Compatible registered success/trials Binomial, count/exposure Poisson and fixed-alpha1 Negative Binomial plus four-knot cubic-spline Ridge implemented. Not full GAM inference or repeated-pitch modeling. Exposure/rank/constant/support guards and actual role fits passed; UI pending."
+        },
+        {
+          "id": "G1",
+          "label": "Slice G1 · ML task and temporal dataset protocol",
+          "status": "done",
+          "deliverable": "Freeze role-aware target, feature clock, horizon, populations, snapshots, temporal splits, baselines and group/purge rules before model jobs.",
+          "verification": "Frozen protocol v1 retained as attempt0; v2 explicitly adds player prior-season persistence baseline after exposed smoke diagnostics. Train2021->22,validation2022->23,test2023->24; no2025/26 ML. Revised data/exposure/survivor and complete-contribution limitations explicit, fixed local feature whitelist and common cohorts. No untouched holdout claim."
+        },
+        {
+          "id": "G2",
+          "label": "Slice G2 · Controlled ML execution and comparison",
+          "status": "done",
+          "deliverable": "Reuse existing job/cache patterns for bounded submit/cancel/progress/artifacts, fixed seeds/hashes and limited linear/RF/HGB comparisons.",
+          "verification": "SQLite owner-isolated bounded queue and supervised killable hidden worker:1global running,2queued,2live/user,55s timer,8features,2000rows/split,single-thread. Cancel/restart/timeout/ownership/atomic-lock retry tests; actual both-role v2 jobs completed, failed attempt retained. Frozen per-job code/protocol copies+hashes, data/splits/selection before test, predictions/runtime/artifact preserved. No scheduler or published-model replacement."
+        },
+        {
+          "id": "G3",
+          "label": "Slice G3 · Shared ML experiment workflow",
+          "status": "active",
+          "deliverable": "Provide distinct ML task/job/results workflows under Batter and Pitcher Labs sharing registry, job state and result components.",
+          "verification": "Separate shared MLExperimentWorkbench at /batters/lab/ml and /lab/pitcher-ml, Lab/Regression links, supported-feature selection, submit/poll/cancel/history/export, baseline/validation/test comparison, exclusion/importance and selected-model photo diagnostic scatter. Source setup/race tests and Vue types pass; user UI acceptance pending."
+        },
+        {
+          "id": "H1",
+          "label": "Slice H1 · Release and handoff",
+          "status": "planned",
+          "deliverable": "Consolidate dataset/API/type checks, reproducibility and explicit accepted/pending states for independently deliverable A-G phases.",
+          "verification": "Pending: scoped gates for prior slices; source checks do not certify UI, model validity or all-venue calibration."
+        }
+      ]
+    },
     {
       "id": "batter-comparison-slices",
       "title": "Batter Comparison & Research",
@@ -58,845 +406,1847 @@
       ]
     },
     {
-  "id": "pitcher-decision-support",
-  "title": "換投決策與預警研究 / Pitcher Decision Lab",
-  "area": "Pitcher Lab",
-  "status": "in_progress",
-  "updated_at": "2026-11-21",
-  "document": "docs/PITCHER_DECISION_SUPPORT.md",
-  "route": "/lab/decision-support",
-  "summary": "16.1–16.3探索回測交付51/58；整合提醒、共同截點人選與下一PA／固定半局情境另版完成。正式策略效益未通過、2025封存。",
-  "next_step": "使用者驗收Lab#exploratory-replay單場提醒與實際換投時間軸；依支持與敏感度結果決定正式效益修訂。原15.4資格保留，16主項進行中，17–21未啟動。",
-  "phases": [
-    {
-      "id": "data",
-      "title": "01 資料前處理與補齊",
-      "description": "先確認缺什麼、來源能否回溯，再建立完整事件與可用名單。"
-    },
-    {
-      "id": "features",
-      "title": "02 歷史指標與當下狀態",
-      "description": "所有能力、負荷與局面指標都只使用決策前已知的資料。"
-    },
-    {
-      "id": "models",
-      "title": "03 預期價值與選項比較",
-      "description": "從打席結果分布推導 xWPA、xRE24，先研究續投與換投。"
-    },
-    {
-      "id": "validation",
-      "title": "04 穩健性與歷史部署",
-      "description": "檢查選擇偏差、樣本支持、校準與不確定性，再凍結測試。"
-    },
-    {
-      "id": "product",
-      "title": "05 儀表板與預警整合",
-      "description": "先呈現狀態，再依有證據支持的替代選項提供決策提示。"
-    }
-  ],
-  "experiment": [
-    {
-      "years": "2021–2023",
-      "role": "訓練",
-      "detail": "擴張時間窗產生樣本外特徵；最早資料不足時保留暖機期。"
-    },
-    {
-      "years": "2024",
-      "role": "Validation",
-      "detail": "選模型、校準、燈號與拒絕判斷門檻，完成後凍結。"
-    },
-    {
-      "years": "2025",
-      "role": "Test",
-      "detail": "本研究凍結後的一次測試；既有模型用過此年，須先重建上游。"
-    },
-    {
-      "years": "2026",
-      "role": "歷史部署模擬",
-      "detail": "已被研究過的資料，只能稱回溯影子評估。"
-    },
-    {
-      "years": "2027+",
-      "role": "前瞻影子驗證",
-      "detail": "凍結後的新資料；通過預先設定的證據門檻才考慮產品晉升。"
-    }
-  ],
-  "guardrails": [
-    "初版限定例行賽、合法打席間的投手續投／換投；打席中換投與特殊角色分層處理。",
-    "已觀測的換投與續投都要建樣本；官方換人事件、可用牛棚與零球事件仍待補齊。",
-    "全場 Stamina、季末能力與接手後才知道的球質不能用於當下決策；缺值不補成 100。",
-    "現行正式 Plus 模型訓練至 2025，現有成績僅供覆蓋盤點；嚴格測試須另建時間一致版本。",
-    "xWPA 以己方勝率差計，xRE24 先限定當前半局且守方越高越好；比較選項使用相同評估終點。",
-    "負 WPA、高 LI 或單項分數下降不直接等於應換投；三項狀態不強制合成一個體力分數。",
-    "資料不足或替代選項缺乏歷史支持時拒絕推薦；既有 Stamina／Performance State 正式版本與晉升門檻保留。"
-  ],
-  "slices": [
-    {
-      "id": "P0",
-      "phase": "data",
-      "label": "P0 · 研究規劃與 Lab 入口",
-      "status": "done",
-      "depends_on": [],
-      "deliverable": "建立單一規劃文件、追蹤紀錄及投手 Lab 研究頁，呈現五階段、依賴、覆蓋與驗證條件。",
-      "verification": "2026-11-12 使用者明確回覆『通過 開始slice1』，規劃頁人工驗收完成。先前一次 vue-tsc 與計畫／文件一致性來源檢查通過。",
-      "acceptance": "頁面能區分盤點完成、規劃待驗與未開始研究，不呈現虛構預測或可啟動訓練的按鈕。"
-    },
-    {
-      "id": "0",
-      "phase": "data",
-      "label": "Slice 0 · 六年資料覆蓋盤點",
-      "status": "done",
-      "depends_on": [],
-      "deliverable": "取出本機例行賽逐打席觀測、換投序列、WPA／RE 來源完整率、LI 參考支持及 Plus／三項狀態覆蓋。",
-      "verification": "2026-11-12：4,284,184 球、1,099,489 個觀測 PA、96,248 次觀測投手更換；六年鍵唯一、球數與登板更換數核對通過。",
-      "acceptance": "保留 357 次打席中換投、598 個無終結事件序列及稀疏 LI 標記；不聲稱完整官方決策集。",
-      "evidence": "data/research/decision_support_audit_20261112/coverage_report.json"
-    },
-    {
-      "id": "1",
-      "phase": "data",
-      "label": "Slice 1 · 賽程、來源版本與缺漏清單",
-      "status": "done",
-      "depends_on": [
-        "0"
-      ],
-      "deliverable": "核對 2021–2026 官方賽程、比賽完成狀態、日期與事件範圍；輸出逐年缺場、缺日、缺事件與來源版本清單。",
-      "verification": "2026-11-12：保存 6 份公開賽程 URL／UTC／SHA 快照；14,577 場完成賽程、唯讀 DB 與既有 feed 核對，缺場／缺日皆 0，排除 3 場取消。定位 2 場合計 249 個實投鍵差異、3 場再見 balk 比分語意與 14,017 個編號不匹配；3 項局部測試及六年資料一致性檢查通過。2026-11-14 使用者授權繼續後續 Slices；未將授權推定為所有新畫面驗收通過。",
-      "acceptance": "分清真實零事件、未完成比賽與尚未取得資料；先估補抓量與來源合法可用性。",
-      "evidence": "data/sample/petehub_pitcher_decision_slice1_audit_v1.json"
-    },
-    {
-      "id": "2",
-      "phase": "data",
-      "label": "Slice 2 · 原始事件與追蹤資料補齊",
-      "status": "done",
-      "depends_on": [
-        "1"
-      ],
-      "deliverable": "按缺漏清單逐年分批補比賽事件、投球與換人紀錄；保存原始快照、來源與可續跑清單。",
-      "verification": "2026-11-14：僅針對兩場比賽補抓公開 Statcast CSV；2024 game 746731 由 319 增為 320 筆，2026 game 823244 由 10 增為 258 筆。兩場 DB、年度 CSV 與來源 metadata 已同步，原始檔與 SHA 備份保留；CSV 往返讀取一致，其他比賽資料指紋不變。正式 Plus／Stamina 產物未重訓或覆寫。",
-      "acceptance": "精確鍵去重、筆數核對與可重跑；不可取得的追蹤欄位保留缺值，不插補成實測資料。",
-      "evidence": "data/sample/petehub_pitcher_decision_slice2_v1.json"
-    },
-    {
-      "id": "3",
-      "phase": "data",
-      "label": "Slice 3 · 打席與換人事件正規化",
-      "status": "done",
-      "depends_on": [
-        "2"
-      ],
-      "deliverable": "統一投球、打席、登板與決策事件鍵；區分局間、打席間、打席中、零球事件、續投與特殊換人原因。",
-      "verification": "2026-11-14：建立 14,577 場、4,866,152 個官方事件、4,270,416 顆實投、1,099,754 個 play 與 125,429 個登板段；登板段包含零球與重新上丘，不等於正式出賽數 G。六年面對打者數 BF 與既有官方帳本一致，事件／決策鍵無重複，WPA／RE 結果只在 play 層保存一次；七局、跨局與來源時間異常均保留標記。",
-      "acceptance": "WPA／RE24 每事件只計一次；處理跨局、繼承跑者、再見與未完成 PA，並建立年度合法換投規則。",
-      "evidence": "data/sample/petehub_pitcher_decision_slice3_v1.json"
-    },
-    {
-      "id": "4",
-      "phase": "data",
-      "label": "Slice 4 · 負荷與角色歷史",
-      "status": "done",
-      "depends_on": [
-        "3"
-      ],
-      "deliverable": "依球員 ID 跨隊、跨角色累積近 1／3／7／14 日用球、連續登板、休息間隔、跨局及先發轉後援歷史。",
-      "verification": "2026-11-14：建立 125,412 個投球 session；近 1／3／7／14 日用球只計決策前已觀測實投，同日多場依 UTC 事件時間排序。200 個抽樣時點的四種滾動窗與獨立逐筆計算一致；1,066,310 列現任投手候選負荷與精確 SQL 視窗比較差異皆為 0。三場來源時間異常、2021 年初歷史不足與角色未知皆另有旗標。",
-      "acceptance": "當日多場依事件時間區分；不使用稍後登板、未來角色或受傷資訊；曾先發不自動增加體力。",
-      "evidence": "data/sample/petehub_pitcher_decision_slice4_v1.json"
-    },
-    {
-      "id": "5",
-      "phase": "data",
-      "label": "Slice 5 · 當時可用牛棚與候選集合",
-      "status": "done",
-      "depends_on": [
-        "3",
-        "4"
-      ],
-      "deliverable": "重建當日有效名單、已使用球員、合法可用人選與名單信心，記錄熱身及身體狀態未知。",
-      "verification": "2026-11-14：使用完整官方比賽日球員名單建立名義牛棚候選，未以稍後實際登板者倒推選項。72 組指定日期 active-roster 覆核中，66 組一致、6 組衝突；其他日期仍保留未逐日驗證標記。候選附嚴格過去負荷與角色歷史，熱身／身體狀態維持 null，所有個別排名允許值皆為 false；未宣稱名義候選等於實際可用牛棚。使用者已授權接續 Slice 6–10。",
-      "acceptance": "不得用稍後真的登板者倒推可用牛棚；名單不足時只做狀態觀測，不排名個別替代投手。",
-      "evidence": "data/sample/petehub_pitcher_decision_slice5_v1.json"
-    },
-    {
-      "id": "6",
-      "phase": "features",
-      "label": "Slice 6 · 時間切分與上游模型契約",
-      "status": "done",
-      "depends_on": [
-        "3",
-        "4"
-      ],
-      "deliverable": "凍結外層年份、暖機期、擴張窗、特徵可知時間與模型版本；重建 prior-only 主要速球及球員基準。",
-      "verification": "2026-11-14：訓練前凍結四個擴張／固定參考期；主要速球只取此前已結束登板，模型標籤只用 cutoff 前已結束比賽。訓練、參考與決策時點檢查無違規；正式模型 metadata SHA 不變。修正代跑誤改打者的 parser 並保存逐欄清單；27 顆來源打者身分歧異另列。前置特徵與結果標籤分檔，資料不足保留暖機或缺值。",
-      "acceptance": "所有訓練、標準化、補值與基準都遵守 cutoff；時間截斷檢查不得讀取未來事件。",
-      "evidence": "data/sample/petehub_pitcher_decision_slice6_v1.json"
-    },
-    {
-      "id": "7",
-      "phase": "features",
-      "label": "Slice 7 · 歷史 Stuff+／Location+ 補算",
-      "status": "done",
-      "depends_on": [
-        "2",
-        "6"
-      ],
-      "deliverable": "使用時間一致的獨立版本按年補算兩項指標；產生樣本外特徵、涵蓋率、模型指紋與失敗原因。",
-      "verification": "2026-11-14：六年研究 Plus 已補算；2021 上半年暖機，2024–2026 使用截至 2023 年底的凍結模型，未使用 2025／2026 結果調參。研究 Location 預測位置／情境價值，研究 Stuff 預測扣除位置／情境後的物理殘差，與正式方法分開。保存逐球可用性、模型與指紋；2024 物理殘差增量很小，未晉升正式模型。",
-      "acceptance": "正式快取不覆寫；2025 測試特徵不來自使用過 2025 結果的模型；2021 早期不足時明示暖機。",
-      "evidence": "data/sample/petehub_pitcher_decision_slice7_v1.json"
-    },
-    {
-      "id": "8",
-      "phase": "features",
-      "label": "Slice 8 · 先發單場 prefix 三項狀態",
-      "status": "done",
-      "depends_on": [
-        "4",
-        "7"
-      ],
-      "deliverable": "重建截至每個合法決策點的 Quality、Physical、Command，保留區間、可靠度與已觀測窗口。",
-      "verification": "2026-11-14：先發前 20 球建立同球種基準、至少另觀測 15 球；只用當下已結束的投球，並嚴格早於決策點接入。Quality／Physical／Command 分開，保留支持比例、近似 80% 抽樣區間及收縮權重；中斷重新暖機。2024 已觀測 prefix 路徑比較優於純用球數／近期負荷基準，但下一段預測與換投效益未驗證，不提供合成電量。",
-      "acceptance": "不得以全場結算回填前段；前 20 球不足與晚段缺支持要保留 unavailable，三項尺度不任意拉伸。",
-      "evidence": "data/sample/petehub_pitcher_decision_slice8_v1.json"
-    },
-    {
-      "id": "9",
-      "phase": "features",
-      "label": "Slice 9 · 牛棚短登板狀態",
-      "status": "done",
-      "depends_on": [
-        "4",
-        "7"
-      ],
-      "deliverable": "建立歷史同球種基準、當日前幾球更新與角色部分池化；納入近期用球及長中繼／先發轉任背景。",
-      "verification": "2026-11-14：牛棚前 5 球建立同球種基準、至少再觀測 5 球，向歷史角色預期收縮；納入嚴格過去用球、休息、連續日、同日登板、角色／長局數背景及最近打席邊界 PA-LI。2024 已與純用球數及近七日用球＋休息基準比較。候選另附決策前已結束登板的觀測狀態，不讀本場前五球；短登板與歷史不足保留缺值，個別排名關閉。",
-      "acceptance": "與簡單近期負荷基準比較；候選後援使用登板前能力，不使用本場接手後的實測球質。",
-      "evidence": "data/sample/petehub_pitcher_decision_slice9_v1.json"
-    },
-    {
-      "id": "10",
-      "phase": "features",
-      "label": "Slice 10 · WE／RE／LI 時間一致參考",
-      "status": "done",
-      "depends_on": [
-        "3",
-        "6"
-      ],
-      "deliverable": "建立固定歷史 WE、24 壘包出局 RE 與有收縮的 LI，保存參考期、稀疏支持與預測校準。",
-      "verification": "2026-11-14：建立歷史中性 WE、24 壘包出局／延長賽收縮 RE，以及過去完成打者轉移的研究 PA-LI。各參考期以已結束比賽訓練，固定內層時間切分校準；七局、再見、終局及延長賽跑者規則有檢查。每個官方決策皆有列，暖機／不可靠來源不填分，缺 LI 不補 1；2024 WE Brier 0.157961、log loss 0.472171。前置與實現結果分檔，尚未訓練 xWPA／xRE24 行動模型。",
-      "acceptance": "不以同年全季結果建立當年的決策特徵；核對方向與終局邊界，不把缺 LI 補成有證據的 1。",
-      "evidence": "data/sample/petehub_pitcher_decision_slice10_v1.json"
-    },
-    {
-      "id": "11",
-      "phase": "models",
-      "label": "Slice 11 · 決策樣本庫與探索分析",
-      "status": "done",
-      "depends_on": [
-        "5",
-        "8",
-        "9",
-        "10"
-      ],
-      "deliverable": "整合合法續投與換投機會、前置特徵、候選及固定範圍結果；分析用球、球質變化、LI 與教練選擇。",
-      "verification": "2026-11-18：1,099,754 個原始邊界納入 824,462 個（741,172 續投、83,290 換投）；823,879 個有可用半局 WPA。六年主鍵、候選對帳與時間檢查零違規；結果標籤按時間與來源缺漏保留空值，24 組角色／年度／行動摘要及排除原因留存。Lab 新區待人工；資料完成與頁面驗收分開。",
-      "acceptance": "公布每年每角色的共同分母與排除原因；分開結果相關性與決策效果，不只保留換投樣本。",
-      "evidence": "data/sample/petehub_pitcher_decision_slice11_v1.json"
-    },
-    {
-      "id": "12.1",
-      "phase": "models",
-      "label": "Slice 12.1 · 決策起點與轉移標籤清洗",
-      "status": "done",
-      "depends_on": [
-        "11"
-      ],
-      "deliverable": "核對 1,371 筆 play 起點／決策局面差異及 1,527 筆零球故意四壞，建立從決策時點起算的打席轉移與固定半局標籤；確認自動跑者、決策前跑壘事件、再見、局末、七局與打席中換投的分流規則。保存原始標籤、版本與逐列修正／排除理由。",
-      "verification": "2026-11-18：824,462 個事件起點對帳，1,371 筆差異分為 789 自動跑者放置與 582 其他決策前事件，起點核對失敗 0。重新計算從決策點起算的研究標籤，823,999 筆轉移可靠，2,066 筆故意四壞分流後一般打席有效 821,933。半局／時間與來源不可靠者保留原始列及旗標。局部起點與故意四壞回歸檢查通過。",
-      "evidence": "data/sample/petehub_pitcher_decision_slice12_1_v1.json",
-      "acceptance": "分開列出可確認修正、合法特殊事件、未確認來源與缺值，各類加總回 Slice 11 分母；打席／半局起點一致，標籤可用時間晚於決策；故意四壞有獨立處理規格，轉移後比分／出局／壘包合法。未取得可靠來源的個案保留標記並退出相應基準。"
-    },
-    {
-      "id": "12.2",
-      "phase": "models",
-      "label": "Slice 12.2 · 特徵 coverage 與條件式補齊清單",
-      "status": "done",
-      "depends_on": [
-        "12.1"
-      ],
-      "deliverable": "建立逐欄字典及 year×SP/RP×續投/換投 coverage，另以決策×候選為分母稽核候選；分類未計算、對位失敗、原始追蹤缺漏、早期歷史不足、當場球數不足、超出模型支持與真實零值。對可重算欄位安排本機重算；對需外部來源者先保存來源可行性、下載範圍、成本及補後預期覆蓋。",
-      "verification": "2026-11-18：逐年×角色×行動的逐欄非空／有效支持／真零與候選獨立分母、型別／單位／缺值規則已保存。已核對 14,577 個既有官方快照 SHA；2020 唯一完成例行賽 898 場，單場 Statcast 小樣本 174 列，來源 URL／UTC／SHA 保存。更早整季補抓與重建成本、可改善項目及無法消除的當場支持限制列入條件式清單。",
-      "evidence": "data/sample/petehub_pitcher_decision_slice12_2_v1.json",
-      "acceptance": "每欄列出原始可用、可靠支持、暖機／回退及最終模型可用分母。2021 年初歷史與 14 日左截斷保留標記；如需要擴大 2021 早期 coverage，先評估 2020 或更早資料可否形成完整訓練參考及跨年負荷，不能僅補前幾天即宣稱全部可算。後續各 adapter 均重報實際 coverage；補抓來源須有明確實作範圍。"
-    },
-    {
-      "id": "12.3",
-      "phase": "models",
-      "label": "Slice 12.3 · 決策前投打能力與手別摘要",
-      "status": "done",
-      "depends_on": [
-        "12.2"
-      ],
-      "deliverable": "用 MLBAM ID 和嚴格早於決策且已完成的打席建立投手／打者歷史 K、BB、HBP、HR、安打及出局結果分布、樣本數與觀測期間，接入投球手別、實際打擊側與左右拆分。統一現任與候選投手的能力欄位，記錄來源、截止時間、身分對位及冷啟動狀態。",
-      "verification": "2026-11-18：1,091,590 個可靠已完成打席建立投手角色／打者與左右拆分累積歷史；824,462 個決策各有投手及打者資料列，手別及預期站側覆蓋 100%。2022–2026 能力比率含凍結參考回退皆有值；2021 冷啟動保留缺值。保存自身樣本與回退狀態，原始排除逐列對帳；嚴格時間檢查零違規，同時刻／未來資料及左右開弓局部檢查通過。列冊手別可能事後修訂、左右開弓反側假設已揭露。",
-      "evidence": "data/sample/petehub_pitcher_decision_slice12_3_v1.json",
-      "acceptance": "缺打擊側或手別保留 unknown；避免把當球事後結果、未來打席或完整球季率帶入。角色／手別／聯盟先驗與收縮參數只用訓練期估計，分開公布球員自身支持與先驗回退 coverage。中途換投的責任與打席歸屬沿官方帳本，歧義有排除理由；加入未來資料不得改變已凍結的過去特徵。"
-    },
-    {
-      "id": "12.4",
-      "phase": "models",
-      "label": "Slice 12.4 · 研究 Plus 與三項狀態特徵接線",
-      "status": "done",
-      "depends_on": [
-        "12.2",
-        "12.3"
-      ],
-      "deliverable": "將決策前已完成投球的研究 Stuff／Location 摘要、樣本數、來源 cutoff 與模型版本接成可用特徵。補齊 Quality／Physical／Command adapter 的區間、收縮權重、觀測時間、球數範圍和缺值原因；準備 Slice 13 的單項與組合消融欄位。",
-      "verification": "2026-11-18：六季同登板決策前 Stuff／Location 累積均值與有效 n、模型／cutoff，三項原始區間及收縮權重已接入。2024 Stuff／Location 摘要皆有 138,041／138,080 筆；三項狀態原始覆蓋與缺值保留。時間／區間／主鍵檢查通過，局部檢查確認同時刻與稍後投球不進摘要；未訓練增益或行動模型。",
-      "evidence": "data/sample/petehub_pitcher_decision_slice12_4_v1.json",
-      "acceptance": "全場正式成績缺檔與研究 prefix 缺值分開列帳。先發 35 球／後援 10 球、100／60 球上限及重新暖機規則明示；保留原始缺值與獨立支持旗標。逐球摘要嚴格早於決策，缺測球不補 100；同季模型版本與時間對位檢查通過。Slice 12 的核心基準可獨立計算，三項增益在 Slice 13 驗證。"
-    },
-    {
-      "id": "12.5",
-      "phase": "models",
-      "label": "Slice 12.5 · 候選投手歷史與可用性契約",
-      "status": "done",
-      "depends_on": [
-        "12.3",
-        "12.4"
-      ],
-      "deliverable": "統一現任與名義候選的球員能力、角色、前次用球、休息、近 1／3／7／14 日負荷及已結束登板的最後三項狀態。保存名單信心、候選理由、歷史可用時間與缺值；產出角色替代池所需的可用特徵集合及後續個別人選的限制。",
-      "verification": "2026-11-18：六季 824,462 決策與 9,591,008 候選列完成 option_features／observed_features 接線，換投結果對位實際接任者特徵。各年度時間違規、重複鍵與捏造可用性皆 0；逐欄及至少一位／全部候選 coverage 已保存。2024 幾乎全部決策有至少一位具三項狀態，全部候選均有者僅 3.16%；能力含自身／訓練參考回退，不等於個人歷史充分。熱身、醫療、精確異動未知，個別排名關閉。",
-      "evidence": "data/sample/petehub_pitcher_decision_slice12_5_v1.json",
-      "acceptance": "逐候選與逐決策均對帳，報告每欄 coverage 以及至少一位／全部候選有支持的比例；歷史狀態須已結束且可用時間早於決策。熱身、醫療、當日精確異動無可靠來源時維持未知；新增外部來源先完成來源稽核。個別牛棚排名 gate 保持關閉，Slice 14 先評估角色替代池。"
-    },
-    {
-      "id": "12.6",
-      "phase": "models",
-      "label": "Slice 12.6 · 時間切分、缺值與正則化協定",
-      "status": "done",
-      "depends_on": [
-        "12.1",
-        "12.2",
-        "12.3",
-        "12.4",
-        "12.5"
-      ],
-      "deliverable": "在訓練前凍結特徵白名單、目標範圍、類別編碼、未知類別、缺值旗標、必要補值、標準化及 L2／分層收縮候選。按 2021–2023 訓練、2024 驗證、2025 最終測試與 2026 回溯分配用途；建立相同分母的模型比較與按比賽／投手群聚的評估方案。",
-      "verification": "2026-11-18：decision_baseline_v1.2 凍結白名單、輸入／實作 SHA、2021–2023 訓練／2024 選設定／2025 最終測試／2026 評分。中位數＋缺值指示、StandardScaler、未知類別 one-hot 均只 fit 訓練；L2 alpha 0.0001／0.001、能力收縮 0／20 依 2024 選擇，按比賽等總權重與群聚評估。nullable boolean 編碼及再見非 HR 得分限制修正，兩次中止協定與部分產物另存並列 SHA；未變更特徵、時間切分及選模規則。",
-      "evidence": "data/sample/petehub_pitcher_decision_slice12_6_v1.json",
-      "acceptance": "標準化、補值、歷史先驗與模型參數只在各訓練窗 fit；2024 選設定後凍結，2025／2026 結果不能回流選模。缺值處理前後 coverage 與樣本流向可追溯，極端值先查來源，不以全季分位數裁切。觀測行動是監督標籤／選項描述，實際接任者 ID 僅供對位選項特徵；未來實測球質與結果欄位禁止進入預測特徵。"
-    },
-    {
-      "id": "12.7",
-      "phase": "models",
-      "label": "Slice 12.7 · 三層基準與 2024 轉移驗證",
-      "status": "done",
-      "depends_on": [
-        "12.6"
-      ],
-      "deliverable": "建立局面、局面＋用球／負荷、再加投打能力的三層基準，預測打席結果與得分／出局／壘包轉移；沿同一可靠局面參考換算預期價值並列 2024 驗證。保存每列支援／回退、預測、模型與校準版本，以及原始／有效樣本流向。",
-      "verification": "2026-11-18：407,505 訓練／137,699 驗證一般打席，跑者守恆額外排除 0。局面／加負荷／加能力 PA log loss 1.520314／1.519161／1.500242，Brier 0.709403／0.708929／0.701695；保留能力層 alpha=0.001、收縮=20，無迭代上限警告。能力層 joint log loss 1.776664，下一 PA WPA RMSE 5.2783pp、RE24 RMSE 0.502300；價值誤差改善小。逐類校準、稀有轉移支持及 100 次比賽群聚區間完整保存；2024 不是獨立測試，2025／2026 僅保存預測。新摘要畫面待使用者驗收。",
-      "evidence": "data/sample/petehub_pitcher_decision_slice12_7_v1.json",
-      "acceptance": "所有結果機率和為 1，轉移符合出局、壘包、得分與終局規則；相同分母比較 Brier、log loss、校準及 WPA／RE 誤差，稀有事件揭露支持。未通過或增益不明者保留簡單基準。三項狀態的下一段預測增益及個別換投效益分別留 Slice 13、14–16 驗證。"
-    },
-    {
-      "id": "12",
-      "phase": "models",
-      "label": "Slice 12 · 打席結果與局面轉移基準",
-      "status": "done",
-      "depends_on": [
-        "12.7"
-      ],
-      "deliverable": "整合 12.1–12.7 的資料與三層基準，發布逐欄 coverage、特徵契約、時間協定、驗證結果及限制，完成父項結案。",
-      "verification": "2026-11-18：12.1–12.7 資料、候選契約、凍結協定與三層基準整合，逐欄 coverage、樣本流向、2024 機率／合法轉移／價值誤差及限制已發布；正式模型保留，僅研究交付。可作 Slice 13 對照；未開始狀態增益、半局行動價值或個別候選排名。Lab 新摘要僅 source 檢查，視覺驗收交由使用者。",
-      "evidence": "data/research/decision_baseline_v1/manifest.json",
-      "acceptance": "12.1–12.7 完成且版本與分母一致；原始與最終有效樣本數可追溯，2024 驗證與失敗項目完整揭露，再交付 Slice 13 使用。"
-    },
-    {
-      "id": "13",
-      "phase": "models",
-      "label": "Slice 13 · 狀態指標增益與消融",
-      "status": "done",
-      "depends_on": [
-        "12"
-      ],
-      "deliverable": "逐層加入 Stuff、Location、Quality、Physical、Command、近期負荷與角色特徵。",
-      "verification": "2026-11-18：decision_ablation_v1，實際續投prefix／接任者已結束歷史正確對位，時間違規0。完整支持訓練176,027／2024驗證77,794：支持基準LL1.502931、Plus1.502216、三狀態1.502980；Quality／Physical／Command單獨及合併未通過增益門檻，Plus保留研究候選。十個相同分母消融與全分母407,505／137,699對照、分群、100次比賽群聚區間均保存；全分母All對自身支持基準改善，但對Slice12原始基準Brier未改善。未晉升正式模型，2025／2026僅存機率未開結果。",
-      "evidence": "data/sample/petehub_pitcher_decision_slice13_v1.json",
-      "acceptance": "以相同樣本、相同未來時窗比較；只保留穩定樣本外增益，不用訓練相關性選指標。"
-    },
-    {
-      "id": "13.1",
-      "phase": "models",
-      "label": "Slice 13.1 · 負荷口徑修正與角色資料契約",
-      "status": "done",
-      "depends_on": [
-        "12.5",
-        "12.6",
-        "13"
-      ],
-      "deliverable": "另開修訂版統一現任／候選的決策前連投日、同日登板、休息及近24／72／120／168／336小時負荷（新增5日窗）。前次登板開始前的streak保留為獨立歷史欄；本場已投與此前跨場累積負荷分開。明定紐約決策日／session起始日、跨夜、同日雙重賽、復賽及左截斷語意，修訂所有受影響adapter與基準。",
-      "verification": "2026-11-18：修訂版嚴格取完成時間<t，整合10,415,470個選項連結及24／72／120／168／336小時窗口。核心連投按實際／假定進場前紐約登板日重建；決策日曝光、零球進場、同日其他登板、季內序號、進場休息／live idle、本場與其他場負荷分開。2024現任RP有7,334／31,638列與原欄位不同，另20列與舊實投session日參考不同，已逐列重建核對。原基準白名單固定重訓，2024 n=137,699；新5日欄位未提前選模。2筆原始結束時鐘異常保留旗標／支持缺值。",
-      "acceptance": "用已觀測事件重建，現任與候選在相同時點可互相比較；逐列audit與逐年／SP/RP／行動coverage。2024既有現任RP有7,332／31,638列streak差異必須對帳。不得覆寫原v1協定或模型，不以缺歷史當0負荷。",
-      "evidence": "data/sample/petehub_pitcher_decision_slice13_1_v2.json"
-    },
-    {
-      "id": "13.2",
-      "phase": "models",
-      "label": "Slice 13.2 · 當場投手狀態與壓制力觀測",
-      "status": "done",
-      "depends_on": [
-        "13.1"
-      ],
-      "deliverable": "分開SP／RP建立當下Stuff／Location水準與相對個人、同球種早段基準的變化／斜率，分開Quality／Physical／Command與已完成投球／打席的近期壓制表現。評估K／BB、揮空／CSW、接觸／界外／場內球及被擊球品質可補算的來源與分母；只接有可靠來源者。分開本場整隊對手已實現結果與特定打者的已見次數／實際看過球數；搭配本場球數及已知下一打者。後援一旦已有本場投球，同樣保留當場觀測，不能以近期負荷取代。Location是位置價值代理，沒有目標位置時不宣稱直接量測控球精準度。",
-      "verification": "2026-11-18：六季current_features／pa_features完成，原決策現任與首顆實投前實際單一actor分開。保存prefix及最近十球Stuff／Location、物理量、CSW／揮空／接觸／界外／場內／有效擊球品質、已完成PA之K／BB、同球種固定配比變化／斜率與進場前個人參考；附有效n及時間。三項狀態暖機、35／10及100／60範圍、>8h重啟、缺值均保留；嚴格時序檢查通過，不視為生理疲勞或換投建議。",
-      "evidence": "data/sample/petehub_pitcher_decision_slice13_2_v2.json",
-      "acceptance": "原始水準、相對下降、實現結果與下一段預測分開；保留樣本n、收縮、版本與暖機／範圍缺值。不得用全場均值、事後換投或未來打序當決策特徵。沿嚴格過去Plus重算，Performance State既有回溯模型只能參考方法，不直接搬入會穿越訓練cutoff的歷史分數。"
-    },
-    {
-      "id": "13.3",
-      "phase": "models",
-      "label": "Slice 13.3 · 牛棚近期狀態、連投與季內登板軌跡",
-      "status": "done",
-      "depends_on": [
-        "13.1"
-      ],
-      "deliverable": "明確建立每位名義牛棚候選的近期狀態觀測：分開近3／5日與最近1／3／5次已結束登板的Stuff／Location、球速／位移／出手特徵、三項狀態及K／BB、揮空與接觸品質的支持指標。保存當前水準、個人同球種基準差、近期趨勢、樣本n、觀測時間、資料年齡與區間；視窗設定及必要收縮限訓練資料決定。另接當季已知總登板／後援序號、季累積用球、連投日、昨日／72／120小時用球及休息。投前用歷史觀測與負荷估帶區間的起始狀態；登板後依13.2本場觀測更新。",
-      "verification": "2026-11-18：六季近期同角色閉合登板history及去重profile／option links完成，分別保留last1／3／5與近72／120小時已可用摘要、均值／有效登板n／描述性80%範圍、近期斜率、觀測時間與年齡；原始有效球數在history。Plus／三項狀態要求模型版本相容，raw可觀測量另列；無近期出賽不補正常，沒有熱身／健康／準備度推論。視窗固定為候選摘要，尚未做13.6預測增益選擇。",
-      "evidence": "data/sample/petehub_pitcher_decision_slice13_3_v2.json",
-      "acceptance": "季內序號每季重置、轉隊仍依球員ID累積；雙重賽／復賽依實際時間，不能把session當新登板或把跨年prior_observed_relief當當季序號。所有近期觀測須嚴格早於決策且版本相容；近5日未出賽不等於狀態正常或缺值補100，舊觀測需顯示年齡及支持限制。控制個人基準、球種配比、角色、本場球數與季內日期，處理短登板與倖存／調度選擇；近期狀態不是已熱身或健康證明，下降不等於疲勞因果。"
-    },
-    {
-      "id": "13.4",
-      "phase": "models",
-      "label": "Slice 13.4 · 輪次／打者數壓制力曲線與個人下滑風險",
-      "status": "done",
-      "depends_on": [
-        "13.2",
-        "13.3"
-      ],
-      "deliverable": "先建立全體SP／RP的過程及壓制表現隨面對打者序號、本場球數、打線輪次與對特定打者交手次數的條件曲線，再有足夠支持時估個人曲線並向角色參考收縮。分別展示Stuff／Location、K／BB、揮空／接觸品質及局面調整結果，檢查是否存在持續且有實務幅度的下降區間，附n與區間，不強制每人都有下降點。輪次與特定打者熟悉度分開定義，納入當天狀態、近期負荷、對手能力與配球變化，進一步預估下一固定球數／打席區間下滑風險。",
-      "verification": "2026-11-18：以2021–2023建條件參考、2024驗證，全體SP／RP×7指標×4曝光軸共56面板；區分BF、球數、打序slot交手、特定打者交手，控制對手／球路／局面等，200次比賽×投手重抽樣及面板內同時區間。依預定支持、實務幅度、連續兩區與同區段重現門檻，0面板重現，沒有已驗證通用／個人切點。歷史個人曲線向角色收縮並留出驗證；下一十球相對前十球下降5研究Plus點的條件模型按時間前推／訓練內校準，可觀測者較球數基準改善，但有設限、回歸均值與選擇限制。2025／2026僅機率。修復序列化guard及名冊篩選的初輪實驗／協定均保留，未改門檻。",
-      "evidence": "data/sample/petehub_pitcher_decision_slice13_4_v2.json",
-      "acceptance": "明列累積BF、已知打線輪次、對當前打者交手次數及實際投球曝光的不同語意；無法重建打線輪次時僅標BF代理，不冒充精確輪次，代打／零球IBB需另處理。控制球數、打者強弱、手別、球種及個人差異，不能把第3輪差異直接稱熟悉度或疲勞因果。按比賽／投手聚集、揭露多個切點搜尋並採訓練內預定或留出驗證，報效果大小、支持n與區間；沒有穩定下降就報未發現。換投終點不是下滑真值，未觀測續投與選擇偏差明列，不用全季／本場事後最差段落決定當時特徵。"
-    },
-    {
-      "id": "13.5",
-      "phase": "models",
-      "label": "Slice 13.5 · 打者出棒／掌握度、熟悉度與球路相性",
-      "status": "done",
-      "depends_on": [
-        "13.2",
-        "13.3",
-        "13.4"
-      ],
-      "deliverable": "對下一打者建立決策前已完成打席的球種攻擊輪廓，分開收到球種占比、各球種出棒率、出棒球種占比、揮空／接觸、界外／場內球及有效擊球品質。分開本場對該投手、同場其他投手、歷史對戰／類型與全隊近期打席；研究先前打席、重複面對與實際看過球數增加時掌握度的條件變化，再與現任／候選球路、狀態及下滑風險共同估計PA結果／轉移。",
-      "verification": "2026-11-18：六季824,462個實際actor請求完成；同場打者last1／2／3、同投手／其他投手／全隊last3與歷史BvP／粗球路類型分開。收到球種占比、球種出棒率、出棒中球種占比、接觸／揮空／界外／場內／有效EV保留各自分母。球路類型取此前觀測角色last3閉合登板，BvP20→類型50→過去打者能力回退，family依有效分母收縮到嚴格過去手別／球類參考；無同季整季tag。排除110個多打者／身分衝突歷史PA，原試驗完整保留；描述曲線另以乾淨PA交集凍結獨立修訂。12個描述面板2024有支持且區間排除0的區段0個，不稱心理鎖定或熟悉度因果；未讀2025／2026結果指標。",
-      "evidence": "data/sample/petehub_pitcher_decision_slice13_5_v2.json",
-      "acceptance": "只用嚴格早於決策的球／打席；不讀本次或下一打席的出棒／結果。出棒傾向不是心理鎖定證明，控制收到球種、球數、位置與球質。各出棒／接觸／擊球品質使用各自有效分母，無資料不填0；熟悉度關聯不稱因果。BvP及類型採分層收縮／回退，禁止同季整季標籤回填；配球預測成功不代表傷害已驗證。"
-    },
-    {
-      "id": "13.6",
-      "phase": "models",
-      "label": "Slice 13.6 · SP／RP下一段增益與特徵消融",
-      "status": "done",
-      "depends_on": [
-        "13.2",
-        "13.3",
-        "13.4",
-        "13.5"
-      ],
-      "deliverable": "在修訂後共同分母上分開SP／RP，比較局面＋投打能力、負荷、Plus、當場／牛棚近期狀態、輪次／BF下滑風險、打者出棒／掌握輪廓及熟悉度／類型相性。分別移除72／120小時用球、近期狀態、連投日、季內登板序號、輪次／BF、前序打席攻擊輪廓、BvP及類型支持，檢查必要交互作用。下一PA為共同目標，描述曲線仍須另驗樣本外增益。",
-      "verification": "2026-11-18：相同2024 n=137,699，實際actor SP／RP分開、各25設定；共同缺值支持／年齡／scope控制、訓練內補值標準化及固定L2。逐組／leave-one-out／純72與120小時、連投、季內序號比較；派生risk／交互項隨來源移除，type移除時BvP改回打者先驗。200次比賽×投手配對重抽樣，角色內多設定同時97.5%帶、兩角色校正，另報校準、current／incoming分群與完整訊號支持敏感度。診斷選擇SP=baseline、RP=baseline，無增益保留基準；原決策時點前推risk，無接任者吃到被換下者狀態，2025／2026僅凍結機率。 角色分層採現任本次角色或接任RP，前次SP不當作本次SP；跨角色歷史狀態／Plus不當RP進場先驗。前兩輪未完成訓練與原協定／源碼保留，修正角色及來源後重跑，選模門檻不變。",
-      "evidence": "data/sample/petehub_pitcher_decision_slice13_6_v2.json",
-      "acceptance": "每項比較同訓練／驗證分母、按比賽與投手聚集處理、報校準與區間，控制小樣本與多重嘗試。被換下後的續投結果不可觀測，不能用接任者結果填成續投標籤；後續球不足或強制退出有獨立旗標。補值／尺度／正則化限訓練窗，2025／2026結果不回流選特徵，沒有增益則保留簡單基準。"
-    },
-    {
-      "id": "13.6.1",
-      "phase": "models",
-      "label": "Slice 13.6.1 · 學習誤差、年度與來源穩定性診斷",
-      "status": "done",
-      "depends_on": [
-        "13.6"
-      ],
-      "deliverable": "保留舊凍結版，分角色檢查訓練／時間留出誤差、逐類校準、年度缺值／資料年齡與Plus／狀態分布；釐清本場與閉合歷史的scope及n單位。",
-      "verification": "2026-11-19：舊baseline／plus／states／all均補實際訓練與2024誤差、逐類校準；2021–2024依角色、現任／閉合歷史及量測模型版本輸出缺值、年齡、n與分位數。候補的歷史Plus不混作本場狀態，current有效球數與歷史有效登板數不作同單位收縮；不只由泛化落差宣稱過擬合或疲勞不存在。",
-      "acceptance": "只作診斷，不由2024結果反覆調參；分開資料漂移、模型容量與泛化落差，不能僅由驗證變差認定過擬合或疲勞不存在。",
-      "evidence": "data/sample/petehub_pitcher_decision_model_patch_v3.json"
-    },
-    {
-      "id": "13.6.2",
-      "phase": "models",
-      "label": "Slice 13.6.2 · 獨立特徵增益、正則化與機率校準",
-      "status": "done",
-      "depends_on": [
-        "13.6.1"
-      ],
-      "deliverable": "基準直接加入本場觀測、近期歷史／負荷、打者前序／相性三群獨立對照；於2021–2023時間前推內限制L2搜尋與溫度校準，再凍結候選。",
-      "verification": "2026-11-19：線性基準直接加current／recent／batter三群獨立對照，L2 alpha=.001/.01/.1；raw與訓練內溫度校準共同比較。以2021→2022、2021–22→2023時間前推，整場固定SHA樣本fit約30,000、cal至多約10,000，驗證用各年全分母。fit／cal嚴格時間切分且跨界比賽排除，補值／尺度／編碼只fit前段；先選候選再看2024，2025封存。",
-      "acceptance": "同分母／支持控制，補值尺度編碼及校準只fit相應訓練窗。特徵窗與候選範圍事先限定；2024僅已使用診斷，2025不回流。",
-      "evidence": "data/sample/petehub_pitcher_decision_model_patch_v3.json"
-    },
-    {
-      "id": "13.6.3",
-      "phase": "models",
-      "label": "Slice 13.6.3 · 受限非線性對照與解釋穩定性",
-      "status": "done",
-      "depends_on": [
-        "13.6.2"
-      ],
-      "deliverable": "加入一種淺層HistGradientBoosting，基準與精簡完整特徵均作對照；時間前推挑選、全量確認及角色／群聚區間／校準／固定模型群組置換診斷（模型依賴，非因果）。",
-      "verification": "2026-11-19：唯一非線性家族為淺層HGB，7／15葉、60迭代，base／rich比較；連同線性共16 learner設定×raw／溫度×兩個時間窗／角色。每角色凍結6族候選，再移除pilot上限以2021–23前段fit、末段cal、2024完整同分母確認。200次比賽×投手配對、角色內同時97.5%帶及兩角色校正；Brier、ECE、分群傷害、內層年度穩定及收斂共同判定，新增特徵另需勝過同演算法調整基準。固定模型作月別／scope／過去角色內整群置換，保留共同支持控制，僅解釋依賴、非因果。結果SP=frozen_v2_baseline、RP=tree_rich_7，2024已使用診斷，非獨立測試。",
-      "acceptance": "新增特徵效果與更換演算法效果分開；重要性／移除結果不稱因果。沒有增益保留基準，不以無限搜尋作為進14.2條件。",
-      "evidence": "data/sample/petehub_pitcher_decision_model_patch_v3.json"
-    },
-    {
-      "id": "14",
-      "phase": "models",
-      "label": "Slice 14 · xWPA／xRE24 與人選價值",
-      "status": "done",
-      "depends_on": [
-        "13"
-      ],
-      "deliverable": "先比較續投與角色條件替代池，再在支持足夠時評估個別後援；輸出相同終點的預期價值、差值與區間。",
-      "verification": "2026-11-18：decision_action_values_v1，2024分層＋兩場固定hash範例499邊界，484個有歷史角色池支持、439個全部路徑無截尾／球數外推。續投或均勻RP替代池均投至半局結束，第一打者當時已知，後續以2023年底聯盟池配對抽樣，未讀真實後續打序。每方案256路徑＋8個比賽群聚分類器，提供MC95與條件式中央80%模型範圍；55替代池較高／12續投較高／417不明或支持不足，均非推薦。兩場WE曲線、官方換投事件與決策前研究點已接Lab；參考另一專案Momentum源碼並保存SHA，未沿用CPBL勝率表。實際熱身／醫療、完整模型不確定性與長期成本未知，個別排名／推薦關閉，視覺待使用者驗收；未開始15–20。",
-      "evidence": "data/sample/petehub_pitcher_decision_slice14_v1.json",
-      "acceptance": "下一 PA 用於解釋、固定半局作主要研究；遵守最低打者與後續安排，長期資源成本另定義，不任意加總 LI／WPA／RE。"
-    },
-    {
-      "id": "14.1",
-      "phase": "models",
-      "label": "Slice 14.1 · 修訂模型與固定半局比較重跑",
-      "status": "done",
-      "depends_on": [
-        "13.6",
-        "14"
-      ],
-      "deliverable": "以修正負荷與有支持的狀態／下滑風險／相性特徵另凍結模型版本，重跑原484個比較並另報支持範圍。先在角色池，支持足夠時再以手別／球路類型條件池比較；個別人選仍須通過另列的可用性與樣本門檻。以局數、比分、壘包、出局及已知下一打者建立完整結果機率，再用同終點與後續策略計算守方xWPA／xRE24及差值，不對八項因素手工加分。評估以當時已公布打線及已發生換人重建後續打序，未確認時明示聯盟池回退，不讀賽後打線或未來代打。分開官方名單／法定合法／熱身／醫療／人工確認可用性；另列預計用球與後續牛棚資源限制，長期成本未建模前不任意與WPA／RE相加。對照原55／12／417研究方向、差值與區間如何變動。",
-      "verification": "2026-11-18：原484個研究比較完整保留，修正負荷重跑；角色池方向50／11／423，手別及有過去類型支持的至少兩人條件池另報。第一PA接13.6通過設定或13.1修訂基準，後續一律明示基準，未外推未知球質／狀態。共同256路徑、8次共同比賽群聚分類器重訓、MC95／中央80模型範圍與設限／外推／稀有轉移分列；與原55／12／417方向及xWPA／xRE24差值區間逐點對照。存檔打序無獨立公開時點證明，484均明示原2023年底聯盟池回退；已知首打者保留。名義合法／game名單與active／熱身／醫療／人工確認分開，另列預計用球／BF及剩餘名義RP，無長期資源成本加分；14.2、15未開始，推薦／排名關閉。",
-      "evidence": "data/sample/petehub_pitcher_decision_slice14_1_v2.json",
-      "acceptance": "舊模型／資料／結論保留且明列差異。不得把觀測中的先發prefix或後援前次狀態當成候選準備度；未來狀態無可驗證演化規則時保留基準或另列敏感度範圍。外推、稀有轉移及模擬／模型不確定性分開，個別推薦gate仍關閉。"
-    },
-    {
-      "id": "14.1.1",
-      "phase": "models",
-      "label": "Slice 14.1.1 · 凍結模型與484點決策敏感度覆核",
-      "status": "done",
-      "depends_on": [
-        "13.6.3",
-        "14.1"
-      ],
-      "deliverable": "有通過預定診斷門檻的候選才另版重跑原484點固定半局比較；否則核對原14.1仍有效並保留50／11／423。依相同終點、路徑與可用性限制評估方向穩定性。",
-      "verification": "2026-11-19：通過候選已另版重跑原484點；僅第一PA更動，研究方向與區間逐點留版；原484點、1,072條件池比較及原輸入留版，角色池方向43／11／430。只有通過預先門檻才更動第一PA，後續回修訂global baseline；未觀測狀態演化、後續打線時點、active／熱身／醫療可用性及長期成本限制保留。研究方向不等於正式建議，14.2去重／事件對應及15尚未開始。",
-      "acceptance": "只更動有支持的第一PA預測，不虛造後續狀態演化／當時打線；未通過可用性及策略驗證前推薦／排名關閉。完成此補充後才進14.2，不能自動開始14.2或15。",
-      "evidence": "data/sample/petehub_pitcher_decision_model_patch_v3.json"
-    },
-    {
-      "id": "14.2",
-      "phase": "validation",
-      "label": "Slice 14.2 · 研究預警去重與實際換投對應",
-      "status": "done",
-      "depends_on": ["14.1", "14.1.1"],
-      "deliverable": "事先定義研究預警收益／支持門檻、持續條件、冷卻與同登板去重；分別報同一決策邊界及預先定義提前窗口的官方換投對應。每次實際事件與提醒採明確一對一匹配，保存未配對、重複與支持不足原因及原始分母。",
-      "verification": "2026-11-19使用者授權：固定MD5前32場2024比賽補齊原始邊界時序，先凍結0.5pp收益、連續2點、2PA冷卻／同登板最多1則及同邊界／提前2PA且600秒的一對一對應；沿13.6.3／14.1.1模型，不重訓或調2025。 完成：2376原始邊界、1737可計算、1674模擬支持、133單點合格、11獨立研究預警；官方事件208，同邊界0、提前窗口0，未配對預警11／事件208。支持／門檻／持續／冷卻／去重、事件時鐘／身分／範圍及未配對原因逐列保存，原始非打者／未完成邊界仍中斷持續，但不增加已完成PA計數。對應率不是正確率；點區間不是序列錯警控制，active／熱身／醫療未知、操作推薦0。",
-      "acceptance": "研究點數、獨立預警數、實際事件數與對應數分開；對應率不是正確率，教練行動不是合理性的標籤。沒有重疊或可用性不足時拒絕推薦；合理性／策略效益仍須15–18，正式釋出門檻留20，不以事後最接近換投來挑窗口。",
-      "evidence": "data/sample/petehub_pitcher_decision_slice14_2_v1.json"
-    },
-    {
-      "id": "14.2.1",
-      "phase": "validation",
-      "label": "Slice 14.2.1 · 多原因燈與景氣式綜合燈契約／介面",
-      "status": "done",
-      "depends_on": [
-        "14.2"
-      ],
-      "deliverable": "A球質、B位置／控球代理、C對手掌握、D負荷四群各計一票；五級綜合狀態與資料不足灰燈，分開替代收益、名義合法、實際可用性及原因持續條件。真實11例與互動規則示範分開。",
-      "verification": "2026-11-19：完成景氣式0–8研究展示、四群原因燈、分開的收益／合法／可用／持續條件；讀原11則實際研究例，7則未達35球觀測支持，全部原因燈尚未校準而維持灰。互動示範明確標記且永不開啟正式推薦。純規則／資料／型別檢查完成，畫面仍待使用者驗收；未重訓、未改原11／0結果、未開始14.2.2或15。",
-      "acceptance": "單群不重複計票，灰燈不補0或正常；總燈不單獨觸發換投。規則、資料與型別檢查完成；畫面人工驗收另外保留pending，不宣稱模型或換投有效。",
-      "evidence": "data/sample/petehub_pitcher_decision_signal_lights_v1.json"
-    },
-    {
-      "id": "14.2.2",
-      "phase": "validation",
-      "label": "Slice 14.2.2 · 個人正常進程、局間恢復與狀態去雜訊",
-      "status": "done",
-      "depends_on": [
-        "14.2.1",
-        "13.4"
-      ],
-      "deliverable": "以嚴格過去個人／同球種參考，建模累積球數、單局負荷、局間時間及角色的正常進程，分開水準／預期下降／異常殘差；研究觀測成熟、單一受限平滑、解除及跨局更新，保留累積負荷。",
-      "verification": "2026-11-19：四季244,179個非重疊完整10球塊，個人同球種及同量測版本參考固定於進場前、至少20球；控制累積／單局用球、局間時間、球類配比與過去打者能力。四個時間窗、兩角色、Stuff／球速／Location／接觸共32個固定Ridge正常進程模型，內部校準不優於個人參考者保留原參考；EWMA=.3與不平滑對照，下一完整球塊未觀測保留設限。2024已用診斷，模型與來源協定留版；首次序列化guard失敗未訓練，原協定／源碼另存。 2024六組平滑對不平滑及常數比較均未通過完整增益門檻，僅保留描述性去雜訊版本，不宣稱疲勞預測有效。",
-      "acceptance": "不預設每場必下降，不將35球支持門檻當疲勞切點；未知／超範圍灰燈。基準／尺度／視窗只fit訓練時間窗，不能借未來局間恢復；下一段未觀測保留設限，正常下降仍進表現預測。",
-      "evidence": "data/sample/petehub_pitcher_decision_signal_calibration_v1.json"
-    },
-    {
-      "id": "14.2.3",
-      "phase": "validation",
-      "label": "Slice 14.2.3 · 分燈校準、資訊重複與SP／RP增益驗證",
-      "status": "done",
-      "depends_on": [
-        "14.2.2",
-        "13.6.3"
-      ],
-      "deliverable": "校準A–D灰／綠／黃／紅，分SP／RP檢查原始支持、群間相關、缺值與額外增益；曝光／gmLI作情境，球速與Stuff不重複計票。綜合0–8及兩紅規則與有限替代設定作訓練內對照；需要影響xWPA的訊號另做角色模型增益。",
-      "verification": "2026-11-19：精確actor及決策時鐘對位545,204個有機PA，incoming不繼承outgoing A/B/C；D以進場前同角色近期登板中位數及完整負荷參考。共同支持／資料年齡控制下比較control、A、B、C、D、all，2022／23前推排序、2024 SP92,013／RP45,686確認；兩角色新增方案均未通過增益門檻，保留原SP global及RP rich tree+temperature，xWPA沿用原版。",
-      "acceptance": "等權分數與兩紅只是展示候選，不是已驗證權重。2021–2023時間前推選設定、2024已用診斷、2025封存；控制相同分母與校準／群聚區間，不能只用教練對應率選燈或用前端門檻冒充模型納入疲勞。",
-      "evidence": "data/sample/petehub_pitcher_decision_signal_calibration_v1.json"
-    },
-    {
-      "id": "14.2.4",
-      "phase": "validation",
-      "label": "Slice 14.2.4 · 多燈事件、恢復重啟與固定時序覆核",
-      "status": "done",
-      "depends_on": [
-        "14.2.3",
-        "14.2"
-      ],
-      "deliverable": "依新凍結分燈模型研究狀態事件，分開戰術池比較與狀態驅動候選；校準持續／解除／新事件重新觸發及冷卻，處理同登板首次過早吞掉後續訊號。按完整時序報分燈／組合支持、提醒負擔、恢復與預測表現、官方對應與拒絕原因。",
-      "verification": "2026-11-19：兩個新的非重疊球塊確認／解除，灰暫停不當恢復，D累積負荷保留，可解除後重啟。2022／23兩紅與三紅均未取得角色預測支持。原32場2376邊界／1737可算／842四群支持，1次SP描述性狀態事件、0觀測解除／新增研究候選／對應／正式推薦；原11／0留版，沒有為提高配對率改窗口。",
-      "acceptance": "保留原14.2的11預警／0配對與原窗口，不為提高配對率覆寫。重疊球窗不是獨立證據，監控需評估序列提醒負擔。可用性未知仍阻擋正式推薦；通過此研究覆核後再進15重疊／選擇偏差，合理性及效益仍留15–18。",
-      "evidence": "data/sample/petehub_pitcher_decision_signal_calibration_v1.json"
-    },
-    {
-      "id": "15",
-      "phase": "validation",
-      "label": "Slice 15 · 選擇偏差與樣本重疊",
-      "status": "done",
-      "depends_on": ["11", "14", "14.2", "14.2.4"],
-      "deliverable": "時間交叉擬合歷史調度與續投／未來量測觀測傾向，檢查各候選及分燈組合的重疊、極端權重與有效樣本；承接14.2.4未通過增益／組合支持的結果，先處理續投選擇、稀疏群聚區間及提醒母體，不能將兩紅或零新候選視作模型成效通過。",
-      "verification": "2026-11-19：四季546,930個邊界、54,669次換投，恢復38次原池外換投；2022／23／24前推SP/RP共24個調度／觀測／RP池歸屬／人選模型。2024 SP重疊14,691/96,630，換投ESS1943、最大SMD0.209；RP重疊31,196/41,457，換投ESS4062、最大SMD0.296；兩角色均未過0.1平衡。後援未來量測缺失87%；固定32場604/1737可算點過初步重疊。SP觀測加權兩紅差區間跨0，RP無足夠兩紅；沒有晉升策略或推薦。原二階段人選分數另留版，顯式加入池外機率修訂，不重寫原燈號或xWPA。",
-      "acceptance": "無重疊人群拒絕推薦；披露權重截斷敏感度與教練未公開資訊，不把觀測效果直接稱因果。",
-      "evidence": "data/sample/petehub_pitcher_decision_overlap_v1.json"
-    },
-    {
-      "id": "15.1",
-      "phase": "validation",
-      "label": "Slice 15.1 · 共同觀測時點、局間／局中與缺失原因稽核",
-      "status": "done",
-      "depends_on": [
-        "15"
-      ],
-      "deliverable": "建立早於官方行動的共同觀測截點，能力／球數／負荷／原因訊號按截點重取；分局間／局中、保留舊點與新點對帳及時間不足排除，分類後續量測缺失原因。",
-      "verification": "2026-11-19：共同截點為前一完整play結束+1ms，546,930點重取球數／能力／負荷／原因與先前名義RP快照，排除50個不能確認早於行動的點，留546,880。2024後援局間原時間間隔中位續投133秒／換投92秒，局中28／61秒；不能把時間切片差異直接叫疲勞。原RP缺16,630例分當下換投4,641、未來投球機會不足10,553、量測／參考不足1,267等，未觀測標籤仍空值。",
-      "acceptance": "不能只改decision_at而沿用較晚特徵；無法確認截點早於換投或資訊當時可知者拒絕比較。未觀測不補正常；不把資料切片差異直接稱生理疲勞。",
-      "evidence": "data/sample/petehub_pitcher_decision_overlap_revision_v1.json"
-    },
-    {
-      "id": "15.2",
-      "phase": "validation",
-      "label": "Slice 15.2 · 特徵表示、平衡模型與權重對照",
-      "status": "done",
-      "depends_on": [
-        "15.1"
-      ],
-      "deliverable": "在共同時點上比較固定HGB、樣條logit、核心特徵消融及矩條件平衡logit；預先分開IPW與overlap目標母體，依2022／23前推的平衡／校準／ESS選設定，2024只診斷。",
-      "verification": "2026-11-19：4固定對照×SP/RP×局間/局中×3前推年度共48模型，先2022/23凍結研究排序，再2024診斷。兩角色HGB對照最穩定但內層全門檻未過；2024 overlap最大SMD：SP局間.195／局中.148，RP.255／.108，均未過.1；固定矩條件logit部分不收斂，不改次數調到過。IPW與overlap母體分開，不改原xWPA／燈號、不產生新推薦。",
-      "acceptance": "保留能力、局面及缺值支持檢查，不靠刪失衡欄位過關；同演算法／特徵與加權目標分開。訓練內平衡不保證未來平衡，不以2024反覆挑設定；不改xWPA或推薦。",
-      "evidence": "data/sample/petehub_pitcher_decision_overlap_revision_v1.json"
-    },
-    {
-      "id": "15.3",
-      "phase": "validation",
-      "label": "Slice 15.3 · RP觀測目標與受限比較母體",
-      "status": "done",
-      "depends_on": [
-        "15.2"
-      ],
-      "deliverable": "分開短登板／換下／量測不足，預先研究RP下一打席與完整十球任務、可比較母體及觀測機制敏感度；保留被換下者未知後續。",
-      "verification": "2026-11-21：RP共同時點、進場前歷史使用型態、下一PA／完整十球目標、受限母體與觀測機制敏感度研究完成；詳見新證據，15.4未開始。",
-      "acceptance": "任務及目標母體改動另立協定；不得用未來登板長度挑容易觀測者或將沒有後續當無惡化，不能把不同目標Brier直接比較。",
-      "evidence": "data/sample/petehub_pitcher_decision_rp_targets_v1.json"
-    },
-    {
-      "id": "15.4",
-      "phase": "validation",
-      "label": "Slice 15.4 · 凍結修訂、前推覆核與16進入條件",
-      "status": "done",
-      "depends_on": [
-        "15.3"
-      ],
-      "deliverable": "鎖定比較母體、特徵／時點、權重及支持門檻，完整前推覆核平衡、校準、ESS與拒絕原因，明定16可評估策略與終點。",
-      "verification": "2026-11-21：凍結共同截點、SP／RP固定母體／模型／權重／門檻；2022–24前推平衡、校準、ESS、拒絕原因與缺失／群聚不確定性覆核完成。研究工作44/51；未通過比較及實作條件，不進16、不啟用推薦，2025封存。",
-      "acceptance": "未過支持不晉升；2025封存、2024已用診斷需揭露，不以研究工作完成等同策略有效。正式換投／人選排名維持關閉。",
-      "evidence": "data/sample/petehub_pitcher_decision_entry_review_v1.json"
-    },
-    {
-      "id": "15.5.1",
-      "phase": "validation",
-      "label": "Slice 15.5.1 · 共同截點、PE／預定打線與coverage",
-      "status": "done",
-      "depends_on": [
-        "15.4"
-      ],
-      "deliverable": "盤點並重建截點前完整PA、PE材料、FF基準及由已完成棒次推估的後續打線；區分觀測、預測身分與未知，保留2021–24覆蓋與時鐘對帳。",
-      "verification": "2026-11-21：2021–24共同截點特徵與PA／FF材料、已完成棒次打線預測及coverage完成；預測身分不等同實際下一打者。",
-      "acceptance": "不使用本場最終平均、最終登板長度或事後下一打者；零球及IBB仍占棒次。D是負荷，相性另列；原研究留版、2025封存。",
-      "evidence": "data/sample/petehub_pitcher_decision_pe_revision_v1.json"
-    },
-    {
-      "id": "15.5.2",
-      "phase": "validation",
-      "label": "Slice 15.5.2 · 近期PE與個人化偏離",
-      "status": "done",
-      "depends_on": [
-        "15.5.1"
-      ],
-      "deliverable": "建立PA版PE代理的最近1／2／3PA、趨勢及缺失支持，加入進場前個人PE／FF基準與收縮的預定打者歷史，凍結有限特徵群。",
-      "verification": "2026-11-21：近期PE代理／缺失支持、進場前個人參考及收縮打者先驗完成，特徵及模型協定已凍結。",
-      "acceptance": "PE代理非原論文精確重現或生理疲勞；缺失不補正常，個人基準早於進場、所有打者先驗早於截點。",
-      "evidence": "data/sample/petehub_pitcher_decision_pe_revision_v1.json"
-    },
-    {
-      "id": "15.5.3",
-      "phase": "validation",
-      "label": "Slice 15.5.3 · 固定特徵與有限模型對照",
-      "status": "done",
-      "depends_on": [
-        "15.5.2"
-      ],
-      "deliverable": "九類PA結果主要任務、下一PA失分輔助任務；HGB特徵消融及同完整特徵的正則化線性／Random Forest比較，整場前推及校準、2022/23凍結排序後才看2024。",
-      "verification": "2026-11-21：30個九類PA模型及12個PA失分模型、共42個固定擬合；2022/23先凍結排序再檢查2024，未替換原模型。",
-      "acceptance": "同一任務／樣本／訓練分段公平比較；不得跨標籤Brier評輸贏或依2024調參。被換下者原投手後續仍未知。",
-      "evidence": "data/sample/petehub_pitcher_decision_pe_revision_v1.json"
-    },
-    {
-      "id": "15.5.4",
-      "phase": "validation",
-      "label": "Slice 15.5.4 · 前推增益、提醒負擔與進入條件",
-      "status": "done",
-      "depends_on": [
-        "15.5.3"
-      ],
-      "deliverable": "比賽×投手群聚增益區間、校準、角色／早局提醒負擔、未知後續與提前配對；預測支持和原SMD／策略資格分開回報。",
-      "verification": "2026-11-21：前推增益與群聚區間、角色別提醒負擔／早局／未知及同邊界／提前配對完成；原SMD與16資格保留，不估策略收益。",
-      "acceptance": "警示與實際換投吻合非正確或因果收益；未知不可算誤報，預測提升不等於SMD改善；不進16、不啟用推薦或開封2025。",
-      "evidence": "data/sample/petehub_pitcher_decision_pe_revision_v1.json"
-    },
-    {
-      "id": "16",
-      "phase": "validation",
-      "label": "Slice 16 · 探索性回放、情境模擬與正式效益覆核",
+      "id": "pitcher-decision-support",
+      "title": "換投決策與預警研究 / Pitcher Decision Lab",
+      "area": "Pitcher Lab",
       "status": "in_progress",
-      "depends_on": ["15", "15.4", "15.5.4"],
-      "deliverable": "16.1–16.3先完成整合影子回放、下一PA與固定半局模型情境。原direct／SNIPS／DR正式效益評估仍須共同人選／可用性支持、平衡與後續策略對齊，另行授權後續修訂。",
-      "verification": "2026-11-21：使用者授權探索修訂16.1–16.3，另版產物完成；原15.4正式SMD／人選／可用性／後續策略資格未通過，不能將探索模擬視為策略有效。",
-      "acceptance": "探索完成與正式效益通過分開。保留原15.4契約與門檻；不以模型情境平均、配對率或MC區間啟用推薦或開封2025。"
-    },
-    {
-      "id": "16.1",
-      "phase": "validation",
-      "label": "Slice 16.1 · 整場影子回放與實際換投對應",
-      "status": "done",
-      "depends_on": [
-        "15.5.4"
+      "updated_at": "2026-11-25",
+      "document": "docs/PITCHER_DECISION_SUPPORT.md",
+      "route": "/lab/decision-support",
+      "summary": "113/134；21特徵表示／規則／風險有限研究完成。原0–20.7與正式Plus留版，實驗增益與研究完成分開；採用裁決見新研究，不啟用產品警示／換投推薦，2025封存。",
+      "next_step": "止於21；下一可授權22.1為依本輪裁決打包完整模型與特徵血緣，22.2單一入口、22.3逐球一致、22.5可重現研究推論套件。23預測validation/test另按協定，24展示／25收益未開；不因研究done開警示或讀2025。",
+      "phases": [
+        {
+          "id": "data",
+          "title": "01 資料前處理與補齊",
+          "description": "先確認缺什麼、來源能否回溯，再建立完整事件與可用名單。"
+        },
+        {
+          "id": "features",
+          "title": "02 歷史指標與當下狀態",
+          "description": "所有能力、負荷與局面指標都只使用決策前已知的資料。"
+        },
+        {
+          "id": "models",
+          "title": "03 預期價值與選項比較",
+          "description": "從打席結果分布推導 xWPA、xRE24，先研究續投與換投。"
+        },
+        {
+          "id": "validation",
+          "title": "04 穩健性與歷史部署",
+          "description": "檢查選擇偏差、樣本支持、校準與不確定性，再凍結測試。"
+        },
+        {
+          "id": "product",
+          "title": "05 儀表板與預警整合",
+          "description": "先呈現狀態，再依有證據支持的替代選項提供決策提示。"
+        }
       ],
-      "deliverable": "合併SP／RP共同截點，套用跨角色同隊冷卻；2022–24全母體提醒負擔與未知、固定32場實際WE／WPA時間軸及官方換投標記。",
-      "verification": "2026-11-21：研究工作交付，結果與限制見探索回測證據；畫面待使用者驗收。",
-      "acceptance": "沿實際歷史，非反事實整場路徑；實際換投配對不是正確率，多燈／替代收益正式門檻保留。",
-      "evidence": "data/sample/petehub_pitcher_decision_exploratory_v1.json"
-    },
-    {
-      "id": "16.2",
-      "phase": "validation",
-      "label": "Slice 16.2 · 共同截點人選與下一PA情境",
-      "status": "done",
-      "depends_on": [
-        "16.1"
+      "experiment": [
+        {
+          "years": "2021–2023",
+          "role": "訓練",
+          "detail": "擴張時間窗產生樣本外特徵；最早資料不足時保留暖機期。"
+        },
+        {
+          "years": "2024",
+          "role": "Validation",
+          "detail": "選模型、校準、燈號與拒絕判斷門檻，完成後凍結。"
+        },
+        {
+          "years": "2025",
+          "role": "Test",
+          "detail": "本研究凍結後的一次測試；既有模型用過此年，須先重建上游。"
+        },
+        {
+          "years": "2026",
+          "role": "歷史部署模擬",
+          "detail": "已被研究過的資料，只能稱回溯影子評估。"
+        },
+        {
+          "years": "2027+",
+          "role": "前瞻影子驗證",
+          "detail": "凍結後的新資料；通過預先設定的證據門檻才考慮產品晉升。"
+        }
       ],
-      "deliverable": "以實際續投／接任者重建同截點自身歷史，2022/23前推固定比較模型，再作2024固定32場全部邊界候選池下一完整PA估值與coverage。",
-      "verification": "2026-11-21：研究工作交付，結果與限制見探索回測證據；畫面待使用者驗收。",
-      "acceptance": "候補不借現任當場狀態；相同起點／一般PA終點，時點與機率和核對；不將模型值稱因果效益。",
-      "evidence": "data/sample/petehub_pitcher_decision_exploratory_v1.json"
-    },
-    {
-      "id": "16.3",
-      "phase": "validation",
-      "label": "Slice 16.3 · 固定半局模擬與可靠性評估",
-      "status": "done",
-      "depends_on": [
-        "16.2"
+      "guardrails": [
+        "初版限定例行賽、合法打席間的投手續投／換投；打席中換投與特殊角色分層處理。",
+        "已觀測的換投與續投都要建樣本；官方換人事件、可用牛棚與零球事件仍待補齊。",
+        "全場 Stamina、季末能力與接手後才知道的球質不能用於當下決策；缺值不補成 100。",
+        "現行正式 Plus 模型訓練至 2025，現有成績僅供覆蓋盤點；嚴格測試須另建時間一致版本。",
+        "xWPA 以己方勝率差計，xRE24 先限定當前半局且守方越高越好；比較選項使用相同評估終點。",
+        "負 WPA、高 LI 或單項分數下降不直接等於應換投；三項狀態不強制合成一個體力分數。",
+        "資料不足或替代選項缺乏歷史支持時拒絕推薦；既有 Stamina／Performance State 正式版本與晉升門檻保留。"
       ],
-      "deliverable": "兩方案各由選定投手留至半局結束，配對路徑、支持／截尾／外推、休息與72小時負荷／基準模型敏感度及群聚描述區間。",
-      "verification": "2026-11-21：研究工作交付，結果與限制見探索回測證據；畫面待使用者驗收。",
-      "acceptance": "只含明定的模型情境，無IBB／獨立跑者事件／長期成本；MC區間非模型或因果區間，SNIPS／DR不具資格時明列未估計。",
-      "evidence": "data/sample/petehub_pitcher_decision_exploratory_v1.json"
-    },
-    {
-      "id": "17",
-      "phase": "validation",
-      "label": "Slice 17 · 凍結與 2025 最終測試",
-      "status": "planned",
-      "depends_on": [
-        "16"
+      "slices": [
+        {
+          "id": "P0",
+          "phase": "data",
+          "label": "P0 · 研究規劃與 Lab 入口",
+          "status": "done",
+          "depends_on": [],
+          "deliverable": "建立單一規劃文件、追蹤紀錄及投手 Lab 研究頁，呈現五階段、依賴、覆蓋與驗證條件。",
+          "verification": "2026-11-12 使用者明確回覆『通過 開始slice1』，規劃頁人工驗收完成。先前一次 vue-tsc 與計畫／文件一致性來源檢查通過。",
+          "acceptance": "頁面能區分盤點完成、規劃待驗與未開始研究，不呈現虛構預測或可啟動訓練的按鈕。"
+        },
+        {
+          "id": "0",
+          "phase": "data",
+          "label": "Slice 0 · 六年資料覆蓋盤點",
+          "status": "done",
+          "depends_on": [],
+          "deliverable": "取出本機例行賽逐打席觀測、換投序列、WPA／RE 來源完整率、LI 參考支持及 Plus／三項狀態覆蓋。",
+          "verification": "2026-11-12：4,284,184 球、1,099,489 個觀測 PA、96,248 次觀測投手更換；六年鍵唯一、球數與登板更換數核對通過。",
+          "acceptance": "保留 357 次打席中換投、598 個無終結事件序列及稀疏 LI 標記；不聲稱完整官方決策集。",
+          "evidence": "data/research/decision_support_audit_20261112/coverage_report.json"
+        },
+        {
+          "id": "1",
+          "phase": "data",
+          "label": "Slice 1 · 賽程、來源版本與缺漏清單",
+          "status": "done",
+          "depends_on": [
+            "0"
+          ],
+          "deliverable": "核對 2021–2026 官方賽程、比賽完成狀態、日期與事件範圍；輸出逐年缺場、缺日、缺事件與來源版本清單。",
+          "verification": "2026-11-12：保存 6 份公開賽程 URL／UTC／SHA 快照；14,577 場完成賽程、唯讀 DB 與既有 feed 核對，缺場／缺日皆 0，排除 3 場取消。定位 2 場合計 249 個實投鍵差異、3 場再見 balk 比分語意與 14,017 個編號不匹配；3 項局部測試及六年資料一致性檢查通過。2026-11-14 使用者授權繼續後續 Slices；未將授權推定為所有新畫面驗收通過。",
+          "acceptance": "分清真實零事件、未完成比賽與尚未取得資料；先估補抓量與來源合法可用性。",
+          "evidence": "data/sample/petehub_pitcher_decision_slice1_audit_v1.json"
+        },
+        {
+          "id": "2",
+          "phase": "data",
+          "label": "Slice 2 · 原始事件與追蹤資料補齊",
+          "status": "done",
+          "depends_on": [
+            "1"
+          ],
+          "deliverable": "按缺漏清單逐年分批補比賽事件、投球與換人紀錄；保存原始快照、來源與可續跑清單。",
+          "verification": "2026-11-14：僅針對兩場比賽補抓公開 Statcast CSV；2024 game 746731 由 319 增為 320 筆，2026 game 823244 由 10 增為 258 筆。兩場 DB、年度 CSV 與來源 metadata 已同步，原始檔與 SHA 備份保留；CSV 往返讀取一致，其他比賽資料指紋不變。正式 Plus／Stamina 產物未重訓或覆寫。",
+          "acceptance": "精確鍵去重、筆數核對與可重跑；不可取得的追蹤欄位保留缺值，不插補成實測資料。",
+          "evidence": "data/sample/petehub_pitcher_decision_slice2_v1.json"
+        },
+        {
+          "id": "3",
+          "phase": "data",
+          "label": "Slice 3 · 打席與換人事件正規化",
+          "status": "done",
+          "depends_on": [
+            "2"
+          ],
+          "deliverable": "統一投球、打席、登板與決策事件鍵；區分局間、打席間、打席中、零球事件、續投與特殊換人原因。",
+          "verification": "2026-11-14：建立 14,577 場、4,866,152 個官方事件、4,270,416 顆實投、1,099,754 個 play 與 125,429 個登板段；登板段包含零球與重新上丘，不等於正式出賽數 G。六年面對打者數 BF 與既有官方帳本一致，事件／決策鍵無重複，WPA／RE 結果只在 play 層保存一次；七局、跨局與來源時間異常均保留標記。",
+          "acceptance": "WPA／RE24 每事件只計一次；處理跨局、繼承跑者、再見與未完成 PA，並建立年度合法換投規則。",
+          "evidence": "data/sample/petehub_pitcher_decision_slice3_v1.json"
+        },
+        {
+          "id": "4",
+          "phase": "data",
+          "label": "Slice 4 · 負荷與角色歷史",
+          "status": "done",
+          "depends_on": [
+            "3"
+          ],
+          "deliverable": "依球員 ID 跨隊、跨角色累積近 1／3／7／14 日用球、連續登板、休息間隔、跨局及先發轉後援歷史。",
+          "verification": "2026-11-14：建立 125,412 個投球 session；近 1／3／7／14 日用球只計決策前已觀測實投，同日多場依 UTC 事件時間排序。200 個抽樣時點的四種滾動窗與獨立逐筆計算一致；1,066,310 列現任投手候選負荷與精確 SQL 視窗比較差異皆為 0。三場來源時間異常、2021 年初歷史不足與角色未知皆另有旗標。",
+          "acceptance": "當日多場依事件時間區分；不使用稍後登板、未來角色或受傷資訊；曾先發不自動增加體力。",
+          "evidence": "data/sample/petehub_pitcher_decision_slice4_v1.json"
+        },
+        {
+          "id": "5",
+          "phase": "data",
+          "label": "Slice 5 · 當時可用牛棚與候選集合",
+          "status": "done",
+          "depends_on": [
+            "3",
+            "4"
+          ],
+          "deliverable": "重建當日有效名單、已使用球員、合法可用人選與名單信心，記錄熱身及身體狀態未知。",
+          "verification": "2026-11-14：使用完整官方比賽日球員名單建立名義牛棚候選，未以稍後實際登板者倒推選項。72 組指定日期 active-roster 覆核中，66 組一致、6 組衝突；其他日期仍保留未逐日驗證標記。候選附嚴格過去負荷與角色歷史，熱身／身體狀態維持 null，所有個別排名允許值皆為 false；未宣稱名義候選等於實際可用牛棚。使用者已授權接續 Slice 6–10。",
+          "acceptance": "不得用稍後真的登板者倒推可用牛棚；名單不足時只做狀態觀測，不排名個別替代投手。",
+          "evidence": "data/sample/petehub_pitcher_decision_slice5_v1.json"
+        },
+        {
+          "id": "6",
+          "phase": "features",
+          "label": "Slice 6 · 時間切分與上游模型契約",
+          "status": "done",
+          "depends_on": [
+            "3",
+            "4"
+          ],
+          "deliverable": "凍結外層年份、暖機期、擴張窗、特徵可知時間與模型版本；重建 prior-only 主要速球及球員基準。",
+          "verification": "2026-11-14：訓練前凍結四個擴張／固定參考期；主要速球只取此前已結束登板，模型標籤只用 cutoff 前已結束比賽。訓練、參考與決策時點檢查無違規；正式模型 metadata SHA 不變。修正代跑誤改打者的 parser 並保存逐欄清單；27 顆來源打者身分歧異另列。前置特徵與結果標籤分檔，資料不足保留暖機或缺值。",
+          "acceptance": "所有訓練、標準化、補值與基準都遵守 cutoff；時間截斷檢查不得讀取未來事件。",
+          "evidence": "data/sample/petehub_pitcher_decision_slice6_v1.json"
+        },
+        {
+          "id": "7",
+          "phase": "features",
+          "label": "Slice 7 · 歷史 Stuff+／Location+ 補算",
+          "status": "done",
+          "depends_on": [
+            "2",
+            "6"
+          ],
+          "deliverable": "使用時間一致的獨立版本按年補算兩項指標；產生樣本外特徵、涵蓋率、模型指紋與失敗原因。",
+          "verification": "2026-11-14：六年研究 Plus 已補算；2021 上半年暖機，2024–2026 使用截至 2023 年底的凍結模型，未使用 2025／2026 結果調參。研究 Location 預測位置／情境價值，研究 Stuff 預測扣除位置／情境後的物理殘差，與正式方法分開。保存逐球可用性、模型與指紋；2024 物理殘差增量很小，未晉升正式模型。",
+          "acceptance": "正式快取不覆寫；2025 測試特徵不來自使用過 2025 結果的模型；2021 早期不足時明示暖機。",
+          "evidence": "data/sample/petehub_pitcher_decision_slice7_v1.json"
+        },
+        {
+          "id": "8",
+          "phase": "features",
+          "label": "Slice 8 · 先發單場 prefix 三項狀態",
+          "status": "done",
+          "depends_on": [
+            "4",
+            "7"
+          ],
+          "deliverable": "重建截至每個合法決策點的 Quality、Physical、Command，保留區間、可靠度與已觀測窗口。",
+          "verification": "2026-11-14：先發前 20 球建立同球種基準、至少另觀測 15 球；只用當下已結束的投球，並嚴格早於決策點接入。Quality／Physical／Command 分開，保留支持比例、近似 80% 抽樣區間及收縮權重；中斷重新暖機。2024 已觀測 prefix 路徑比較優於純用球數／近期負荷基準，但下一段預測與換投效益未驗證，不提供合成電量。",
+          "acceptance": "不得以全場結算回填前段；前 20 球不足與晚段缺支持要保留 unavailable，三項尺度不任意拉伸。",
+          "evidence": "data/sample/petehub_pitcher_decision_slice8_v1.json"
+        },
+        {
+          "id": "9",
+          "phase": "features",
+          "label": "Slice 9 · 牛棚短登板狀態",
+          "status": "done",
+          "depends_on": [
+            "4",
+            "7"
+          ],
+          "deliverable": "建立歷史同球種基準、當日前幾球更新與角色部分池化；納入近期用球及長中繼／先發轉任背景。",
+          "verification": "2026-11-14：牛棚前 5 球建立同球種基準、至少再觀測 5 球，向歷史角色預期收縮；納入嚴格過去用球、休息、連續日、同日登板、角色／長局數背景及最近打席邊界 PA-LI。2024 已與純用球數及近七日用球＋休息基準比較。候選另附決策前已結束登板的觀測狀態，不讀本場前五球；短登板與歷史不足保留缺值，個別排名關閉。",
+          "acceptance": "與簡單近期負荷基準比較；候選後援使用登板前能力，不使用本場接手後的實測球質。",
+          "evidence": "data/sample/petehub_pitcher_decision_slice9_v1.json"
+        },
+        {
+          "id": "10",
+          "phase": "features",
+          "label": "Slice 10 · WE／RE／LI 時間一致參考",
+          "status": "done",
+          "depends_on": [
+            "3",
+            "6"
+          ],
+          "deliverable": "建立固定歷史 WE、24 壘包出局 RE 與有收縮的 LI，保存參考期、稀疏支持與預測校準。",
+          "verification": "2026-11-14：建立歷史中性 WE、24 壘包出局／延長賽收縮 RE，以及過去完成打者轉移的研究 PA-LI。各參考期以已結束比賽訓練，固定內層時間切分校準；七局、再見、終局及延長賽跑者規則有檢查。每個官方決策皆有列，暖機／不可靠來源不填分，缺 LI 不補 1；2024 WE Brier 0.157961、log loss 0.472171。前置與實現結果分檔，尚未訓練 xWPA／xRE24 行動模型。",
+          "acceptance": "不以同年全季結果建立當年的決策特徵；核對方向與終局邊界，不把缺 LI 補成有證據的 1。",
+          "evidence": "data/sample/petehub_pitcher_decision_slice10_v1.json"
+        },
+        {
+          "id": "11",
+          "phase": "models",
+          "label": "Slice 11 · 決策樣本庫與探索分析",
+          "status": "done",
+          "depends_on": [
+            "5",
+            "8",
+            "9",
+            "10"
+          ],
+          "deliverable": "整合合法續投與換投機會、前置特徵、候選及固定範圍結果；分析用球、球質變化、LI 與教練選擇。",
+          "verification": "2026-11-18：1,099,754 個原始邊界納入 824,462 個（741,172 續投、83,290 換投）；823,879 個有可用半局 WPA。六年主鍵、候選對帳與時間檢查零違規；結果標籤按時間與來源缺漏保留空值，24 組角色／年度／行動摘要及排除原因留存。Lab 新區待人工；資料完成與頁面驗收分開。",
+          "acceptance": "公布每年每角色的共同分母與排除原因；分開結果相關性與決策效果，不只保留換投樣本。",
+          "evidence": "data/sample/petehub_pitcher_decision_slice11_v1.json"
+        },
+        {
+          "id": "12.1",
+          "phase": "models",
+          "label": "Slice 12.1 · 決策起點與轉移標籤清洗",
+          "status": "done",
+          "depends_on": [
+            "11"
+          ],
+          "deliverable": "核對 1,371 筆 play 起點／決策局面差異及 1,527 筆零球故意四壞，建立從決策時點起算的打席轉移與固定半局標籤；確認自動跑者、決策前跑壘事件、再見、局末、七局與打席中換投的分流規則。保存原始標籤、版本與逐列修正／排除理由。",
+          "verification": "2026-11-18：824,462 個事件起點對帳，1,371 筆差異分為 789 自動跑者放置與 582 其他決策前事件，起點核對失敗 0。重新計算從決策點起算的研究標籤，823,999 筆轉移可靠，2,066 筆故意四壞分流後一般打席有效 821,933。半局／時間與來源不可靠者保留原始列及旗標。局部起點與故意四壞回歸檢查通過。",
+          "evidence": "data/sample/petehub_pitcher_decision_slice12_1_v1.json",
+          "acceptance": "分開列出可確認修正、合法特殊事件、未確認來源與缺值，各類加總回 Slice 11 分母；打席／半局起點一致，標籤可用時間晚於決策；故意四壞有獨立處理規格，轉移後比分／出局／壘包合法。未取得可靠來源的個案保留標記並退出相應基準。"
+        },
+        {
+          "id": "12.2",
+          "phase": "models",
+          "label": "Slice 12.2 · 特徵 coverage 與條件式補齊清單",
+          "status": "done",
+          "depends_on": [
+            "12.1"
+          ],
+          "deliverable": "建立逐欄字典及 year×SP/RP×續投/換投 coverage，另以決策×候選為分母稽核候選；分類未計算、對位失敗、原始追蹤缺漏、早期歷史不足、當場球數不足、超出模型支持與真實零值。對可重算欄位安排本機重算；對需外部來源者先保存來源可行性、下載範圍、成本及補後預期覆蓋。",
+          "verification": "2026-11-18：逐年×角色×行動的逐欄非空／有效支持／真零與候選獨立分母、型別／單位／缺值規則已保存。已核對 14,577 個既有官方快照 SHA；2020 唯一完成例行賽 898 場，單場 Statcast 小樣本 174 列，來源 URL／UTC／SHA 保存。更早整季補抓與重建成本、可改善項目及無法消除的當場支持限制列入條件式清單。",
+          "evidence": "data/sample/petehub_pitcher_decision_slice12_2_v1.json",
+          "acceptance": "每欄列出原始可用、可靠支持、暖機／回退及最終模型可用分母。2021 年初歷史與 14 日左截斷保留標記；如需要擴大 2021 早期 coverage，先評估 2020 或更早資料可否形成完整訓練參考及跨年負荷，不能僅補前幾天即宣稱全部可算。後續各 adapter 均重報實際 coverage；補抓來源須有明確實作範圍。"
+        },
+        {
+          "id": "12.3",
+          "phase": "models",
+          "label": "Slice 12.3 · 決策前投打能力與手別摘要",
+          "status": "done",
+          "depends_on": [
+            "12.2"
+          ],
+          "deliverable": "用 MLBAM ID 和嚴格早於決策且已完成的打席建立投手／打者歷史 K、BB、HBP、HR、安打及出局結果分布、樣本數與觀測期間，接入投球手別、實際打擊側與左右拆分。統一現任與候選投手的能力欄位，記錄來源、截止時間、身分對位及冷啟動狀態。",
+          "verification": "2026-11-18：1,091,590 個可靠已完成打席建立投手角色／打者與左右拆分累積歷史；824,462 個決策各有投手及打者資料列，手別及預期站側覆蓋 100%。2022–2026 能力比率含凍結參考回退皆有值；2021 冷啟動保留缺值。保存自身樣本與回退狀態，原始排除逐列對帳；嚴格時間檢查零違規，同時刻／未來資料及左右開弓局部檢查通過。列冊手別可能事後修訂、左右開弓反側假設已揭露。",
+          "evidence": "data/sample/petehub_pitcher_decision_slice12_3_v1.json",
+          "acceptance": "缺打擊側或手別保留 unknown；避免把當球事後結果、未來打席或完整球季率帶入。角色／手別／聯盟先驗與收縮參數只用訓練期估計，分開公布球員自身支持與先驗回退 coverage。中途換投的責任與打席歸屬沿官方帳本，歧義有排除理由；加入未來資料不得改變已凍結的過去特徵。"
+        },
+        {
+          "id": "12.4",
+          "phase": "models",
+          "label": "Slice 12.4 · 研究 Plus 與三項狀態特徵接線",
+          "status": "done",
+          "depends_on": [
+            "12.2",
+            "12.3"
+          ],
+          "deliverable": "將決策前已完成投球的研究 Stuff／Location 摘要、樣本數、來源 cutoff 與模型版本接成可用特徵。補齊 Quality／Physical／Command adapter 的區間、收縮權重、觀測時間、球數範圍和缺值原因；準備 Slice 13 的單項與組合消融欄位。",
+          "verification": "2026-11-18：六季同登板決策前 Stuff／Location 累積均值與有效 n、模型／cutoff，三項原始區間及收縮權重已接入。2024 Stuff／Location 摘要皆有 138,041／138,080 筆；三項狀態原始覆蓋與缺值保留。時間／區間／主鍵檢查通過，局部檢查確認同時刻與稍後投球不進摘要；未訓練增益或行動模型。",
+          "evidence": "data/sample/petehub_pitcher_decision_slice12_4_v1.json",
+          "acceptance": "全場正式成績缺檔與研究 prefix 缺值分開列帳。先發 35 球／後援 10 球、100／60 球上限及重新暖機規則明示；保留原始缺值與獨立支持旗標。逐球摘要嚴格早於決策，缺測球不補 100；同季模型版本與時間對位檢查通過。Slice 12 的核心基準可獨立計算，三項增益在 Slice 13 驗證。"
+        },
+        {
+          "id": "12.5",
+          "phase": "models",
+          "label": "Slice 12.5 · 候選投手歷史與可用性契約",
+          "status": "done",
+          "depends_on": [
+            "12.3",
+            "12.4"
+          ],
+          "deliverable": "統一現任與名義候選的球員能力、角色、前次用球、休息、近 1／3／7／14 日負荷及已結束登板的最後三項狀態。保存名單信心、候選理由、歷史可用時間與缺值；產出角色替代池所需的可用特徵集合及後續個別人選的限制。",
+          "verification": "2026-11-18：六季 824,462 決策與 9,591,008 候選列完成 option_features／observed_features 接線，換投結果對位實際接任者特徵。各年度時間違規、重複鍵與捏造可用性皆 0；逐欄及至少一位／全部候選 coverage 已保存。2024 幾乎全部決策有至少一位具三項狀態，全部候選均有者僅 3.16%；能力含自身／訓練參考回退，不等於個人歷史充分。熱身、醫療、精確異動未知，個別排名關閉。",
+          "evidence": "data/sample/petehub_pitcher_decision_slice12_5_v1.json",
+          "acceptance": "逐候選與逐決策均對帳，報告每欄 coverage 以及至少一位／全部候選有支持的比例；歷史狀態須已結束且可用時間早於決策。熱身、醫療、當日精確異動無可靠來源時維持未知；新增外部來源先完成來源稽核。個別牛棚排名 gate 保持關閉，Slice 14 先評估角色替代池。"
+        },
+        {
+          "id": "12.6",
+          "phase": "models",
+          "label": "Slice 12.6 · 時間切分、缺值與正則化協定",
+          "status": "done",
+          "depends_on": [
+            "12.1",
+            "12.2",
+            "12.3",
+            "12.4",
+            "12.5"
+          ],
+          "deliverable": "在訓練前凍結特徵白名單、目標範圍、類別編碼、未知類別、缺值旗標、必要補值、標準化及 L2／分層收縮候選。按 2021–2023 訓練、2024 驗證、2025 最終測試與 2026 回溯分配用途；建立相同分母的模型比較與按比賽／投手群聚的評估方案。",
+          "verification": "2026-11-18：decision_baseline_v1.2 凍結白名單、輸入／實作 SHA、2021–2023 訓練／2024 選設定／2025 最終測試／2026 評分。中位數＋缺值指示、StandardScaler、未知類別 one-hot 均只 fit 訓練；L2 alpha 0.0001／0.001、能力收縮 0／20 依 2024 選擇，按比賽等總權重與群聚評估。nullable boolean 編碼及再見非 HR 得分限制修正，兩次中止協定與部分產物另存並列 SHA；未變更特徵、時間切分及選模規則。",
+          "evidence": "data/sample/petehub_pitcher_decision_slice12_6_v1.json",
+          "acceptance": "標準化、補值、歷史先驗與模型參數只在各訓練窗 fit；2024 選設定後凍結，2025／2026 結果不能回流選模。缺值處理前後 coverage 與樣本流向可追溯，極端值先查來源，不以全季分位數裁切。觀測行動是監督標籤／選項描述，實際接任者 ID 僅供對位選項特徵；未來實測球質與結果欄位禁止進入預測特徵。"
+        },
+        {
+          "id": "12.7",
+          "phase": "models",
+          "label": "Slice 12.7 · 三層基準與 2024 轉移驗證",
+          "status": "done",
+          "depends_on": [
+            "12.6"
+          ],
+          "deliverable": "建立局面、局面＋用球／負荷、再加投打能力的三層基準，預測打席結果與得分／出局／壘包轉移；沿同一可靠局面參考換算預期價值並列 2024 驗證。保存每列支援／回退、預測、模型與校準版本，以及原始／有效樣本流向。",
+          "verification": "2026-11-18：407,505 訓練／137,699 驗證一般打席，跑者守恆額外排除 0。局面／加負荷／加能力 PA log loss 1.520314／1.519161／1.500242，Brier 0.709403／0.708929／0.701695；保留能力層 alpha=0.001、收縮=20，無迭代上限警告。能力層 joint log loss 1.776664，下一 PA WPA RMSE 5.2783pp、RE24 RMSE 0.502300；價值誤差改善小。逐類校準、稀有轉移支持及 100 次比賽群聚區間完整保存；2024 不是獨立測試，2025／2026 僅保存預測。新摘要畫面待使用者驗收。",
+          "evidence": "data/sample/petehub_pitcher_decision_slice12_7_v1.json",
+          "acceptance": "所有結果機率和為 1，轉移符合出局、壘包、得分與終局規則；相同分母比較 Brier、log loss、校準及 WPA／RE 誤差，稀有事件揭露支持。未通過或增益不明者保留簡單基準。三項狀態的下一段預測增益及個別換投效益分別留 Slice 13、14–16 驗證。"
+        },
+        {
+          "id": "12",
+          "phase": "models",
+          "label": "Slice 12 · 打席結果與局面轉移基準",
+          "status": "done",
+          "depends_on": [
+            "12.7"
+          ],
+          "deliverable": "整合 12.1–12.7 的資料與三層基準，發布逐欄 coverage、特徵契約、時間協定、驗證結果及限制，完成父項結案。",
+          "verification": "2026-11-18：12.1–12.7 資料、候選契約、凍結協定與三層基準整合，逐欄 coverage、樣本流向、2024 機率／合法轉移／價值誤差及限制已發布；正式模型保留，僅研究交付。可作 Slice 13 對照；未開始狀態增益、半局行動價值或個別候選排名。Lab 新摘要僅 source 檢查，視覺驗收交由使用者。",
+          "evidence": "data/research/decision_baseline_v1/manifest.json",
+          "acceptance": "12.1–12.7 完成且版本與分母一致；原始與最終有效樣本數可追溯，2024 驗證與失敗項目完整揭露，再交付 Slice 13 使用。"
+        },
+        {
+          "id": "13",
+          "phase": "models",
+          "label": "Slice 13 · 狀態指標增益與消融",
+          "status": "done",
+          "depends_on": [
+            "12"
+          ],
+          "deliverable": "逐層加入 Stuff、Location、Quality、Physical、Command、近期負荷與角色特徵。",
+          "verification": "2026-11-18：decision_ablation_v1，實際續投prefix／接任者已結束歷史正確對位，時間違規0。完整支持訓練176,027／2024驗證77,794：支持基準LL1.502931、Plus1.502216、三狀態1.502980；Quality／Physical／Command單獨及合併未通過增益門檻，Plus保留研究候選。十個相同分母消融與全分母407,505／137,699對照、分群、100次比賽群聚區間均保存；全分母All對自身支持基準改善，但對Slice12原始基準Brier未改善。未晉升正式模型，2025／2026僅存機率未開結果。",
+          "evidence": "data/sample/petehub_pitcher_decision_slice13_v1.json",
+          "acceptance": "以相同樣本、相同未來時窗比較；只保留穩定樣本外增益，不用訓練相關性選指標。"
+        },
+        {
+          "id": "13.1",
+          "phase": "models",
+          "label": "Slice 13.1 · 負荷口徑修正與角色資料契約",
+          "status": "done",
+          "depends_on": [
+            "12.5",
+            "12.6",
+            "13"
+          ],
+          "deliverable": "另開修訂版統一現任／候選的決策前連投日、同日登板、休息及近24／72／120／168／336小時負荷（新增5日窗）。前次登板開始前的streak保留為獨立歷史欄；本場已投與此前跨場累積負荷分開。明定紐約決策日／session起始日、跨夜、同日雙重賽、復賽及左截斷語意，修訂所有受影響adapter與基準。",
+          "verification": "2026-11-18：修訂版嚴格取完成時間<t，整合10,415,470個選項連結及24／72／120／168／336小時窗口。核心連投按實際／假定進場前紐約登板日重建；決策日曝光、零球進場、同日其他登板、季內序號、進場休息／live idle、本場與其他場負荷分開。2024現任RP有7,334／31,638列與原欄位不同，另20列與舊實投session日參考不同，已逐列重建核對。原基準白名單固定重訓，2024 n=137,699；新5日欄位未提前選模。2筆原始結束時鐘異常保留旗標／支持缺值。",
+          "acceptance": "用已觀測事件重建，現任與候選在相同時點可互相比較；逐列audit與逐年／SP/RP／行動coverage。2024既有現任RP有7,332／31,638列streak差異必須對帳。不得覆寫原v1協定或模型，不以缺歷史當0負荷。",
+          "evidence": "data/sample/petehub_pitcher_decision_slice13_1_v2.json"
+        },
+        {
+          "id": "13.2",
+          "phase": "models",
+          "label": "Slice 13.2 · 當場投手狀態與壓制力觀測",
+          "status": "done",
+          "depends_on": [
+            "13.1"
+          ],
+          "deliverable": "分開SP／RP建立當下Stuff／Location水準與相對個人、同球種早段基準的變化／斜率，分開Quality／Physical／Command與已完成投球／打席的近期壓制表現。評估K／BB、揮空／CSW、接觸／界外／場內球及被擊球品質可補算的來源與分母；只接有可靠來源者。分開本場整隊對手已實現結果與特定打者的已見次數／實際看過球數；搭配本場球數及已知下一打者。後援一旦已有本場投球，同樣保留當場觀測，不能以近期負荷取代。Location是位置價值代理，沒有目標位置時不宣稱直接量測控球精準度。",
+          "verification": "2026-11-18：六季current_features／pa_features完成，原決策現任與首顆實投前實際單一actor分開。保存prefix及最近十球Stuff／Location、物理量、CSW／揮空／接觸／界外／場內／有效擊球品質、已完成PA之K／BB、同球種固定配比變化／斜率與進場前個人參考；附有效n及時間。三項狀態暖機、35／10及100／60範圍、>8h重啟、缺值均保留；嚴格時序檢查通過，不視為生理疲勞或換投建議。",
+          "evidence": "data/sample/petehub_pitcher_decision_slice13_2_v2.json",
+          "acceptance": "原始水準、相對下降、實現結果與下一段預測分開；保留樣本n、收縮、版本與暖機／範圍缺值。不得用全場均值、事後換投或未來打序當決策特徵。沿嚴格過去Plus重算，Performance State既有回溯模型只能參考方法，不直接搬入會穿越訓練cutoff的歷史分數。"
+        },
+        {
+          "id": "13.3",
+          "phase": "models",
+          "label": "Slice 13.3 · 牛棚近期狀態、連投與季內登板軌跡",
+          "status": "done",
+          "depends_on": [
+            "13.1"
+          ],
+          "deliverable": "明確建立每位名義牛棚候選的近期狀態觀測：分開近3／5日與最近1／3／5次已結束登板的Stuff／Location、球速／位移／出手特徵、三項狀態及K／BB、揮空與接觸品質的支持指標。保存當前水準、個人同球種基準差、近期趨勢、樣本n、觀測時間、資料年齡與區間；視窗設定及必要收縮限訓練資料決定。另接當季已知總登板／後援序號、季累積用球、連投日、昨日／72／120小時用球及休息。投前用歷史觀測與負荷估帶區間的起始狀態；登板後依13.2本場觀測更新。",
+          "verification": "2026-11-18：六季近期同角色閉合登板history及去重profile／option links完成，分別保留last1／3／5與近72／120小時已可用摘要、均值／有效登板n／描述性80%範圍、近期斜率、觀測時間與年齡；原始有效球數在history。Plus／三項狀態要求模型版本相容，raw可觀測量另列；無近期出賽不補正常，沒有熱身／健康／準備度推論。視窗固定為候選摘要，尚未做13.6預測增益選擇。",
+          "evidence": "data/sample/petehub_pitcher_decision_slice13_3_v2.json",
+          "acceptance": "季內序號每季重置、轉隊仍依球員ID累積；雙重賽／復賽依實際時間，不能把session當新登板或把跨年prior_observed_relief當當季序號。所有近期觀測須嚴格早於決策且版本相容；近5日未出賽不等於狀態正常或缺值補100，舊觀測需顯示年齡及支持限制。控制個人基準、球種配比、角色、本場球數與季內日期，處理短登板與倖存／調度選擇；近期狀態不是已熱身或健康證明，下降不等於疲勞因果。"
+        },
+        {
+          "id": "13.4",
+          "phase": "models",
+          "label": "Slice 13.4 · 輪次／打者數壓制力曲線與個人下滑風險",
+          "status": "done",
+          "depends_on": [
+            "13.2",
+            "13.3"
+          ],
+          "deliverable": "先建立全體SP／RP的過程及壓制表現隨面對打者序號、本場球數、打線輪次與對特定打者交手次數的條件曲線，再有足夠支持時估個人曲線並向角色參考收縮。分別展示Stuff／Location、K／BB、揮空／接觸品質及局面調整結果，檢查是否存在持續且有實務幅度的下降區間，附n與區間，不強制每人都有下降點。輪次與特定打者熟悉度分開定義，納入當天狀態、近期負荷、對手能力與配球變化，進一步預估下一固定球數／打席區間下滑風險。",
+          "verification": "2026-11-18：以2021–2023建條件參考、2024驗證，全體SP／RP×7指標×4曝光軸共56面板；區分BF、球數、打序slot交手、特定打者交手，控制對手／球路／局面等，200次比賽×投手重抽樣及面板內同時區間。依預定支持、實務幅度、連續兩區與同區段重現門檻，0面板重現，沒有已驗證通用／個人切點。歷史個人曲線向角色收縮並留出驗證；下一十球相對前十球下降5研究Plus點的條件模型按時間前推／訓練內校準，可觀測者較球數基準改善，但有設限、回歸均值與選擇限制。2025／2026僅機率。修復序列化guard及名冊篩選的初輪實驗／協定均保留，未改門檻。",
+          "evidence": "data/sample/petehub_pitcher_decision_slice13_4_v2.json",
+          "acceptance": "明列累積BF、已知打線輪次、對當前打者交手次數及實際投球曝光的不同語意；無法重建打線輪次時僅標BF代理，不冒充精確輪次，代打／零球IBB需另處理。控制球數、打者強弱、手別、球種及個人差異，不能把第3輪差異直接稱熟悉度或疲勞因果。按比賽／投手聚集、揭露多個切點搜尋並採訓練內預定或留出驗證，報效果大小、支持n與區間；沒有穩定下降就報未發現。換投終點不是下滑真值，未觀測續投與選擇偏差明列，不用全季／本場事後最差段落決定當時特徵。"
+        },
+        {
+          "id": "13.5",
+          "phase": "models",
+          "label": "Slice 13.5 · 打者出棒／掌握度、熟悉度與球路相性",
+          "status": "done",
+          "depends_on": [
+            "13.2",
+            "13.3",
+            "13.4"
+          ],
+          "deliverable": "對下一打者建立決策前已完成打席的球種攻擊輪廓，分開收到球種占比、各球種出棒率、出棒球種占比、揮空／接觸、界外／場內球及有效擊球品質。分開本場對該投手、同場其他投手、歷史對戰／類型與全隊近期打席；研究先前打席、重複面對與實際看過球數增加時掌握度的條件變化，再與現任／候選球路、狀態及下滑風險共同估計PA結果／轉移。",
+          "verification": "2026-11-18：六季824,462個實際actor請求完成；同場打者last1／2／3、同投手／其他投手／全隊last3與歷史BvP／粗球路類型分開。收到球種占比、球種出棒率、出棒中球種占比、接觸／揮空／界外／場內／有效EV保留各自分母。球路類型取此前觀測角色last3閉合登板，BvP20→類型50→過去打者能力回退，family依有效分母收縮到嚴格過去手別／球類參考；無同季整季tag。排除110個多打者／身分衝突歷史PA，原試驗完整保留；描述曲線另以乾淨PA交集凍結獨立修訂。12個描述面板2024有支持且區間排除0的區段0個，不稱心理鎖定或熟悉度因果；未讀2025／2026結果指標。",
+          "evidence": "data/sample/petehub_pitcher_decision_slice13_5_v2.json",
+          "acceptance": "只用嚴格早於決策的球／打席；不讀本次或下一打席的出棒／結果。出棒傾向不是心理鎖定證明，控制收到球種、球數、位置與球質。各出棒／接觸／擊球品質使用各自有效分母，無資料不填0；熟悉度關聯不稱因果。BvP及類型採分層收縮／回退，禁止同季整季標籤回填；配球預測成功不代表傷害已驗證。"
+        },
+        {
+          "id": "13.6",
+          "phase": "models",
+          "label": "Slice 13.6 · SP／RP下一段增益與特徵消融",
+          "status": "done",
+          "depends_on": [
+            "13.2",
+            "13.3",
+            "13.4",
+            "13.5"
+          ],
+          "deliverable": "在修訂後共同分母上分開SP／RP，比較局面＋投打能力、負荷、Plus、當場／牛棚近期狀態、輪次／BF下滑風險、打者出棒／掌握輪廓及熟悉度／類型相性。分別移除72／120小時用球、近期狀態、連投日、季內登板序號、輪次／BF、前序打席攻擊輪廓、BvP及類型支持，檢查必要交互作用。下一PA為共同目標，描述曲線仍須另驗樣本外增益。",
+          "verification": "2026-11-18：相同2024 n=137,699，實際actor SP／RP分開、各25設定；共同缺值支持／年齡／scope控制、訓練內補值標準化及固定L2。逐組／leave-one-out／純72與120小時、連投、季內序號比較；派生risk／交互項隨來源移除，type移除時BvP改回打者先驗。200次比賽×投手配對重抽樣，角色內多設定同時97.5%帶、兩角色校正，另報校準、current／incoming分群與完整訊號支持敏感度。診斷選擇SP=baseline、RP=baseline，無增益保留基準；原決策時點前推risk，無接任者吃到被換下者狀態，2025／2026僅凍結機率。 角色分層採現任本次角色或接任RP，前次SP不當作本次SP；跨角色歷史狀態／Plus不當RP進場先驗。前兩輪未完成訓練與原協定／源碼保留，修正角色及來源後重跑，選模門檻不變。",
+          "evidence": "data/sample/petehub_pitcher_decision_slice13_6_v2.json",
+          "acceptance": "每項比較同訓練／驗證分母、按比賽與投手聚集處理、報校準與區間，控制小樣本與多重嘗試。被換下後的續投結果不可觀測，不能用接任者結果填成續投標籤；後續球不足或強制退出有獨立旗標。補值／尺度／正則化限訓練窗，2025／2026結果不回流選特徵，沒有增益則保留簡單基準。"
+        },
+        {
+          "id": "13.6.1",
+          "phase": "models",
+          "label": "Slice 13.6.1 · 學習誤差、年度與來源穩定性診斷",
+          "status": "done",
+          "depends_on": [
+            "13.6"
+          ],
+          "deliverable": "保留舊凍結版，分角色檢查訓練／時間留出誤差、逐類校準、年度缺值／資料年齡與Plus／狀態分布；釐清本場與閉合歷史的scope及n單位。",
+          "verification": "2026-11-19：舊baseline／plus／states／all均補實際訓練與2024誤差、逐類校準；2021–2024依角色、現任／閉合歷史及量測模型版本輸出缺值、年齡、n與分位數。候補的歷史Plus不混作本場狀態，current有效球數與歷史有效登板數不作同單位收縮；不只由泛化落差宣稱過擬合或疲勞不存在。",
+          "acceptance": "只作診斷，不由2024結果反覆調參；分開資料漂移、模型容量與泛化落差，不能僅由驗證變差認定過擬合或疲勞不存在。",
+          "evidence": "data/sample/petehub_pitcher_decision_model_patch_v3.json"
+        },
+        {
+          "id": "13.6.2",
+          "phase": "models",
+          "label": "Slice 13.6.2 · 獨立特徵增益、正則化與機率校準",
+          "status": "done",
+          "depends_on": [
+            "13.6.1"
+          ],
+          "deliverable": "基準直接加入本場觀測、近期歷史／負荷、打者前序／相性三群獨立對照；於2021–2023時間前推內限制L2搜尋與溫度校準，再凍結候選。",
+          "verification": "2026-11-19：線性基準直接加current／recent／batter三群獨立對照，L2 alpha=.001/.01/.1；raw與訓練內溫度校準共同比較。以2021→2022、2021–22→2023時間前推，整場固定SHA樣本fit約30,000、cal至多約10,000，驗證用各年全分母。fit／cal嚴格時間切分且跨界比賽排除，補值／尺度／編碼只fit前段；先選候選再看2024，2025封存。",
+          "acceptance": "同分母／支持控制，補值尺度編碼及校準只fit相應訓練窗。特徵窗與候選範圍事先限定；2024僅已使用診斷，2025不回流。",
+          "evidence": "data/sample/petehub_pitcher_decision_model_patch_v3.json"
+        },
+        {
+          "id": "13.6.3",
+          "phase": "models",
+          "label": "Slice 13.6.3 · 受限非線性對照與解釋穩定性",
+          "status": "done",
+          "depends_on": [
+            "13.6.2"
+          ],
+          "deliverable": "加入一種淺層HistGradientBoosting，基準與精簡完整特徵均作對照；時間前推挑選、全量確認及角色／群聚區間／校準／固定模型群組置換診斷（模型依賴，非因果）。",
+          "verification": "2026-11-19：唯一非線性家族為淺層HGB，7／15葉、60迭代，base／rich比較；連同線性共16 learner設定×raw／溫度×兩個時間窗／角色。每角色凍結6族候選，再移除pilot上限以2021–23前段fit、末段cal、2024完整同分母確認。200次比賽×投手配對、角色內同時97.5%帶及兩角色校正；Brier、ECE、分群傷害、內層年度穩定及收斂共同判定，新增特徵另需勝過同演算法調整基準。固定模型作月別／scope／過去角色內整群置換，保留共同支持控制，僅解釋依賴、非因果。結果SP=frozen_v2_baseline、RP=tree_rich_7，2024已使用診斷，非獨立測試。",
+          "acceptance": "新增特徵效果與更換演算法效果分開；重要性／移除結果不稱因果。沒有增益保留基準，不以無限搜尋作為進14.2條件。",
+          "evidence": "data/sample/petehub_pitcher_decision_model_patch_v3.json"
+        },
+        {
+          "id": "14",
+          "phase": "models",
+          "label": "Slice 14 · xWPA／xRE24 與人選價值",
+          "status": "done",
+          "depends_on": [
+            "13"
+          ],
+          "deliverable": "先比較續投與角色條件替代池，再在支持足夠時評估個別後援；輸出相同終點的預期價值、差值與區間。",
+          "verification": "2026-11-18：decision_action_values_v1，2024分層＋兩場固定hash範例499邊界，484個有歷史角色池支持、439個全部路徑無截尾／球數外推。續投或均勻RP替代池均投至半局結束，第一打者當時已知，後續以2023年底聯盟池配對抽樣，未讀真實後續打序。每方案256路徑＋8個比賽群聚分類器，提供MC95與條件式中央80%模型範圍；55替代池較高／12續投較高／417不明或支持不足，均非推薦。兩場WE曲線、官方換投事件與決策前研究點已接Lab；參考另一專案Momentum源碼並保存SHA，未沿用CPBL勝率表。實際熱身／醫療、完整模型不確定性與長期成本未知，個別排名／推薦關閉，視覺待使用者驗收；未開始15–20。",
+          "evidence": "data/sample/petehub_pitcher_decision_slice14_v1.json",
+          "acceptance": "下一 PA 用於解釋、固定半局作主要研究；遵守最低打者與後續安排，長期資源成本另定義，不任意加總 LI／WPA／RE。"
+        },
+        {
+          "id": "14.1",
+          "phase": "models",
+          "label": "Slice 14.1 · 修訂模型與固定半局比較重跑",
+          "status": "done",
+          "depends_on": [
+            "13.6",
+            "14"
+          ],
+          "deliverable": "以修正負荷與有支持的狀態／下滑風險／相性特徵另凍結模型版本，重跑原484個比較並另報支持範圍。先在角色池，支持足夠時再以手別／球路類型條件池比較；個別人選仍須通過另列的可用性與樣本門檻。以局數、比分、壘包、出局及已知下一打者建立完整結果機率，再用同終點與後續策略計算守方xWPA／xRE24及差值，不對八項因素手工加分。評估以當時已公布打線及已發生換人重建後續打序，未確認時明示聯盟池回退，不讀賽後打線或未來代打。分開官方名單／法定合法／熱身／醫療／人工確認可用性；另列預計用球與後續牛棚資源限制，長期成本未建模前不任意與WPA／RE相加。對照原55／12／417研究方向、差值與區間如何變動。",
+          "verification": "2026-11-18：原484個研究比較完整保留，修正負荷重跑；角色池方向50／11／423，手別及有過去類型支持的至少兩人條件池另報。第一PA接13.6通過設定或13.1修訂基準，後續一律明示基準，未外推未知球質／狀態。共同256路徑、8次共同比賽群聚分類器重訓、MC95／中央80模型範圍與設限／外推／稀有轉移分列；與原55／12／417方向及xWPA／xRE24差值區間逐點對照。存檔打序無獨立公開時點證明，484均明示原2023年底聯盟池回退；已知首打者保留。名義合法／game名單與active／熱身／醫療／人工確認分開，另列預計用球／BF及剩餘名義RP，無長期資源成本加分；14.2、15未開始，推薦／排名關閉。",
+          "evidence": "data/sample/petehub_pitcher_decision_slice14_1_v2.json",
+          "acceptance": "舊模型／資料／結論保留且明列差異。不得把觀測中的先發prefix或後援前次狀態當成候選準備度；未來狀態無可驗證演化規則時保留基準或另列敏感度範圍。外推、稀有轉移及模擬／模型不確定性分開，個別推薦gate仍關閉。"
+        },
+        {
+          "id": "14.1.1",
+          "phase": "models",
+          "label": "Slice 14.1.1 · 凍結模型與484點決策敏感度覆核",
+          "status": "done",
+          "depends_on": [
+            "13.6.3",
+            "14.1"
+          ],
+          "deliverable": "有通過預定診斷門檻的候選才另版重跑原484點固定半局比較；否則核對原14.1仍有效並保留50／11／423。依相同終點、路徑與可用性限制評估方向穩定性。",
+          "verification": "2026-11-19：通過候選已另版重跑原484點；僅第一PA更動，研究方向與區間逐點留版；原484點、1,072條件池比較及原輸入留版，角色池方向43／11／430。只有通過預先門檻才更動第一PA，後續回修訂global baseline；未觀測狀態演化、後續打線時點、active／熱身／醫療可用性及長期成本限制保留。研究方向不等於正式建議，14.2去重／事件對應及15尚未開始。",
+          "acceptance": "只更動有支持的第一PA預測，不虛造後續狀態演化／當時打線；未通過可用性及策略驗證前推薦／排名關閉。完成此補充後才進14.2，不能自動開始14.2或15。",
+          "evidence": "data/sample/petehub_pitcher_decision_model_patch_v3.json"
+        },
+        {
+          "id": "14.2",
+          "phase": "validation",
+          "label": "Slice 14.2 · 研究預警去重與實際換投對應",
+          "status": "done",
+          "depends_on": [
+            "14.1",
+            "14.1.1"
+          ],
+          "deliverable": "事先定義研究預警收益／支持門檻、持續條件、冷卻與同登板去重；分別報同一決策邊界及預先定義提前窗口的官方換投對應。每次實際事件與提醒採明確一對一匹配，保存未配對、重複與支持不足原因及原始分母。",
+          "verification": "2026-11-19使用者授權：固定MD5前32場2024比賽補齊原始邊界時序，先凍結0.5pp收益、連續2點、2PA冷卻／同登板最多1則及同邊界／提前2PA且600秒的一對一對應；沿13.6.3／14.1.1模型，不重訓或調2025。 完成：2376原始邊界、1737可計算、1674模擬支持、133單點合格、11獨立研究預警；官方事件208，同邊界0、提前窗口0，未配對預警11／事件208。支持／門檻／持續／冷卻／去重、事件時鐘／身分／範圍及未配對原因逐列保存，原始非打者／未完成邊界仍中斷持續，但不增加已完成PA計數。對應率不是正確率；點區間不是序列錯警控制，active／熱身／醫療未知、操作推薦0。",
+          "acceptance": "研究點數、獨立預警數、實際事件數與對應數分開；對應率不是正確率，教練行動不是合理性的標籤。沒有重疊或可用性不足時拒絕推薦；合理性／策略效益仍須15–18，正式釋出門檻留20，不以事後最接近換投來挑窗口。",
+          "evidence": "data/sample/petehub_pitcher_decision_slice14_2_v1.json"
+        },
+        {
+          "id": "14.2.1",
+          "phase": "validation",
+          "label": "Slice 14.2.1 · 多原因燈與景氣式綜合燈契約／介面",
+          "status": "done",
+          "depends_on": [
+            "14.2"
+          ],
+          "deliverable": "A球質、B位置／控球代理、C對手掌握、D負荷四群各計一票；五級綜合狀態與資料不足灰燈，分開替代收益、名義合法、實際可用性及原因持續條件。真實11例與互動規則示範分開。",
+          "verification": "2026-11-19：完成景氣式0–8研究展示、四群原因燈、分開的收益／合法／可用／持續條件；讀原11則實際研究例，7則未達35球觀測支持，全部原因燈尚未校準而維持灰。互動示範明確標記且永不開啟正式推薦。純規則／資料／型別檢查完成，畫面仍待使用者驗收；未重訓、未改原11／0結果、未開始14.2.2或15。",
+          "acceptance": "單群不重複計票，灰燈不補0或正常；總燈不單獨觸發換投。規則、資料與型別檢查完成；畫面人工驗收另外保留pending，不宣稱模型或換投有效。",
+          "evidence": "data/sample/petehub_pitcher_decision_signal_lights_v1.json"
+        },
+        {
+          "id": "14.2.2",
+          "phase": "validation",
+          "label": "Slice 14.2.2 · 個人正常進程、局間恢復與狀態去雜訊",
+          "status": "done",
+          "depends_on": [
+            "14.2.1",
+            "13.4"
+          ],
+          "deliverable": "以嚴格過去個人／同球種參考，建模累積球數、單局負荷、局間時間及角色的正常進程，分開水準／預期下降／異常殘差；研究觀測成熟、單一受限平滑、解除及跨局更新，保留累積負荷。",
+          "verification": "2026-11-19：四季244,179個非重疊完整10球塊，個人同球種及同量測版本參考固定於進場前、至少20球；控制累積／單局用球、局間時間、球類配比與過去打者能力。四個時間窗、兩角色、Stuff／球速／Location／接觸共32個固定Ridge正常進程模型，內部校準不優於個人參考者保留原參考；EWMA=.3與不平滑對照，下一完整球塊未觀測保留設限。2024已用診斷，模型與來源協定留版；首次序列化guard失敗未訓練，原協定／源碼另存。 2024六組平滑對不平滑及常數比較均未通過完整增益門檻，僅保留描述性去雜訊版本，不宣稱疲勞預測有效。",
+          "acceptance": "不預設每場必下降，不將35球支持門檻當疲勞切點；未知／超範圍灰燈。基準／尺度／視窗只fit訓練時間窗，不能借未來局間恢復；下一段未觀測保留設限，正常下降仍進表現預測。",
+          "evidence": "data/sample/petehub_pitcher_decision_signal_calibration_v1.json"
+        },
+        {
+          "id": "14.2.3",
+          "phase": "validation",
+          "label": "Slice 14.2.3 · 分燈校準、資訊重複與SP／RP增益驗證",
+          "status": "done",
+          "depends_on": [
+            "14.2.2",
+            "13.6.3"
+          ],
+          "deliverable": "校準A–D灰／綠／黃／紅，分SP／RP檢查原始支持、群間相關、缺值與額外增益；曝光／gmLI作情境，球速與Stuff不重複計票。綜合0–8及兩紅規則與有限替代設定作訓練內對照；需要影響xWPA的訊號另做角色模型增益。",
+          "verification": "2026-11-19：精確actor及決策時鐘對位545,204個有機PA，incoming不繼承outgoing A/B/C；D以進場前同角色近期登板中位數及完整負荷參考。共同支持／資料年齡控制下比較control、A、B、C、D、all，2022／23前推排序、2024 SP92,013／RP45,686確認；兩角色新增方案均未通過增益門檻，保留原SP global及RP rich tree+temperature，xWPA沿用原版。",
+          "acceptance": "等權分數與兩紅只是展示候選，不是已驗證權重。2021–2023時間前推選設定、2024已用診斷、2025封存；控制相同分母與校準／群聚區間，不能只用教練對應率選燈或用前端門檻冒充模型納入疲勞。",
+          "evidence": "data/sample/petehub_pitcher_decision_signal_calibration_v1.json"
+        },
+        {
+          "id": "14.2.4",
+          "phase": "validation",
+          "label": "Slice 14.2.4 · 多燈事件、恢復重啟與固定時序覆核",
+          "status": "done",
+          "depends_on": [
+            "14.2.3",
+            "14.2"
+          ],
+          "deliverable": "依新凍結分燈模型研究狀態事件，分開戰術池比較與狀態驅動候選；校準持續／解除／新事件重新觸發及冷卻，處理同登板首次過早吞掉後續訊號。按完整時序報分燈／組合支持、提醒負擔、恢復與預測表現、官方對應與拒絕原因。",
+          "verification": "2026-11-19：兩個新的非重疊球塊確認／解除，灰暫停不當恢復，D累積負荷保留，可解除後重啟。2022／23兩紅與三紅均未取得角色預測支持。原32場2376邊界／1737可算／842四群支持，1次SP描述性狀態事件、0觀測解除／新增研究候選／對應／正式推薦；原11／0留版，沒有為提高配對率改窗口。",
+          "acceptance": "保留原14.2的11預警／0配對與原窗口，不為提高配對率覆寫。重疊球窗不是獨立證據，監控需評估序列提醒負擔。可用性未知仍阻擋正式推薦；通過此研究覆核後再進15重疊／選擇偏差，合理性及效益仍留15–18。",
+          "evidence": "data/sample/petehub_pitcher_decision_signal_calibration_v1.json"
+        },
+        {
+          "id": "15",
+          "phase": "validation",
+          "label": "Slice 15 · 選擇偏差與樣本重疊",
+          "status": "done",
+          "depends_on": [
+            "11",
+            "14",
+            "14.2",
+            "14.2.4"
+          ],
+          "deliverable": "時間交叉擬合歷史調度與續投／未來量測觀測傾向，檢查各候選及分燈組合的重疊、極端權重與有效樣本；承接14.2.4未通過增益／組合支持的結果，先處理續投選擇、稀疏群聚區間及提醒母體，不能將兩紅或零新候選視作模型成效通過。",
+          "verification": "2026-11-19：四季546,930個邊界、54,669次換投，恢復38次原池外換投；2022／23／24前推SP/RP共24個調度／觀測／RP池歸屬／人選模型。2024 SP重疊14,691/96,630，換投ESS1943、最大SMD0.209；RP重疊31,196/41,457，換投ESS4062、最大SMD0.296；兩角色均未過0.1平衡。後援未來量測缺失87%；固定32場604/1737可算點過初步重疊。SP觀測加權兩紅差區間跨0，RP無足夠兩紅；沒有晉升策略或推薦。原二階段人選分數另留版，顯式加入池外機率修訂，不重寫原燈號或xWPA。",
+          "acceptance": "無重疊人群拒絕推薦；披露權重截斷敏感度與教練未公開資訊，不把觀測效果直接稱因果。",
+          "evidence": "data/sample/petehub_pitcher_decision_overlap_v1.json"
+        },
+        {
+          "id": "15.1",
+          "phase": "validation",
+          "label": "Slice 15.1 · 共同觀測時點、局間／局中與缺失原因稽核",
+          "status": "done",
+          "depends_on": [
+            "15"
+          ],
+          "deliverable": "建立早於官方行動的共同觀測截點，能力／球數／負荷／原因訊號按截點重取；分局間／局中、保留舊點與新點對帳及時間不足排除，分類後續量測缺失原因。",
+          "verification": "2026-11-19：共同截點為前一完整play結束+1ms，546,930點重取球數／能力／負荷／原因與先前名義RP快照，排除50個不能確認早於行動的點，留546,880。2024後援局間原時間間隔中位續投133秒／換投92秒，局中28／61秒；不能把時間切片差異直接叫疲勞。原RP缺16,630例分當下換投4,641、未來投球機會不足10,553、量測／參考不足1,267等，未觀測標籤仍空值。",
+          "acceptance": "不能只改decision_at而沿用較晚特徵；無法確認截點早於換投或資訊當時可知者拒絕比較。未觀測不補正常；不把資料切片差異直接稱生理疲勞。",
+          "evidence": "data/sample/petehub_pitcher_decision_overlap_revision_v1.json"
+        },
+        {
+          "id": "15.2",
+          "phase": "validation",
+          "label": "Slice 15.2 · 特徵表示、平衡模型與權重對照",
+          "status": "done",
+          "depends_on": [
+            "15.1"
+          ],
+          "deliverable": "在共同時點上比較固定HGB、樣條logit、核心特徵消融及矩條件平衡logit；預先分開IPW與overlap目標母體，依2022／23前推的平衡／校準／ESS選設定，2024只診斷。",
+          "verification": "2026-11-19：4固定對照×SP/RP×局間/局中×3前推年度共48模型，先2022/23凍結研究排序，再2024診斷。兩角色HGB對照最穩定但內層全門檻未過；2024 overlap最大SMD：SP局間.195／局中.148，RP.255／.108，均未過.1；固定矩條件logit部分不收斂，不改次數調到過。IPW與overlap母體分開，不改原xWPA／燈號、不產生新推薦。",
+          "acceptance": "保留能力、局面及缺值支持檢查，不靠刪失衡欄位過關；同演算法／特徵與加權目標分開。訓練內平衡不保證未來平衡，不以2024反覆挑設定；不改xWPA或推薦。",
+          "evidence": "data/sample/petehub_pitcher_decision_overlap_revision_v1.json"
+        },
+        {
+          "id": "15.3",
+          "phase": "validation",
+          "label": "Slice 15.3 · RP觀測目標與受限比較母體",
+          "status": "done",
+          "depends_on": [
+            "15.2"
+          ],
+          "deliverable": "分開短登板／換下／量測不足，預先研究RP下一打席與完整十球任務、可比較母體及觀測機制敏感度；保留被換下者未知後續。",
+          "verification": "2026-11-21：RP共同時點、進場前歷史使用型態、下一PA／完整十球目標、受限母體與觀測機制敏感度研究完成；詳見新證據，15.4未開始。",
+          "acceptance": "任務及目標母體改動另立協定；不得用未來登板長度挑容易觀測者或將沒有後續當無惡化，不能把不同目標Brier直接比較。",
+          "evidence": "data/sample/petehub_pitcher_decision_rp_targets_v1.json"
+        },
+        {
+          "id": "15.4",
+          "phase": "validation",
+          "label": "Slice 15.4 · 凍結修訂、前推覆核與16進入條件",
+          "status": "done",
+          "depends_on": [
+            "15.3"
+          ],
+          "deliverable": "鎖定比較母體、特徵／時點、權重及支持門檻，完整前推覆核平衡、校準、ESS與拒絕原因，明定16可評估策略與終點。",
+          "verification": "2026-11-21：凍結共同截點、SP／RP固定母體／模型／權重／門檻；2022–24前推平衡、校準、ESS、拒絕原因與缺失／群聚不確定性覆核完成。研究工作44/51；未通過比較及實作條件，不進16、不啟用推薦，2025封存。",
+          "acceptance": "未過支持不晉升；2025封存、2024已用診斷需揭露，不以研究工作完成等同策略有效。正式換投／人選排名維持關閉。",
+          "evidence": "data/sample/petehub_pitcher_decision_entry_review_v1.json"
+        },
+        {
+          "id": "15.5.1",
+          "phase": "validation",
+          "label": "Slice 15.5.1 · 共同截點、PE／預定打線與coverage",
+          "status": "done",
+          "depends_on": [
+            "15.4"
+          ],
+          "deliverable": "盤點並重建截點前完整PA、PE材料、FF基準及由已完成棒次推估的後續打線；區分觀測、預測身分與未知，保留2021–24覆蓋與時鐘對帳。",
+          "verification": "2026-11-21：2021–24共同截點特徵與PA／FF材料、已完成棒次打線預測及coverage完成；預測身分不等同實際下一打者。",
+          "acceptance": "不使用本場最終平均、最終登板長度或事後下一打者；零球及IBB仍占棒次。D是負荷，相性另列；原研究留版、2025封存。",
+          "evidence": "data/sample/petehub_pitcher_decision_pe_revision_v1.json"
+        },
+        {
+          "id": "15.5.2",
+          "phase": "validation",
+          "label": "Slice 15.5.2 · 近期PE與個人化偏離",
+          "status": "done",
+          "depends_on": [
+            "15.5.1"
+          ],
+          "deliverable": "建立PA版PE代理的最近1／2／3PA、趨勢及缺失支持，加入進場前個人PE／FF基準與收縮的預定打者歷史，凍結有限特徵群。",
+          "verification": "2026-11-21：近期PE代理／缺失支持、進場前個人參考及收縮打者先驗完成，特徵及模型協定已凍結。",
+          "acceptance": "PE代理非原論文精確重現或生理疲勞；缺失不補正常，個人基準早於進場、所有打者先驗早於截點。",
+          "evidence": "data/sample/petehub_pitcher_decision_pe_revision_v1.json"
+        },
+        {
+          "id": "15.5.3",
+          "phase": "validation",
+          "label": "Slice 15.5.3 · 固定特徵與有限模型對照",
+          "status": "done",
+          "depends_on": [
+            "15.5.2"
+          ],
+          "deliverable": "九類PA結果主要任務、下一PA失分輔助任務；HGB特徵消融及同完整特徵的正則化線性／Random Forest比較，整場前推及校準、2022/23凍結排序後才看2024。",
+          "verification": "2026-11-21：30個九類PA模型及12個PA失分模型、共42個固定擬合；2022/23先凍結排序再檢查2024，未替換原模型。",
+          "acceptance": "同一任務／樣本／訓練分段公平比較；不得跨標籤Brier評輸贏或依2024調參。被換下者原投手後續仍未知。",
+          "evidence": "data/sample/petehub_pitcher_decision_pe_revision_v1.json"
+        },
+        {
+          "id": "15.5.4",
+          "phase": "validation",
+          "label": "Slice 15.5.4 · 前推增益、提醒負擔與進入條件",
+          "status": "done",
+          "depends_on": [
+            "15.5.3"
+          ],
+          "deliverable": "比賽×投手群聚增益區間、校準、角色／早局提醒負擔、未知後續與提前配對；預測支持和原SMD／策略資格分開回報。",
+          "verification": "2026-11-21：前推增益與群聚區間、角色別提醒負擔／早局／未知及同邊界／提前配對完成；原SMD與16資格保留，不估策略收益。",
+          "acceptance": "警示與實際換投吻合非正確或因果收益；未知不可算誤報，預測提升不等於SMD改善；不進16、不啟用推薦或開封2025。",
+          "evidence": "data/sample/petehub_pitcher_decision_pe_revision_v1.json"
+        },
+        {
+          "id": "16",
+          "phase": "validation",
+          "label": "Slice 16 · 探索性回放、情境模擬與正式效益覆核",
+          "status": "done",
+          "depends_on": [
+            "15",
+            "15.4",
+            "15.5.4"
+          ],
+          "deliverable": "探索16.1–16.3已交付；正式主項依16.4共同終點／支持表示、16.5比較基準／策略、16.6聯合機率／平衡、16.7離線效益與敏感度推進。",
+          "verification": "2026-11-21：16.4–16.7研究交付完成，名義單次干預Direct／SNIPS／DR與資格覆核已做，主要平衡失敗，原確認可用性策略未識別。17進入資格false。",
+          "acceptance": "探索完成與正式效益通過分開。保留原15.4契約與門檻；不以模型情境平均、配對率或MC區間啟用推薦或開封2025。",
+          "evidence": "data/sample/petehub_pitcher_decision_formal_evaluation_v1.json"
+        },
+        {
+          "id": "16.1",
+          "phase": "validation",
+          "label": "Slice 16.1 · 整場影子回放與實際換投對應",
+          "status": "done",
+          "depends_on": [
+            "15.5.4"
+          ],
+          "deliverable": "合併SP／RP共同截點，套用跨角色同隊冷卻；2022–24全母體提醒負擔與未知、固定32場實際WE／WPA時間軸及官方換投標記。",
+          "verification": "2026-11-21：研究工作交付，結果與限制見探索回測證據；畫面待使用者驗收。",
+          "acceptance": "沿實際歷史，非反事實整場路徑；實際換投配對不是正確率，多燈／替代收益正式門檻保留。",
+          "evidence": "data/sample/petehub_pitcher_decision_exploratory_v1.json"
+        },
+        {
+          "id": "16.2",
+          "phase": "validation",
+          "label": "Slice 16.2 · 共同截點人選與下一PA情境",
+          "status": "done",
+          "depends_on": [
+            "16.1"
+          ],
+          "deliverable": "以實際續投／接任者重建同截點自身歷史，2022/23前推固定比較模型，再作2024固定32場全部邊界候選池下一完整PA估值與coverage。",
+          "verification": "2026-11-21：研究工作交付，結果與限制見探索回測證據；畫面待使用者驗收。",
+          "acceptance": "候補不借現任當場狀態；相同起點／一般PA終點，時點與機率和核對；不將模型值稱因果效益。",
+          "evidence": "data/sample/petehub_pitcher_decision_exploratory_v1.json"
+        },
+        {
+          "id": "16.3",
+          "phase": "validation",
+          "label": "Slice 16.3 · 固定半局模擬與可靠性評估",
+          "status": "done",
+          "depends_on": [
+            "16.2"
+          ],
+          "deliverable": "兩方案各由選定投手留至半局結束，配對路徑、支持／截尾／外推、休息與72小時負荷／基準模型敏感度及群聚描述區間。",
+          "verification": "2026-11-21：研究工作交付，結果與限制見探索回測證據；畫面待使用者驗收。",
+          "acceptance": "只含明定的模型情境，無IBB／獨立跑者事件／長期成本；MC區間非模型或因果區間，SNIPS／DR不具資格時明列未估計。",
+          "evidence": "data/sample/petehub_pitcher_decision_exploratory_v1.json"
+        },
+        {
+          "id": "16.4",
+          "phase": "validation",
+          "label": "Slice 16.4 · 共同半局結果與支持範圍修訂",
+          "status": "done",
+          "depends_on": [
+            "16.3"
+          ],
+          "deliverable": "重建共同截點到實際半局終點標籤，揭露後續換人。另版研究歷史樣本數的飽和／有界表示，檢查訓練範圍拒絕與覆蓋。",
+          "acceptance": "標籤只在半局結束後可用；實際後續行為與留同投手策略須有相容性旗標。表示修訂以開發年重訓／比較驗證。",
+          "verification": "2026-11-21：四年共同半局標籤、零球／跑者事件盤點、固定200歷史N表示、raw／bounded半局Q前推對照完成；2021H1參考暖機排除。",
+          "evidence": "data/sample/petehub_pitcher_decision_formal_evaluation_v1.json"
+        },
+        {
+          "id": "16.5",
+          "phase": "validation",
+          "label": "Slice 16.5 · 比較基準與策略回放契約",
+          "status": "done",
+          "depends_on": [
+            "16.4"
+          ],
+          "deliverable": "固定續投、局面／球數／LI簡單提醒及歷史教練策略的比較問題，區分風險預測與換投收益，凍結人選、持續性／冷卻、終點與最低實務差異。",
+          "acceptance": "風險提醒採同樣本／提醒負擔比較；策略效益須同起點、可用選項與後續規則，2024重用診斷揭露。",
+          "verification": "2026-11-21：凍結單次干預＋後續歷史行為契約，續投／風險／球數／LI／歷史行為基準，同PA母體風險對照與負擔完整保存。",
+          "evidence": "data/sample/petehub_pitcher_decision_formal_evaluation_v1.json"
+        },
+        {
+          "id": "16.6",
+          "phase": "validation",
+          "label": "Slice 16.6 · 共同截點人選機率與平衡覆核",
+          "status": "done",
+          "depends_on": [
+            "16.5"
+          ],
+          "deliverable": "對齊續投／換投及人選聯合機率，估計共同後續行為策略，盤點名義池與實際可用性限制；依前推資料重估SMD／ESS／權重和支持範圍。",
+          "acceptance": "依固定主要母體評估；受限母體需開發年定義與明列適用範圍。未知可用性採明確假設／敏感度，支持不足保留無法估計。",
+          "verification": "2026-11-21：三年前推33個最終模型，重建共同截點換投／池歸屬／條件人選及半局觀測機率，聯合機率和與來源時鐘通過；主要SMD仍未過。",
+          "evidence": "data/sample/petehub_pitcher_decision_formal_evaluation_v1.json"
+        },
+        {
+          "id": "16.7",
+          "phase": "validation",
+          "label": "Slice 16.7 · Direct／SNIPS／DR與穩健性",
+          "status": "done",
+          "depends_on": [
+            "16.6"
+          ],
+          "deliverable": "在相容終點及支持下計算direct／SNIPS／DR，處理半局內序列行動或明示另版單步估計；附比賽／投手群聚區間、權重及未觀測混雜敏感度。",
+          "acceptance": "可識別估計、支持人口與實務收益共同覆核，正式效益與模型情境分列。完成後才凍結17保留測試協定。",
+          "verification": "2026-11-21：同支持母體計算Direct／SNIPS／DR、比賽×投手200次區間、權重上限與價值偏移情境；名義估計為假設依賴診斷，正式效益及17資格未通過。",
+          "evidence": "data/sample/petehub_pitcher_decision_formal_evaluation_v1.json"
+        },
+        {
+          "id": "16.8.1",
+          "phase": "validation",
+          "label": "Slice 16.8.1 · 固定比較母體與完整平衡清單",
+          "status": "done",
+          "depends_on": [
+            "16.7"
+          ],
+          "deliverable": "凍結三年原支持點與順序，完整NUM／CAT、缺失及預定交互作用，共同分母比較IPW／overlap／校準。",
+          "verification": "2026-11-21：研究產物與來源檢查完成；模型／正式收益不因工作done而晉升，畫面待使用者。",
+          "acceptance": "固定原評估母體，2024已使用診斷，2025封存；候補熱身／健康未知，正式收益／推薦／17資格false。",
+          "evidence": "data/sample/petehub_pitcher_decision_revision_v1.json"
+        },
+        {
+          "id": "16.8.2",
+          "phase": "validation",
+          "label": "Slice 16.8.2 · 候補自身近期球質與打者相性消融",
+          "status": "done",
+          "depends_on": [
+            "16.8.1"
+          ],
+          "deliverable": "四年候補自身ASOF近期Stuff／Location／球速、手別／球路、預定下一棒手別／類型／BvP收縮；同fit／標籤／架構Q消融與群聚區間。",
+          "verification": "2026-11-21：研究產物與來源檢查完成；模型／正式收益不因工作done而晉升，畫面待使用者。",
+          "acceptance": "固定原評估母體，2024已使用診斷，2025封存；候補熱身／健康未知，正式收益／推薦／17資格false。",
+          "evidence": "data/sample/petehub_pitcher_decision_revision_v1.json"
+        },
+        {
+          "id": "16.8.3",
+          "phase": "validation",
+          "label": "Slice 16.8.3 · 針對失衡欄位的權重校準診斷",
+          "status": "done",
+          "depends_on": [
+            "16.8.2"
+          ],
+          "deliverable": "2022／23限制ridge選擇、2024重用診斷；同overlap矩目標校準，保存ESS／最大權重／完整SMD，不把回溯校準當部署機率或改寫原OPE。",
+          "verification": "2026-11-21：研究產物與來源檢查完成；模型／正式收益不因工作done而晉升，畫面待使用者。",
+          "acceptance": "固定原評估母體，2024已使用診斷，2025封存；候補熱身／健康未知，正式收益／推薦／17資格false。",
+          "evidence": "data/sample/petehub_pitcher_decision_revision_v1.json"
+        },
+        {
+          "id": "16.8.4",
+          "phase": "validation",
+          "label": "Slice 16.8.4 · 風險與相對價值研究儀表板",
+          "status": "done",
+          "depends_on": [
+            "16.8.3"
+          ],
+          "deliverable": "整合coverage、同母體比較與歷史影子帳本／固定hash案例；風險及Q差分列，可用性未知保留灰燈，人工畫面待驗收。",
+          "verification": "2026-11-21：研究產物與來源檢查完成；模型／正式收益不因工作done而晉升，畫面待使用者。",
+          "acceptance": "固定原評估母體，2024已使用診斷，2025封存；候補熱身／健康未知，正式收益／推薦／17資格false。",
+          "evidence": "data/sample/petehub_pitcher_decision_revision_v1.json"
+        },
+        {
+          "id": "16.9.1",
+          "phase": "validation",
+          "label": "Slice 16.9.1 · 保留A基準與B換投增益研究契約",
+          "status": "done",
+          "depends_on": [
+            "16.8.4"
+          ],
+          "deliverable": "凍結原特徵／狀態風險／半局Q及策略流程A的code、模型、切分、門檻與預測，另版建立B換投增益分支。固定母體、截點、續投／名義支持池等機率換人、相同半局末與後續自然調度；WPA主目標、RE24次目標及實務收益門檻預先定義。",
+          "verification": "2026-11-21：協定、固定母體／q／半局終點與實務門檻已凍結，266份A／來源指紋保存。",
+          "acceptance": "B目標是換投相對續投的條件預期增益，不以換投後WPA／RE24正負作真實正確標籤。A保持可重現；2021–2023開發、2024重用診斷、2025封存。名義池／確認可用池與整場資源成本限制分別聲明。",
+          "evidence": "data/sample/petehub_pitcher_decision_advantage_v1.json"
+        },
+        {
+          "id": "16.9.2",
+          "phase": "validation",
+          "label": "Slice 16.9.2 · 雙行動共同終點與時間安全帳本",
+          "status": "done",
+          "depends_on": [
+            "16.9.1"
+          ],
+          "deliverable": "共用合法決策帳本，同時保存續投與換投、替代池及自身歷史、截點前X、實際行動與半局WPA／RE24結果。固定起點／終點／守方方向與繼承跑者歸屬，納IBB／獨立跑者事件，保留未知與排除原因；列出標籤、上游Plus／WE／RE及特徵各自可用時點。",
+          "verification": "2026-11-21：四年自身候補摘要及2022–24雙行動DR帳本完成，官方半局標籤／未知／時點保留。",
+          "acceptance": "不只選實際換投，不以換人瞬間、接任投手被換下或賽後投手成績作不等長終點；不使用actual next batter或未閉合結果。反事實未觀測仍未知，已知結果不是決策對錯標籤。",
+          "evidence": "data/sample/petehub_pitcher_decision_advantage_v1.json"
+        },
+        {
+          "id": "16.9.3",
+          "phase": "validation",
+          "label": "Slice 16.9.3 · 相容權重、人選支持與時間前推交叉擬合",
+          "status": "done",
+          "depends_on": [
+            "16.9.2"
+          ],
+          "deliverable": "把16.8回溯overlap目標與換投、人選條件機率、結果觀測機制對齊；在宣告目標母體檢查完整狀態／候補自身特徵平衡、joint質量、ESS／尾部權重及支持流向。按整場及標籤可用時間做rolling-origin cross-fitting，保存fold外前推機率／預測與版本。",
+          "verification": "2026-11-21：21個新前推nuisance擬合，行動／池歸屬／條件人選／觀測機率及joint和1核對；相容h目標與三類完整平衡覆核，失敗保留。",
+          "acceptance": "不把16.8校準權重直接當部署傾向或塞回舊DR；fit、補值、尺度、參考與校準皆限過去。標籤窗口跨界須排除，同場相依案例不隨機分拆；未知可用性／MAR及無支持情境明列，不因平衡通過宣稱因果識別。",
+          "evidence": "data/sample/petehub_pitcher_decision_advantage_v1.json"
+        },
+        {
+          "id": "16.9.4",
+          "phase": "validation",
+          "label": "Slice 16.9.4 · B換投相對收益學習",
+          "status": "done",
+          "depends_on": [
+            "16.9.3"
+          ],
+          "deliverable": "在支持母體建立連續ΔxWPA／ΔxRE24模型B，先用截點前原始特徵、不引用A輸出；以現有Q差作基準，限定一種正則化DR-learner等候選，使用前推nuisance及明示噪聲的pseudo-outcome，保存開發年選擇與2024診斷。",
+          "verification": "2026-11-21：四個主要Ridge DR-learner及四個同標籤／同split原始特徵消融擬合，2023／24前推WPA／RE與Q基準診斷完成；偽標籤不是真實正確率。",
+          "acceptance": "偽結果與模型反事實不當真實個別收益；不以正負WPA分類accuracy或A產生的標籤自證有效。先連續值、保留缺失／支持與收縮；B即使無增益也能如實結案，不強制取代A。",
+          "evidence": "data/sample/petehub_pitcher_decision_advantage_v1.json"
+        },
+        {
+          "id": "16.9.5",
+          "phase": "validation",
+          "label": "Slice 16.9.5 · 增益條件解釋與年度穩定性",
+          "status": "done",
+          "depends_on": [
+            "16.9.4"
+          ],
+          "deliverable": "以預定SP／RP、局中／局間、狀態成熟度、負荷、候補差距與相性分層檢查異質收益；限定淺層規則摘要、最小支持及獨立時段重現，檢查年度方向漂移、罕見情境及熱身／健康不可觀測的敏感度。",
+          "verification": "2026-11-21：預定角色／局間／早局／負荷／成熟度／候補資料與預測區間分層、年度方向與稀疏支持覆核完成，邊際區間及探索限制揭露。",
+          "acceptance": "分層與規則先開發後診斷，揭露多重探索與區間涵蓋範圍；不能把群體條件平均或特徵重要性稱為單次決策正確證明。支持不足不出規則／個別因果區間，不將半局優勢外推整場最適調度。",
+          "evidence": "data/sample/petehub_pitcher_decision_advantage_v1.json"
+        },
+        {
+          "id": "16.9.6",
+          "phase": "validation",
+          "label": "Slice 16.9.6 · 無洩漏A／B／整合版C對照",
+          "status": "done",
+          "depends_on": [
+            "16.9.5"
+          ],
+          "deliverable": "先分別保留A與B，再建單向整合版C，輸入A狀態／風險與B時間前推連續增益／支持分數；同終點同案例比較A-only、B-only、C及原始特徵消融。保存每列產分模型的訓練截止、校準、標籤截止與完整外層時間驗證。",
+          "verification": "2026-11-21：A_common、B、固定單向規則C與Q／球數／LI同支持／持續性／冷卻重播完成，原A未覆寫；所有B分數來自過去年份。",
+          "acceptance": "不得用看過該筆／同場未來結果的模型回填燈號，不用一般隨機OOF取代時間前推；最早暖機不足可排除且對照使用共同案例。A與B不互造真實標籤、不迭代自我驗證，C另版且不覆寫A；2024仍非獨立測試。",
+          "evidence": "data/sample/petehub_pitcher_decision_advantage_v1.json"
+        },
+        {
+          "id": "16.9.7",
+          "phase": "validation",
+          "label": "Slice 16.9.7 · 同母體策略收益與穩健性回測",
+          "status": "done",
+          "depends_on": [
+            "16.9.6"
+          ],
+          "deliverable": "在相容目標／替代池／後續策略下比較A、B、C與續投、球數、LI及歷史調度的Direct／SNIPS／DR；提供WPA／RE24收益、有效樣本、提醒負擔、比賽×投手相依區間、權重上限與可用性敏感度，明列nuisance重訓誤差納入程度。",
+          "verification": "2026-11-21：相同h／q／終點Direct／SNIPS／DR、對A及歷史行為配對、200次相依區間、caps與替代池／價值敏感度完成；收益不自動晉升。",
+          "acceptance": "用獨立外層時段評估政策價值，不以預測MSE或pseudo-label準確率代替收益；政策選擇、實務收益門檻與保守規則只由開發期決定。未知可用性策略與假設依賴名義池估計分開，不報單次決策真實正確率。",
+          "evidence": "data/sample/petehub_pitcher_decision_advantage_v1.json"
+        },
+        {
+          "id": "16.9.8",
+          "phase": "validation",
+          "label": "Slice 16.9.8 · 研究燈號、版本選擇與17資格覆核",
+          "status": "done",
+          "depends_on": [
+            "16.9.7"
+          ],
+          "deliverable": "在Lab另列A狀態證據、B／C相對收益與支持／可用性三類資訊，保留連續值、版本、灰燈及拒絕原因；固定案例／WPA時間軸只展示截點前預測與另外標記的事後事件。發布A／B／C保留或選擇紀錄、完整研究限制及17進入資格。",
+          "verification": "2026-11-21：研究狀態／相對收益／支持三類展示及固定案例／WPA曲線資料完成；保留A，B／C另版研究，正式收益／推薦與17資格false，UI待使用者。",
+          "acceptance": "研究交付done不等於收益或推薦通過；無額外增益可保留A及B研究分支。17仍須獨立正式收益／支持與可用性契約通過，不能因完成本項開封2025；Personal／In game正式整合留19–20，畫面由使用者驗收。",
+          "evidence": "data/sample/petehub_pitcher_decision_advantage_v1.json"
+        },
+        {
+          "id": "16.10.1",
+          "phase": "validation",
+          "label": "Slice 16.10.1 · 歷史實際基準與收益契約核對",
+          "status": "done",
+          "depends_on": [
+            "16.9.8"
+          ],
+          "deliverable": "凍結歷史實際同口徑WPA／RE24與模型歷史值分列、paired增量、零介入身份及bridge，預先定義17研究資格。",
+          "acceptance": "實際事件回報、觀測修正與模型基準不能混稱；D0 paired增量精確0，模型bridge另外揭露，2025封存。",
+          "verification": "2026-11-21：研究計算與來源核對完成；D正點估但區間跨0、換人端支持不足，17資格false。UI待使用者。",
+          "evidence": "data/sample/petehub_pitcher_decision_baseline_improvement_v1.json"
+        },
+        {
+          "id": "16.10.2",
+          "phase": "validation",
+          "label": "Slice 16.10.2 · 開發期支持界定與低機率人選控制",
+          "status": "done",
+          "depends_on": [
+            "16.10.1"
+          ],
+          "deliverable": "用過去行動計數固定支持格，候補依自身歷史／前推機率／休息負荷篩選，q_D按c重新正規化，約束target/behavior比並檢查active分布。",
+          "acceptance": "當年結果／觀測旗標／實際行動不作介入特徵；不以fallback案例湊ESS，有限權重仍須足夠可比樣本。",
+          "verification": "2026-11-21：研究計算與來源核對完成；D正點估但區間跨0、換人端支持不足，17資格false。UI待使用者。",
+          "evidence": "data/sample/petehub_pitcher_decision_baseline_improvement_v1.json"
+        },
+        {
+          "id": "16.10.3",
+          "phase": "validation",
+          "label": "Slice 16.10.3 · 保留歷史策略的有限介入D",
+          "status": "done",
+          "depends_on": [
+            "16.10.2"
+          ],
+          "deliverable": "固定D為基準策略與目標的75%／25%混合；B正向支持換人、負向支持續投，過去支持及同方向持續／冷卻約束，非介入維持基準機率。",
+          "acceptance": "不把當筆事後實際換投當事前策略，B不是新q_D的真實收益；單次index自然後續與名義可用性限制揭露，不主張SPIBB保證。",
+          "verification": "2026-11-21：研究計算與來源核對完成；D正點估但區間跨0、換人端支持不足，17資格false。UI待使用者。",
+          "evidence": "data/sample/petehub_pitcher_decision_baseline_improvement_v1.json"
+        },
+        {
+          "id": "16.10.4",
+          "phase": "validation",
+          "label": "Slice 16.10.4 · D對歷史增益與17進入資格覆核",
+          "status": "done",
+          "depends_on": [
+            "16.10.3"
+          ],
+          "deliverable": "同母體比較A／B／C／D及控制策略，計算paired Direct／SNIPS／DR、實際錨定值／bridge、分方向貢獻、相依區間、權重／價值敏感度與17逐條門檻。",
+          "acceptance": "收益、可比性、ESS及baseline核對均須通過才建議17受限研究測試；工作完成不等於效益／推薦晉升，未知實際可用性屬產品額外門檻。",
+          "verification": "2026-11-21：研究計算與來源核對完成；D正點估但區間跨0、換人端支持不足，17資格false。UI待使用者。",
+          "evidence": "data/sample/petehub_pitcher_decision_baseline_improvement_v1.json"
+        },
+        {
+          "id": "16.11.1",
+          "label": "Slice 16.11.1 · 資料支持上限與篩選瓶頸稽核",
+          "status": "done",
+          "deliverable": "凍結D與無結果值欄位清單，重建完整篩選／持續性／去重漏斗、實際人選對應、Kish ESS上限、獨立群聚數及手別／球路支持缺口。",
+          "verification": "2026-11-22完成：D偏向換人211／213點，已觀測目標27／35、ESS24.94／32.36；原ESS500與固定設計不相容。較寬支持情境1252／1419筆僅為數量診斷，原回放與ESS完全重現，未讀收益值／訓練／開封2025。",
+          "acceptance": "承認固定D不可能靠重加權達門檻；分開介入數、觀測匹配、群聚與有效樣本。較寬情境有資料不能冒稱新策略有利或整個專案可行。",
+          "phase": "validation",
+          "depends_on": [
+            "16.10.4"
+          ],
+          "evidence": "data/sample/petehub_pitcher_decision_feasibility_v1.json"
+        },
+        {
+          "id": "17",
+          "phase": "features",
+          "label": "Slice 17 · 投手開場／退場體力條prototype",
+          "status": "done",
+          "depends_on": [
+            "16.11.1"
+          ],
+          "deliverable": "完成17.1–17.5：來源與刻度、雙負荷狀態引擎、先發／後援逐場回放與研究頁；只為固定參數原型。",
+          "acceptance": "原型交付與人工畫面驗收／預測效度分開；不受舊17收益資格阻擋，不宣稱生理體力或推薦。",
+          "verification": "2026-11-23：固定參數研究原型與來源／時鐘／型別檢查完成；model_fits=0，UI人工驗收pending_user，未驗證生理體力或策略收益。",
+          "evidence": "data/sample/petehub_pitcher_battery_prototype_v1.json"
+        },
+        {
+          "id": "17.1",
+          "phase": "features",
+          "label": "Slice 17.1 · 體力尺度、資料與初始化契約",
+          "status": "done",
+          "depends_on": [
+            "17"
+          ],
+          "deliverable": "凍結參數、DOB歷史年齡、實際投球與明星賽來源、暖機與缺值、固定樣本及時間契約。",
+          "acceptance": "未知不補100；DOB是描述資料，不用currentAge；只讀2021–24負荷，禁止WPA／RE24／2025結果與事後體力真值。",
+          "verification": "2026-11-23：固定參數研究原型與來源／時鐘／型別檢查完成；model_fits=0，UI人工驗收pending_user，未驗證生理體力或策略收益。",
+          "evidence": "data/sample/petehub_pitcher_battery_prototype_v1.json"
+        },
+        {
+          "id": "17.2",
+          "phase": "features",
+          "label": "Slice 17.2 · 共同消耗與恢復引擎",
+          "status": "done",
+          "depends_on": [
+            "17.1"
+          ],
+          "deliverable": "建立短期線性恢復、慢性衰減上限、逐球負荷與進場前個人正常用量；保留每項變化明細。",
+          "acceptance": "百分比範圍、超額負荷債務、連續時鐘、零球與角色切換正確；摘要不重複扣球，未以輸出調參。",
+          "verification": "2026-11-23：固定參數研究原型與來源／時鐘／型別檢查完成；model_fits=0，UI人工驗收pending_user，未驗證生理體力或策略收益。",
+          "evidence": "data/sample/petehub_pitcher_battery_prototype_v1.json"
+        },
+        {
+          "id": "17.3",
+          "phase": "features",
+          "label": "Slice 17.3 · 先發開場與退場體力回放",
+          "status": "done",
+          "depends_on": [
+            "17.2"
+          ],
+          "deliverable": "以賽季用球／登板、前場／近三場、休息、近期負荷與年齡驅動同一狀態；輸出每場開場／退場／恢復上限。",
+          "acceptance": "開場不能讀本場最終球數、未來個人基準或季末量；年輕95／年長85不是硬編目標，假期依真實時距恢復。",
+          "verification": "2026-11-23：固定參數研究原型與來源／時鐘／型別檢查完成；model_fits=0，UI人工驗收pending_user，未驗證生理體力或策略收益。",
+          "evidence": "data/sample/petehub_pitcher_battery_prototype_v1.json"
+        },
+        {
+          "id": "17.4",
+          "phase": "features",
+          "label": "Slice 17.4 · 後援連投與近期負荷體力回放",
+          "status": "done",
+          "depends_on": [
+            "17.3"
+          ],
+          "deliverable": "同一引擎採後援角色及過去自身用量，保存近三場／三五日／連投／賽季資訊；跨日及跨角色承接狀態。",
+          "acceptance": "不因再次登板重設100；重複負荷只記一次，休息較短承接未恢復債務，不把名義可用當健康。",
+          "verification": "2026-11-23：固定參數研究原型與來源／時鐘／型別檢查完成；model_fits=0，UI人工驗收pending_user，未驗證生理體力或策略收益。",
+          "evidence": "data/sample/petehub_pitcher_battery_prototype_v1.json"
+        },
+        {
+          "id": "17.5",
+          "phase": "product",
+          "label": "Slice 17.5 · 逐場體力條與整季研究頁",
+          "status": "done",
+          "depends_on": [
+            "17.4"
+          ],
+          "deliverable": "展示2024全部投手可選的開場／退場與上限曲線、單場條與負荷明細、固定MD5示例、來源及參數。",
+          "acceptance": "來源／型別檢查與UI人工驗收分開記錄；圖是模型刻度非效益，未知留空；未進18或正式In game同步。",
+          "verification": "2026-11-23：固定參數研究原型與來源／時鐘／型別檢查完成；model_fits=0，UI人工驗收pending_user，未驗證生理體力或策略收益。",
+          "evidence": "data/sample/petehub_pitcher_battery_prototype_v1.json"
+        },
+        {
+        "id": "18",
+        "phase": "models",
+        "label": "Slice 18 · 體力參數校準與個人差異",
+        "status": "done",
+        "depends_on": [
+          "17.5"
+        ],
+        "deliverable": "依18.1–18.8完成資料／刻度契約、動態用法與長先發證據、跨角色容量、短期恢復、賽季／年齡調整、有限校準、共同回放與新版展示；保留17固定原型對照。",
+        "acceptance": "容量、恢復與角色分開，無法識別的生理參數保留明示先驗；不把退場／0／慣常一局用量當耐力真值，不為壓低觸底率無限調參。2025封存，19預測及21收益資格分開，UI驗收由使用者執行。",
+        "verification": "2026-11-23：有限球質代理量校準比較、三倍率同案例回放與新版展示交付；未通過改速門檻，保留倍率1。凍結v0／18.1–5不變，來源／型別檢查通過；UI pending_user，非生理／預測增益或收益資格，19未開、2025封存。"
+      },
+      {
+        "id": "18.1",
+        "phase": "models",
+        "label": "Slice 18.1 · 資料範圍、刻度與校準契約",
+        "status": "done",
+        "depends_on": [
+          "18"
+        ],
+        "deliverable": "凍結17原型與9030/15201觸底診斷；盤點前場／近三場／近期／季內／年齡的實際欄位傳遞、來源時點與覆蓋。定義負荷容量、當日恢復比例及慢性上限的尺度，限定2021–23內層開發、2024已暴露診斷；較早生涯履歷另定有界補取範圍。",
+        "acceptance": "百分比沒有生理真值；不能把退場或0當耗盡。容量／每球耗損／恢復不能全自由調到不可識別；固定負荷單位與必要尺度錨點，先列可識別參數、先驗與觀測目標。未取得生涯履歷表示未知，不等於從未先發；2025與2026案例不回流調參。",
+        "verification": "2026-11-23：18.1–18.5資料契約／過去角色容量／固定恢復規則與合成情境完成；18.6–18.8未開始，無fit或完整v1重播，v0留版。"
+      },
+      {
+        "id": "18.2",
+        "phase": "models",
+        "label": "Slice 18.2 · 動態牛棚用法與真正長先發證據",
+        "status": "done",
+        "depends_on": [
+          "18.1"
+        ],
+        "deliverable": "以嚴格過去已閉合登板建立長中繼／bulk、短後援、晚局setup／closer型的可變用法與支持度；結合重複長局數、用球、BF、出局與距今時間辨識長先發證據，區分opener及角色轉任。",
+        "acceptance": "不以GS或單次長投直接認定耐力；單場打爆早退也不直接改判假先發。用法標籤不是正式角色或生理能力，優先保留連續支持量／混合型態；缺save／hold／當時局面則明示代理。禁止用當季最後角色回填過去。",
+        "verification": "2026-11-23：18.1–18.5資料契約／過去角色容量／固定恢復規則與合成情境完成；18.6–18.8未開始，無fit或完整v1重播，v0留版。"
+      },
+      {
+        "id": "18.3",
+        "phase": "models",
+        "label": "Slice 18.3 · 個人負荷容量與跨角色承接",
+        "status": "done",
+        "depends_on": [
+          "18.2"
+        ],
+        "deliverable": "建立獨立於當日體力百分比的個人容量尺度，分層收縮整合過去長先發、多局RP、近期歷史與角色先驗；SP轉RP保留有時效的容量證據，輸出來源、支持量與先驗回退。",
+        "acceptance": "平常一局12–15球不是最大耐力；不再直接以慣常用球中位數當容量真值。不因曾先發永久加成，不替Senzatela或任何姓名硬設45球門檻。歷史過久、長空窗或資料不足須降低信心；高容量不等於可連投或當日滿格。",
+        "verification": "2026-11-23：18.1–18.5資料契約／過去角色容量／固定恢復規則與合成情境完成；18.6–18.8未開始，無fit或完整v1重播，v0留版。"
+      },
+      {
+        "id": "18.4",
+        "phase": "models",
+        "label": "Slice 18.4 · 短期消耗、恢復與連續登板",
+        "status": "done",
+        "depends_on": [
+          "18.3"
+        ],
+        "deliverable": "逐事件研究休息時數、前場負荷、近三場／三五日與連投對短期負荷的共同影響；先檢查正常排班下的固定漂移，再限定少量消耗／恢復候選，保留完整債務與跨日／跨角色延續。",
+        "acceptance": "共同負荷不重複扣除；不得為消除觸底把休息後一律補滿或丟棄超額債務。修正v0正常一次扣60、每日回24的配置須有前定義理由與敏感度；不能把實際被派上場當作恢復完成標籤。",
+        "verification": "2026-11-23：18.1–18.5資料契約／過去角色容量／固定恢復規則與合成情境完成；18.6–18.8未開始，無fit或完整v1重播，v0留版。"
+      },
+      {
+        "id": "18.5",
+        "phase": "models",
+        "label": "Slice 18.5 · 賽季累積、年齡與長假恢復",
+        "status": "done",
+        "depends_on": [
+          "18.4"
+        ],
+        "deliverable": "研究長短期負荷時間尺度、季內登板與用球、個人基準及年齡的有限調整；按實際間隔處理明星賽、長休息與跨季，分開已知投球及未知熱身／訓練／春訓等負荷。",
+        "acceptance": "不以月份直接扣體力，不硬編年輕95／年長85。明星賽參賽者計入實際負荷，沒有統一補滿；較早生涯及季外缺漏不冒充完整休息。短期／慢性與年齡效應避免重複懲罰，不能把季末曲線當疲勞真值。",
+        "verification": "2026-11-23：18.1–18.5資料契約／過去角色容量／固定恢復規則與合成情境完成；18.6–18.8未開始，無fit或完整v1重播，v0留版。"
+      },
+      {
+        "id": "18.6",
+        "phase": "models",
+        "label": "Slice 18.6 · 有限參數校準與可識別性裁決",
+        "status": "done",
+        "depends_on": [
+          "18.1",
+          "18.3",
+          "18.4",
+          "18.5"
+        ],
+        "deliverable": "依18.1先固定的觀測目標與時間切分校準少量參數：固定規則v1為主候選，只有支持及可識別性足夠才加入一種受限GAM／階層收縮對照。記錄選擇與失敗，資料不足維持明示先驗及敏感度範圍。",
+        "acceptance": "不以最少0%、漂亮曲線、教練換投或WPA正負挑參數；不無限搜尋模型。前處理／尺度／個人效應只fit過去，整場分離fit／cal，2024僅既有診斷，2025封存。容量與恢復若無法分別識別，保留規則原型而不宣稱估得生理參數。",
+        "verification": "2026-11-23：有限球質代理量校準比較、三倍率同案例回放與新版展示交付；未通過改速門檻，保留倍率1。凍結v0／18.1–5不變，來源／型別檢查通過；UI pending_user，非生理／預測增益或收益資格，19未開、2025封存。"
+      },
+      {
+        "id": "18.7",
+        "phase": "models",
+        "label": "Slice 18.7 · v0／v1共同回放與分層敏感度",
+        "status": "done",
+        "depends_on": [
+          "18.6"
+        ],
+        "deliverable": "在相同可用登板回放v0與凍結v1，完整列出月份、角色、連投、休息、長局數、年齡／歷史支持及SP轉RP的開場／退場分布、上下限飽和、未知與參數敏感度。",
+        "acceptance": "不得刪除難例讓觸底率好看；分開共同案例與新增覆蓋，群組支持不足另列。零分變少不等於預測變好；來源時鐘、負荷守恆、角色承接、缺值、未來資料不改過去等檢查必須通過，舊17產物保留。",
+        "verification": "2026-11-23：有限球質代理量校準比較、三倍率同案例回放與新版展示交付；未通過改速門檻，保留倍率1。凍結v0／18.1–5不變，來源／型別檢查通過；UI pending_user，非生理／預測增益或收益資格，19未開、2025封存。"
+      },
+      {
+        "id": "18.8",
+        "phase": "models",
+        "label": "Slice 18.8 · 新版研究展示與19交接",
+        "status": "done",
+        "depends_on": [
+          "18.7"
+        ],
+        "deliverable": "另版交付v0／v1可切換的開場／退場／上限曲線、容量及恢復拆解、角色／先發歷史證據與參數／未知說明；整理19同任務／同案例的預測增益契約與完整特徵輸入。",
+        "acceptance": "畫面由使用者驗收，來源檢查與人工驗收分開。18只交付有界校準原型，19才判預測增益，21收益裁決、22保留測試仍獨立；不能用原型完成宣稱生理體力或換投有效，不自動開始19。",
+        "verification": "2026-11-23：有限球質代理量校準比較、三倍率同案例回放與新版展示交付；未通過改速門檻，保留倍率1。凍結v0／18.1–5不變，來源／型別檢查通過；UI pending_user，非生理／預測增益或收益資格，19未開、2025封存。"
+      },
+        {
+        "id": "19",
+        "phase": "validation",
+        "label": "Slice 19 · 完整負荷與體力條預測增益",
+        "status": "done",
+        "depends_on": [
+          "18",
+          "18.8"
+        ],
+        "deliverable": "依19.1–19.6完成原模型／完整負荷／體力的預測整合與採用裁決，再以19.7–19.9釐清開場／本場分解、直接球質／控球下滑與角色容量／恢復支持；原版結果與新診斷分開留存，交接20／21。",
+        "acceptance": "預測、狀態展示與換投收益分開；同任務／同案例、完整原始負荷與同等容量非線性基準。2021–23開發、2024已暴露診斷、2025封存；負面結論也可完成19，不自動開啟20／21。",
+        "verification": "2026-11-23：原19.1–6與追加19.7–9釐清均交付，採用／預測增益與研究完成分開。"
+      },
+      {
+        "id": "19.1",
+        "phase": "validation",
+        "label": "Slice 19.1 · 任務、覆蓋與增益驗收契約",
+        "status": "done",
+        "depends_on": [
+          "18.8"
+        ],
+        "deliverable": "凍結18倍率1與15.5原風險模型對照；稽核共同PA身分、SP／RP及局中／局間母體、標籤／特徵可用時點、歷史支持和缺值。主任務擬沿用15.5實際續投可觀測的下一PA失分風險；九分類PA與未來十球球質另列次要任務，不互換成功標準。",
+        "acceptance": "在訓練前凍結主要指標、有限候選、時間折、角色分開裁決、支持下限、實務改善與群聚區間／多重比較規則。規劃建議Brier相對完整負荷改善至少1%，仍須在此正式確認，不是已通過結果。2021–23開發、2024已暴露單次診斷、2025封存；觀測續投母體不外推被換下者反事實。",
+        "verification": "2026-11-23：逐PA體力、共同案例HGB消融、開發凍結及2024診斷／持續預警回放與分角色裁決交付；研究完成不等於預測或收益通過。舊模型／資格保留，20／21未開，UI待使用者。"
+      },
+      {
+        "id": "19.2",
+        "phase": "validation",
+        "label": "Slice 19.2 · 逐打席體力前綴與舊特徵對接",
+        "status": "done",
+        "depends_on": [
+          "19.1"
+        ],
+        "deliverable": "以18凍結引擎逐實際投球重建PA截點前的短期／慢性負荷、容量、恢復餘裕及來源支持；接入13近期球質／控球、14多燈負荷資料與15.5共同時點特徵。輸出decision_id、game／pitcher／appearance／anchor及feature_available_at可追溯帳本與覆蓋。",
+        "acceptance": "不得將退場體力、本場最終球數、未來球種／標籤回填過去；容量證據也只用當時已閉合歷史。零球、跨角色、明星賽與暖機／來源未知規則保留，負荷摘要不重複扣除；新增未來資料不能改變過去截點。候補只能讀自己的歷史，不把未登板當日球質／熱身／醫療可用性補正常。",
+        "verification": "2026-11-23：逐PA體力、共同案例HGB消融、開發凍結及2024診斷／持續預警回放與分角色裁決交付；研究完成不等於預測或收益通過。舊模型／資格保留，20／21未開，UI待使用者。"
+      },
+      {
+        "id": "19.3",
+        "phase": "validation",
+        "label": "Slice 19.3 · 舊模型重現與有限特徵消融",
+        "status": "done",
+        "depends_on": [
+          "19.2"
+        ],
+        "deliverable": "先核對15.5 hgb_base／hgb_full凍結預測，再以相同PA／任務比較R0原特徵、R1完整原始負荷、Rcap加容量證據、R2再加短期／慢性及餘裕；以固定同等容量HGB對照，分SP／RP作2021→2022及2021–22→2023開發與整場fit／cal分離，保存選擇紀錄。",
+        "acceptance": "不只對線性弱基準比較，也不靠更多演算法搜尋勝出；補值、尺度、個人參考、校準與警示閾值只fit允許的過去。主要比較R2對R1，R2對Rcap解釋恢復狀態額外作用；同案例與各自原覆蓋分列。先封存開發選擇及hash才可開始19.4，不以2024選參。",
+        "verification": "2026-11-23：逐PA體力、共同案例HGB消融、開發凍結及2024診斷／持續預警回放與分角色裁決交付；研究完成不等於預測或收益通過。舊模型／資格保留，20／21未開，UI待使用者。"
+      },
+      {
+        "id": "19.4",
+        "phase": "validation",
+        "label": "Slice 19.4 · 凍結候選與2024共同樣本診斷",
+        "status": "done",
+        "depends_on": [
+          "19.3"
+        ],
+        "deliverable": "對已凍結候選作2024共同任務／案例的Brier、校準、PA次要指標及配對比賽×投手群聚區間；完整列2022／23開發方向、SP／RP、早局、休息／連投、用法／長先發轉RP、來源支持與未知。區分原始負荷、容量與恢復的增益。",
+        "acceptance": "2024是已暴露診斷，不能稱新獨立測試或看完再重選；未達門檻保留負面／不確定結果。預先定義主要角色與比較的多重性，樣本不足不報穩定分組效應；固定模型bootstrap與重擬合不確定性分開。次要指標或事後最佳子群不能救回失敗主指標，無標籤者不補正常。",
+        "verification": "2026-11-23：逐PA體力、共同案例HGB消融、開發凍結及2024診斷／持續預警回放與分角色裁決交付；研究完成不等於預測或收益通過。舊模型／資格保留，20／21未開，UI待使用者。"
+      },
+      {
+        "id": "19.5",
+        "phase": "validation",
+        "label": "Slice 19.5 · 持續預警與早局提醒負擔回放",
+        "status": "done",
+        "depends_on": [
+          "19.4"
+        ],
+        "deliverable": "沿16原研究預警的持續、去重及冷卻規則回放同一批PA，比較原版與新版的首次警示時間、每場／每登板警示、早局負擔、共同可觀測事件捕捉及漏報；以開發集預先固定的相同提醒預算或敏感度對照，輸出可接20的研究提示帳本。",
+        "acceptance": "不把所有早局警示直接當雜訊刪除，不由2024最少提醒挑閾值；未知結果獨立列出。實際換投只作歷史對照，不是正確／錯誤真值；19僅狀態提示，不能據此開啟換投推薦。預測負面也須保存完整提醒負擔診斷，避免只挑成功場次。",
+        "verification": "2026-11-23：逐PA體力、共同案例HGB消融、開發凍結及2024診斷／持續預警回放與分角色裁決交付；研究完成不等於預測或收益通過。舊模型／資格保留，20／21未開，UI待使用者。"
+      },
+      {
+        "id": "19.6",
+        "phase": "validation",
+        "label": "Slice 19.6 · 分角色採用裁決與20／21交接",
+        "status": "done",
+        "depends_on": [
+          "19.5"
+        ],
+        "deliverable": "整合預測增益、校準、覆蓋、早局提醒與特徵消融，分角色裁決採用R2、僅補原始負荷、限定事先定義母體，或只保留體力展示。發布版本／欄位／灰燈及拒絕原因，列明與14.2.4多燈、20時間軸、21效益研究的接口及停止條件。",
+        "acceptance": "研究交付完成不等於增益通過；沒有穩定增益可保留較簡單模型，不能無限堆模型。舊15.5／16 A/B/C/D與失敗資格留版，SMD／ESS不是19的預測通過替代證據；xWPA／xRE24與換投效益另定任務／終點，不自動開始20、21或開封2025。畫面驗收仍由使用者處理。",
+        "verification": "2026-11-23：逐PA體力、共同案例HGB消融、開發凍結及2024診斷／持續預警回放與分角色裁決交付；研究完成不等於預測或收益通過。舊模型／資格保留，20／21未開，UI待使用者。"
+      },
+      {
+        "id": "19.7",
+        "phase": "validation",
+        "label": "Slice 19.7 · 開場／本場負荷分解與表達檢查",
+        "status": "done",
+        "depends_on": [
+          "19.6"
+        ],
+        "deliverable": "核對承接負荷與本場新增負荷的守恆，顯式開場／本場分解另版對照原19失分模型；保留原結果。",
+        "acceptance": "另版固定有限任務與候選，2021–23開發、2024已暴露診斷、2025封存；未知不補正常，舊19採用／失敗資格留版；沒有支持同樣可交付，不自動開始20／21。",
+        "verification": "2026-11-23：釐清研究完成；結果以新版本摘要為準，非生理／因果或策略晉升。"
+      },
+      {
+        "id": "19.8",
+        "phase": "validation",
+        "label": "Slice 19.8 · 球質／控球下滑與提前訊號診斷",
+        "status": "done",
+        "depends_on": [
+          "19.7"
+        ],
+        "deliverable": "前定義未來十球相對前十球Stuff／Location下降，固定非重疊監測、時間前推與B／O／OB消融，區分預測增益與量測完成延遲。",
+        "acceptance": "另版固定有限任務與候選，2021–23開發、2024已暴露診斷、2025封存；未知不補正常，舊19採用／失敗資格留版；沒有支持同樣可交付，不自動開始20／21。",
+        "verification": "2026-11-23：釐清研究完成；結果以新版本摘要為準，非生理／因果或策略晉升。"
+      },
+      {
+        "id": "19.9",
+        "phase": "validation",
+        "label": "Slice 19.9 · 角色容量／恢復觀測支持與釐清裁決",
+        "status": "done",
+        "depends_on": [
+          "19.8"
+        ],
+        "deliverable": "分角色檢查開場分布、可觀測性及個人年內條件關聯；彙整三疑點，無法識別的生理容量／速率維持假設，不調參追成功。",
+        "acceptance": "另版固定有限任務與候選，2021–23開發、2024已暴露診斷、2025封存；未知不補正常，舊19採用／失敗資格留版；沒有支持同樣可交付，不自動開始20／21。",
+        "verification": "2026-11-23：釐清研究完成；結果以新版本摘要為準，非生理／因果或策略晉升。"
+      },
+        {
+        "id": "20",
+        "phase": "models",
+        "label": "Slice 20 · Stamina+時間安全對接與增益驗證",
+        "status": "done",
+        "depends_on": [
+          "19.9"
+        ],
+        "deliverable": "依20.1–20.7釐清舊成果及來源，重建歷史個人保留特性／預期曲線與prefix Quality／Physical／Command，先確認量測可靠度，再有限比較預測／預警增益及採用裁決。",
+        "acceptance": "舊Stamina成功範圍、原19體力條失敗及新橋接研究各自留版；不直接引用完整本季／整場／2026成品，不強制合成。2025封存，無增益可完成研究並保留描述用途，不自動整合或發布決策。",
+        "verification": "2026-11-23：20.6完整角色stream警示／解除／未知／提前值比較及20.7分通道裁決完成，研究交付與增益旗標分開。原19 R0與20.1–5凍結；未晉升產品／生理／換投效益，21+未開，2025封存，UI待使用者。"
+      },
+      {
+        "id": "20.1",
+        "phase": "models",
+        "label": "Slice 20.1 · 舊Stamina成果、歷年來源與時點盤點",
+        "status": "done",
+        "depends_on": [
+          "19.9"
+        ],
+        "deliverable": "核對Stamina+ trait、Observed Game Quality、Physical Stability+、Command Retention+各版目標／驗證／發布限制，與目前13–19欄位逐一對照；列2021–24可重建來源、前置季履歷、模型訓練截止、feature／label availability與各角色覆蓋，界定最小補資料成本。",
+        "acceptance": "把已用原始訊號、重建近似狀態、尚未接入正式方法分開。只查來源／metadata，不能把2025–26成品回填2021–24；正式Plus訓練截止及跨專案2025既有暴露須入帳，Decision Support2025結果仍不開封。無法重建須明示縮限／停止，不假裝全季齊全。",
+        "verification": "2026-11-23：20.1–20.5研究交付完成；預測增益另列，不代表正式Stamina／收益／生理晉升，20.6／20.7與21+未開，2025封存。"
+      },
+      {
+        "id": "20.2",
+        "phase": "models",
+        "label": "Slice 20.2 · 時間安全個人保留特性與預期曲線",
+        "status": "done",
+        "depends_on": [
+          "20.1"
+        ],
+        "deliverable": "以截點前已完成合格季／登板重建角色及精確球種的個人保留特性、階層收縮、預期球數曲線、支持及不確定性；先核對可重現的舊Stamina方法，再另版產生可ASOF引用的trait／curve帳本。",
+        "acceptance": "舊Stamina排序／保留斜率驗證不能等同恢復率或剩餘體力驗證。prior、量測模型與尺度只fit過去；不得用本季完整斜率／季末排名／後來角色回填。缺兩季或個人支持時明示群體回退及未知，不將100當已測正常，不更改正式Stamina+。",
+        "verification": "2026-11-23：20.1–20.5研究交付完成；預測增益另列，不代表正式Stamina／收益／生理晉升，20.6／20.7與21+未開，2025封存。"
+      },
+      {
+        "id": "20.3",
+        "phase": "models",
+        "label": "Slice 20.3 · 逐PA Quality／Physical／Command對接",
+        "status": "done",
+        "depends_on": [
+          "20.2"
+        ],
+        "deliverable": "接入截點前預期曲線與觀測偏離，分別重建Quality retention、速度／位移／轉速／出手等Physical漂移、Location價值的Command retention代理；保留精確球種、固定球種混合、樣本量、可靠度、區間、source age及每項known／unknown。",
+        "acceptance": "整場分數不得回填場中；前20球或RP較短基準未觀測齊前不得借未來球補齊。遵守各通道最低量測／缺球種規則；Command不是捕手目標誤差真值。三項Plus尺度與新版負荷餘裕分開，不平均成綜合體力、不因已被派上場推定實際可用。",
+        "verification": "2026-11-23：20.1–20.5研究交付完成；預測增益另列，不代表正式Stamina／收益／生理晉升，20.6／20.7與21+未開，2025封存。"
+      },
+      {
+        "id": "20.4",
+        "phase": "models",
+        "label": "Slice 20.4 · 量測可靠度、角色窗口與任務凍結",
+        "status": "done",
+        "depends_on": [
+          "20.3"
+        ],
+        "deliverable": "先檢查個人基準／狀態偏離的跨窗口一致性、量測誤差、回歸均值與資料缺漏，依20.1覆蓋預定SP／短RP／長RP適用窗口；分開表現水準、持續偏離與下滑速率，凍結有限主要任務、比較、角色母體及停止門檻。",
+        "acceptance": "不得沿用後窗減前窗卻將回歸均值全當疲勞；主要目標優先明定未來合格窗口的調整後表現水準，變化量／原19失分各自另列。窗口依過去資料支持與量測可靠度選定，不能按2024最佳預測挑窗口；無可靠標籤可只保留描述用途，不硬跑增益。",
+        "verification": "2026-11-23：20.1–20.5研究交付完成；預測增益另列，不代表正式Stamina／收益／生理晉升，20.6／20.7與21+未開，2025封存。"
+      },
+      {
+        "id": "20.5",
+        "phase": "models",
+        "label": "Slice 20.5 · Stamina橋接特徵的有限增益比較",
+        "status": "done",
+        "depends_on": [
+          "20.4"
+        ],
+        "deliverable": "同任務／同案例比較完整原負荷＋觀測基準、加過去Stamina trait／預期曲線、加prefix Quality偏離，以及Physical／Command的分開增量；是否加入一個共同模型上限由20.4預先限定，保留原19 R0與體力條作固定參照。",
+        "acceptance": "有限非線性同容量對照與前處理／校準只fit過去，候選及主要比較先凍結。2021–23開發、2024已暴露診斷，必要縮限須在結果前說明，2025封存。個人曲線、樣本支持與新欄位的增益分開；三項可作模型輸入但不因此發布合成Plus。無增益保留簡單版。",
+        "verification": "2026-11-23：20.1–20.5研究交付完成；預測增益另列，不代表正式Stamina／收益／生理晉升，20.6／20.7與21+未開，2025封存。"
+      },
+      {
+        "id": "20.6",
+        "phase": "models",
+        "label": "Slice 20.6 · 狀態訊號、提前量與提醒負擔",
+        "status": "done",
+        "depends_on": [
+          "20.5"
+        ],
+        "deliverable": "用凍結模型／閾值及完整原角色stream比較既有觀測與加入Stamina橋接後的持續偏離訊號、正確事件捕捉、早局／短登板提醒、未知與解除／冷卻；檢查前定義預警窗口與相同提醒預算。",
+        "acceptance": "真正提前價值需對同一前定義事件／預測窗口有增量技巧與提醒負擔支持，不能拿未來量測完成的等待時間冒充。實際換投不當正確標籤；不同角色不能為讓提醒變少直接刪早局。若只解釋已發生狀態，明示監測用途，不稱預警或換投有效。",
+        "verification": "2026-11-23：20.6完整角色stream警示／解除／未知／提前值比較及20.7分通道裁決完成，研究交付與增益旗標分開。原19 R0與20.1–5凍結；未晉升產品／生理／換投效益，21+未開，2025封存，UI待使用者。"
+      },
+      {
+        "id": "20.7",
+        "phase": "models",
+        "label": "Slice 20.7 · 分通道採用裁決與產品／效益交接",
+        "status": "done",
+        "depends_on": [
+          "20.6"
+        ],
+        "deliverable": "按trait／預期曲線、Quality、Physical、Command分別裁決採用／只描述／灰燈／停止，發布有來源版本的欄位與共同投球身份契約；交接21研究展示及22收益可行性，保留原19失敗結果與Stamina各正式發布決定。",
+        "acceptance": "單一通道有效不強迫合成，Command弱支持不得被平均掩蓋。20研究交付不等於生理／醫療／收益或正式Plus晉升；不以新任務成功改寫原19失分未過。無支持可保留R0＋描述狀態，不自動開始21／22，不開封2025。",
+        "verification": "2026-11-23：20.6完整角色stream警示／解除／未知／提前值比較及20.7分通道裁決完成，研究交付與增益旗標分開。原19 R0與20.1–5凍結；未晉升產品／生理／換投效益，21+未開，2025封存，UI待使用者。"
+      },
+      {
+        "id": "21",
+        "phase": "models",
+        "label": "Slice 21 · 特徵表示精簡與有限預警修訂",
+        "status": "done",
+        "depends_on": ["20.7"],
+        "deliverable": "依21.1–21.6先查上游特徵血緣、時間、衍生重複與失敗漏斗，再凍結摘要／原始／混合表示比較；選定表示後才有限比較提醒政策與低球質風險目標，最後採用／監測／停止。",
+        "acceptance": "完成0–20.7與正式Plus不重寫；重複資訊不等已證洩漏，不能因高相關直接刪欄或把低SMD版當回退。若上游定義／時點確有錯誤，先停受影響新分支、另版修復再重驗。2025封存，原警示／推薦仍關閉。",
+        "verification": "2026-11-25：21.1–21.6來源／重複與漏斗、有限表示、固定表示規則／風險、學習診斷與分層裁決交付；研究工作完成與增益分開，原研究留版，22+未開始，2025封存，UI待使用者。"
+      },
+      {
+        "id": "21.1",
+        "phase": "models",
+        "label": "Slice 21.1 · 特徵血緣、重複與失敗拆帳",
+        "status": "done",
+        "depends_on": ["20.7"],
+        "deliverable": "逐欄列原始量測、Plus衍生、個人基準／預期曲線、觀測偏離、支持與未知旗標；核對正式Stuff共同情境、正式Location排除物理量、研究Stuff的Location殘差目標。檢查摘要與原始量、觀測／預期／偏離的代數重複、跨窗口差異及多燈同源，同時保留原分數／持續／一次提醒／冷卻／未知漏斗。",
+        "acceptance": "只讀既有開發與暴露診斷，不fit或改門檻。相關／VIF／樹分裂次數只能診斷，不能直接判定無效或獨立證據；按角色／球種／時間窗與缺值分母列來源，不拿跨群組相關替代增量驗證。",
+        "verification": "2026-11-25：21.1–21.6來源／重複與漏斗、有限表示、固定表示規則／風險、學習診斷與分層裁決交付；研究工作完成與增益分開，原研究留版，22+未開始，2025封存，UI待使用者。"
+      },
+      {
+        "id": "21.2",
+        "phase": "models",
+        "label": "Slice 21.2 · 時間安全、年度用途與表示比較協定",
+        "status": "done",
+        "depends_on": ["21.1"],
+        "deliverable": "核對上游訓練截止、reference／尺度、同列in-sample預測與時間前推／cross-fit、全網站年度暴露及新資料可取得性；先凍結共同情境／負荷／支持欄位，再定三組表示A摘要、B原始量測、C兩者混合，特徵白名單、同案例、同模型／標籤／校準與精簡容忍界線。另預定最多三種提醒政策及一種正則化風險分類模型的有限比較。",
+        "acceptance": "2025不讀；2024已暴露不能選欄／窗口或冒充乾淨test。A/B/C只更動表示層，原完整S2／S0為凍結參照；不使用當場／未來物理量預測較早截點。以未來研究Stuff作標籤時，原始表示不等換成真實體力標籤。確認洩漏／量測錯誤則阻斷受影響21.3，先另立修復版本；不因疑慮自動重訓正式Plus。",
+        "verification": "2026-11-25：21.1–21.6來源／重複與漏斗、有限表示、固定表示規則／風險、學習診斷與分層裁決交付；研究工作完成與增益分開，原研究留版，22+未開始，2025封存，UI待使用者。"
+      },
+      {
+        "id": "21.3",
+        "phase": "models",
+        "label": "Slice 21.3 · 固定任務的特徵表示精簡對照",
+        "status": "done",
+        "depends_on": ["21.2"],
+        "deliverable": "在同一球質水準任務與可比案例，最多比較預定A摘要、B原始、C混合三組表示；共同情境／負荷／支持固定，正則化與模型容量、時間折、校準一致，保留原完整模型參照。對成組冗餘與觀測／預期／偏離採預先選定表示，不以逐欄事後挑選搜尋。",
+        "acceptance": "先確認21.2上游門檻可用；按過去開發折的預定非劣／實務增益界線、校準、覆蓋與部署依賴決定是否精簡，不能只比訓練分數或單欄重要性。未知與未完成未來窗不補值／不刪成完整樣本母體；不改提醒政策或風險目標，2024只診斷。",
+        "verification": "2026-11-25：21.1–21.6來源／重複與漏斗、有限表示、固定表示規則／風險、學習診斷與分層裁決交付；研究工作完成與增益分開，原研究留版，22+未開始，2025封存，UI待使用者。"
+      },
+      {
+        "id": "21.4",
+        "phase": "models",
+        "label": "Slice 21.4 · 固定表示的提醒規則與風險目標對照",
+        "status": "done",
+        "depends_on": ["21.3"],
+        "deliverable": "先封存21.3選定表示，再分開兩組有限比較：固定球質回歸分數，原規則P0＋最多兩個各改一項規則；固定表示與原政策，只新增一種正則化低球質機率模型，對照既有回歸排序。所有必要聯用方案須在21.2預定，不做表示×規則×模型全組合搜尋。",
+        "acceptance": "每個主比較只改一個因素，特徵／標籤／樣本／校準時鐘一致。完整角色stream後再分主要母體，固定負擔約束下報捕捉／可觀測誤提醒／未知；機率只fit過去並檢查校準，不能增加提醒後只報recall或稱被換下者反事實。",
+        "verification": "2026-11-25：21.1–21.6來源／重複與漏斗、有限表示、固定表示規則／風險、學習診斷與分層裁決交付；研究工作完成與增益分開，原研究留版，22+未開始，2025封存，UI待使用者。"
+      },
+      {
+        "id": "21.5",
+        "phase": "models",
+        "label": "Slice 21.5 · 精簡、預警與同源燈號的共同裁決",
+        "status": "done",
+        "depends_on": ["21.3", "21.4"],
+        "deliverable": "分開報表示精簡、提醒規則、目標函數的預定比較，含時間前推誤差／AP／校準、支持、群聚區間、負擔與未知敏感度；檢查同源的Stuff／球速／Physical等燈號是否重複表決，獨立貢獻與組合證據分列。",
+        "acceptance": "不把三個同源燈當三份獨立支持，不因重要性低就刪整組資訊；區間與學習曲線分辨過擬合、訊號不足及規則限制，不能靠更多bootstrap或相鄰樣本假增證據。未知／離場造成選擇性缺失仍明列，不以機器學習補成真值。",
+        "verification": "2026-11-25：21.1–21.6來源／重複與漏斗、有限表示、固定表示規則／風險、學習診斷與分層裁決交付；研究工作完成與增益分開，原研究留版，22+未開始，2025封存，UI待使用者。"
+      },
+      {
+        "id": "21.6",
+        "phase": "models",
+        "label": "Slice 21.6 · 分層保留、精簡發布與條件回退",
+        "status": "done",
+        "depends_on": ["21.5"],
+        "deliverable": "分別裁決球質表示、風險機率、觀測狀態與提醒政策；若精簡版達預定界線，另版保存與完整基準差異及依賴圖，再交22。若均無增益，保留原SP S2／RP S0有限研究候選及原19 R0，停止新預警搜尋。",
+        "acceptance": "不得回寫20.7或正式Plus。只有已證上游錯誤才標記受影響證據需替代，定位到Slice7量測或20.2／20.3基準／prefix的最早受影響層，另版修復後重驗下游；舊工作done不等證據有效。無實際錯誤不全面退版，產品／收益／生理資格不自動晉升。",
+        "verification": "2026-11-25：21.1–21.6來源／重複與漏斗、有限表示、固定表示規則／風險、學習診斷與分層裁決交付；研究工作完成與增益分開，原研究留版，22+未開始，2025封存，UI待使用者。"
+      },
+      {
+        "id": "22",
+        "phase": "models",
+        "label": "Slice 22 · 統一推論封裝與逐球一致性",
+        "status": "planned",
+        "depends_on": [
+          "21.6"
+        ],
+        "deliverable": "依22.1–22.5將獲准研究分支封裝成可對新截點資料運作的完整流程，歷史回放、validation、test與未來資料使用同一入口。",
+        "acceptance": "可執行不等於預測／預警／收益通過。僅消費截至截點可知輸入，整場／退場／未來結果不是推論必要欄位；不依25收益研究通過才能封裝。",
+        "verification": "Pending"
+      },
+      {
+        "id": "22.1",
+        "phase": "models",
+        "label": "Slice 22.1 · 完整模型鏈、特徵血緣與發布版本",
+        "status": "planned",
+        "depends_on": ["21.6"],
+        "deliverable": "打包獲准表示的完整上游模型／個人reference／曲線／前處理／最後模型與校準，記錄原始量到衍生量的依賴圖、訓練截止與版本；區分推論必要依賴與僅標籤評分使用的研究Plus。",
+        "acceptance": "減少最後模型欄位不等移除上游依賴，必須能追溯每個輸入；研究／正式Plus不混用，特徵與標籤生成分離。原歷史模型不覆蓋，新發布另版存hash／schema／適用母體。",
+        "verification": "Pending"
+      },
+      {
+        "id": "22.2",
+        "phase": "models",
+        "label": "Slice 22.2 · 單一截點特徵與推論入口",
+        "status": "planned",
+        "depends_on": [
+          "22.1"
+        ],
+        "deliverable": "建立只需歷史快照＋本場已發生事件＋anchor的特徵／predict入口；模型推論與未來標籤計分兩端分離，批次歷史與逐球流共用實作。",
+        "acceptance": "沒有未來結果、整場結束或退場總球數也可運作；不靠回溯完成檔才能算當下狀態。身份、source availability、source age與拒絕原因可追溯，不在請求端重訓模型。",
+        "verification": "Pending"
+      },
+      {
+        "id": "22.3",
+        "phase": "models",
+        "label": "Slice 22.3 · 特徵血緣與批次逐球重播一致性",
+        "status": "planned",
+        "depends_on": ["22.2"],
+        "deliverable": "固定跨角色／局次／換投／延遲／中斷／缺值案例，核對批次與逐球入口的相同特徵表示、known與預測；對每個衍生分數核對來源截止，加入未來資料不得改既有輸出。",
+        "acceptance": "只拿到當下資料也可運作；不把reference重測in-sample當獨立驗證，不用整場或季末基準回填。依預定容差重現，事後修訂另版，輸入指紋、時間與拒絕理由可追溯。",
+        "verification": "Pending"
+      },
+      {
+        "id": "22.4",
+        "phase": "models",
+        "label": "Slice 22.4 · 新投手、角色變更與年度更新政策",
+        "status": "planned",
+        "depends_on": [
+          "22.3"
+        ],
+        "deliverable": "定義新投手／球種、SP-RP轉換、暖機不足、短登板、模型過期與來源漂移的回退／拒絕；凍結個人reference更新頻率與是否年度重訓，驗證時重現相同政策。",
+        "acceptance": "量測模型與尺度改版不能直接混用；不支持案例保留灰燈，不補100。依當時資料決定更新，不能看test結果後補訓或改參數。",
+        "verification": "Pending"
+      },
+      {
+        "id": "22.5",
+        "phase": "models",
+        "label": "Slice 22.5 · 可重現推論套件交付",
+        "status": "planned",
+        "depends_on": [
+          "22.4"
+        ],
+        "deliverable": "交付可重跑的批次／單截點／逐球使用入口、schema與範例、必要依賴、model card、manifest和驗收報告，完成23 validation與test的執行介面。",
+        "acceptance": "從乾淨程序載入套件可重現範例，輸入缺結果仍能預測；功能交付與獨立測試通過分列。此步即可初步套用新資料作研究預測，不開自動換投建議。",
+        "verification": "Pending"
+      },
+      {
+        "id": "23",
+        "phase": "validation",
+        "label": "Slice 23 · 預測validation／test與發布裁決",
+        "status": "planned",
+        "depends_on": [
+          "21.2",
+          "22.5"
+        ],
+        "deliverable": "依23.1–23.4凍結可評估用途，先做同流程驗證，再於年度用途稽核許可範圍一次測試，最後裁決研究／產品資格。預測測試與25換投收益分流。",
+        "acceptance": "不必等收益研究成功才驗球質模型。2025目前仍封存，既有暴露不抹除；不合獨立test條件時明示未執行／降級診斷，必要等待真正未用新資料。",
+        "verification": "Pending"
+      },
+      {
+        "id": "23.1",
+        "phase": "validation",
+        "label": "Slice 23.1 · 特徵選擇凍結、時間切分與test用途",
+        "status": "planned",
+        "depends_on": ["21.2", "22.5"],
+        "deliverable": "依年度稽核固定上游量測與表示選擇、正則化／校準／更新政策、train／validation／test用途與指標門檻；必要的獨立實際結果副指標須在測試前限定，不用它們事後替換主目標。",
+        "acceptance": "2024不重命名乾淨test；不讓上游模型看過test結果，特徵選擇不能用test／未來樣本；同時使用分數與物理量不自動等於洩漏。研究分數的可預測性不等真實疲勞／WPA或收益，2025仍封存。",
+        "verification": "Pending"
+      },
+      {
+        "id": "23.2",
+        "phase": "validation",
+        "label": "Slice 23.2 · 同表示推論validation與代理量限制",
+        "status": "planned",
+        "depends_on": ["23.1"],
+        "deliverable": "用22統一入口在預定時間資料驗證精簡／保留模型，報預測損失、校準、覆蓋、冷啟動、角色與漂移，與凍結簡單基準同案例比較；分清預測研究Plus代理量與預先限定實際結果的證據。",
+        "acceptance": "已用開發／診斷年不稱獨立確認，教師模型與同源量測誤差不視為已消失；沒有實際結果增益不能宣稱換投收益。被換下／缺未來結果仍未知；有必要修改先另版並重凍結，不能看test再挑表示。",
+        "verification": "Pending"
+      },
+      {
+        "id": "23.3",
+        "phase": "validation",
+        "label": "Slice 23.3 · 一次封存test或不具資格裁決",
+        "status": "planned",
+        "depends_on": [
+          "23.2"
+        ],
+        "deliverable": "只有協定、年度使用與上游截止均允許時，執行一次預定test；否則明確記錄test未執行、何者僅可診斷，以及等待新資料的條件。",
+        "acceptance": "本輪規劃不授權開封2025。未執行不能記test通過；看完test不調參後重測同一份稱獨立，選擇／重訓／閾值使用紀錄完整。",
+        "verification": "Pending"
+      },
+      {
+        "id": "23.4",
+        "phase": "validation",
+        "label": "Slice 23.4 · 預測發布範圍與監測交接",
+        "status": "planned",
+        "depends_on": [
+          "23.3"
+        ],
+        "deliverable": "按球質預測、機率、觀測監測與提醒政策各自裁決研究可用／待驗／可晉升／停止，記錄未知、限制及26歷史／27前瞻監測規格。",
+        "acceptance": "無獨立test可保留研究套件但不宣稱泛化通過；預測成功不等換投收益。25收益失敗不抹除球質成果；正式產品／自動警示另需各自證據。",
+        "verification": "Pending"
+      },
+      {
+        "id": "24",
+        "phase": "product",
+        "label": "Slice 24 · Personal／In game研究展示",
+        "status": "planned",
+        "depends_on": [
+          "21.6",
+          "22.5",
+          "23.2"
+        ],
+        "deliverable": "依24.1／24.2展示經封裝的個人預期、觀測狀態與研究預測；同場WPA軸分列實際換投，研究用途及決策資格分開。",
+        "acceptance": "統一身份與來源時點，UI由使用者驗收。研究展示可先於獨立test資格，但不能當正式模型晉升；自動提醒依最新裁決保持關閉。",
+        "verification": "Pending",
+        "previous_plan_id": "21",
+        "plan_history": [
+          "20",
+          "21"
+        ]
+      },
+      {
+        "id": "24.1",
+        "phase": "product",
+        "label": "Slice 24.1 · Personal儀表板與In game同步",
+        "status": "planned",
+        "depends_on": [
+          "21.6",
+          "22.5",
+          "23.2"
+        ],
+        "deliverable": "以22推論版本在Personal／In game呈現預期曲線、當下偏離、Q／P／C／負荷及准許的研究預測，同WPA時間軸標實際換投與有資格的研究訊號。",
+        "acceptance": "沿共用game／pitcher／pitch與anchor，不用整場分數回填。替代xWPA／xRE24與決策層須25另評；畫面與互動由使用者驗收，不把整合當驗證。",
+        "verification": "Pending",
+        "legacy_id": "19",
+        "previous_plan_id": "21.1",
+        "plan_history": [
+          "20.1",
+          "21.1"
+        ]
+      },
+      {
+        "id": "24.2",
+        "phase": "product",
+        "label": "Slice 24.2 · 觀測狀態與決策雙層燈號",
+        "status": "planned",
+        "depends_on": [
+          "24.1"
+        ],
+        "deliverable": "狀態層依21.6／23裁決展示觀測、可靠度、未知／解除／冷卻；決策層另列替代收益、合法／實際可用性及支持，未具資格維持灰燈。",
+        "acceptance": "不把多燈同亮或體力百分比直接變成換投指令；展示、預警與收益資格分開，產品UI待使用者驗收。",
+        "verification": "Pending",
+        "legacy_id": "20",
+        "previous_plan_id": "21.2",
+        "plan_history": [
+          "20.2",
+          "21.2"
+        ]
+      },
+      {
+        "id": "25",
+        "phase": "validation",
+        "label": "Slice 25 · 換投效益可行性與退出",
+        "status": "planned",
+        "depends_on": [
+          "20.7",
+          "21.6"
+        ],
+        "deliverable": "依25.1–25.3檢查受限續投／換投的支持、效應與資料成本，只允許一次有理由的實驗，再go／narrow／stop；可另線執行，不阻塞22／23球質推論與驗證。",
+        "acceptance": "A／B／C／D與原失敗門檻留版。球質／警示改善不證明替代投手可用或換投有效；不無限新增模型。",
+        "verification": "Pending",
+        "previous_plan_id": "22",
+        "plan_history": [
+          "21",
+          "22"
+        ]
+      },
+      {
+        "id": "25.1",
+        "phase": "validation",
+        "label": "Slice 25.1 · 效應量、支持與資料成本",
+        "status": "planned",
+        "depends_on": [
+          "21.6"
+        ],
+        "deliverable": "用准許研究訊號與已使用開發資料評估受限換投效應、行動／候補overlap、SMD／ESS、共同終點及實際牛棚可用性，提出go／narrow／stop。2024已暴露。",
+        "acceptance": "不事後降低舊D門檻。無go則25.2不執行、直接25.3裁決；不可用其他投手／未觀測結果湊支持。",
+        "verification": "Pending",
+        "legacy_id": "16.11.2",
+        "previous_plan_id": "22.1",
+        "plan_history": [
+          "21.1",
+          "22.1"
+        ]
+      },
+      {
+        "id": "25.2",
+        "phase": "validation",
+        "label": "Slice 25.2 · 一次限定修訂或補資料",
+        "status": "planned",
+        "depends_on": [
+          "25.1"
+        ],
+        "deliverable": "僅25.1判定可行時，事先限定一項修訂或補資料，凍結母體、策略與終點，在相同案例評估。",
+        "acceptance": "無go明列未執行，不偽報實驗完成；不反覆挑贏家，不拿fallback湊ESS，不用2025調參。",
+        "verification": "Pending",
+        "legacy_id": "16.11.3",
+        "previous_plan_id": "22.2",
+        "plan_history": [
+          "21.2",
+          "22.2"
+        ]
+      },
+      {
+        "id": "25.3",
+        "phase": "validation",
+        "label": "Slice 25.3 · 繼續／縮限／結案",
+        "status": "planned",
+        "depends_on": [
+          "25.1"
+        ],
+        "deliverable": "根據25.1可行性及有go才執行的25.2，裁決收益研究繼續／縮限／停止；若需策略test另立用途協定，不挪用23預測test結果選策略。",
+        "acceptance": "25.2可因no-go不執行，25.3仍需記錄停止理由；不虛報實驗完成。停止收益路線不抹除預測成果，推薦資格不能由球質代替。",
+        "verification": "Pending",
+        "legacy_id": "16.11.4",
+        "previous_plan_id": "22.3",
+        "plan_history": [
+          "21.3",
+          "22.3"
+        ]
+      },
+      {
+        "id": "26",
+        "phase": "validation",
+        "label": "Slice 26 · 2026歷史影子回放",
+        "status": "planned",
+        "depends_on": [
+          "22.5",
+          "23.4"
+        ],
+        "deliverable": "用凍結推論套件依時間回放2026，保存當時預測、版本與事後標籤；檢查覆蓋、校準、漂移與准許提醒負擔。",
+        "acceptance": "這是已暴露歷史診斷，不能稱新獨立test或回流調參。預測／事後結果分開，無支持或未來不足留未知。",
+        "verification": "Pending",
+        "legacy_id": "18",
+        "previous_plan_id": "24",
+        "plan_history": [
+          "23",
+          "24"
+        ]
+      },
+      {
+        "id": "27",
+        "phase": "product",
+        "label": "Slice 27 · 凍結後前瞻與產品晉升",
+        "status": "planned",
+        "depends_on": [
+          "26"
+        ],
+        "deliverable": "用發布凍結後、年度使用稽核確認未觸及的2027+新資料append-only影子監測；球質、機率、提醒及收益各自評估與晉升。",
+        "acceptance": "不得把已存在／已用資料當前瞻；記錄資料實際到達與修訂。只有各自證據足夠才開產品能力，無收益證據仍不啟用換投推薦。",
+        "verification": "Pending",
+        "legacy_id": "21",
+        "previous_plan_id": "25",
+        "plan_history": [
+          "24",
+          "25"
+        ]
+      },
+      {
+        "id": "28",
+        "phase": "product",
+        "label": "Slice 28 · 代打、跑壘與防守擴充",
+        "status": "deferred",
+        "depends_on": [
+          "27"
+        ],
+        "deliverable": "沿用身份／狀態／行動／價值契約，各自補事件、選項、能力與歸屬模型。",
+        "acceptance": "維持deferred，未授權不執行；各自定義時鐘／終點與支持，不把投手研究直接套成已驗證策略。",
+        "verification": "Pending",
+        "legacy_id": "22",
+        "previous_plan_id": "26",
+        "plan_history": [
+          "25",
+          "26"
+        ]
+      }
       ],
-      "deliverable": "鎖定模型、校準、門檻、候選及評估範圍，記錄指紋後執行一次 2025 評估。",
-      "verification": "Pending",
-      "acceptance": "測試結果不回流調參；新版本另立實驗，清楚披露 2025 在既有其他研究中已被查看。"
+      "roadmap_migration": {"date": "2026-11-23", "old_to_new": {"16.11.2": "25.1", "16.11.3": "25.2", "16.11.4": "25.3", "17": "23", "18": "26", "19": "24.1", "20": "24.2", "21": "27", "22": "28"}, "legacy_archive": "data/research/pitcher_battery_prototype_v1/legacy_future_slices.json", "note": "完成至20.7全部留版；新21拆問題、22封裝、23預測validation/test、24研究UI、25收益另線、26歷史、27前瞻、28其他。歷史舊17收益資格不因預測驗證放行，原false保留；編號依映射解讀。", "stamina_bridge_revision": {"version": "pitcher_stamina_bridge_plan_v1", "date": "2026-11-23", "previous_to_current": {"20": "21", "20.1": "21.1", "20.2": "21.2", "21": "22", "21.1": "22.1", "21.2": "22.2", "21.3": "22.3", "22": "23", "23": "24", "24": "25", "25": "26"}}, "next_route_revision": {"version": "pitcher_next_route_plan_v1", "date": "2026-11-23", "previous_to_current": {"21": "24", "21.1": "24.1", "21.2": "24.2", "22": "25", "22.1": "25.1", "22.2": "25.2", "22.3": "25.3", "23": "23", "24": "26", "25": "27", "26": "28"}}},
+      "stamina_bridge_plan": {"version": "pitcher_stamina_bridge_plan_v1", "date": "2026-11-23", "planning_only": true, "old_to_new": {"20": "21", "20.1": "21.1", "20.2": "21.2", "21": "22", "21.1": "22.1", "21.2": "22.2", "21.3": "22.3", "22": "23", "23": "24", "24": "25", "25": "26"}, "old_results_preserved_through": "19.9", "next": "20.1", "stop": "planning;20.1 not executed", "bridge": "prior-only Stamina trait and expected curves -> prefix separate Quality/Physical/Command -> measurement reliability -> bounded prediction/warning ablations -> adoption", "holdout": "2025 sealed; cross-project prior use and source training cutoffs audited before any future test"},
+      "workflow_replan": {"version": "pitcher_feature_review_plan_v1", "date": "2026-11-25", "planning_only": false, "next": "22.1", "execution_started": true, "previous_to_current": {"21": "24", "21.1": "24.1", "21.2": "24.2", "22": "25", "22.1": "25.1", "22.2": "25.2", "22.3": "25.3", "23": "23", "24": "26", "25": "27", "26": "28"}, "preserved_through": "20.7", "rollback": "21已完成來源／時點稽核與有限表示／預警比較，保留原SP S2／RP S0及19 R0。0–20.7與正式Plus留版；未證明上游錯誤不全面退版，警示／推薦仍關閉。", "staged_gates": ["22.5可對新資料作研究推論", "23.2同流程validation完成", "23.3依資格一次test或明列未執行", "27真正未觸及新資料的前瞻與產品晉升"], "stages": [{"id": "21", "title": "特徵表示精簡與有限預警", "scope": "21.1血緣／重複／漏斗→21.2時間／年度／協定→21.3表示比較→21.4固定表示規則／風險→21.5裁決→21.6保留／停止"}, {"id": "22", "title": "統一推論封裝", "scope": "完整模型與特徵血緣→單一入口→逐球一致→未知／年度更新→22.5研究套件"}, {"id": "23", "title": "validation／test", "scope": "凍結特徵／上游與test用途→同表示validation→合資格一次test或未執行→分用途發布"}, {"id": "24", "title": "研究畫面整合", "scope": "原21移此，接推論套件與狀態燈，使用者人工驗收"}, {"id": "25", "title": "換投收益另線", "scope": "原22移此；go／narrow／stop，不阻塞22／23預測"}, {"id": "26", "title": "2026歷史影子", "scope": "原24，回溯不稱獨立測試"}, {"id": "27", "title": "真正前瞻與晉升", "scope": "原25，凍結後未觸及2027+資料"}, {"id": "28", "title": "其他決策", "scope": "原26，deferred"}], "test_policy": "2025維持封存；21已查年度暴露並完成有限開發／診斷。2024早已暴露，不能稱獨立test；23依凍結協定裁決test資格，22+尚未執行。", "baseline_roles": {"run": "R0", "quality_SP": "S2 limited research", "quality_RP": "S0", "alerts": "off", "recommendations": "off"}, "previous_version": "pitcher_next_route_plan_v1", "publisher": "backend/scripts/export_pitcher_feature_study.py finish", "execution_summary": "21.1–21.6已完成，摘要／原始／混合與原完整基準的證據、固定表示提醒規則、單一風險分類及採用結果另列；下一22.1只作推論封裝，未開始22+。", "feature_review": {"scope": "pending21 revised in place; no IDs/status/count changes, no execution", "representations": ["A共同基準＋摘要", "B相同共同基準＋原始量測", "C相同共同基準＋摘要及原始量測"], "comparisons": "同任務／案例／時間折／模型容量與校準，原完整S2／S0僅凍結參照；先表示、再政策／目標，不全交叉搜尋。", "rollback_if": "經稽核證明上游時點洩漏、量測定義或尺度錯誤，才停止受影響分支並另版修復最早來源；代數冗餘與相關不自動等於錯誤。", "source_layers": ["正式Stuff共同情境與實際Location不同", "研究Stuff以Location模型殘差為目標", "摘要／原始／Q=觀測-預期與多燈同源", "上游時間前推、in-sample reference與教師代理標籤限制"], "stop": "21.2上游不合格則21.3不執行，先另立有界修復；無表示／預警增益可在21.6停止並保留舊研究候選。"}, "execution_stage": "21_completed"}
     },
-    {
-      "id": "18",
-      "phase": "validation",
-      "label": "Slice 18 · 2026 歷史部署與影子紀錄",
-      "status": "planned",
-      "depends_on": [
-        "17"
-      ],
-      "deliverable": "依時間順序模擬 2026 決策、保存當時預測與事後結果，統計校準、支持率及提醒負擔。",
-      "verification": "Pending",
-      "acceptance": "明示 retrospective replay；部署重訓若使用至 2025 須另存版本，不把 2026 稱前瞻未見資料。"
-    },
-    {
-      "id": "19",
-      "phase": "product",
-      "label": "Slice 19 · Personal 儀表板與 In game 同步",
-      "status": "planned",
-      "depends_on": [
-        "8",
-        "9",
-        "18"
-      ],
-      "deliverable": "點選單場展開三項狀態、負荷餘裕電池與時間軸；共用同場同投手同投球鍵同步 In game。",
-      "verification": "Pending",
-      "acceptance": "電池不是生理剩餘百分比；篩選不重置累積負荷，前後球時間語意一致；畫面與操作由使用者驗收。"
-    },
-    {
-      "id": "20",
-      "phase": "product",
-      "label": "Slice 20 · 狀態與決策雙層燈號",
-      "status": "planned",
-      "depends_on": ["19", "16", "14.2.4"],
-      "deliverable": "接已驗證的14.2.4分燈／綜合狀態契約至正式狀態與決策雙層燈號，保留來源版本、灰燈、解除與冷卻；整合個人頁及In game，不另造一套總分。",
-      "verification": "Pending",
-      "acceptance": "紅燈需合法替代方案且保守收益超過凍結門檻；高 LI 或一次負 WPA 不單獨觸發換投建議；人工驗收。"
-    },
-    {
-      "id": "21",
-      "phase": "product",
-      "label": "Slice 21 · 前瞻監測與產品晉升門檻",
-      "status": "planned",
-      "depends_on": [
-        "20"
-      ],
-      "deliverable": "用凍結後 2027+ 新資料作 append-only 影子監測，檢查漂移、收益、區間、誤報與可用覆蓋。",
-      "verification": "Pending",
-      "acceptance": "在有足夠有效樣本與可重現實用收益前維持研究模式；不取代既有模型或自動宣稱最佳策略。"
-    },
-    {
-      "id": "22",
-      "phase": "product",
-      "label": "Slice 22 · 代打、跑壘與防守擴充",
-      "status": "deferred",
-      "depends_on": [
-        "21"
-      ],
-      "deliverable": "沿用狀態／行動／價值契約，各自補事件、合法選項、能力與歸屬模型。",
-      "verification": "Deferred",
-      "acceptance": "投手研究完成且有新授權後再細分；不把現有投手更換盤點冒充其他決策的資料覆蓋。"
-    }
-  ]
-},
     {
       "id": "leverage-lab",
       "title": "RE24 & Leverage Lab",

@@ -32,7 +32,8 @@ const stations: LabStation[] = [
   { value:'pitcher',label:'Pitcher',kicker:'Pitch design & state',title:'Pitcher Lab',description:'Pitch quality, command, workload, leverage, archetypes, and performance-state research.',modules:[
     {kicker:'Research roadmap · 規劃中',title:'Pitcher Decision Lab',description:'換投決策與預警研究：資料補齊、xWPA／xRE24、模型驗證與單場儀表板規劃。',to:'/lab/decision-support'},
     {kicker:'Player archetypes',title:'Pitcher Tag Lab',description:'Arsenal, arm slot, command, Pronation/Supination, batter-side usage, and sample support.',to:'/lab/tags',accent:'tags'},
-    {kicker:'Cross-metric research',title:'Pitcher Metric Explorer',description:'Compare compatible pitcher-season metrics with coverage-aware descriptive analysis.',to:'/lab/pitcher-metrics'},
+    {kicker:'Cross-metric research',title:'Pitcher Regression',description:'共用回歸工作台、投手被打表現與資料支持量。',to:'/lab/pitcher-metrics'},
+    {kicker:'Temporal prediction',title:'Pitcher ML 預測實驗',description:'固定歷史時間切分、受控背景工作與模型比較。',to:'/lab/pitcher-ml'},
     {kicker:'Starter',title:'Starter Fatigue Lab',description:'Pregame readiness, inning fatigue, PA trends, and starter game trials.',to:'/rotation/fatigue-lab'},
     {kicker:'Reliever',title:'Bullpen Fatigue Lab',description:'Recent workload, rest context, leverage, and bullpen readiness.',to:'/rotation/reliever-fatigue-lab'},
     {kicker:'Stuff',title:'Stuff Lab',description:'Pitch-type Stuff+, movement profiles, release traits, and diagnostics.',to:'/lab/stuff'},
@@ -43,6 +44,10 @@ const stations: LabStation[] = [
     {kicker:'Workload quality',title:'Stamina Lab',description:'Observed game stamina, coverage, reliability, and frozen research contracts.',to:'/lab/stamina'},
     {kicker:'Performance state',title:'Performance State Lab',description:'Collapse and rebound forecasts, shadow layers, and player timelines.',to:'/lab/performance-state'}]},
   { value:'batter',label:'Batter',kicker:'Decisions & contact',title:'Batter Lab',description:'Swing decisions, bat-to-ball execution, pitch-quality response, and hitter archetypes.',modules:[
+    {kicker:'Cross-metric research',title:'Batter Regression',description:'Explore compatible season metrics with source support, missingness and shared regression tools.',to:'/batters/lab/regression'},
+    {kicker:'Temporal prediction',title:'Batter ML 預測實驗',description:'固定歷史時間切分、受控背景工作與模型比較。',to:'/batters/lab/ml'},
+    {kicker:'Batted-ball shape',title:'Batted Ball Profile',description:'All-BBE type and direction distributions with official season references.',to:'/batters/lab/batted-ball'},
+    {kicker:'Swing mechanics',title:'Swing Path & Attack Angle',description:'Official swing-path metrics split by pitcher hand, batting side and pitch type.',to:'/batters/lab/swing-path'},
     {kicker:'Player archetypes',title:'Batter Tag Lab',description:'Review descriptive hitter tags and sample support.',to:'/batters/lab/tags',accent:'tags'},
     {kicker:'Pitch quality',title:'Stuff Attack',description:'Who attacks premium pitches and who still creates value against them.',to:'/batters/lab/stuff-attack'},
     {kicker:'Bat-to-ball alignment',title:'Swing Timing',description:'Timing, attack-angle, contact, and outcome relationships.',to:'/batters/lab/swing-timing'},

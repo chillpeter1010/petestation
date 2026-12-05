@@ -15,7 +15,8 @@ from app.api.schemas.batter_zone_rates import BatterZoneRatesResponse
 from app.core.config import settings
 from app.repositories.pitch_repository import get_season_duckdb_path, resolve_pitch_table
 from app.services.batter_service import _count_plate_appearances
-from app.services.discipline_service import add_discipline_flags, HIT_EVENTS, IN_PLAY_EVENTS, NON_AB_EVENTS
+from app.services.discipline_service import HIT_EVENTS, IN_PLAY_EVENTS, NON_AB_EVENTS
+from app.services.batter_metric_contract import add_batter_discipline_flags as add_discipline_flags
 
 COLUMNS = ("game_pk", "at_bat_number", "pitch_number", "description", "events", "p_throws", "plate_x", "plate_z", "sz_bot", "sz_top", "zone", "launch_speed", "woba_value", "woba_denom")
 METRICS = [

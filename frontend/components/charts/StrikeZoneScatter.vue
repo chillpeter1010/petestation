@@ -14,11 +14,6 @@
         <g :transform="plotTransform">
         <rect class="plot-bg" :x="plot.left" :y="plot.top" :width="plot.width" :height="plot.height" />
 
-        <g class="grid">
-          <line v-for="tick in xTicks" :key="`x-${tick}`" :x1="scaleX(tick)" :x2="scaleX(tick)" :y1="plot.top" :y2="plot.bottom" />
-          <line v-for="tick in yTicks" :key="`y-${tick}`" :x1="plot.left" :x2="plot.right" :y1="scaleY(tick)" :y2="scaleY(tick)" />
-        </g>
-
         <g class="axis-labels">
           <text v-for="tick in xTicks" :key="`xl-${tick}`" :x="scaleX(tick)" :y="plot.bottom + 28">{{ tick }}</text>
           <text v-for="tick in yTicks" :key="`yl-${tick}`" :x="plot.left - 18" :y="scaleY(tick) + 4">{{ tick }}</text>
@@ -65,15 +60,15 @@
         <polyline class="plate" :points="platePoints" />
 
         <g v-if="showPoints" class="pitch-points">
-          <g v-for="point in plottedPoints" :key="point.key">
+          <g v-for="point in displayedPoints" :key="point.key">
             <circle
               class="pitch-dot"
-              :class="{ selected: selectedKey && selectedKey === point.key }"
+              :class="{ selected: selectedKey === point.key && (highlightedRows == null || highlightedRows.has(point.raw)), focused: highlightedRows?.has(point.raw) }"
               :cx="scaleX(point.x)"
               :cy="scaleY(point.z)"
               :r="(compact ? 5.2 : 4.32) * pointScale"
               :fill="colorForPitch(point.pitch)"
-              :opacity="pointOpacity"
+              :opacity="highlightedRows==null ? pointOpacity : highlightedRows.has(point.raw) ? 1 : 0.1"
               aria-hidden="true"
             />
             <circle
@@ -127,6 +122,7 @@ const props = withDefaults(defineProps<{
   totalPitches?: number | null
   title?: string
   selectedKey?: string | null
+  highlightedRows?: ReadonlySet<Record<string,unknown>> | null
   heatmapBlend?: number
   compact?: boolean
   pointScale?: number
@@ -247,6 +243,7 @@ const defaultPitchColor = '#8b949e'
 
 const plottedPoints = computed(() => {
   return props.points.flatMap((point) => {
+    if(point.plate_x==null||point.plate_x===''||point.plate_z==null||point.plate_z==='')return []
     const x = Number(point.plate_x) * -1
     const z = Number(point.plate_z)
     if (!Number.isFinite(x) || !Number.isFinite(z)) {
@@ -277,6 +274,7 @@ const plottedPoints = computed(() => {
 const legendItems = computed(() => {
   return [...new Set(plottedPoints.value.map((point) => point.pitch))]
 })
+const displayedPoints=computed(()=>props.highlightedRows==null?plottedPoints.value:[...plottedPoints.value.filter(p=>!props.highlightedRows!.has(p.raw)),...plottedPoints.value.filter(p=>props.highlightedRows!.has(p.raw))])
 
 const heatmapBlend = computed(() => {
   const blend = Number(props.heatmapBlend || 0)
@@ -289,7 +287,7 @@ const pointOpacity = computed(() => {
   return Math.max(0.16, 0.78 * (1 - heatmapBlend.value * 0.78))
 })
 
-const heatmapCells = computed(() => buildPitchHeatmap(plottedPoints.value, {
+const heatmapCells = computed(() => buildPitchHeatmap(props.highlightedRows==null?plottedPoints.value:plottedPoints.value.filter(p=>props.highlightedRows!.has(p.raw)), {
   blend:heatmapBlend.value,mode:heatmapMode.value,xDomain:xDomain.value,zDomain:yDomain.value,metricDomain:props.heatmapMetricDomain
 }))
 
@@ -463,11 +461,6 @@ svg {
   fill: var(--color-plot-bg);
 }
 
-.compact .grid line {
-  stroke: var(--color-border);
-  stroke-width: 1.8;
-}
-
 .compact .chase-zone {
   stroke: #d9c26a;
   stroke-dasharray: 7 5;
@@ -507,9 +500,6 @@ svg {
 
 .plot-bg {
   fill: var(--color-plot-bg);
-}
-
-.grid line {
   stroke: var(--color-border);
   stroke-width: 2;
 }
@@ -572,6 +562,7 @@ svg {
   stroke: #020617;
   stroke-width: 2;
 }
+.pitch-dot.focused{stroke:#fff;stroke-width:1.3}
 
 .pitch-hit-area {
   fill: transparent;

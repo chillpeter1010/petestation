@@ -18,16 +18,14 @@ from app.api.schemas.common import ResponseMeta
 from app.core.config import settings
 from app.repositories.pitch_repository import available_db_years, get_season_duckdb_path, resolve_pitch_table
 from app.services.batter_service import list_batter_leaderboard, list_batter_options
-from app.services.discipline_service import build_discipline_panel_groups
 from app.services.pitch_stuff_cache_service import load_pitch_stuff_scores
 from app.services.pitch_location_score_service import load_pitch_location_scores
+from app.services.batter_metric_contract import (
+    SWING_DESCRIPTIONS as SWING_EVENTS, WHIFF_DESCRIPTIONS as WHIFF_EVENTS,
+    IN_PLAY_DESCRIPTIONS, bunt_mask,
+    build_batter_discipline_panels as build_discipline_panel_groups,
+)
 
-SWING_EVENTS = {
-    "swinging_strike", "swinging_strike_blocked", "foul", "foul_tip",
-    "hit_into_play", "foul_bunt", "missed_bunt", "bunt_foul_tip", "swinging_pitchout",
-}
-WHIFF_EVENTS = {"swinging_strike", "swinging_strike_blocked", "missed_bunt", "swinging_pitchout"}
-BUNT_EVENTS = {"foul_bunt", "missed_bunt", "bunt_foul_tip"}
 NON_AB_EVENTS = {
     "walk", "intent_walk", "hit_by_pitch", "sac_bunt", "sac_fly",
     "sac_fly_double_play", "catcher_interf", "truncated_pa",
@@ -281,10 +279,9 @@ def compute_batter_period_metrics(rows: pd.DataFrame) -> dict[str, tuple[float |
     valid_woba = woba_denom.fillna(0).gt(0)
     woba_denominator = int(valid_woba.sum())
     woba = _weighted_woba(pa["woba_value"], woba_denom)
-    expected = pd.to_numeric(pa["estimated_woba_using_speedangle"], errors="coerce").fillna(
-        pd.to_numeric(pa["woba_value"], errors="coerce")
-    )
-    xwoba = _weighted_woba(expected, woba_denom)
+    expected = pd.to_numeric(pa["estimated_woba_using_speedangle"], errors="coerce").where(
+        pa["description"].isin(IN_PLAY_DESCRIPTIONS), pd.to_numeric(pa["woba_value"], errors="coerce"))
+    xwoba = _weighted_woba(expected, woba_denom) if expected[valid_woba].notna().all() else None
 
     swings = rows["is_swing"]
     swing_count = int(swings.sum())
@@ -292,7 +289,7 @@ def compute_batter_period_metrics(rows: pd.DataFrame) -> dict[str, tuple[float |
     zones = pd.to_numeric(rows["zone"], errors="coerce")
     out_zone = zones.notna() & ~zones.between(1, 9)
     chase_count = int((swings & out_zone).sum())
-    batted = rows["description"].eq("hit_into_play")
+    batted = rows["description"].isin(IN_PLAY_DESCRIPTIONS)
     exit_velocity = pd.to_numeric(rows["launch_speed"], errors="coerce")
     tracked_bbe = batted & exit_velocity.notna()
     tracked_count = int(tracked_bbe.sum())
@@ -300,6 +297,8 @@ def compute_batter_period_metrics(rows: pd.DataFrame) -> dict[str, tuple[float |
     barrel_mask = batted & speed_angle.notna()
     launch_angle = pd.to_numeric(rows["launch_angle"], errors="coerce")
     sweet_spot_mask = batted & launch_angle.notna()
+    non_bunt_ev = tracked_bbe & ~bunt_mask(rows)
+    bbe_count = int(batted.sum())
 
     return {
         "pa": (pa_count, pa_count),
@@ -311,10 +310,10 @@ def compute_batter_period_metrics(rows: pd.DataFrame) -> dict[str, tuple[float |
         "avg": (_safe_rate(hit_count, ab_count, scale=1), ab_count),
         "obp": (_safe_rate(hit_count + walk_count + int(hbp.sum()), obp_denominator, scale=1), obp_denominator),
         "slg": (_safe_rate(total_bases, ab_count, scale=1), ab_count),
-        "avg_ev": (_finite_or_none(exit_velocity[tracked_bbe].mean()), tracked_count),
+        "avg_ev": (_finite_or_none(exit_velocity[non_bunt_ev].mean()), int(non_bunt_ev.sum())),
         "max_ev": (_finite_or_none(exit_velocity[tracked_bbe].max()), tracked_count),
-        "barrel_pct": (_safe_rate(int((speed_angle.eq(6) & barrel_mask).sum()), int(barrel_mask.sum())), int(barrel_mask.sum())),
-        "hard_hit_pct": (_safe_rate(int((exit_velocity.ge(95) & tracked_bbe).sum()), tracked_count), tracked_count),
+        "barrel_pct": (_safe_rate(int((speed_angle.eq(6) & barrel_mask).sum()), bbe_count) if barrel_mask.any() else None, bbe_count),
+        "hard_hit_pct": (_safe_rate(int((exit_velocity.ge(95) & tracked_bbe).sum()), bbe_count) if tracked_count else None, bbe_count),
         "sweet_spot_pct": (_safe_rate(int((launch_angle.between(8, 32) & sweet_spot_mask).sum()), int(sweet_spot_mask.sum())), int(sweet_spot_mask.sum())),
         "swing_pct": (_safe_rate(swing_count, pitches), pitches),
         "chase_pct": (_safe_rate(chase_count, int(out_zone.sum())), int(out_zone.sum())),
@@ -335,10 +334,10 @@ METRIC_SPECS = [
     ("avg", "AVG", "production", "rate", "rate", "AB"),
     ("obp", "OBP", "production", "rate", "rate", "OBP PA"),
     ("slg", "SLG", "production", "rate", "rate", "AB"),
-    ("avg_ev", "Avg EV", "contact", "mph", "mph", "Tracked BBE"),
+    ("avg_ev", "Avg EV", "contact", "mph", "mph", "Non-bunt EV BBE"),
     ("max_ev", "Max EV", "contact", "mph", "mph", "Tracked BBE"),
-    ("barrel_pct", "Barrel%", "contact", "pct", "pp", "Classified BBE"),
-    ("hard_hit_pct", "HardHit%", "contact", "pct", "pp", "Tracked BBE"),
+    ("barrel_pct", "Barrel%", "contact", "pct", "pp", "All BBE"),
+    ("hard_hit_pct", "HardHit%", "contact", "pct", "pp", "All BBE"),
     ("sweet_spot_pct", "SweetSpot%", "contact", "pct", "pp", "Launch-angle BBE"),
     ("swing_pct", "Swing%", "discipline", "pct", "pp", "Pitches"),
     ("chase_pct", "Chase%", "discipline", "pct", "pp", "Out-of-zone pitches"),
@@ -501,7 +500,7 @@ def compute_tracking_period_metrics(rows: pd.DataFrame, cutoff: float | None) ->
         return {key: (None, 0) for key in ("avg_bat_speed", "fast_swing_pct", "competitive_pct", "avg_swing_length", "squared_up_pct", "blast_pct", "avg_miss_distance")}
     bat_speed = pd.to_numeric(rows["bat_speed"], errors="coerce")
     exit_velocity = pd.to_numeric(rows["launch_speed"], errors="coerce")
-    tracked = rows["is_swing"] & ~rows["description"].isin(BUNT_EVENTS) & bat_speed.notna()
+    tracked = rows["is_swing"] & ~bunt_mask(rows) & bat_speed.notna()
     competitive = tracked.copy()
     if cutoff is not None:
         competitive &= bat_speed.ge(cutoff) | (bat_speed.ge(60) & exit_velocity.ge(90))
@@ -510,7 +509,7 @@ def compute_tracking_period_metrics(rows: pd.DataFrame, cutoff: float | None) ->
     swing_length = pd.to_numeric(rows["swing_length"], errors="coerce")
     length_mask = tracked & swing_length.notna()
     miss_distance = pd.to_numeric(rows["miss_distance"], errors="coerce")
-    miss_mask = rows["is_whiff"] & miss_distance.notna() & ~rows["description"].isin(BUNT_EVENTS)
+    miss_mask = rows["is_whiff"] & miss_distance.notna() & ~bunt_mask(rows)
     return {
         "avg_bat_speed": (_finite_or_none(bat_speed[competitive].mean()), competitive_count),
         "fast_swing_pct": (_safe_rate(int((competitive & bat_speed.ge(75)).sum()), competitive_count), competitive_count),
@@ -537,7 +536,7 @@ def _heatmap_points(rows: pd.DataFrame, cutoff: float | None) -> list[dict[str, 
         return []
     bat_speed = pd.to_numeric(located["bat_speed"], errors="coerce")
     exit_velocity = pd.to_numeric(located["launch_speed"], errors="coerce")
-    competitive = located["is_swing"] & ~located["description"].isin(BUNT_EVENTS) & bat_speed.notna()
+    competitive = located["is_swing"] & ~bunt_mask(located) & bat_speed.notna()
     if cutoff is not None:
         competitive &= bat_speed.ge(cutoff) | (bat_speed.ge(60) & exit_velocity.ge(90))
     located["bat_speed"] = bat_speed.where(competitive)
@@ -551,7 +550,7 @@ def _heatmap_points(rows: pd.DataFrame, cutoff: float | None) -> list[dict[str, 
 def _competitive_cutoff(rows: pd.DataFrame) -> float | None:
     if rows.empty:
         return None
-    eligible = rows["is_swing"] & ~rows["description"].isin(BUNT_EVENTS)
+    eligible = rows["is_swing"] & ~bunt_mask(rows)
     tracked = pd.to_numeric(rows.loc[eligible, "bat_speed"], errors="coerce").dropna()
     return float(tracked.quantile(0.10)) if not tracked.empty else None
 

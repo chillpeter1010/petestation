@@ -31,6 +31,11 @@ from app.services.pipeline_reliability_service import (
 
 
 DEPENDENCIES = {
+    "ballpark_sources": {"pitch_data"},
+    "batter_spray_sources": {"pitch_data", "ballpark_sources"},
+    "batter_supplement_sources": {"pitch_data"},
+    "batter_direction_labels": {"pitch_data"},
+    "batter_research_artifacts": {"pitch_data", "batter_expected_stats", "batter_timing", "ballpark_sources", "batter_spray_sources", "batter_supplement_sources", "batter_direction_labels"},
     "plus_leaderboard": {"location_plus", "pitch_stuff_plus"},
     "stamina_dataset": {"location_plus", "pitch_stuff_plus"},
 }

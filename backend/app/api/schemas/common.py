@@ -72,6 +72,7 @@ class BatterOption(BaseModel):
 
 class BatterLeaderboardRow(BaseModel):
     player_id: int
+    expected_stats_source: dict[str, Any] | None = None
     name: str
     team: str
     games: int = 0
@@ -92,6 +93,10 @@ class BatterLeaderboardRow(BaseModel):
     xwoba: float | None = None
     avg_ev: float | None = None
     max_ev: float | None = None
+    avg_bat_speed: float | None = None
+    batting_run_value: float | None = None
+    sweet_spot_rate: float | None = None
+    chase_rate: float | None = None
     hard_hit_rate: float | None = None
     barrel_rate: float | None = None
     whiff_rate: float | None = None

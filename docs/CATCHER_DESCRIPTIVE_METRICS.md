@@ -217,6 +217,12 @@ Slice 8 已完成`catcher_descriptive_slice8_strategy_bridge_v1`。它不重新�
 
 ## 產品呈現
 
+### 2026-12-01 Batter Personal 整合
+
+- `CatcherResearchDetail.vue` 共用同一組20張捕手摘要卡、8張策略診斷卡、count-tier表與可搜尋的pitcher-pair accounting表；Catcher Lab與Batter Personal的Catcher Defense tab都使用此元件。
+- Personal依球員與年份傳入同一套descriptive detail與strategy bridge API，保留原始分母、coverage、reliability、LCO、dominant-pair與research-only限制，不重算或另造捕手分數。策略請求獨立載入，不阻塞捕手摘要。
+- 2026 Henry Davis有30組投捕搭配與4個count tiers；較早年度沒有同版本strategy artifact時沿用API的unavailable回應。畫面／互動驗收仍待使用者回報。
+
 - Catcher Leaderboard 顯示 c/t 指標、cSaveRun、cSaveRun/IP、資格與限制；為降低表格寬度，BF／R／ER／HR／BB／HBP／K 不在排行榜顯示，但 API 與 artifacts 仍完整保留供公式重建與對帳。率平均按 catcher outs 加權，平均 cSaveRun 為顯示列算術平均，pooled cSaveRun/IP 為總 cSaveRun 除以總 catcher innings。
 - Catcher Leaderboard 同時顯示 Petehub cxERA／txERA 與 xR vs Mix；頁面明示這不是 MLB 公布的 xERA 公式。`xR vs Mix = pitcher-mix expected runs − catcher／pair expected runs`，正值代表低於投手組成基準的預期失分。主表隱藏 xERA coverage／status，但 API、artifact 與 Catcher Lab 保留來源稽核資訊。Paired Duo 顯示 pair xERA 與該投手球季 xERA。
 - Catcher Leaderboard 與 Catcher Lab 另以獨立防守軸顯示 Statcast FRV、Throwing、Blocking、Framing；所有欄位都是相對來源平均基準的 runs above average，不是絕對失分。FRV 不加入 cSaveRun／x Runs，Paired Duo 因來源粒度不足而不顯示或分攤 FRV。

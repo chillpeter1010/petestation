@@ -1,6 +1,14 @@
 <script setup lang="ts">
 import snapshot from '~/data/pitcherDecisionPlan.json'
 import DecisionResearchTimeline from '~/components/charts/DecisionResearchTimeline.vue'
+import DecisionRevisionReview from '~/components/charts/DecisionRevisionReview.vue'
+import DecisionAdvantageReview from '~/components/charts/DecisionAdvantageReview.vue'
+import DecisionBaselineImprovement from '~/components/charts/DecisionBaselineImprovement.vue'
+import PitcherBatteryPrototype from '~/components/charts/PitcherBatteryPrototype.vue'
+import PitcherBatteryIntegration from '~/components/charts/PitcherBatteryIntegration.vue'
+import PitcherStaminaBridge from '~/components/charts/PitcherStaminaBridge.vue'
+import PitcherFeatureStudy from '~/components/charts/PitcherFeatureStudy.vue'
+import type { BatteryStudy, BatteryRevision } from '~/types/pitcherBattery'
 import type { DecisionAlertResearch } from '~/types/decisionAlerts'
 import DecisionSignalLights from '~/components/charts/DecisionSignalLights.vue'
 import type { SignalLightsSnapshot } from '~/utils/decisionSignalLights'
@@ -17,6 +25,25 @@ const rpTargets = snapshot.rpTargetResearch
 const entryReview = snapshot.entryReview
 const peRevision = snapshot.peRevision
 const exploration = snapshot.exploratoryReplay
+const formalStart = snapshot.formalReviewStart
+const formalEvaluation = snapshot.formalEvaluation
+const decisionRevision = snapshot.decisionRevision
+const advantageStudy = snapshot.advantageStudy
+const baselineImprovement = snapshot.baselineImprovement
+const feasibilityAudit = snapshot.feasibilityAudit
+const batteryPrototype = snapshot.batteryPrototype as unknown as BatteryStudy | null
+const batteryRevision = snapshot.batteryRevision as unknown as BatteryRevision | null
+const batteryIntegration = snapshot.batteryIntegration
+const batteryClarification = snapshot.batteryClarification
+const staminaBridge = snapshot.staminaBridge
+const staminaReview = snapshot.staminaReview
+const featureStudy = snapshot.featureStudy
+const funnelName = (value: string) => ({ all_boundaries: '全部邊界', fixed_panel: '固定研究母體', past_supported_cells: '過去分格支持', context_clock_support: '情境／時點支持', B_positive_signal: 'B偏向換人訊號', two_candidates: '至少兩位合格候補', candidate_probability_mass: '候補機率質量', bounded_joint_mass: '聯合機率門檻／原始提案', same_direction_persistence_opportunities: '連續兩PA同方向機會', frozen_pool_interventions: '去重／冷卻後D介入', broader_pool_context_without_B_or_replay: '較寬情境：不篩B符號／回放', frozen_continue_interventions: '另列：D偏向續投介入' }[value] ?? value)
+const balanceExtension = snapshot.balanceExtension
+const extendedSmd = (role: string, phase: string, scheme: string, fallback: number | null) => balanceExtension?.rows.find(row => row.year === 2024 && row.role === role && row.phase === phase && row.scheme === scheme)?.extended_max ?? fallback
+const formal2024 = formalEvaluation?.folds.find(row => row.year === 2024)
+const policyName = (name: string) => ({ risk: '風險提醒', pitch: '球數提醒', li: '局面LI提醒', historical_behavior: '歷史調度機制' }[name] ?? name)
+const wpaPp = (value: number | null | undefined) => value == null ? '未知' : `${(100 * value).toFixed(4)}pp`
 const explorationGames = exploration?.timeline as unknown as DecisionTimelineGame[] | undefined
 const explorationVariant = (value: string) => ({ full_pool: '完整名義支持池', rest24: '至少休息24小時', load72_le40: '近72小時≤40球', other_model: '未選用模型敏感度' }[value] ?? value)
 const peModelNames: Record<string, string> = { hgb_base: 'HGB共同基準', hgb_pe: 'HGB加近期PE', hgb_full: 'HGB完整群', linear_full: '正則化線性完整群', rf_full: 'Random Forest完整群', frozen15_3_binary: '原15.3二元研究模型' }
@@ -110,13 +137,30 @@ const metrics = [
       <p class="next-step"><strong>下一步</strong> {{ plan.next_step }}</p>
     </section>
 
+    <section v-if="plan.workflow_replan" id="next-roadmap" class="panel next-route" aria-labelledby="next-roadmap-title">
+      <span class="eyebrow">最新路線 · 21研究完成，22尚未開始</span>
+      <h2 id="next-roadmap-title">特徵比較已交付，下一步封裝推論</h2>
+      <p>{{ plan.workflow_replan.rollback }}</p>
+      <div class="table-scroll"><table><caption>目前{{ completed }}／{{ plan.slices.length }}；21.1–21.6及父項完成，0–20.7留版。下一22.1尚未開始；研究完成不代表新模型或提醒通過採用。</caption><thead><tr><th scope="col">主項</th><th scope="col">工作</th><th scope="col">範圍</th></tr></thead><tbody><tr v-for="s in plan.workflow_replan.stages" :key="s.id"><th scope="row">{{ s.id }}</th><td>{{ s.title }}</td><td>{{ s.scope }}</td></tr></tbody></table></div>
+      <p>21.1血緣／重複與漏斗 → 21.2時間安全與比較協定 → 21.3摘要／原始／混合表示 → 21.4固定表示後有限比較規則與風險。相關不自動等於洩漏；只有查明上游錯誤才另版修復，不把同源燈當多份獨立證據。</p>
+      <p>22.5先交可套新資料的研究推論套件；23.2跑同一流程的validation，23.3只在具資格時做一次test。25換投收益是另一條線，不阻塞球質模型驗證。</p>
+      <p>{{ plan.workflow_replan.test_policy }}</p>
+    </section>
+
     <nav class="reading-nav" aria-label="研究頁閱讀捷徑"><NuxtLink to="#exploratory-replay">16.1–3探索回測</NuxtLink><NuxtLink to="#pe-revision">15.5預測修訂</NuxtLink><NuxtLink to="#entry-review">15.4原正式資格</NuxtLink><NuxtLink to="#rp-target-research">15.3 RP目標與母體</NuxtLink><NuxtLink to="#overlap-revision">15.1–15.2修訂結果</NuxtLink><NuxtLink to="#signal-lights">多燈研究版本</NuxtLink><NuxtLink to="#overlap-research">原15重疊結果</NuxtLink><NuxtLink to="#next-validation">下一步與驗證</NuxtLink><NuxtLink to="#slice-list">完整Slice清單</NuxtLink><NuxtLink to="#research-history">依序看研究歷程</NuxtLink></nav>
+
+    <nav v-if="decisionRevision" class="reading-nav" aria-label="最新修訂"><NuxtLink v-if="featureStudy" to="#feature-study">最新21：特徵與預警裁決</NuxtLink><NuxtLink v-if="staminaBridge" to="#stamina-bridge">20：Stamina橋接結果</NuxtLink><NuxtLink v-if="batteryIntegration" to="#battery-integration">19：預測整合裁決</NuxtLink><NuxtLink v-if="batteryPrototype" to="#battery-prototype">18：v0／v1體力比較</NuxtLink><NuxtLink v-if="feasibilityAudit" to="#feasibility-audit">16.11：支持上限</NuxtLink><NuxtLink v-if="baselineImprovement" to="#baseline-improvement">16.10：歷史基準與舊收益門檻</NuxtLink><NuxtLink v-if="advantageStudy" to="#decision-advantage">16.9：A／B／C增益研究</NuxtLink><NuxtLink to="#decision-revision">16.8：固定母體與候補消融</NuxtLink><NuxtLink to="#formal-evaluation">16.4–7原效益診斷</NuxtLink></nav>
+    <p v-if="batteryPrototype" class="panel">最新路線：17–20研究留版，21有限比較完成並保留原研究模型，下一22推論封裝，23預測validation／test，24研究展示，25收益另線。歷史收益未通過不因球質預測通過而放行。</p>
+    <PitcherFeatureStudy v-if="featureStudy" :study="featureStudy" />
+    <PitcherStaminaBridge v-if="staminaBridge" :study="staminaBridge" :review="staminaReview" />
+    <PitcherBatteryIntegration v-if="batteryIntegration" :study="batteryIntegration" :clarification="batteryClarification" />
+    <PitcherBatteryPrototype v-if="batteryPrototype" :study="batteryPrototype" :revision="batteryRevision" />
 
     <details id="slice-list" class="research-group" :open="route.hash.startsWith('#slice-') || route.hash === '#slice-list'">
       <summary>完整Slice清單 · 五階段／{{ plan.slices.length }}項（依編號展開）</summary>
     <section aria-labelledby="roadmap-heading" class="roadmap">
       <div class="section-heading"><div><span class="eyebrow">Slice roadmap</span><h2 id="roadmap-heading">五階段研究流程 · Slice依編號排列</h2></div><span class="tag">半局研究比較完成 · 正式建議待驗證</span></div>
-      <p class="footnote">P0 → 0–10 → 11–14.2.4 → 15–21；子項緊接主項，實際執行仍依各項依賴。完成表示工作已交付，不代表模型成效通過。</p>
+      <p class="footnote">P0 → 0–10 → 11–14.2.4 → 15–28；子項緊接主項，實際執行仍依各項依賴。完成表示工作已交付，不代表模型成效通過。</p>
       <nav class="phase-nav" aria-label="篩選研究階段">
         <button type="button" :aria-pressed="phase === 'all'" @click="phase = 'all'">全部階段</button>
         <button v-for="item in plan.phases" :key="item.id" type="button" :aria-pressed="phase === item.id" @click="phase = item.id">{{ item.title }}</button>
@@ -500,9 +544,46 @@ const metrics = [
       <DecisionResearchTimeline v-if="explorationGames" :games="explorationGames" />
     </section>
 
+    <section v-if="feasibilityAudit" id="feasibility-audit" class="panel" aria-labelledby="feasibility-heading">
+      <div class="section-heading"><h2 id="feasibility-heading">16.11.1：目前資料能回答收益問題嗎？</h2><span class="tag">歷史支持稽核 · 舊收益資格未過</span></div>
+      <p>固定D換人端的介入數本身少於原ESS≥500規範，這個版本無法靠重加權或換模型通過。前輪應先檢查這個設計上限。較寬情境有資料，只代表可繼續評估樣本與成本，尚未證明另一策略有效。</p>
+      <div class="table-wrap"><table><thead><tr><th scope="col">年份</th><th scope="col">D偏向換人點</th><th scope="col">觀測匹配</th><th scope="col">Kish ESS</th><th scope="col">匹配場次</th><th scope="col">原ESS規範</th></tr></thead><tbody>
+        <tr v-for="fold in feasibilityAudit.folds" :key="fold.year"><th scope="row">{{ fold.year }}</th><td>{{ fold.ceilings[0]?.interventions }}</td><td>{{ fold.ceilings[0]?.n }}</td><td>{{ researchNumber(fold.ceilings[0]?.ess, 2) }}</td><td>{{ fold.ceilings[0]?.matched_games }}</td><td>{{ fold.ceilings[0]?.required_ESS }}：固定設計不可能通過</td></tr>
+      </tbody></table></div>
+      <p class="footnote">ESS≤正權重觀測數≤介入點。Kish ESS不是處理群聚依賴後的獨立樣本量；候補列與同登板多個打席不能當獨立結果。偏向換人僅為25%目標＋75%基準機率，並非每次實際換人。</p>
+      <details v-for="fold in feasibilityAudit.folds" :key="`funnel-${fold.year}`"><summary>{{ fold.year }}：展開篩選漏斗與較寬情境數量</summary>
+        <div class="table-wrap"><table><thead><tr><th scope="col">篩選層</th><th scope="col">邊界數</th><th scope="col">登板數</th><th scope="col">觀測目標人選匹配</th><th scope="col">匹配Kish ESS</th></tr></thead><tbody>
+          <tr v-for="row in fold.funnel" :key="row.stage"><th scope="row">{{ funnelName(row.stage) }}</th><td>{{ row.n }}</td><td>{{ row.appearances }}</td><td>{{ row.actual_D_pool_matches }}</td><td>{{ researchNumber(row.pool_weights.ess, 2) }}</td></tr>
+        </tbody></table></div>
+        <p class="footnote">最後兩列為另列診斷，不是漏斗連續相減。匹配均計算實際換人、結果完整且人選q_D&gt;0；續投列的此欄也沿用「換人人選匹配」，續投臂ESS另存研究摘要。較寬情境移除B符號與回放條件，保留情境與候補支持；不是已驗證新策略，也不能由匹配數推論平衡、檢定力或收益。</p>
+      </details>
+      <p>本段保留16.11.1完成時的支持結論。未執行的16.11.2–4已移至21.1–3；先交付新17體力原型、18校準及19預測增益，再獨立裁決受限收益研究。2025維持封存。</p>
+    </section>
+    <DecisionBaselineImprovement v-if="baselineImprovement" :study="baselineImprovement" />
+    <DecisionAdvantageReview v-if="advantageStudy" :study="advantageStudy" />
+    <DecisionRevisionReview v-if="decisionRevision" :revision="decisionRevision" />
+
+    <section v-if="formalEvaluation" id="formal-evaluation" class="panel" aria-labelledby="formal-evaluation-heading">
+      <div class="section-heading"><div><span class="eyebrow">Slice16.4–16.7</span><h2 id="formal-evaluation-heading">風險預測與換投策略的收益評估</h2></div><span class="tag">研究工作完成 · 收益資格未通過</span></div>
+      <p>本輪比較單一共同截點續投或換上名義池後援，之後沿歷史自然調度到半局末。2024共同支持{{ format(formal2024?.support_n ?? null) }}點；原確認熱身／健康與多燈價值的推薦策略仍缺資料資格。</p>
+      <div class="table-scroll" role="region" aria-label="三年前推的風險策略對續投WPA差異" tabindex="0"><table><thead><tr><th>年份</th><th>共同支持</th><th>策略換投點</th><th>Direct</th><th>SNIPS</th><th>DR</th><th>DR群聚95%範圍</th></tr></thead><tbody><template v-for="fold in formalEvaluation.folds" :key="fold.year"><tr v-for="row in fold.policy_values.filter(x => x.policy === 'risk' && x.metric === 'wpa')" :key="row.metric"><th>{{ fold.year }}</th><td>{{ format(fold.support_n) }}</td><td>{{ row.policy_change_points }}</td><td>{{ wpaPp(row.estimates.direct) }}</td><td>{{ wpaPp(row.estimates.SNIPS) }}</td><td>{{ wpaPp(row.estimates.DR) }}</td><td>{{ row.intervals95.DR?.map(x => wpaPp(x)).join(' ～ ') }}</td></tr></template></tbody></table></div>
+      <p>區間固定已擬合模型，按比賽與離場投手重抽樣。不同年度的方向與方法結果有差異，主要平衡門檻仍未通過；目前沒有穩定勝過續投的證據。</p>
+      <h3>同一批可觀測打席的風險辨識</h3>
+      <div class="table-scroll" role="region" aria-label="風險提醒及球數LI基準同樣本AUC和提醒負擔" tabindex="0"><table><thead><tr><th>角色</th><th>提醒基準</th><th>已知PA</th><th>AUC</th><th>提醒</th><th>未知後續</th><th>觀測失分比例</th></tr></thead><tbody><tr v-for="row in formal2024?.warnings || []" :key="`${row.role}-${row.policy}`"><th>{{ row.role }}</th><td>{{ policyName(row.policy) }}</td><td>{{ format(row.known_cases) }}</td><td>{{ researchNumber(row.same_case_auc, 4) }}</td><td>{{ row.alerts }}</td><td>{{ row.unknown_alerts }}</td><td>{{ ratioPercent(row.observed_ppv) }}</td></tr></tbody></table></div>
+      <p>三個提醒基準使用過去校準段90百分位、相同持續性及冷卻，但提醒次數不同，需連同負擔解讀。AUC比較採同角色、相同已知原投手後續PA；效益表另採具聯合支持的決策母體。</p>
+      <p v-for="row in formalEvaluation.strong_baseline_comparison" :key="row.role">{{ row.role }}完整風險模型對既有HGB基準：AUC {{ researchNumber(row.full_auc, 4) }}／{{ researchNumber(row.base_auc, 4) }}；Brier差{{ researchNumber(row.paired_brier_delta.delta, 7) }}，配對95%範圍{{ row.paired_brier_delta.interval?.map(x => researchNumber(x, 7)).join(' ～ ') }}。更強基準的增益另按區間判讀。</p>
+      <h3>2024主要母體的平衡覆核</h3>
+      <p v-if="balanceExtension">本表已補入新增的預定打者欄位與缺失旗標。後援局中完整IPW最大SMD為0.1829，舊清單的0.1449已更正。案例與權重相同，原收益資格仍未通過。</p>
+      <div class="table-scroll" role="region" aria-label="角色與情境最大SMD檢查" tabindex="0"><table><thead><tr><th>角色／情境</th><th>權重</th><th>最大|SMD|</th><th>換投ESS</th><th>續投ESS</th><th>門檻</th></tr></thead><tbody><tr v-for="row in formal2024?.balance || []" :key="`${row.role}-${row.phase}-${row.scheme}`"><th>{{ row.role }}／{{ phaseLabel(row.phase) }}</th><td>{{ row.scheme }}</td><td>{{ researchNumber(extendedSmd(row.role, row.phase, row.scheme, row.max_abs_smd_after), 4) }}</td><td>{{ researchNumber(row.change.ess, 0) }}</td><td>{{ researchNumber(row.continue.ess, 0) }}</td><td>{{ row.full_gate ? '通過' : '未通過' }}，|SMD|≤0.1</td></tr></tbody></table></div>
+      <h3>與歷史調度及其他提醒策略比較</h3>
+      <p v-for="row in formal2024?.coach_comparison || []" :key="row.metric">風險策略減歷史調度／{{ row.metric }}：DR {{ row.metric === 'wpa' ? wpaPp(row.estimates.DR) : researchNumber(row.estimates.DR, 6) + '分' }}，95%範圍{{ row.intervals95.DR?.map(x => row.metric === 'wpa' ? wpaPp(x) : researchNumber(x, 6)).join(' ～ ') }}。</p>
+      <details><summary>2024各策略的WPA／RE24與敏感度</summary><p v-for="row in formal2024?.policy_values || []" :key="`${row.policy}-${row.metric}`">{{ policyName(row.policy) }}／{{ row.metric }}對續投：DR {{ row.metric === 'wpa' ? wpaPp(row.estimates.DR) : researchNumber(row.estimates.DR, 6) + '分' }}；權重上限10／20／50時{{ row.caps.map(x => row.metric === 'wpa' ? wpaPp(x.DR) : researchNumber(x.DR, 6)).join('／') }}。</p><ul><li v-for="note in formalEvaluation.methodNotes" :key="note">{{ note }}</li></ul></details>
+    </section>
+
     <section id="next-validation" class="panel" aria-labelledby="next-validation-heading">
-      <div class="section-heading"><h2 id="next-validation-heading">接下來做什麼，哪一步能驗證？</h2><span class="tag">16.1–3探索研究完成 · 正式效益待覆核</span></div>
-      <p>已可檢查整場提醒、實際換投及共同截點情境估值。原比較平衡、四群／價值、人選實際可用性與共同後續策略資格保留；探索工作完成不代表換投有效。</p>
+      <div class="section-heading"><h2 id="next-validation-heading">重新排序後：原型、預測與收益各在哪一步驗證？</h2><span class="tag">17.1–17.5已交付 · UI待驗收</span></div>
+      <p>新17已交付開場／退場體力prototype；18–19才驗證參數與預測增益。以下先保留0–16的研究履歷，再列新的17–25；歷史文字中的舊17收益資格對應現在22，沒有改成通過。</p>
+      <p v-if="formalStart && !formalEvaluation">16.4共同半局標籤已建立：{{ format(formalStart.boundaries) }}個截點中{{ format(formalStart.observed_half_endpoints) }}個有可用結果，其中{{ format(formalStart.actual_later_actor_changes) }}例後續投手有變動。接著修訂支持範圍與比較策略。</p>
       <div class="table-scroll" role="region" aria-label="後續Slice工作與驗證里程碑，可水平捲動" tabindex="0"><table class="next-slices"><thead><tr><th scope="col">步驟</th><th scope="col">要回答的問題</th><th scope="col">交付與能驗證的內容</th></tr></thead><tbody>
         <tr><th scope="row">15 · 已完成研究評估</th><td>留下繼續投的人，是否本來就比較好？相似情境有沒有兩種決策？</td><td>已交付調度／人選／量測傾向、重疊、權重及有效樣本；兩角色主要平衡未過，需另行修訂後才談策略成效。</td></tr>
         <tr><th scope="row">15.1–15.2 · 已完成修訂研究</th><td>兩組時點是否一致？分情境與改平衡模型能否改善可比性？</td><td>共同截點特徵與缺失對帳、48固定模型已交付；完整平衡門檻仍未過。</td></tr>
@@ -510,14 +591,28 @@ const metrics = [
         <tr><th scope="row">15.4 · 已完成資格覆核</th><td>哪些比較母體／終點有支持、能進16？</td><td>固定門檻與三年前推覆核完成，9個主要門檻全未過；策略／終點已明定，先另立修訂補拒絕清單。</td></tr>
         <tr><th scope="row">15.5.1–4 · 已完成預測修訂研究</th><td>近期PE、個人參考、預定打線與換模型，各能帶來多少增益？</td><td>42個固定擬合、同樣本消融／演算法對照、前推增益區間、風險提醒負擔／未知／提前配對；不以預測提升跳過SMD及策略資格。</td></tr>
         <tr><th scope="row">16.1–3 · 探索回測已交付</th><td>提醒何時出現？在同一截點，續投與名義替代池的模型結果有何不同？</td><td>整合SP／RP影子回放、32場時間軸、下一PA與固定半局模型情境、支持／負荷與休息敏感度；畫面由你驗收。</td></tr>
-        <tr><th scope="row">16主項 · 正式效益仍進行中</th><td>能否在足夠可比、有人選與後續策略支持的族群，估計採用策略的效益？</td><td>需另行修訂共同人選行動機率／可用性、平衡與後續策略；SNIPS／DR未估，不能把模擬差值當已證實收益。</td></tr>
-        <tr><th scope="row">17 · 凍結2025測試</th><td>鎖定規則後，效果能否延伸到保留年度？</td><td>凍結模型、門檻及評估範圍後做一次年度保留測試；結果不回流調參，揭露2025曾用於其他研究。</td></tr>
-        <tr><th scope="row">18 · 2026歷史回放</th><td>逐場按當時資訊執行，會出現多少提醒、灰燈及漏掉的機會？</td><td>時序紀錄、覆蓋與提醒負擔、預測及事件對應。這是回溯部署檢查，並非真正前瞻實測。</td></tr>
-        <tr><th scope="row">19–20 · Personal／In game</th><td>能否在同場WPA走勢上看見狀態、研究提示與實際換投？</td><td>個人頁、單場時間軸、投球鍵同步與雙層燈號；只呈現有支持的提示，畫面與操作由你驗收。</td></tr>
-        <tr><th scope="row">21 · 新資料影子監測</th><td>模型凍結後，面對之後的新比賽是否仍可靠？</td><td>2027+新資料只追加紀錄，檢查漂移、提醒與有效覆蓋；達到預先約定的支持及成效才評估產品晉升。</td></tr>
+        <tr><th scope="row">16.4–7 · 研究評估完成</th><td>在共同終點及名義支持人選下，估計值是否有穩定收益？</td><td>Direct／SNIPS／DR、群聚區間與敏感度已交付；主要平衡與原確認可用性策略資格仍未通過，17尚未具進入資格。</td></tr>
+        <tr><th scope="row">16.8.1–4 · 四段修訂已交付</th><td>在同一群點，改善權重與補候補資訊，各自帶來什麼？</td><td>固定完整平衡清單、ASOF自身狀態／相性消融、回溯熵校準與影子儀表板。SMD通過只限已測矩；尚待相容joint／觀測權重、未測可用性及收益證據，不能直接進17。</td></tr>
+        <tr><th scope="row">16.9.1–3 · 已交付</th><td>如何保留原模型，並建立可比較、時間安全的換投收益資料？</td><td>266份A／來源保存、共同終點DR帳本、21個前推nuisance與joint質量檢查完成；完整人選／觀測平衡另查，失敗保留。</td></tr>
+        <tr><th scope="row">16.9.4–5 · 已交付B與解釋</th><td>哪些條件下，換投相對續投的預期收益較高？</td><td>四個主要Ridge DR-learner及四個同目標純特徵消融、連續ΔxWPA／ΔxRE24、預定分層／年度診斷；偽結果重尾，沒有個別真實收益或正確率。</td></tr>
+        <tr><th scope="row">16.9.6 · 已交付A／B／C</th><td>B是否補充A，而非重複原判斷或洩漏未來？</td><td>A原樣保留；B僅過去年份資料；C固定A風險＋B增益規則。共同支持／持續性／冷卻回放及消融完成，不做循環驗證。</td></tr>
+        <tr><th scope="row">16.9.7–8 · 已交付收益與研究燈號</th><td>新流程有穩健收益嗎，哪些地方只能亮灰燈？</td><td>Direct／SNIPS／DR、相依區間／權重／替代池敏感度及時間軸完成；B／C未獲穩健優勢，人選平衡未全通過，可用性未知，17資格false。</td></tr>
+        <tr><th scope="row">16.10.1–4 · 已交付D與基準核對</th><td>以歷史調度為底座，少量介入能否增加回報？</td><td>實際／模型基準分列、D0精確0、有限D及active支持／收益／敏感度完成；D兩年正點估但區間跨0，換人目標ESS不足，17門檻逐項公開。</td></tr>
+        <tr><th scope="row">16.11.1 · 支持上限已交付</th><td>原固定D設計能否達原ESS門檻？</td><td>已確認不相容；後續受限收益可行性現列25.1–3，不再往16堆疊。</td></tr>
+        <tr><th scope="row">17.1–5 · 體力prototype已交付</th><td>能否根據逐球負荷、年齡與休息，呈現各次開場及退場？</td><td>固定雙負荷引擎、先發／後援、官方DOB與明星賽、整季曲線及單場明細。計算檢查與畫面人工驗收分開；百分比尚未校準。</td></tr>
+        <tr><th scope="row">18 · 參數校準</th><td>消耗、恢復與個人差異如何由資料支持？</td><td>檢查完整負荷傳遞，以過去資料校準GAM／階層參數；不以退場＝0當真值。</td></tr>
+        <tr><th scope="row">19 · 預測增益</th><td>完整負荷與體力條是否增進預測？</td><td>同案例／任務、原模型／完整負荷／加體力條消融、校準與相依區間；2024已暴露，2025封存。</td></tr>
+        <tr><th scope="row">20 · Stamina方法橋接</th><td>過去trait、預期曲線與當下偏離能否改善預測？</td><td>20.1–5來源／量測／有限增益及20.6–7警示與分通道用途裁決已交付；球質預測與提前警示資格分開，原19留版。</td></tr>
+        <tr><th scope="row">21 · 表示精簡與有限修訂已交付</th><td>資訊重複、上游時點、提醒規則或目標有何影響？</td><td>21.1–21.6來源稽核、有限表示／規則／風險、學習診斷與分層裁決完成；精簡與新預警未全過門檻，保留原模型，詳見上方最新21。</td></tr>
+        <tr><th scope="row">22 · 統一推論封裝</th><td>能否用同一套程式套用新截點資料？</td><td>完整鏈／單一入口／批次逐球一致／未知與更新政策；22.5交可重現研究套件。</td></tr>
+        <tr><th scope="row">23 · 預測validation／test</th><td>封裝模型能否按固定協定驗證？</td><td>用途凍結、同流程validation、合資格一次test或明示不執行、發布裁決；不依賴25收益通過。</td></tr>
+        <tr><th scope="row">24 · Personal／In game</th><td>能否同步研究預測、狀態與實際事件？</td><td>原21移此；沿共用投球鍵，研究展示不當模型驗證，畫面使用者驗收。</td></tr>
+        <tr><th scope="row">25 · 收益可行性／退出</th><td>受限換投問題值得再做嗎？</td><td>原22移此；25.1評估、go才25.2一次實驗、25.3繼續／縮限／停止。</td></tr>
+        <tr><th scope="row">26–27 · 歷史／前瞻</th><td>凍結後覆蓋與新資料表現如何？</td><td>26為2026歷史影子，27為真正未觸及2027+前瞻；預測／警示／收益分開。</td></tr>
+        <tr><th scope="row">28 · 其他決策</th><td>代打、跑壘、防守能否沿用框架？</td><td>維持deferred。</td></tr>
       </tbody></table></div>
-      <p><strong>驗證時間點：</strong>現在可驗收展示與案例；15檢查比較資格；16開始驗證離線策略效益；17檢查保留年度；18看完整回放的提醒負擔；19–20驗收整合畫面；21才有真正的新資料前瞻監測。任何一步沒有足夠支持，都可能需要回到模型研究，不能只因Slice往前就開啟推薦。</p>
-      <p class="footnote">Slice 22代打／跑壘／防守仍暫緩；目前51／58，停在16.3，17–21未開始、2025封存。</p>
+      <p><strong>驗證時間點：</strong>22.5可套用新資料作研究推論，23.2跑同流程validation，23.3依資格一次test，27才真正前瞻與產品晉升；25收益另線。本輪21已完成，22+尚未開始。</p>
+      <p class="footnote">目前{{ completed }}／{{ plan.slices.length }}；A／B／C／D與R0保留，原型交付與收益資格分開。2025封存，畫面待使用者驗收。</p>
     </section>
 
     <section class="panel safeguards" aria-labelledby="scope-heading"><h2 id="scope-heading">研究範圍與進入下一階段的條件</h2><ul><li v-for="rule in plan.guardrails" :key="rule">{{ rule }}</li></ul><p class="footnote">本頁為規劃快照，不會觸發補抓、模型訓練或換投預警。單場儀表板、電池條、In game 同步與燈號列在後續 Slices；代打、跑壘與防守另行擴充。</p></section>
@@ -525,7 +620,8 @@ const metrics = [
 </template>
 
 <style scoped>
-#overlap-revision,#rp-target-research,#entry-review,#pe-revision,#exploratory-replay{scroll-margin-top:90px}
+.next-route table{font-size:14px;line-height:1.6}.next-route td{white-space:normal;min-width:180px}
+#overlap-revision,#rp-target-research,#entry-review,#pe-revision,#exploratory-replay,#formal-evaluation{scroll-margin-top:90px}
 .reading-nav{display:flex;flex-wrap:wrap;gap:10px}.reading-nav a{padding:9px 13px;border:1px solid var(--color-border);border-radius:8px;color:var(--color-primary);font-size:13px}.research-history,.research-group[open]{display:grid;gap:14px}.research-group{min-width:0;scroll-margin-top:90px;border:1px solid var(--color-border);border-radius:var(--radius-md);padding:16px}.research-group>summary{cursor:pointer;font-weight:700;line-height:1.7}.research-group>summary::marker{color:var(--color-primary)}.sub-slice{margin-left:14px}.next-slices{white-space:normal;min-width:620px}.next-slices th:first-child{min-width:140px}.next-slices td{min-width:220px;line-height:1.7}#signal-lights,#next-validation,#research-history{scroll-margin-top:90px}
 .decision-plan{display:grid;gap:22px;min-width:0}.panel{min-width:0;border:1px solid var(--color-border);border-radius:var(--radius-md);background:var(--color-surface);padding:20px}.eyebrow{color:var(--color-primary);font-size:12px;font-weight:800;letter-spacing:.06em}.decision-plan h2{font-size:23px;margin:8px 0 12px}.decision-plan h3{margin:6px 0 10px;font-size:19px}.decision-plan p,.decision-plan li,.decision-plan dd{line-height:1.7;color:var(--color-muted-text)}.decision-plan p{margin:8px 0}.overview{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:16px;border-top:3px solid var(--color-primary)}.progress{display:grid;gap:9px;align-content:center}.progress strong{font-size:32px;color:var(--color-primary)}.progress span{font-size:12px;color:var(--color-muted-text)}progress{width:100%;height:7px;accent-color:var(--color-primary)}.next-step{grid-column:1/-1;border-top:1px solid var(--color-border);padding-top:14px}.next-step strong{color:var(--color-primary)}.audit-stats,.metric-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.audit-stats article{display:grid;gap:14px}.audit-stats span{color:var(--color-muted-text);font-size:13px}.audit-stats strong{font-size:clamp(24px,3vw,34px);font-variant-numeric:tabular-nums}.section-heading{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}.tag{display:inline-block;width:max-content;max-width:100%;font-size:12px;line-height:1.5;padding:5px 10px;border:1px solid var(--color-border);border-radius:20px;color:var(--color-muted-text)}.tag.done{color:#8ee0b0;border-color:#316047}.tag.in_progress{color:var(--color-primary);border-color:var(--color-primary)}.table-scroll{overflow-x:auto;max-width:100%;margin:16px 0}.table-scroll:focus-visible{outline:2px solid var(--color-primary);outline-offset:3px}table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:left;font-size:13px}caption{text-align:left;color:var(--color-muted-text);padding-bottom:12px}th,td{padding:12px;border-bottom:1px solid var(--color-border);font-variant-numeric:tabular-nums}thead th{color:var(--color-primary)}.footnote{font-size:12px}.timeline{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.timeline strong{color:var(--color-primary);font-size:19px}.timeline p{font-size:13px}.roadmap,.stage{display:grid;gap:12px}.phase-nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.phase-nav button{padding:10px 14px;border:1px solid var(--color-border);border-radius:8px;background:var(--color-surface);color:var(--color-foreground);font:inherit;cursor:pointer}.phase-nav button[aria-pressed=true]{color:var(--color-on-primary);background:var(--color-primary);border-color:var(--color-primary)}button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--color-primary);outline-offset:4px}.stage{margin-bottom:18px}.stage>header{border-left:3px solid var(--color-primary);padding-left:16px}.stage>header h3{margin-top:0}.slice{padding:0;scroll-margin-top:90px}.slice summary{padding:17px 20px;cursor:pointer;line-height:1.7}.slice summary>span:first-child{font-weight:700;margin-right:12px}.slice summary::marker{color:var(--color-primary)}.slice-body{padding:0 20px 18px;border-top:1px solid var(--color-border)}dl{display:grid;grid-template-columns:85px minmax(0,1fr);gap:12px;font-size:14px}dt{font-weight:700;padding-top:3px}dd{margin:0;overflow-wrap:anywhere}dd a{display:inline-block;margin-right:12px;color:var(--color-primary)}.metric-grid h3{color:var(--color-primary)}.safeguards ul{padding-left:22px;display:grid;gap:8px}
 .footnote{overflow-wrap:anywhere}

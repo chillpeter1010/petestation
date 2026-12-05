@@ -1,0 +1,458 @@
+{
+  "version": "pitcher_battery_role_diagnostic_v1",
+  "date": "2026-11-23",
+  "scope": "2024 valid RP regular-season v0 rows, no2025/26 test data or outcomes read",
+  "n": 15201,
+  "zero_exit": 9030,
+  "already_zero_at_entry": 4871,
+  "monthly": [
+    {
+      "month": "2024-03",
+      "n": 370,
+      "zero_exit": 72,
+      "zero_exit_rate": 0.1945945945945946,
+      "zero_opening": 1,
+      "opening_median": 99.546475,
+      "pitches_median": 16.0,
+      "budget_median": 16.5
+    },
+    {
+      "month": "2024-04",
+      "n": 2368,
+      "zero_exit": 1165,
+      "zero_exit_rate": 0.49197635135135137,
+      "zero_opening": 342,
+      "opening_median": 72.447315,
+      "pitches_median": 16.0,
+      "budget_median": 16.5
+    },
+    {
+      "month": "2024-05",
+      "n": 2492,
+      "zero_exit": 1397,
+      "zero_exit_rate": 0.5605939004815409,
+      "zero_opening": 722,
+      "opening_median": 59.15395,
+      "pitches_median": 16.0,
+      "budget_median": 16.0
+    },
+    {
+      "month": "2024-06",
+      "n": 2530,
+      "zero_exit": 1588,
+      "zero_exit_rate": 0.6276679841897234,
+      "zero_opening": 906,
+      "opening_median": 41.81098,
+      "pitches_median": 16.0,
+      "budget_median": 16.0
+    },
+    {
+      "month": "2024-07",
+      "n": 2342,
+      "zero_exit": 1465,
+      "zero_exit_rate": 0.625533731853117,
+      "zero_opening": 845,
+      "opening_median": 45.01329,
+      "pitches_median": 17.0,
+      "budget_median": 16.0
+    },
+    {
+      "month": "2024-08",
+      "n": 2605,
+      "zero_exit": 1708,
+      "zero_exit_rate": 0.655662188099808,
+      "zero_opening": 1056,
+      "opening_median": 29.84445,
+      "pitches_median": 16.0,
+      "budget_median": 16.0
+    },
+    {
+      "month": "2024-09",
+      "n": 2494,
+      "zero_exit": 1635,
+      "zero_exit_rate": 0.6555733761026463,
+      "zero_opening": 999,
+      "opening_median": 32.408235,
+      "pitches_median": 16.0,
+      "budget_median": 16.0
+    }
+  ],
+  "usage": [
+    {
+      "usage_proxy": "closer_usage_proxy",
+      "n": 2111,
+      "zero_exit": 1375,
+      "zero_exit_rate": 0.6513500710563714,
+      "zero_opening": 778,
+      "opening_median": 33.92305,
+      "pitches_median": 15.0,
+      "budget_median": 15.5
+    },
+    {
+      "usage_proxy": "insufficient_prior_RP",
+      "n": 237,
+      "zero_exit": 120,
+      "zero_exit_rate": 0.5063291139240507,
+      "zero_opening": 12,
+      "opening_median": 98.85316,
+      "pitches_median": 29.0,
+      "budget_median": 20.0
+    },
+    {
+      "usage_proxy": "long_bulk_usage_proxy",
+      "n": 2908,
+      "zero_exit": 992,
+      "zero_exit_rate": 0.34112792297111416,
+      "zero_opening": 364,
+      "opening_median": 94.707325,
+      "pitches_median": 22.0,
+      "budget_median": 24.5
+    },
+    {
+      "usage_proxy": "other_short_middle_usage",
+      "n": 4386,
+      "zero_exit": 2771,
+      "zero_exit_rate": 0.6317829457364341,
+      "zero_opening": 1403,
+      "opening_median": 44.62616,
+      "pitches_median": 16.0,
+      "budget_median": 15.5
+    },
+    {
+      "usage_proxy": "setup_usage_proxy",
+      "n": 5559,
+      "zero_exit": 3772,
+      "zero_exit_rate": 0.6785393056305091,
+      "zero_opening": 2314,
+      "opening_median": 24.86403,
+      "pitches_median": 15.0,
+      "budget_median": 15.0
+    }
+  ],
+  "starter_evidence": [
+    {
+      "prior_SP_evidence": "at_least5_substantial_starts",
+      "n": 2063,
+      "zero_exit": 980,
+      "zero_exit_rate": 0.4750363548230732,
+      "zero_opening": 426,
+      "opening_median": 92.67327,
+      "pitches_median": 21.0,
+      "budget_median": 20.5
+    },
+    {
+      "prior_SP_evidence": "not_established_in_observed_window",
+      "n": 13138,
+      "zero_exit": 8050,
+      "zero_exit_rate": 0.6127264423808799,
+      "zero_opening": 4445,
+      "opening_median": 45.320695,
+      "pitches_median": 16.0,
+      "budget_median": 15.5
+    }
+  ],
+  "usage_by_starter_evidence": [
+    {
+      "usage_proxy": "closer_usage_proxy",
+      "prior_SP_evidence": "at_least5_substantial_starts",
+      "n": 86,
+      "zero_exit": 51,
+      "zero_exit_rate": 0.5930232558139535,
+      "zero_opening": 28,
+      "opening_median": 45.934394999999995,
+      "pitches_median": 15.0,
+      "budget_median": 15.5
+    },
+    {
+      "usage_proxy": "closer_usage_proxy",
+      "prior_SP_evidence": "not_established_in_observed_window",
+      "n": 2025,
+      "zero_exit": 1324,
+      "zero_exit_rate": 0.6538271604938272,
+      "zero_opening": 750,
+      "opening_median": 33.43098,
+      "pitches_median": 15.0,
+      "budget_median": 15.5
+    },
+    {
+      "usage_proxy": "insufficient_prior_RP",
+      "prior_SP_evidence": "at_least5_substantial_starts",
+      "n": 96,
+      "zero_exit": 72,
+      "zero_exit_rate": 0.75,
+      "zero_opening": 9,
+      "opening_median": 96.733805,
+      "pitches_median": 41.5,
+      "budget_median": 20.0
+    },
+    {
+      "usage_proxy": "insufficient_prior_RP",
+      "prior_SP_evidence": "not_established_in_observed_window",
+      "n": 141,
+      "zero_exit": 48,
+      "zero_exit_rate": 0.3404255319148936,
+      "zero_opening": 3,
+      "opening_median": 99.44484,
+      "pitches_median": 23.0,
+      "budget_median": 20.0
+    },
+    {
+      "usage_proxy": "long_bulk_usage_proxy",
+      "prior_SP_evidence": "at_least5_substantial_starts",
+      "n": 1133,
+      "zero_exit": 335,
+      "zero_exit_rate": 0.29567519858781993,
+      "zero_opening": 77,
+      "opening_median": 95.44264,
+      "pitches_median": 27.0,
+      "budget_median": 28.0
+    },
+    {
+      "usage_proxy": "long_bulk_usage_proxy",
+      "prior_SP_evidence": "not_established_in_observed_window",
+      "n": 1775,
+      "zero_exit": 657,
+      "zero_exit_rate": 0.37014084507042255,
+      "zero_opening": 287,
+      "opening_median": 92.24406,
+      "pitches_median": 20.0,
+      "budget_median": 22.5
+    },
+    {
+      "usage_proxy": "other_short_middle_usage",
+      "prior_SP_evidence": "at_least5_substantial_starts",
+      "n": 278,
+      "zero_exit": 172,
+      "zero_exit_rate": 0.6187050359712231,
+      "zero_opening": 70,
+      "opening_median": 54.88743,
+      "pitches_median": 17.0,
+      "budget_median": 16.0
+    },
+    {
+      "usage_proxy": "other_short_middle_usage",
+      "prior_SP_evidence": "not_established_in_observed_window",
+      "n": 4108,
+      "zero_exit": 2599,
+      "zero_exit_rate": 0.632667964946446,
+      "zero_opening": 1333,
+      "opening_median": 43.72199,
+      "pitches_median": 16.0,
+      "budget_median": 15.5
+    },
+    {
+      "usage_proxy": "setup_usage_proxy",
+      "prior_SP_evidence": "at_least5_substantial_starts",
+      "n": 470,
+      "zero_exit": 350,
+      "zero_exit_rate": 0.7446808510638298,
+      "zero_opening": 242,
+      "opening_median": 0.0,
+      "pitches_median": 15.0,
+      "budget_median": 14.5
+    },
+    {
+      "usage_proxy": "setup_usage_proxy",
+      "prior_SP_evidence": "not_established_in_observed_window",
+      "n": 5089,
+      "zero_exit": 3422,
+      "zero_exit_rate": 0.6724307329534289,
+      "zero_opening": 2072,
+      "opening_median": 26.55341,
+      "pitches_median": 15.0,
+      "budget_median": 15.0
+    }
+  ],
+  "pitch_band": [
+    {
+      "pitch_band": "0–15",
+      "n": 7067,
+      "zero_exit": 3676,
+      "zero_exit_rate": 0.5201641432007924,
+      "zero_opening": 2597,
+      "opening_median": 38.71756,
+      "pitches_median": 11.0,
+      "budget_median": 15.5
+    },
+    {
+      "pitch_band": "16–25",
+      "n": 5435,
+      "zero_exit": 3415,
+      "zero_exit_rate": 0.6283348666053358,
+      "zero_opening": 1779,
+      "opening_median": 49.35596,
+      "pitches_median": 19.0,
+      "budget_median": 16.0
+    },
+    {
+      "pitch_band": "26–40",
+      "n": 2095,
+      "zero_exit": 1472,
+      "zero_exit_rate": 0.7026252983293556,
+      "zero_opening": 434,
+      "opening_median": 79.47209,
+      "pitches_median": 30.0,
+      "budget_median": 18.0
+    },
+    {
+      "pitch_band": "41+",
+      "n": 604,
+      "zero_exit": 467,
+      "zero_exit_rate": 0.7731788079470199,
+      "zero_opening": 61,
+      "opening_median": 96.126525,
+      "pitches_median": 49.0,
+      "budget_median": 25.0
+    }
+  ],
+  "rest_band": [
+    {
+      "rest_band": "30–54h",
+      "n": 4032,
+      "zero_exit": 2749,
+      "zero_exit_rate": 0.6817956349206349,
+      "zero_opening": 1612,
+      "opening_median": 25.184089999999998,
+      "pitches_median": 15.0,
+      "budget_median": 16.0
+    },
+    {
+      "rest_band": "54–78h",
+      "n": 3513,
+      "zero_exit": 2164,
+      "zero_exit_rate": 0.6159977227440934,
+      "zero_opening": 1158,
+      "opening_median": 45.88729,
+      "pitches_median": 16.0,
+      "budget_median": 16.0
+    },
+    {
+      "rest_band": "78h+",
+      "n": 5241,
+      "zero_exit": 2331,
+      "zero_exit_rate": 0.44476244991413855,
+      "zero_opening": 989,
+      "opening_median": 94.92955,
+      "pitches_median": 18.0,
+      "budget_median": 17.0
+    },
+    {
+      "rest_band": "<30h",
+      "n": 2415,
+      "zero_exit": 1786,
+      "zero_exit_rate": 0.7395445134575569,
+      "zero_opening": 1112,
+      "opening_median": 9.94684,
+      "pitches_median": 14.0,
+      "budget_median": 15.0
+    }
+  ],
+  "streak": [
+    {
+      "prior_consecutive_days": 0,
+      "n": 12709,
+      "zero_exit": 7187,
+      "zero_exit_rate": 0.5655047604060115,
+      "zero_opening": 3713,
+      "opening_median": 61.34004,
+      "pitches_median": 17.0,
+      "budget_median": 16.5
+    },
+    {
+      "prior_consecutive_days": 1,
+      "n": 2378,
+      "zero_exit": 1745,
+      "zero_exit_rate": 0.7338099243061396,
+      "zero_opening": 1087,
+      "opening_median": 10.558015000000001,
+      "pitches_median": 15.0,
+      "budget_median": 15.5
+    },
+    {
+      "prior_consecutive_days": 2,
+      "n": 110,
+      "zero_exit": 94,
+      "zero_exit_rate": 0.8545454545454545,
+      "zero_opening": 67,
+      "opening_median": 0.0,
+      "pitches_median": 12.0,
+      "budget_median": 14.0
+    },
+    {
+      "prior_consecutive_days": 3,
+      "n": 4,
+      "zero_exit": 4,
+      "zero_exit_rate": 1.0,
+      "zero_opening": 4,
+      "opening_median": 0.0,
+      "pitches_median": 17.0,
+      "budget_median": 13.0
+    }
+  ],
+  "opening_band": [
+    {
+      "opening_band": "0–25",
+      "n": 1180,
+      "zero_exit": 1152,
+      "zero_exit_rate": 0.976271186440678,
+      "zero_opening": 0,
+      "opening_median": 12.718235,
+      "pitches_median": 16.0,
+      "budget_median": 15.5
+    },
+    {
+      "opening_band": "25–50",
+      "n": 1430,
+      "zero_exit": 1143,
+      "zero_exit_rate": 0.7993006993006992,
+      "zero_opening": 0,
+      "opening_median": 38.596295,
+      "pitches_median": 15.0,
+      "budget_median": 15.5
+    },
+    {
+      "opening_band": "50–75",
+      "n": 1829,
+      "zero_exit": 799,
+      "zero_exit_rate": 0.43685073810825586,
+      "zero_opening": 0,
+      "opening_median": 63.3525,
+      "pitches_median": 16.0,
+      "budget_median": 16.0
+    },
+    {
+      "opening_band": "75–100",
+      "n": 5891,
+      "zero_exit": 1065,
+      "zero_exit_rate": 0.18078424715667968,
+      "zero_opening": 0,
+      "opening_median": 96.30856,
+      "pitches_median": 18.0,
+      "budget_median": 18.0
+    },
+    {
+      "opening_band": "already0",
+      "n": 4871,
+      "zero_exit": 4871,
+      "zero_exit_rate": 1.0,
+      "zero_opening": 4871,
+      "opening_median": 0.0,
+      "pitches_median": 15.0,
+      "budget_median": 15.0
+    }
+  ],
+  "protocol": {
+    "role_window": "last10 strictly prior closed RP appearances, minimum5; closer/setup proxies require10",
+    "long_bulk": ">=30% prior outings with>=35 pitches or>=6 outs, OR medianBF>=7",
+    "closer_proxy": ">=50% prior entries in inning9+, medianBF<=6, after long/bulk exclusion",
+    "setup_proxy": ">=60% prior entries in innings7–8, medianBF<=6, after long/bulk/closer exclusion",
+    "substantial_SP": ">=60 pitches AND>=12 outs AND>=15BF; repeat>=5 before current entry to mark sustained evidence",
+    "scope_warning": "Role thresholds exploratory usage descriptions, not certified role or endurance labels.2021–24 observed history is NOT full career; unestablished does not mean never a starter. Fixed v0 floors are not true fatigue outcomes."
+  },
+  "parameter_diagnosis": "RP normal outing60-point cost / last10 median pitches, recovery24/day. A usual outing every2 days creates+12 fast debt at age28 before intragame credit; low typical pitch count does not establish low physical endurance. Prior SP capacity is not transferred into RP budget.",
+  "parameter_changes": 0,
+  "model_fits": 0,
+  "test2025_outcomes_examined": false,
+  "interpretation": "Descriptive decomposition of the fixed v0 formula, not measured fatigue, causal role effects or independent validation. Usage labels and v0 budget both depend on past use, so subgroup differences are partly mechanical. No stage18 execution or parameter tuning.",
+  "external_2026_case": "Senzatela official news checked separately as user-specified context, not included in this data audit/model tuning."
+}

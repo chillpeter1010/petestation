@@ -1,0 +1,278 @@
+{
+  "generated_at": "2026-12-04T03:33:18+00:00",
+  "year": 2026,
+  "dataset_version": "8201e6396ffeeff43df97d0d010313306d4cdd00df85384b9277d8346a38bae8",
+  "rows": 662,
+  "catalog_concepts": 117,
+  "available_axes": 94,
+  "original_eight": {
+    "admitted": [
+      "adjusted_rv_per_100_seen",
+      "avg_attack_direction",
+      "batted_balls",
+      "rv_per_100_seen",
+      "swings",
+      "zone_swing_pct"
+    ],
+    "explicit_deferred": {
+      "season_bat_speed": "Alias of avg_bat_speed in whole-season mode; not a second independent axis",
+      "bat_speed_delta": "Requires a filtered window/pitch-type scope; whole-season minus itself is identically zero"
+    }
+  },
+  "newly_admitted": [
+    "avg_hyper_speed",
+    "avg_intercept_x",
+    "avg_intercept_y",
+    "babip",
+    "blast_pct",
+    "ev50",
+    "iso",
+    "squared_up_pct",
+    "swords"
+  ],
+  "henry_davis": {
+    "adjusted_rv_per_100_seen": {
+      "value": -0.687,
+      "status": "available",
+      "supported_n": 1121,
+      "reason": null
+    },
+    "avg_attack_direction": {
+      "value": -5.476,
+      "status": "available",
+      "supported_n": 565,
+      "reason": null
+    },
+    "avg_hyper_speed": {
+      "value": 94.628,
+      "status": "available",
+      "supported_n": 190,
+      "reason": null
+    },
+    "avg_intercept_x": {
+      "value": 38.396,
+      "status": "available",
+      "supported_n": 564,
+      "reason": null
+    },
+    "avg_intercept_y": {
+      "value": 29.623,
+      "status": "available",
+      "supported_n": 564,
+      "reason": null
+    },
+    "babip": {
+      "value": 0.1837837837837838,
+      "status": "available",
+      "supported_n": 185,
+      "reason": null
+    },
+    "bat_speed_delta": {
+      "value": null,
+      "status": "incompatible_scope",
+      "supported_n": 0,
+      "reason": "Requires a filtered window/pitch-type scope; whole-season minus itself is identically zero"
+    },
+    "batted_balls": {
+      "value": 198.0,
+      "status": "available",
+      "supported_n": 1121,
+      "reason": null
+    },
+    "blast_pct": {
+      "value": 11.1545988258317,
+      "status": "available",
+      "supported_n": 511,
+      "reason": null
+    },
+    "ev50": {
+      "value": 100.666,
+      "status": "available",
+      "supported_n": 95,
+      "reason": null
+    },
+    "iso": {
+      "value": 0.140625,
+      "status": "available",
+      "supported_n": 256,
+      "reason": null
+    },
+    "rv_per_100_seen": {
+      "value": -0.716,
+      "status": "available",
+      "supported_n": 1121,
+      "reason": null
+    },
+    "season_bat_speed": {
+      "value": null,
+      "status": "missing",
+      "supported_n": 0,
+      "reason": "Alias of avg_bat_speed in whole-season mode; not a second independent axis"
+    },
+    "squared_up_pct": {
+      "value": 22.11350293542074,
+      "status": "available",
+      "supported_n": 511,
+      "reason": null
+    },
+    "swings": {
+      "value": 594.0,
+      "status": "available",
+      "supported_n": 1121,
+      "reason": null
+    },
+    "swords": {
+      "value": 14.0,
+      "status": "available",
+      "supported_n": 1,
+      "reason": null
+    },
+    "zone_swing_pct": {
+      "value": 77.413,
+      "status": "available",
+      "supported_n": 487,
+      "reason": null
+    }
+  },
+  "unavailable": {
+    "season_bat_speed": {
+      "coverage": {
+        "missing": 662
+      },
+      "reason": "Alias of avg_bat_speed in whole-season mode; not a second independent axis"
+    },
+    "bat_speed_delta": {
+      "coverage": {
+        "incompatible_scope": 662
+      },
+      "reason": "Requires a filtered window/pitch-type scope; whole-season minus itself is identically zero"
+    },
+    "zone_cell_swing": {
+      "coverage": {
+        "incompatible_scope": 662
+      },
+      "reason": "Spatial cell values are not one player-season scalar"
+    },
+    "zone_cell_contact": {
+      "coverage": {
+        "incompatible_scope": 662
+      },
+      "reason": "Spatial cell values are not one player-season scalar"
+    },
+    "zone_cell_whiff": {
+      "coverage": {
+        "incompatible_scope": 662
+      },
+      "reason": "Spatial cell values are not one player-season scalar"
+    },
+    "zone_cell_swstr": {
+      "coverage": {
+        "incompatible_scope": 662
+      },
+      "reason": "Spatial cell values are not one player-season scalar"
+    },
+    "zone_cell_called_strike": {
+      "coverage": {
+        "incompatible_scope": 662
+      },
+      "reason": "Spatial cell values are not one player-season scalar"
+    },
+    "zone_cell_strike": {
+      "coverage": {
+        "incompatible_scope": 662
+      },
+      "reason": "Spatial cell values are not one player-season scalar"
+    },
+    "zone_cell_csw": {
+      "coverage": {
+        "incompatible_scope": 662
+      },
+      "reason": "Spatial cell values are not one player-season scalar"
+    },
+    "zone_cell_z_swing": {
+      "coverage": {
+        "incompatible_scope": 662
+      },
+      "reason": "Spatial cell values are not one player-season scalar"
+    },
+    "zone_cell_z_contact": {
+      "coverage": {
+        "incompatible_scope": 662
+      },
+      "reason": "Spatial cell values are not one player-season scalar"
+    },
+    "zone_cell_o_swing": {
+      "coverage": {
+        "incompatible_scope": 662
+      },
+      "reason": "Spatial cell values are not one player-season scalar"
+    },
+    "zone_cell_o_contact": {
+      "coverage": {
+        "incompatible_scope": 662
+      },
+      "reason": "Spatial cell values are not one player-season scalar"
+    },
+    "zone_cell_foul": {
+      "coverage": {
+        "incompatible_scope": 662
+      },
+      "reason": "Spatial cell values are not one player-season scalar"
+    },
+    "zone_cell_in_play": {
+      "coverage": {
+        "incompatible_scope": 662
+      },
+      "reason": "Spatial cell values are not one player-season scalar"
+    },
+    "zone_cell_avg": {
+      "coverage": {
+        "incompatible_scope": 662
+      },
+      "reason": "Spatial cell values are not one player-season scalar"
+    },
+    "zone_cell_woba": {
+      "coverage": {
+        "incompatible_scope": 662
+      },
+      "reason": "Spatial cell values are not one player-season scalar"
+    },
+    "zone_cell_hard_hit": {
+      "coverage": {
+        "incompatible_scope": 662
+      },
+      "reason": "Spatial cell values are not one player-season scalar"
+    },
+    "official_batting_run_value": {
+      "coverage": {
+        "not_collected": 662
+      },
+      "reason": "Collected Bat Tracking batter_run_value is not certified as full-season official Batting Run Value"
+    },
+    "swords_pct": {
+      "coverage": {
+        "missing": 662
+      },
+      "reason": "Official Swords count is available as swords; rate denominator is not verified, so no guessed percentage"
+    },
+    "sprint_speed": {
+      "coverage": {
+        "not_collected": 662
+      },
+      "reason": "官方來源尚未收集，不能用本地近似值代替"
+    },
+    "wrc_plus": {
+      "coverage": {
+        "not_collected": 662
+      },
+      "reason": "官方來源尚未收集，不能用本地近似值代替"
+    },
+    "war": {
+      "coverage": {
+        "not_collected": 662
+      },
+      "reason": "官方來源尚未收集，不能用本地近似值代替"
+    }
+  },
+  "inventory_path": "data/research/batter_metric_inventory_v3/catalog_admission_2026.json"
+}

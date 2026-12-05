@@ -1,0 +1,290 @@
+{
+  "version": "batter_metric_inventory_v1",
+  "formula_version": "batter_metrics_a4_v1",
+  "canonical_concepts": 116,
+  "states": {
+    "implemented": 89,
+    "not_collected": 7,
+    "computable_not_implemented": 20
+  },
+  "families": {
+    "production_contact": 27,
+    "stuff_tracking": 15,
+    "context": 3,
+    "timing_summary": 20,
+    "tracking": 2,
+    "stuff_supplement": 5,
+    "event_tracking": 3,
+    "derived_candidate": 6,
+    "spatial_cell": 16,
+    "official_candidate": 5,
+    "batted_ball_candidate": 14
+  },
+  "years": [
+    {
+      "year": 2021,
+      "players": 1049,
+      "pitches": 712320,
+      "source_through": "2021-10-03 00:00:00",
+      "bat_speed_non_null_rows": 0,
+      "timing_summary_exists": false,
+      "duplicate_pitch_keys": 0
+    },
+    {
+      "year": 2022,
+      "players": 693,
+      "pitches": 710210,
+      "source_through": "2022-10-05 00:00:00",
+      "bat_speed_non_null_rows": 0,
+      "timing_summary_exists": false,
+      "duplicate_pitch_keys": 0
+    },
+    {
+      "year": 2023,
+      "players": 656,
+      "pitches": 720684,
+      "source_through": "2023-10-01 00:00:00",
+      "bat_speed_non_null_rows": 144298,
+      "timing_summary_exists": true,
+      "duplicate_pitch_keys": 0
+    },
+    {
+      "year": 2024,
+      "players": 651,
+      "pitches": 711899,
+      "source_through": "2024-09-30 00:00:00",
+      "bat_speed_non_null_rows": 316685,
+      "timing_summary_exists": true,
+      "duplicate_pitch_keys": 0
+    },
+    {
+      "year": 2025,
+      "players": 673,
+      "pitches": 712528,
+      "source_through": "2025-09-28 00:00:00",
+      "bat_speed_non_null_rows": 329251,
+      "timing_summary_exists": true,
+      "duplicate_pitch_keys": 0
+    },
+    {
+      "year": 2026,
+      "players": 662,
+      "pitches": 716792,
+      "source_through": "2026-09-27 00:00:00",
+      "bat_speed_non_null_rows": 331303,
+      "timing_summary_exists": true,
+      "duplicate_pitch_keys": 0
+    }
+  ],
+  "parity": {
+    "version": "batter_metrics_a4_v1",
+    "year": 2026,
+    "source_through": "2026-09-27 00:00:00",
+    "scope": "Unconditioned regular-season common cases; NOT Stuff score-selected results or official Timing alignment summary",
+    "cases": [
+      {
+        "player_id": 660271,
+        "name": "Shohei Ohtani",
+        "stands": [
+          "L"
+        ],
+        "pitches": 2418,
+        "comparisons": [
+          {
+            "metric": "avg_bat_speed",
+            "unit_scale": 1,
+            "personal_leaderboard": 74.69247967479674,
+            "timing_local_axis": 74.692,
+            "shared_stuff_builder": 74.692,
+            "agree": true
+          },
+          {
+            "metric": "avg_ev",
+            "unit_scale": 1,
+            "personal_leaderboard": 93.33010752688173,
+            "timing_local_axis": 93.33,
+            "shared_stuff_builder": 93.33,
+            "agree": true
+          },
+          {
+            "metric": "whiff_rate",
+            "unit_scale": 100,
+            "personal_leaderboard": 31.722880583409296,
+            "timing_local_axis": 31.723,
+            "shared_stuff_builder": 31.723,
+            "agree": true
+          },
+          {
+            "metric": "hard_hit_rate",
+            "unit_scale": 100,
+            "personal_leaderboard": 52.12765957446809,
+            "timing_local_axis": 52.128,
+            "shared_stuff_builder": 52.128,
+            "agree": true
+          },
+          {
+            "metric": "barrel_rate",
+            "unit_scale": 100,
+            "personal_leaderboard": 16.22340425531915,
+            "timing_local_axis": 16.223,
+            "shared_stuff_builder": 16.223,
+            "agree": true
+          }
+        ],
+        "timing_context_bat_speed": 74.692,
+        "timing_context_matches": true
+      },
+      {
+        "player_id": 663728,
+        "name": "Cal Raleigh",
+        "stands": [
+          "L",
+          "R"
+        ],
+        "pitches": 2284,
+        "comparisons": [
+          {
+            "metric": "avg_bat_speed",
+            "unit_scale": 1,
+            "personal_leaderboard": 75.03845401174169,
+            "timing_local_axis": 75.038,
+            "shared_stuff_builder": 75.038,
+            "agree": true
+          },
+          {
+            "metric": "avg_ev",
+            "unit_scale": 1,
+            "personal_leaderboard": 90.13402061855669,
+            "timing_local_axis": 90.134,
+            "shared_stuff_builder": 90.134,
+            "agree": true
+          },
+          {
+            "metric": "whiff_rate",
+            "unit_scale": 100,
+            "personal_leaderboard": 31.70731707317073,
+            "timing_local_axis": 31.707,
+            "shared_stuff_builder": 31.707,
+            "agree": true
+          },
+          {
+            "metric": "hard_hit_rate",
+            "unit_scale": 100,
+            "personal_leaderboard": 39.86254295532646,
+            "timing_local_axis": 39.863,
+            "shared_stuff_builder": 39.863,
+            "agree": true
+          },
+          {
+            "metric": "barrel_rate",
+            "unit_scale": 100,
+            "personal_leaderboard": 14.0893470790378,
+            "timing_local_axis": 14.089,
+            "shared_stuff_builder": 14.089,
+            "agree": true
+          }
+        ],
+        "timing_context_bat_speed": 75.038,
+        "timing_context_matches": true
+      },
+      {
+        "player_id": 680779,
+        "name": "Henry Davis",
+        "stands": [
+          "R"
+        ],
+        "pitches": 1121,
+        "comparisons": [
+          {
+            "metric": "avg_bat_speed",
+            "unit_scale": 1,
+            "personal_leaderboard": 74.21878669275928,
+            "timing_local_axis": 74.219,
+            "shared_stuff_builder": 74.219,
+            "agree": true
+          },
+          {
+            "metric": "avg_ev",
+            "unit_scale": 1,
+            "personal_leaderboard": 90.30052631578947,
+            "timing_local_axis": 90.301,
+            "shared_stuff_builder": 90.301,
+            "agree": true
+          },
+          {
+            "metric": "whiff_rate",
+            "unit_scale": 100,
+            "personal_leaderboard": 25.589225589225588,
+            "timing_local_axis": 25.589,
+            "shared_stuff_builder": 25.589,
+            "agree": true
+          },
+          {
+            "metric": "hard_hit_rate",
+            "unit_scale": 100,
+            "personal_leaderboard": 40.909090909090914,
+            "timing_local_axis": 40.909,
+            "shared_stuff_builder": 40.909,
+            "agree": true
+          },
+          {
+            "metric": "barrel_rate",
+            "unit_scale": 100,
+            "personal_leaderboard": 8.585858585858585,
+            "timing_local_axis": 8.586,
+            "shared_stuff_builder": 8.586,
+            "agree": true
+          }
+        ],
+        "timing_context_bat_speed": 74.219,
+        "timing_context_matches": true
+      }
+    ],
+    "all_common_comparisons_pass": true,
+    "user_supplied_savant_reference": {
+      "player_id": 680779,
+      "season": 2026,
+      "source": "User screenshots; official snapshot cutoff unspecified",
+      "bat_speed": 74.2,
+      "avg_ev": 90.3,
+      "whiff_pct": 25.6,
+      "hard_hit_pct": 40.9,
+      "barrel_pct": 8.6,
+      "xba": 0.199,
+      "xslg": 0.342,
+      "xwoba": 0.29,
+      "sweet_spot_pct": 27.8
+    },
+    "unresolved": [
+      "Incomplete BBE xBA/xSLG inputs now return null; official missing-event estimates cannot be reconstructed from this local snapshot.",
+      "Local xwOBA and tracked-LA SweetSpot retain definition/cutoff differences from the supplied screenshot; no formula tuned to force a match.",
+      "Official Timing whiff/alignment summary uses its own supported swings and has no arbitrary date/opposing-team reconstruction.",
+      "No official BRV source collected; local RE24 remains labeled separately."
+    ]
+  },
+  "notes": [
+    "Counts are canonical concepts, not distinct advanced metrics or released Regression axes.",
+    "Unconditioned local-axis coverage is NOT Stuff+ score-supported coverage.",
+    "A3 inventories existing and candidate fields. B2/C1/C2 admit, collect or implement them."
+  ],
+  "artifacts": {
+    "data\\research\\batter_metric_inventory_v1\\catalog.json": "5c26c85cfe28388cdc83b32837ecf0daa5d0f96674edf204fcc1f5c5d6ffd88a",
+    "data\\research\\batter_metric_inventory_v1\\2021.json": "3a7aaa1360a103e850a99943e952a56b2cdab4c810f73c870dbecfd4c57f1a9f",
+    "data\\research\\batter_metric_inventory_v1\\2022.json": "f2569d5b9071a1a3c78024322c4efeca5cc8baa815225d187648257602e81af7",
+    "data\\research\\batter_metric_inventory_v1\\2023.json": "aec049329fbf16681fb6626e6b1d8af6c09734534ead5d12f445ced53304559f",
+    "data\\research\\batter_metric_inventory_v1\\2024.json": "318a37fa225bed7e49dd5b87fcd292dd98ff040bb5732ec81f9c0bd16dde4206",
+    "data\\research\\batter_metric_inventory_v1\\2025.json": "249a60ef78223f8c1de83fefe2dbd0cbc038ab234b48caa85429327a9d48667b",
+    "data\\research\\batter_metric_inventory_v1\\2026.json": "9706893be4ef3df0164696ad710d54a50ffcc191bdca1587cbad271dc3ac35ca",
+    "data\\research\\batter_metric_inventory_v1\\parity_2026.json": "a22b149020118aaf03dc1a8980378da3d88f4bc8b1acffa7add32fe2966931af"
+  },
+  "code_hashes": {
+    "backend\\scripts\\audit_batter_metric_inventory.py": "78b111c808def925942e475cf524a6992210302e6ae4ec221624e7979bc8af52",
+    "backend\\app\\services\\batter_metric_inventory.py": "e7759299b95d680a8faf6afd7d9ceef977a0db1b053c73c943d8f05cf81e5cda",
+    "backend\\app\\services\\batter_metric_contract.py": "ad1f04952fe16f59fa3e22d9c63df39c3a12fe8269ec5be0ff6b1813a714fee8",
+    "backend\\app\\services\\batter_service.py": "9ee9d6f38a6fefe41fbacd9b85e7e51d6bcc292306294536a501285a4cc278c9",
+    "backend\\app\\services\\batter_stuff_attack_service.py": "501a3396f3734eb818da9ad81d45291c73ef7ea4b20aad519b1769a1262b4d20",
+    "backend\\app\\services\\batter_swing_regression_service.py": "eda9729364aba5536db93a99c956d40edac4011b33fe9a8f144a842669b6afe6",
+    "backend\\app\\services\\batter_swing_matchup_service.py": "3872efd1f9889cfec6ad6308a54fd41fffca1ae3f99dedc9123ec2f69f050f72",
+    "backend\\app\\services\\batter_period_comparison_service.py": "49ee51ead5fc81bd13748837e7edc204f91a59bf0eae7335c2aef5dec6e96c06"
+  }
+}

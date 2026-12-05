@@ -2,8 +2,8 @@
   <div
     class="home-team-menu"
     :class="{ 'home-team-menu--petehub': isPetehub }"
-    @mouseenter="isOpen = true"
-    @mouseleave="isOpen = false"
+    @mouseenter="hoverOpen && (isOpen = true)"
+    @mouseleave="hoverOpen && (isOpen = false)"
     @focusout="handleFocusOut"
   >
     <button
@@ -39,6 +39,7 @@
 <script setup lang="ts">
 import { MLB_TEAMS, normalizeMlbTeamCode } from '~/config/mlbTeams'
 
+withDefaults(defineProps<{ hoverOpen?: boolean }>(), { hoverOpen: true })
 const isOpen = ref(false)
 const { isPetehub } = useSiteBrand()
 const auth = useAuth()

@@ -1,0 +1,4 @@
+interface:
+  display_name: "petehub-data-operations"
+  short_description: "Shared Petehub workflow and data contracts"
+  default_prompt: "Use $petehub-data-operations for this Petehub task."

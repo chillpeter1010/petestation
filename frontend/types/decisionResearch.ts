@@ -54,6 +54,25 @@ export interface DecisionTimelineGame {
   exploratory?: boolean
   shadowWarnings?: { decisionId: string; x: number; risk: number; threshold: number; role: string; match: string; targetObserved: boolean }[]
   scenarios?: DecisionExploratoryValue[]
+  advantageStudy?: boolean
+  advantagePoints?: DecisionAdvantagePoint[]
+}
+
+export interface DecisionAdvantagePoint {
+  decisionId: string
+  x: number
+  role: string
+  aRisk: number
+  aThreshold: number
+  bWpa: number
+  bRe24: number
+  aAlert: boolean
+  bAlert: boolean
+  cAlert: boolean
+  poolN: number
+  trainedThrough: number
+  anchorAt: number
+  decisionState: string
 }
 
 export interface DecisionExploratoryValue {

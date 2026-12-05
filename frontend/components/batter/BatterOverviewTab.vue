@@ -1,20 +1,20 @@
 <template>
   <div class="overview-layout">
-    <div class="overview-right">
-      <section class="kpi-grid">
-        <article v-for="metric in featuredMetrics" :key="metric.label"><span>{{ metric.label }}</span><strong>{{ metric.value }}</strong><small>{{ metric.note }}</small></article>
+    <div class="overview-columns">
+      <section class="overview-column overview-summary" aria-label="數據、逐年成績與WPA">
+        <BatterTimingFingerprint compact class="compact-fingerprint" :timing="timing" :loading="timingLoading" />
+        <BatterTrendChart compact class="compact-trend" :rows="gameLog.rows" />
+        <BatterStandardTable v-if="selectedId" :player-id="selectedId" :year="overview?.meta.year || 2026" />
       </section>
-      <BatterTimingFingerprint class="compact-fingerprint" :timing="timing" :loading="timingLoading" />
-      <BatterTrendChart class="compact-trend" :rows="gameLog.rows" />
+      <section class="overview-column overview-percentiles" aria-label="PR排名">
+        <BatterPercentileProfile class="percentile-panel" :year="overview?.meta.year || 0" :player-id="selectedId"
+          :name="String(selectedBatter.name || '')" :team="String(selectedBatter.team || '')" :metrics="percentileMetrics" />
+      </section>
+      <section class="overview-column overview-spray" aria-label="落點圖與逐球資訊">
+        <BatterSprayPanel v-if="selectedId" compact :year="overview?.meta.year || 2026" :player-id="selectedId" :player-name="String(selectedBatter.name || '')" />
+      </section>
     </div>
-    <BatterPercentileProfile
-      class="percentile-panel"
-      :year="overview?.meta.year || 0"
-      :player-id="Number(selectedBatter.batter_id || 0)"
-      :name="String(selectedBatter.name || '')"
-      :team="String(selectedBatter.team || '')"
-      :metrics="percentileMetrics"
-    />
+    <div class="overview-secondary">
     <section class="panel pitch-panel">
       <header><div><span>Attack map</span><h2>Performance by pitch type</h2></div><small>{{ pitchMix.rows.length }} pitch types</small></header>
       <div class="pitch-list">
@@ -31,63 +31,54 @@
         <article v-for="game in gameLog.rows.slice(0, 7)" :key="String(game.Date)"><time>{{ formatDate(game.Date) }}</time><strong>vs {{ game.Opponent }}</strong><span>{{ game.H }}-for-{{ game.AB }}</span><b :class="{ positive: Number(game.HR) > 0 }">{{ Number(game.HR) > 0 ? `${game.HR} HR` : `${game.SO} K` }}</b></article>
       </div>
     </section>
+    </div>
   </div>
 </template>
 
 <script setup lang="ts">
+import BatterStandardTable from './BatterStandardTable.vue'
+import BatterSprayPanel from './BatterSprayPanel.vue'
 import type { AnalysisResponse, SwingTimingPlayerDetailResponse, TablePayload } from '~/types/api'
 import type { BatterPercentileMetric } from './BatterPercentileProfile.vue'
 
 const props = withDefaults(defineProps<{ overview: AnalysisResponse | null; timing?: SwingTimingPlayerDetailResponse | null; timingLoading?: boolean }>(), { timing: null, timingLoading: false })
 const empty: TablePayload = { columns: [], rows: [] }
-const dashboard = computed(() => props.overview?.tables?.dashboard || empty)
 const gameLog = computed(() => props.overview?.tables?.season_game_log || empty)
 const pitchMix = computed(() => props.overview?.tables?.pitch_mix || empty)
-const dashboardRow = computed(() => dashboard.value.rows[0] || {})
 const selectedBatter = computed(() => {
   const batter = props.overview?.charts?.selected_batter
   return batter && typeof batter === 'object' ? batter as Record<string, unknown> : {}
 })
 const percentileMetrics = computed(() => { const metrics = props.overview?.charts?.percentile_profile; return Array.isArray(metrics) ? metrics as BatterPercentileMetric[] : [] })
-const featuredMetrics = computed(() => [
-  { label: 'OPS', value: rate(dashboardRow.value.OPS), note: `${rate(dashboardRow.value.OBP)} OBP · ${rate(dashboardRow.value.SLG)} SLG` },
-  { label: 'wOBA', value: rate(dashboardRow.value.wOBA), note: `${signedGap(dashboardRow.value.wOBA, dashboardRow.value.xwOBA)} vs expected` },
-  { label: 'xwOBA', value: rate(dashboardRow.value.xwOBA), note: `${rate(dashboardRow.value.xBA)} xBA · ${rate(dashboardRow.value.xSLG)} xSLG` },
-  { label: 'Barrel%', value: percentValue(dashboardRow.value['Barrel%']), note: `${percentValue(dashboardRow.value['HH%'])} hard hit` },
-  { label: 'K − BB', value: percentageGap(dashboardRow.value['K%'], dashboardRow.value['BB%']), note: `${percentValue(dashboardRow.value['K%'])} K · ${percentValue(dashboardRow.value['BB%'])} BB` }
-])
-
-function rate(value: unknown) { const number = Number(value); return Number.isFinite(number) ? number.toFixed(3) : '-' }
+const selectedId=computed(()=>Number(selectedBatter.value.batter_id || 0))
 function percentValue(value: unknown) { const number = parsePercent(value); return number === null ? '-' : `${number.toFixed(1)}%` }
-function signedGap(actual: unknown, expected: unknown) { const gap = Number(actual) - Number(expected); return Number.isFinite(gap) ? `${gap >= 0 ? '+' : ''}${gap.toFixed(3)}` : '-' }
-function percentageGap(strikeout: unknown, walk: unknown) { const strikeoutRate = parsePercent(strikeout); const walkRate = parsePercent(walk); return strikeoutRate === null || walkRate === null ? '-' : `${(strikeoutRate - walkRate).toFixed(1)}%` }
 function parsePercent(value: unknown) { if (value === null || value === undefined || value === '-') return null; const number = Number(String(value).replace('%', '').trim()); return Number.isFinite(number) ? number : null }
 function formatDate(value: unknown) { const text = String(value || ''); const parts = text.split('-'); return parts.length === 3 ? `${parts[1]}/${parts[2]}` : text }
 function pitchColor(pitch: string) { const colors: Record<string, string> = { '4-Seam Fastball': '#ef4444', Changeup: '#22c55e', Sinker: '#f97316', Cutter: '#8b6b4a', Sweeper: '#b58b2a', Slider: '#eab308', Curveball: '#3b82f6', 'Split-Finger': '#14b8a6' }; return colors[pitch] || '#94a3b8' }
 </script>
 
 <style scoped>
-.overview-layout { display: grid; grid-template-columns: minmax(0, 1.22fr) minmax(340px, .78fr); align-items: stretch; gap: 16px; }
-.overview-right { min-width: 0; display: grid; grid-template-rows: auto auto minmax(0, 1fr); gap: 12px; }
-.percentile-panel { height: 100%; }
-.kpi-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
-.kpi-grid article, .panel { border: 1px solid var(--color-border); border-radius: 0; background: var(--color-surface); box-shadow: var(--shadow-sm); }
-.kpi-grid article { display: grid; gap: 3px; min-height: 92px; padding: 11px 12px; }
-.kpi-grid span, .panel header span { color: var(--color-muted-text); font-size: 11px; font-weight: 850; letter-spacing: .05em; text-transform: uppercase; }
-.kpi-grid strong { color: var(--color-foreground); font: 700 clamp(21px, 1.8vw, 30px) "Fira Code", monospace; }
-.kpi-grid small { color: var(--color-muted-text); font-size: 11px; }
+.overview-layout { display: grid; gap: 14px; min-width:0; }
+.overview-columns { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start;min-width:0; }
+.overview-column { min-width:0;align-content:start; }
+.overview-spray { width:100%;max-width:520px;justify-self:center; }
+.overview-summary { display:grid;gap:10px; }
+.overview-secondary { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px; }
+.metric-note { grid-column: 1 / -1; margin: 0; color: var(--color-muted-text); font-size: 12px; }
+.percentile-panel { height:auto;padding:12px; }
+.percentile-panel :deep(header) { gap:8px;margin-bottom:10px; }
+.percentile-panel :deep(header p) { font-size:12px; }
+.percentile-panel :deep(header h2) { font-size:19px; }
+.percentile-panel :deep(.guide) { font-size:12px; }
+.percentile-panel :deep(.metric-list) { gap:7px; }
+.percentile-panel.right :deep(.metric-row) { grid-template-columns:100px minmax(65px,1fr) 48px;gap:8px;min-height:32px; }
+.percentile-panel :deep(.metric-label) { font-size:12px;overflow-wrap:anywhere; }
+.percentile-panel :deep(.metric-value) { font-size:13px; }
+.percentile-panel :deep(.metric-track) { height:22px; }
+.percentile-panel :deep(.metric-dot) { width:25px;height:25px;font-size:11px; }
+.panel { border: 1px solid var(--color-border); border-radius: 0; background: var(--color-surface); box-shadow: var(--shadow-sm); }
+.panel header span { color: var(--color-muted-text); font-size: 12px; font-weight: 850; letter-spacing: .03em; text-transform: uppercase; }
 .compact-fingerprint { grid-column: auto; }
-.compact-fingerprint :deep(.fingerprint > header) { padding: 11px 13px; }
-.compact-fingerprint :deep(.fingerprint h2) { font-size: 18px; }
-.compact-fingerprint :deep(.fingerprint header p) { font-size: 11px; }
-.compact-fingerprint :deep(.metrics article) { padding: 10px 11px; }
-.compact-fingerprint :deep(.metrics strong) { font-size: 20px; }
-.compact-trend :deep(.trend-card > header) { padding: 11px 13px; }
-.compact-trend :deep(.trend-card h2) { font-size: 18px; }
-.compact-trend :deep(.trend-card header span), .compact-trend :deep(.metric-switch button) { font-size: 11px; }
-.compact-trend :deep(.metric-switch button) { min-height: 32px; padding: 5px 9px; }
-.compact-trend :deep(.chart-wrap) { min-height: 260px; padding: 8px 10px 2px; }
-.compact-trend, .compact-trend :deep(.trend-card) { height: 100%; }
 .panel { min-width: 0; overflow: hidden; }
 .panel > header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 13px 15px; border-bottom: 1px solid var(--color-border); }
 .panel h2 { margin: 3px 0 0; color: var(--color-foreground); font-size: 20px; }
@@ -103,6 +94,7 @@ function pitchColor(pitch: string) { const colors: Record<string, string> = { '4
 .game-list time, .game-list span { color: var(--color-muted-text); font-family: "Fira Code", monospace; }
 .game-list b { border-radius: 0; padding: 5px 7px; color: var(--color-muted-text); background: var(--color-muted); font-size: 12px; text-align: center; }
 .game-list b.positive { color: #111; background: var(--color-primary); }
-@media (max-width: 1100px) { .overview-layout { grid-template-columns: 1fr; } .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (max-width: 620px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .kpi-grid article:first-child { grid-column: 1 / -1; } .pitch-list { overflow-x: auto; } .pitch-list > div { min-width: 520px; } }
+@media (max-width: 1179px) { .overview-columns { grid-template-columns:repeat(2,minmax(0,1fr)); }.overview-spray{grid-column:1/-1} }
+@media (max-width: 760px) { .overview-columns,.overview-secondary { grid-template-columns:1fr; }.overview-spray{grid-column:auto} }
+@media (max-width: 620px) { .pitch-list { overflow-x: auto; } .pitch-list > div { min-width: 520px; } }
 </style>

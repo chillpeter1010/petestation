@@ -7,6 +7,7 @@
       :year="year"
       :data-through="dataThrough"
       :loading="pending"
+      :overview="overview"
     />
 
     <section class="selector-panel" aria-label="Batter selection">
@@ -19,86 +20,21 @@
     <nav class="tabs" aria-label="Batter personal sections">
       <button type="button" :class="{ active: activeTab === 'overview' }" @click="activeTab = 'overview'"><LayoutDashboard :size="17" aria-hidden="true" />Overview</button>
       <button type="button" :class="{ active: activeTab === 'timing' }" @click="activeTab = 'timing'"><Timer :size="17" aria-hidden="true" />Swing Timing</button>
-      <button type="button" :class="{ active: activeTab === 'discipline' }" @click="activeTab = 'discipline'"><ScanSearch :size="17" aria-hidden="true" />Discipline & zones</button>
+      <button type="button" :class="{ active: activeTab === 'zone' }" @click="activeTab = 'zone'"><ScanSearch :size="17" aria-hidden="true" />進壘區域 Zone</button>
+      <button type="button" :class="{ active: activeTab === 'discipline' }" @click="activeTab = 'discipline'">打擊紀律 Discipline</button>
+      <button v-if="catcherYears.includes(year)" type="button" :class="{ active: activeTab === 'defense' }" @click="activeTab = 'defense'">Catcher Defense</button>
+      <button v-if="selectedBatterId" type="button" :class="{active:activeTab==='batted'}" @click="activeTab='batted'">Batted Ball Profile</button>
     </nav>
 
     <div v-if="pending" class="loading-grid" aria-label="Loading batter page"><span v-for="item in 5" :key="item" /></div>
+    <p v-else-if="pageError" class="state-card" role="alert">Unable to load this batter season. Please try again.</p>
     <p v-else-if="!selectedBatterId" class="state-card">Select a batter to load the page.</p>
     <BatterOverviewTab v-else-if="activeTab === 'overview'" :overview="overview" :timing="timing" :timing-loading="timingPending" />
+    <BatterBattedBallProfile v-else-if="activeTab==='batted' && selectedBatterId" embedded :season="year" :player-id="selectedBatterId" />
 
-    <template v-else-if="activeTab === 'discipline'">
-      <section class="discipline-visual-section">
-        <div class="location-workspace">
-          <div class="location-left">
-            <HeatmapBlendControl v-model="disciplineHeatmapBlend" />
-            <BatterZoneHeatmap
-              class="location-main"
-              :points="locationPoints"
-              :heatmap-blend="disciplineHeatmapBlend"
-              :selected-key="selectedPitchKey"
-              @select-point="openPitchVideo"
-            />
-          </div>
-          <aside class="location-side">
-            <SummaryCards :metrics="discipline?.summary || []" />
-            <DisciplineFiltersBar
-              v-model:stand="stand"
-              v-model:count="count"
-              v-model:pitch="pitch"
-              v-model:secondary="pitchResult"
-              v-model:start-date="startDate"
-              v-model:end-date="endDate"
-              v-model:heatmap-blend="disciplineHeatmapBlend"
-              :stand-options="standOptions"
-              :count-options="countOptions"
-              :pitch-options="pitchOptions"
-              secondary-label="Pitch result"
-              :secondary-options="pitchResultOptions"
-              show-dates
-              :show-heatmap="false"
-              :loading="disciplinePending"
-              :filtered-total="locationPoints.length"
-            />
-          </aside>
-        </div>
-        <DisciplinePanelBoard
-          :heatmap-blend="disciplineHeatmapBlend"
-          :pitch-result-panels="resultPanels"
-          :pa-result-panels="paResultPanels"
-          :batted-ball-panels="battedBallPanels"
-          :count-situation-panels="countSituationPanels"
-          :count-swing-panels="countSwingPanels"
-          :exact-count-panels="exactCountPanels"
-        />
-      </section>
+    <BatterCatcherDefense v-else-if="activeTab === 'defense' && selectedBatterId" :year="year" :player-id="selectedBatterId" />
 
-      <section class="discipline-table-section">
-        <header class="section-heading">
-          <div><span>Data tables</span><h2>Discipline detail</h2></div>
-          <p>Drag horizontally inside each table to inspect every column.</p>
-        </header>
-        <DataTable
-          class="discipline-table discipline-table--wide"
-          title="Discipline Summary"
-          :table="disciplineTable('discipline_summary')"
-          :max-rows="80"
-        />
-        <DataTable class="discipline-table" title="Stand Split" :table="disciplineTable('stand_split')" :max-rows="20" />
-        <DataTable class="discipline-table" title="Count Split" :table="disciplineTable('count_split')" :max-rows="20" />
-        <DataTable
-          class="discipline-table"
-          title="Pitcher Hand Split"
-          :table="disciplineTable('pitcher_hand_split')"
-          :max-rows="10"
-        />
-        <DataTable class="discipline-table" title="Pitchers Faced" :table="disciplineTable('pitchers_faced')" :max-rows="200" />
-        <DataTable class="discipline-table" title="Pitch Mix" :table="disciplineTable('pitch_mix')" :max-rows="60" />
-        <DataTable class="discipline-table" title="Pitch Results" :table="disciplineTable('pitch_results')" :max-rows="80" />
-        <DataTable class="discipline-table" title="Batted Ball" :table="disciplineTable('batted_ball')" :max-rows="40" />
-      </section>
-    </template>
-
-    <section v-else class="timing-section">
+    <section v-else-if="activeTab === 'timing'" class="timing-section">
       <header class="section-heading">
         <div><span>V2.6 · Player timing</span><h2>Swing Timing profile</h2></div>
         <NuxtLink :to="timingLabLink">Open full Timing Lab</NuxtLink>
@@ -118,69 +54,44 @@
       </template>
     </section>
 
-    <Teleport to="body">
-      <div v-if="videoModalOpen" class="video-modal-backdrop" @click.self="videoModalOpen = false">
-        <section class="video-modal" role="dialog" aria-modal="true" aria-label="Selected batter pitch video">
-          <header>
-            <div><h2>Selected Pitch Video</h2><p>{{ selectedPitchLabel }}</p></div>
-            <button type="button" aria-label="Close video" @click="videoModalOpen = false">×</button>
-          </header>
-          <iframe v-if="selectedPitchVideoUrl" :src="selectedPitchVideoUrl" title="Selected batter pitch video" />
-          <p v-else class="video-unavailable">This pitch does not have a cached video link.</p>
-          <footer>
-            <dl>
-              <div><dt>Stuff+</dt><dd>{{ plusValue(selectedPitch?.pitch_stuff_plus) }}</dd></div>
-              <div><dt>Location+</dt><dd>{{ plusValue(selectedPitch?.location_plus_pitch) }}</dd></div>
-              <div><dt>Velocity</dt><dd>{{ numberValue(selectedPitch?.release_speed, ' mph') }}</dd></div>
-              <div><dt>Count</dt><dd>{{ selectedPitch ? String(selectedPitch.count || `${selectedPitch.balls ?? '—'}-${selectedPitch.strikes ?? '—'}`) : '—' }}</dd></div>
-            </dl>
-            <a v-if="selectedPitchVideoUrl" :href="selectedPitchVideoUrl" target="_blank" rel="noreferrer">Open in Baseball Savant</a>
-          </footer>
-        </section>
-      </div>
-    </Teleport>
+    <BatterPitchWorkspace v-if="selectedBatterId" :year="year" :player-id="selectedBatterId" :active="!pending && !pageError && (activeTab === 'zone' || activeTab === 'discipline')" :view="activeTab === 'zone' ? 'zone' : 'discipline'" :selected-key="selectedPitchKey" @select-point="openPitchVideo" />
+
+    <PitchVideoDialog v-model:open="videoModalOpen" :url="selectedPitchVideoUrl" title="Selected Pitch Video" :description="selectedPitchLabel" />
   </main>
 </template>
 
 <script setup lang="ts">
+import BatterPitchWorkspace from '~/components/batter/BatterPitchWorkspace.vue'
+import BatterBattedBallProfile from '~/components/batter/BatterBattedBallProfile.vue'
+import PitchVideoDialog from '~/components/charts/PitchVideoDialog.vue'
 import { LayoutDashboard, ScanSearch, SlidersHorizontal, Timer } from '@lucide/vue'
-import type { AnalysisResponse, BatterOption, SwingTimingPlayerDetailResponse, TablePayload } from '~/types/api'
-import type {
-  DisciplinePanel,
-  DisciplinePanelMetric,
-  DisciplinePitchMixItem
-} from '~/components/discipline/DisciplineZonePanel.vue'
+import type { AnalysisResponse, BatterOption, SwingTimingPlayerDetailResponse } from '~/types/api'
 
 const route = useRoute()
 const router = useRouter()
 const api = useApi()
 
-const yearOptions = [2026, 2025, 2024, 2023, 2022, 2021]
-const emptyTable: TablePayload = { columns: [], rows: [] }
+const yearOptions = ref<number[]>([])
+const catcherYears = ref<number[]>([])
+const seasonCache = new Map<number, { available_years: number[]; catcher_years: number[] }>()
+let payloadRequestId = 0
+let optionsRequestId = 0
+const pageError = ref(false)
 
 const year = ref(toNumber(route.query.year, 2026))
 const team = ref(queryString(route.query.team, 'All'))
 const selectedBatterId = ref<number | null>(toNumber(route.query.batter_id, 0) || null)
 const batterOptions = ref<BatterOption[]>([])
 const overview = ref<AnalysisResponse | null>(null)
-const discipline = ref<AnalysisResponse | null>(null)
 const timing = ref<SwingTimingPlayerDetailResponse | null>(null)
 const pending = ref(false)
-const disciplinePending = ref(false)
 const timingPending = ref(false)
 const timingError = ref(false)
 const selectedPitch = ref<Record<string, unknown> | null>(null)
 const videoModalOpen = ref(false)
-const activeTab = ref<'overview' | 'timing' | 'discipline'>('overview')
+const activeTab = ref<'overview' | 'timing' | 'zone' | 'discipline' | 'defense' | 'batted'>('overview')
 let timingRequestId = 0
 
-const stand = ref('All')
-const count = ref('All')
-const pitch = ref('All')
-const pitchResult = ref('All')
-const startDate = ref('')
-const endDate = ref('')
-const disciplineHeatmapBlend = ref(0)
 const timingPitchGroup = ref(queryString(route.query.timing_pitch_group, 'all'))
 const timingPitchType = ref(queryString(route.query.timing_pitch_type, 'All'))
 const timingPitcherHand = ref<'All' | 'L' | 'R'>(['L', 'R'].includes(queryString(route.query.timing_pitcher_hand, 'All')) ? queryString(route.query.timing_pitcher_hand, 'All') as 'L' | 'R' : 'All')
@@ -215,14 +126,6 @@ const teamOptions = computed(() =>
     )
   ).sort()
 )
-const disciplineFilters = computed(
-  () => (discipline.value?.charts?.filters || {}) as Record<string, string[]>
-)
-const standOptions = computed(() => disciplineFilters.value.stand || ['All'])
-const countOptions = computed(() => disciplineFilters.value.count || ['All'])
-const pitchOptions = computed(() => disciplineFilters.value.pitch || ['All'])
-const pitchResultOptions = computed(() => disciplineFilters.value.pitch_result || ['All'])
-const locationPoints = computed(() => disciplineTable('location_points').rows)
 const selectedPitchKey = computed(() => selectedPitch.value ? pitchPointKey(selectedPitch.value) : null)
 const selectedPitchVideoUrl = computed(() => {
   const pitchRow = selectedPitch.value
@@ -239,12 +142,6 @@ const selectedPitchLabel = computed(() => {
   if (!pitchRow) return ''
   return [String(pitchRow.game_date || '').slice(0, 10), String(pitchRow.pitch_name || 'Pitch'), String(pitchRow.description || pitchRow.events || '')].filter(Boolean).join(' · ')
 })
-const resultPanels = computed(() => panelsFromGroup('result', 'pitch_result'))
-const paResultPanels = computed(() => panelsFromGroup('result', 'pa_result'))
-const battedBallPanels = computed(() => panelsFromGroup('result', 'batted_ball'))
-const countSituationPanels = computed(() => panelsFromGroup('discipline', 'count_situation'))
-const countSwingPanels = computed(() => panelsFromGroup('discipline', 'count_swing'))
-const exactCountPanels = computed(() => panelsFromGroup('situation', 'exact_count'))
 const visibleTimingPitchTypes = computed(() => timingPitchGroup.value === 'all' ? timingPitchTypeGroups.flatMap(group => group.options) : timingPitchTypeGroups.find(group => group.key === timingPitchGroup.value)?.options || [])
 const timingLabLink = computed(() => ({ path: '/batters/lab/swing-timing', query: { year: year.value, batter_id: selectedBatterId.value || undefined, find: selectedName.value, timing_pitch_group: timingPitchGroup.value, timing_pitch_type: timingPitchType.value, timing_pitcher_hand: timingPitcherHand.value } }))
 
@@ -264,11 +161,7 @@ watch(
   }
 )
 watch(activeTab, (tab) => {
-  if (tab === 'discipline' && !discipline.value) loadDiscipline()
   if (tab === 'timing' && !timing.value && !timingPending.value) loadTiming()
-})
-watch([stand, count, pitch, pitchResult, startDate, endDate], () => {
-  if (activeTab.value === 'discipline') loadDiscipline()
 })
 watch(timingPitchGroup, () => {
   const allowed = new Set(visibleTimingPitchTypes.value.map(option => option.value))
@@ -282,58 +175,64 @@ watch([timingPitchGroup, timingPitchType, timingPitcherHand], () => {
 useAutoRefresh(loadPayloads)
 
 async function loadBatters() {
+  const requestId = ++optionsRequestId
+  ++payloadRequestId
+  ++timingRequestId
   pending.value = true
   try {
-    batterOptions.value = await api.batters({ year: year.value, team: team.value })
-    if (!selectedBatterId.value || !batterOptions.value.some((batter) => batter.value === selectedBatterId.value)) {
+    const options = await api.batters({ year: year.value, team: team.value })
+    if (requestId !== optionsRequestId) return
+    batterOptions.value = options
+    if (!selectedBatterId.value) {
       selectedBatterId.value = batterOptions.value[0]?.value ?? null
+      if (!selectedBatterId.value) pending.value = false
     } else {
       await loadPayloads()
     }
     syncRoute()
-  } finally {
-    pending.value = false
+  } catch {
+    if (requestId === optionsRequestId) { pageError.value = true; pending.value = false }
   }
 }
 
 async function loadPayloads() {
+  const requestId = ++payloadRequestId
+  ++timingRequestId
+  const batterId = selectedBatterId.value
+  const season = year.value
+  pending.value = true
+  pageError.value = false
   if (!selectedBatterId.value) {
     overview.value = null
-    discipline.value = null
     timing.value = null
+    pending.value = false
     return
   }
-  discipline.value = null
   timing.value = null
-  await loadOverview()
-  void loadTiming()
-  if (activeTab.value === 'discipline') await loadDiscipline()
-}
-
-async function loadOverview() {
-  if (!selectedBatterId.value) return
-  overview.value = await api.batterPersonalOverview({
-    year: year.value,
-    batterId: selectedBatterId.value
-  })
-}
-
-async function loadDiscipline() {
-  if (!selectedBatterId.value) return
-  disciplinePending.value = true
   try {
-    discipline.value = await api.batterPersonalDiscipline({
-      year: year.value,
-      batterId: selectedBatterId.value,
-      stand: stand.value,
-      count: count.value,
-      pitch: pitch.value,
-      pitchResult: pitchResult.value,
-      startDate: startDate.value,
-      endDate: endDate.value
-    })
+    const seasons = seasonCache.get(batterId!) || await api.batterSeasons(batterId!)
+    if (requestId !== payloadRequestId) return
+    seasonCache.set(batterId!, seasons)
+    yearOptions.value = seasons.available_years
+    catcherYears.value = seasons.catcher_years
+    if (!seasons.available_years.includes(season)) {
+      overview.value = null
+      if (seasons.available_years.length) year.value = seasons.available_years[0]!
+      return
+    }
+    if (activeTab.value === 'defense' && !catcherYears.value.includes(season)) activeTab.value = 'overview'
+    const result = await api.batterPersonalOverview({ year: season, batterId: batterId! })
+    if (requestId !== payloadRequestId) return
+    overview.value = result
+    if (!batterOptions.value.some(option => option.value === batterId)) {
+      const selected = result.charts.selected_batter as Record<string, unknown>
+      batterOptions.value.push({ value: batterId!, label: `${selected.name} (${selected.team})`, name: String(selected.name), team: String(selected.team), games: 0, plate_appearances: 0 })
+    }
+    void loadTiming()
+  } catch {
+    if (requestId === payloadRequestId) { overview.value = null; pageError.value = true }
   } finally {
-    disciplinePending.value = false
+    if (requestId === payloadRequestId) pending.value = false
   }
 }
 
@@ -356,72 +255,6 @@ async function loadTiming() {
   } finally {
     if (requestId === timingRequestId) timingPending.value = false
   }
-}
-
-function disciplineTable(key: string): TablePayload {
-  return discipline.value?.tables?.[key] || emptyTable
-}
-
-function panelsFromGroup(groupKey: string, sectionKey: string): DisciplinePanel[] {
-  const groups = asRecord(discipline.value?.charts?.panel_groups)
-  const group = asRecord(groups[groupKey])
-  return toRows(group[sectionKey]).map(normalizeDisciplinePanel)
-}
-
-function normalizeDisciplinePanel(panel: Record<string, unknown>): DisciplinePanel {
-  const rawPitches = Number(panel.pitches)
-  return {
-    key: String(panel.key || ''),
-    label: String(panel.label || panel.key || ''),
-    rows: toRows(panel.rows),
-    pitches: Number.isFinite(rawPitches) ? rawPitches : undefined,
-    metrics: toRows(panel.metrics).map(normalizeMetric),
-    pitchMix: toRows(panel.pitch_mix).map(normalizePitchMix)
-  }
-}
-
-function normalizeMetric(metric: Record<string, unknown>): DisciplinePanelMetric {
-  const rawValue = metric.value
-  return {
-    label: String(metric.label || ''),
-    value:
-      typeof rawValue === 'number' || typeof rawValue === 'string' || rawValue === null
-        ? rawValue
-        : rawValue === undefined
-          ? null
-          : String(rawValue),
-    unit: typeof metric.unit === 'string' ? metric.unit : null
-  }
-}
-
-function normalizePitchMix(item: Record<string, unknown>): DisciplinePitchMixItem {
-  const rawCount = Number(item.count ?? item.pitches)
-  const rawPitches = Number(item.pitches ?? item.count)
-  const rawRate = Number(item.rate)
-  return {
-    pitch: String(item.pitch || item.Pitch || 'Unknown'),
-    count: Number.isFinite(rawCount) ? rawCount : undefined,
-    pitches: Number.isFinite(rawPitches) ? rawPitches : undefined,
-    rate: Number.isFinite(rawRate) ? rawRate : undefined
-  }
-}
-
-function toRows(value: unknown): Record<string, unknown>[] {
-  if (!Array.isArray(value)) return []
-  return value.filter(
-    (row): row is Record<string, unknown> => Boolean(row) && typeof row === 'object' && !Array.isArray(row)
-  )
-}
-
-function asRecord(value: unknown): Record<string, unknown> {
-  return value && typeof value === 'object' && !Array.isArray(value)
-    ? (value as Record<string, unknown>)
-    : {}
-}
-
-function clearDates() {
-  startDate.value = ''
-  endDate.value = ''
 }
 
 function openPitchVideo(point: Record<string, unknown>) {
@@ -478,8 +311,13 @@ function toNumber(value: unknown, fallback: number) {
   display: grid;
   gap: 16px;
   min-height: 100vh;
-  padding: 76px clamp(16px, 3vw, 44px) 60px;
+  padding: 16px 12px 40px;
   color: var(--color-text);
+}
+:global(.app-page-shell) > .batter-personal-page {
+  width:min(calc(100% - 24px),1900px);
+  max-width:calc(100vw - 24px);
+  box-sizing:border-box;
 }
 .batter-personal-page :deep(.player-hero),
 .batter-personal-page :deep(.player-hero dl div),
@@ -502,23 +340,23 @@ function toNumber(value: unknown, fallback: number) {
 }
 .selector-panel__title { align-self: center; display: flex; align-items: center; gap: 10px; color: var(--color-primary); }
 .selector-panel__title span { display: grid; gap: 2px; }
-.selector-panel__title strong { color: var(--color-foreground); font-size: 20px; }
-.selector-panel__title small { color: var(--color-muted-text); font-size: 15px; }
+.selector-panel__title strong { color: var(--color-foreground); font-size: 15px; }
+.selector-panel__title small { color: var(--color-muted-text); font-size: 12px; }
 label {
   display: grid;
   gap: 6px;
 }
-label > span { color: var(--color-muted-text); font-size: 15px; font-weight: 900; letter-spacing: .06em; text-transform: uppercase; }
+label > span { color: var(--color-muted-text); font-size: 12px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
 select,
 input {
   width: 100%;
-  min-height: 44px;
+  min-height: 36px;
   border: 1px solid var(--color-border);
   border-radius: 0;
   padding: 0 12px;
   color: var(--color-text);
   background: var(--color-background);
-  font-size: 17px;
+  font-size: 14px;
   font-weight: 700;
 }
 .tabs {
@@ -530,20 +368,21 @@ input {
   padding: 5px;
   background: var(--color-surface);
 }
-.tabs button {
+.tabs button, .tabs .batted-ball-link {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  min-height: 42px;
+  min-height: 36px;
   border: 1px solid transparent;
   border-radius: 0;
-  padding: 8px 16px;
+  padding: 6px 11px;
   background: transparent;
   color: var(--color-muted-text);
   cursor: pointer;
-  font-size: 18px;
+  font-size: 14px;
   font-weight: 850;
 }
+.tabs .batted-ball-link { text-decoration: none; }
 .tabs button.active {
   color: #111;
   background: var(--color-primary);
@@ -570,7 +409,9 @@ input {
 .section-heading p { margin: 0; color: var(--color-muted-text); font-size: 13px; }
 .location-workspace { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(280px, .55fr); gap: 16px; align-items: start; }
 .location-left, .location-side { min-width: 0; display: grid; gap: 16px; align-content: start; }
-.location-side :deep(.summary-grid) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.location-side :deep(.summary-grid) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.location-side :deep(.summary-card) { min-width: 0; padding: 10px; }
+.location-side :deep(.summary-card strong) { font-size: clamp(16px,1.6vw,24px); overflow-wrap: anywhere; }
 .location-side :deep(.discipline-filters-bar) { grid-template-columns: 1fr; }
 .location-side :deep(.filter-status) { justify-self: start; }
 .full-width { grid-column: 1 / -1; }

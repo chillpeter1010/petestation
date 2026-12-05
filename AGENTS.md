@@ -1,5 +1,13 @@
 # Petehub Agent Rules
 
+## 共用技能入口
+
+- 排行榜／PR／研究表格與圖表採用 `.codex/skills/petehub-research-display/SKILL.md`。
+- 時間前推、模型比較、離線決策評估與研究發布採用 `.codex/skills/petehub-research-evaluation/SKILL.md`。
+- Game／Personal 共用逐球分析與資訊同步採用 `.codex/skills/petehub-ingame-integration/SKILL.md`。
+- 每日更新、失敗重試、freshness 與年度補跑採用 `.codex/skills/petehub-data-operations/SKILL.md`。
+- 技能使用範圍依當前任務判斷，數值門檻與工作狀態依各專案現行契約和 tracker。既有 Ballpark 人工驗收規則繼續適用。
+
 ## Ballpark 畫面驗收（2026-11-02，最高優先）
 
 - Petehub Ballpark 的所有畫面、瀏覽器、碰撞手感與互動驗收一律由使用者本人執行。

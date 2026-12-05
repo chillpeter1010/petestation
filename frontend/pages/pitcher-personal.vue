@@ -40,7 +40,7 @@
     </header>
 
     <LazyBullpenPitcherSelect v-if="bullpenLane" :lane="bullpenLane" :year="filters.year" :team="filters.team" :pitcher-id="filters.pitcherId" @ready="bullpenReady=$event" @identity="bullpenIdentity=$event" />
-    <FiltersPanel v-else />
+    <FiltersPanel v-else :requested-pitcher-id="Number(route.query.pitcher_id ?? route.query.pitcherId) || null" />
 
     <p v-if="activeWarnings.length" class="warning-strip">{{ activeWarnings.join(' ') }}</p>
 
@@ -203,30 +203,15 @@
       :count-panels="disciplineCountPanels"
       :count-swing-panels="disciplineCountSwingPanels"
       :exact-count-panels="disciplineExactCountPanels"
+      @select-point="openSelectedPitch"
     />
 
-    <Teleport to="body">
-      <div v-if="videoModalOpen" class="video-modal-backdrop" @click.self="videoModalOpen = false">
-        <section class="video-modal" role="dialog" aria-modal="true" aria-label="Selected pitch video">
-          <header>
-            <div>
-              <h2>Selected Pitch Video</h2>
-              <p>{{ selectedPitchLabel }}</p>
-            </div>
-            <button type="button" aria-label="Close video" @click="videoModalOpen = false">x</button>
-          </header>
-          <PitchVideoPlayer v-if="selectedPitchVideoUrl" :url="selectedPitchVideoUrl" />
-          <footer>
-            <a :href="selectedPitchVideoUrl" target="_blank" rel="noreferrer">Open in Baseball Savant</a>
-          </footer>
-        </section>
-      </div>
-    </Teleport>
+    <PitchVideoDialog v-model:open="videoModalOpen" :url="selectedPitchVideoUrl" title="Selected Pitch Video" :description="selectedPitchLabel" />
   </main>
 </template>
 
 <script setup lang="ts">
-import PitchVideoPlayer from '~/components/charts/PitchVideoPlayer.vue'
+import PitchVideoDialog from '~/components/charts/PitchVideoDialog.vue'
 import type { AnalysisResponse, PersonalOverviewResponse, StaminaCommandRetentionResponse, StaminaGameStatesResponse, StaminaPhysicalStabilityResponse, TablePayload } from '~/types/api'
 
 const filters = useAnalysisFilters()

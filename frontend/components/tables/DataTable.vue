@@ -1,5 +1,5 @@
 <template>
-  <section class="data-table-wrap">
+  <section class="data-table-wrap" :class="{ 'data-table--research': density === 'research' }" :style="density === 'research' ? researchTableDensity : undefined">
     <header v-if="title" class="table-header">
       <div class="table-title-group">
         <h2>{{ title }}</h2>
@@ -96,9 +96,11 @@
 <script setup lang="ts">
 import type { TablePayload } from '~/types/api'
 import { performanceColorStyle } from '~/utils/performanceColor'
+import { researchTableDensity } from '~/utils/tableDensity'
 
 const props = withDefaults(defineProps<{
   title?: string
+  density?: 'default' | 'research'
   table?: TablePayload
   maxRows?: number
   linkColumn?: string
@@ -116,6 +118,7 @@ const props = withDefaults(defineProps<{
   emptyText?: string
 }>(), {
   title: '',
+  density: 'default',
   table: undefined,
   maxRows: 12,
   linkColumn: '',
@@ -286,6 +289,10 @@ function isPercentileColumn(column: { key: string; label: string }, value: numbe
 </script>
 
 <style scoped>
+.data-table--research table { font-size: var(--research-font-size); }
+.data-table--research td { height: var(--research-row-height); box-sizing: border-box; padding: var(--research-cell-padding); }
+.data-table--research th { font-size: var(--research-header-size); padding: var(--research-cell-padding); }
+
 .data-table-wrap {
   min-width: 0;
   border: 1px solid var(--color-border);
