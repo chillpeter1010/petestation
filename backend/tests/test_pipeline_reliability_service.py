@@ -59,6 +59,7 @@ def test_retry_selection_keeps_only_retryable_steps_and_freshness() -> None:
     assert daily_update._selected_steps(args, previous) == [
         "pitch_data",
         "stamina_dataset",
+        "batter_similarity_artifacts",
         "data_freshness",
     ]
 
@@ -122,3 +123,18 @@ def test_daily_pipeline_continues_unrelated_steps_after_failure(monkeypatch, tmp
     assert state["steps"]["pitch_data"]["status"] == "failed"
     assert state["steps"]["video_lookup"]["status"] == "completed"
     assert state["steps"]["data_freshness"]["status"] == "completed"
+
+
+def test_similarity_refresh_still_runs_after_optional_source_failure(monkeypatch,tmp_path):
+    executed=[]
+    def run_step(name,year):
+        executed.append(name)
+        if name=='batter_supplement_sources':raise ConnectionError('DNS failure')
+        return dict(status='current',year=year)
+    monkeypatch.setattr(daily_update.settings,'data_dir',tmp_path)
+    monkeypatch.setattr(daily_update,'run_daily_pipeline_step',run_step)
+    monkeypatch.setattr(sys,'argv',['daily_update.py','--year','2026','--step','batter_supplement_sources','--step','batter_direction_labels'])
+    assert daily_update.main()==1
+    assert executed==['batter_supplement_sources','batter_direction_labels','batter_similarity_artifacts']
+    state=json.loads(reliability.daily_state_path(tmp_path).read_text(encoding='utf-8'))
+    assert state['steps']['batter_similarity_artifacts']['status']=='completed'

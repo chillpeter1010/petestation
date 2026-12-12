@@ -33,6 +33,7 @@ const stations: LabStation[] = [
     {kicker:'Research roadmap · 規劃中',title:'Pitcher Decision Lab',description:'換投決策與預警研究：資料補齊、xWPA／xRE24、模型驗證與單場儀表板規劃。',to:'/lab/decision-support'},
     {kicker:'Player archetypes',title:'Pitcher Tag Lab',description:'Arsenal, arm slot, command, Pronation/Supination, batter-side usage, and sample support.',to:'/lab/tags',accent:'tags'},
     {kicker:'Cross-metric research',title:'Pitcher Regression',description:'共用回歸工作台、投手被打表現與資料支持量。',to:'/lab/pitcher-metrics'},
+    {kicker:'Player similarity',title:'Pitcher Similarity',description:'整季球路形狀與同名球種配對、觀察旋轉／姿態、球路細分類及支持量。',to:'/pitcher-similarity'},
     {kicker:'Temporal prediction',title:'Pitcher ML 預測實驗',description:'固定歷史時間切分、受控背景工作與模型比較。',to:'/lab/pitcher-ml'},
     {kicker:'Starter',title:'Starter Fatigue Lab',description:'Pregame readiness, inning fatigue, PA trends, and starter game trials.',to:'/rotation/fatigue-lab'},
     {kicker:'Reliever',title:'Bullpen Fatigue Lab',description:'Recent workload, rest context, leverage, and bullpen readiness.',to:'/rotation/reliever-fatigue-lab'},
@@ -44,6 +45,7 @@ const stations: LabStation[] = [
     {kicker:'Workload quality',title:'Stamina Lab',description:'Observed game stamina, coverage, reliability, and frozen research contracts.',to:'/lab/stamina'},
     {kicker:'Performance state',title:'Performance State Lab',description:'Collapse and rebound forecasts, shadow layers, and player timelines.',to:'/lab/performance-state'}]},
   { value:'batter',label:'Batter',kicker:'Decisions & contact',title:'Batter Lab',description:'Swing decisions, bat-to-ball execution, pitch-quality response, and hitter archetypes.',modules:[
+    {kicker:'Player similarity',title:'Batter Similarity',description:'紀律、擊球、方向、揮棒、Timing與產出分開比較，保留來源支持與差異。',to:'/batters/lab/similarity'},
     {kicker:'Cross-metric research',title:'Batter Regression',description:'Explore compatible season metrics with source support, missingness and shared regression tools.',to:'/batters/lab/regression'},
     {kicker:'Temporal prediction',title:'Batter ML 預測實驗',description:'固定歷史時間切分、受控背景工作與模型比較。',to:'/batters/lab/ml'},
     {kicker:'Batted-ball shape',title:'Batted Ball Profile',description:'All-BBE type and direction distributions with official season references.',to:'/batters/lab/batted-ball'},

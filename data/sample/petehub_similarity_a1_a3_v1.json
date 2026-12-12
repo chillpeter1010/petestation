@@ -1,0 +1,951 @@
+{
+  "checkpoint_before_work": "cfff505fbfa67dbf6babdc7fe99ce08f8300495e",
+  "checks": {
+    "actual_reference_scopes": "6 years x 5 scopes = 30 available references, three deterministic profile comparisons each",
+    "focused_pytest": "21 passed",
+    "legacy_ast": "11 original functions unchanged; loader and training never run"
+  },
+  "contract_sha256": "cd7f9666c04d2dd35e0c59a64c7b580c4195a94e0aa86d31a4d562efc9f6b052",
+  "date": "2026-12-05",
+  "legacy_evidence_sha256": "2df7ff040212bb741d59f29588ba408a35e19727f2f986e823ebc052da5e0a81",
+  "limitations": [
+    "Exact frozen numerical algorithm on the new shared A2 cohort; NOT end-to-end parity with the old loader.",
+    "A2 scope/identity/team/complete-core aggregation differ from the old live loader; no historical full-pool ranking certification.",
+    "ML Active Spin left unavailable; no calibrator trained. Old missing-term and unmatched-shape behavior intentionally preserved.",
+    "Current revised local data and current numerical runtime, not original historical as-of data.",
+    "Baseline rankings use a bounded representative candidate cohort, not whole-league top matches.",
+    "Reference availability and arithmetic checks do not certify player ranking quality, stability, UI or browser performance.",
+    "Inventory is descriptive over revised 2021-2026 data; no model fitting or Decision holdout use.",
+    "No routes, UI, browser, server restart, download or automatic training added."
+  ],
+  "runtime": {
+    "duckdb": "1.5.5",
+    "numpy": "2.5.2",
+    "pandas": "3.0.5",
+    "scipy": "1.18.0"
+  },
+  "sources": {
+    "backend/app/services/similarity_core.py": "a3d1d84de54a7577ae09152564449886901b6879088a4625f7a1f72143d18464",
+    "backend/app/services/similarity_data.py": "084ea91aacff0ac48d661796e9862e67a960045b9ac53d34a1296983d9509f7e",
+    "backend/app/services/similarity_legacy_v1.py": "ffaf71604ee516c144e008b9b4a5094aeeeafa6b287f91dee20a17fe84f0019d",
+    "backend/scripts/audit_similarity_inventory.py": "5cd3d2e0409c9bd104ffb457c69ab658f184d48683f8ded5a36699fe274cb184",
+    "backend/scripts/check_similarity_references.py": "fad41225fbb3214238ec8ea6b20b1e0dadada2b3b62b2acfaeb691d065de63cb",
+    "backend/scripts/export_similarity_foundation.py": "349a0efd82752f021c1d18db8e699c762c28ed4b98bf7b43663a0e5e76b55658",
+    "backend/scripts/freeze_similarity_legacy.py": "68bf33c5ffe090727cb8e8949da4eba23fa7071d4545b4800d1d5675f9cc2332",
+    "backend/tests/test_similarity_foundation.py": "2b3b14a7bed337a9c88cd45b1b23b15ad56bdde683e4ca11a15a1644cc663ab1"
+  },
+  "status": {
+    "A1": "done_source_only",
+    "A2": "done_source_only",
+    "A3": "done_source_only",
+    "B1": "not_started",
+    "ui": "no_new_surface"
+  },
+  "timezone": "Asia/Taipei",
+  "version": "petehub_similarity_a1_a3_v1",
+  "years": [
+    {
+      "audit": {
+        "conflicting_analysis_identity_rows": 0,
+        "deduplicated_rows": 712320,
+        "eligible_players": 719,
+        "eligible_profiles": 2639,
+        "exact_duplicate_rows": 0,
+        "invalid_identity_rows": 0,
+        "players": 909,
+        "profiles": 4171,
+        "raw_tracking_n": {
+          "arm_angle": 687196,
+          "extension": 708570,
+          "hb_in": 709484,
+          "ivb_in": 709485,
+          "release_x": 709276,
+          "release_y": 709276,
+          "release_z": 709276,
+          "rpm": 706848,
+          "spin_axis": 706848,
+          "velocity": 709486
+        },
+        "regular_rows_all_years": 712320,
+        "regular_rows_in_year": 712320,
+        "source_rows": 712320
+      },
+      "coverage_sha256": "d7f8ef5eb455ef2ebbbc8aafe0885958679b94bc28cfd01bfe615849c3cff992",
+      "dataset_version": "5a80b1dc98b6ce174caf6d4566339dc562d64caa8ac7cfd94c519f7ea14e91ae",
+      "features": {
+        "arm_angle": {
+          "eligible_profiles_with_value": 2639,
+          "profiles_with_value": 3767
+        },
+        "arm_side_hb_in": {
+          "eligible_profiles_with_value": 2639,
+          "profiles_with_value": 3778
+        },
+        "direction_deviation": {
+          "eligible_profiles_with_value": 2639,
+          "profiles_with_value": 3777
+        },
+        "extension": {
+          "eligible_profiles_with_value": 2639,
+          "profiles_with_value": 3778
+        },
+        "hb_in": {
+          "eligible_profiles_with_value": 2639,
+          "profiles_with_value": 3778
+        },
+        "ivb_in": {
+          "eligible_profiles_with_value": 2639,
+          "profiles_with_value": 3778
+        },
+        "ml_active_spin": {
+          "eligible_profiles_with_value": 0,
+          "profiles_with_value": 0
+        },
+        "observed_direction": {
+          "eligible_profiles_with_value": 2639,
+          "profiles_with_value": 3778
+        },
+        "release_x": {
+          "eligible_profiles_with_value": 2639,
+          "profiles_with_value": 3778
+        },
+        "release_y": {
+          "eligible_profiles_with_value": 2639,
+          "profiles_with_value": 3778
+        },
+        "release_z": {
+          "eligible_profiles_with_value": 2639,
+          "profiles_with_value": 3778
+        },
+        "rpm": {
+          "eligible_profiles_with_value": 2639,
+          "profiles_with_value": 3777
+        },
+        "spin_direction": {
+          "eligible_profiles_with_value": 2639,
+          "profiles_with_value": 3777
+        },
+        "velocity": {
+          "eligible_profiles_with_value": 2639,
+          "profiles_with_value": 3778
+        }
+      },
+      "reference_checks": [
+        {
+          "excluded": {
+            "below_core_eligibility": 1532,
+            "different_throwing_hand": 739
+          },
+          "mode": "core_R",
+          "profiles": 1900,
+          "reference_id": "36f18def3948496c5ff63acc2bd3aff84f995a8c77327c2e84a52357633b42a7",
+          "state": "available"
+        },
+        {
+          "excluded": {
+            "below_core_eligibility": 1532,
+            "different_throwing_hand": 1900
+          },
+          "mode": "core_L",
+          "profiles": 739,
+          "reference_id": "9914ef2b7f3e8a41fe8cb092c06405acc86f7c5ca2b9ccabff2fb72740900165",
+          "state": "available"
+        },
+        {
+          "excluded": {
+            "below_core_eligibility": 1532
+          },
+          "mode": "core_arm_side",
+          "profiles": 2639,
+          "reference_id": "a4cf799636636b363cf0fe4ce74b2a17a5ae5ba13cac6ac09c0be1c35080b520",
+          "state": "available"
+        },
+        {
+          "excluded": {
+            "below_core_eligibility": 1532,
+            "insufficient_support:rpm": 2
+          },
+          "mode": "spin_observed",
+          "profiles": 2637,
+          "reference_id": "a1cc1a73fc8eeb14226c4af254edcfe5d8a7a79a159881c9de1e09361320f54f",
+          "state": "available"
+        },
+        {
+          "excluded": {
+            "below_core_eligibility": 1532,
+            "different_throwing_hand": 739,
+            "insufficient_support:arm_angle": 46
+          },
+          "mode": "pose",
+          "profiles": 1854,
+          "reference_id": "25e44a9b8443fe5074e6cc6eca07c63c0769982194856150c069d916f44750c5",
+          "state": "available"
+        }
+      ],
+      "reference_checks_sha256": "51fd65bffe0e8b35abc0776c6f99cab10d278c0480eddf77e1ef365449878e23",
+      "unadmitted_sources": [
+        {
+          "path": "C:\\intern\\project_transfer\\data\\MLB2021\\mlb_2021_active-spin.csv",
+          "reason": "No local official aggregate; no fetch attempted",
+          "state": "missing"
+        }
+      ],
+      "year": 2021
+    },
+    {
+      "audit": {
+        "conflicting_analysis_identity_rows": 0,
+        "deduplicated_rows": 710210,
+        "eligible_players": 693,
+        "eligible_profiles": 2593,
+        "exact_duplicate_rows": 0,
+        "invalid_identity_rows": 0,
+        "players": 871,
+        "profiles": 3953,
+        "raw_tracking_n": {
+          "arm_angle": 703945,
+          "extension": 707130,
+          "hb_in": 708106,
+          "ivb_in": 708116,
+          "release_x": 708117,
+          "release_y": 708117,
+          "release_z": 708117,
+          "rpm": 706259,
+          "spin_axis": 706220,
+          "velocity": 708117
+        },
+        "regular_rows_all_years": 710210,
+        "regular_rows_in_year": 710210,
+        "source_rows": 710210
+      },
+      "coverage_sha256": "0630c913a0632d936cf6662bae3acffc7f5b9e9f35218a35d2168a8f345622de",
+      "dataset_version": "bf167e9ce2e8f8016976c8cf2036641991cffdca2c3aa432c00c6d882d3b0d4a",
+      "features": {
+        "arm_angle": {
+          "eligible_profiles_with_value": 2593,
+          "profiles_with_value": 3637
+        },
+        "arm_side_hb_in": {
+          "eligible_profiles_with_value": 2593,
+          "profiles_with_value": 3640
+        },
+        "direction_deviation": {
+          "eligible_profiles_with_value": 2593,
+          "profiles_with_value": 3639
+        },
+        "extension": {
+          "eligible_profiles_with_value": 2593,
+          "profiles_with_value": 3640
+        },
+        "hb_in": {
+          "eligible_profiles_with_value": 2593,
+          "profiles_with_value": 3640
+        },
+        "ivb_in": {
+          "eligible_profiles_with_value": 2593,
+          "profiles_with_value": 3640
+        },
+        "ml_active_spin": {
+          "eligible_profiles_with_value": 0,
+          "profiles_with_value": 0
+        },
+        "observed_direction": {
+          "eligible_profiles_with_value": 2593,
+          "profiles_with_value": 3640
+        },
+        "release_x": {
+          "eligible_profiles_with_value": 2593,
+          "profiles_with_value": 3640
+        },
+        "release_y": {
+          "eligible_profiles_with_value": 2593,
+          "profiles_with_value": 3640
+        },
+        "release_z": {
+          "eligible_profiles_with_value": 2593,
+          "profiles_with_value": 3640
+        },
+        "rpm": {
+          "eligible_profiles_with_value": 2593,
+          "profiles_with_value": 3639
+        },
+        "spin_direction": {
+          "eligible_profiles_with_value": 2593,
+          "profiles_with_value": 3639
+        },
+        "velocity": {
+          "eligible_profiles_with_value": 2593,
+          "profiles_with_value": 3640
+        }
+      },
+      "reference_checks": [
+        {
+          "excluded": {
+            "below_core_eligibility": 1360,
+            "different_throwing_hand": 672
+          },
+          "mode": "core_R",
+          "profiles": 1921,
+          "reference_id": "3bd007b9f18cdaebff0bbb2125d783fc01251f3656eedada1c7776b49f1287f7",
+          "state": "available"
+        },
+        {
+          "excluded": {
+            "below_core_eligibility": 1360,
+            "different_throwing_hand": 1921
+          },
+          "mode": "core_L",
+          "profiles": 672,
+          "reference_id": "a94417a39f3fd1dbe3fc87fa5257a14e21420f771e93ace6d83e17b8af27ee37",
+          "state": "available"
+        },
+        {
+          "excluded": {
+            "below_core_eligibility": 1360
+          },
+          "mode": "core_arm_side",
+          "profiles": 2593,
+          "reference_id": "acdad5a974d67d55a5ecad3930ae1ad74b2a80591df0fac3786e82f8d5c604e9",
+          "state": "available"
+        },
+        {
+          "excluded": {
+            "below_core_eligibility": 1360,
+            "insufficient_support:rpm": 3
+          },
+          "mode": "spin_observed",
+          "profiles": 2590,
+          "reference_id": "9c27182245ed78661943a32254556145c93d0d0311773c84af7cdf89445cfc7a",
+          "state": "available"
+        },
+        {
+          "excluded": {
+            "below_core_eligibility": 1360,
+            "different_throwing_hand": 672,
+            "insufficient_support:arm_angle": 4
+          },
+          "mode": "pose",
+          "profiles": 1917,
+          "reference_id": "0496b84a2b09122eee2fb08c32018b7105b13204b35c2f11f2b0d94ff89f6cbe",
+          "state": "available"
+        }
+      ],
+      "reference_checks_sha256": "1209e87113351999001218d4da573d5f7daf5fb2a3c0ef5f196ddc46ae5ebb88",
+      "unadmitted_sources": [
+        {
+          "path": "C:\\intern\\project_transfer\\data\\MLB2022\\mlb_2022_active-spin.csv",
+          "reason": "No local official aggregate; no fetch attempted",
+          "state": "missing"
+        }
+      ],
+      "year": 2022
+    },
+    {
+      "audit": {
+        "conflicting_analysis_identity_rows": 0,
+        "deduplicated_rows": 720684,
+        "eligible_players": 698,
+        "eligible_profiles": 2734,
+        "exact_duplicate_rows": 0,
+        "invalid_identity_rows": 0,
+        "players": 863,
+        "profiles": 4326,
+        "raw_tracking_n": {
+          "arm_angle": 711134,
+          "extension": 716775,
+          "hb_in": 717835,
+          "ivb_in": 717835,
+          "release_x": 717835,
+          "release_y": 717835,
+          "release_z": 717835,
+          "rpm": 713765,
+          "spin_axis": 713765,
+          "velocity": 717838
+        },
+        "regular_rows_all_years": 720684,
+        "regular_rows_in_year": 720684,
+        "source_rows": 720684
+      },
+      "coverage_sha256": "d82e2a1b124fd925208b851d088053f3f24817cc888b7275da077b4116098e54",
+      "dataset_version": "83855fde44f95f2a631ab00f00d8dd1010f176997ad5cd5b66c8ada892f62bc2",
+      "features": {
+        "arm_angle": {
+          "eligible_profiles_with_value": 2734,
+          "profiles_with_value": 3770
+        },
+        "arm_side_hb_in": {
+          "eligible_profiles_with_value": 2734,
+          "profiles_with_value": 3899
+        },
+        "direction_deviation": {
+          "eligible_profiles_with_value": 2734,
+          "profiles_with_value": 3871
+        },
+        "extension": {
+          "eligible_profiles_with_value": 2734,
+          "profiles_with_value": 3872
+        },
+        "hb_in": {
+          "eligible_profiles_with_value": 2734,
+          "profiles_with_value": 3899
+        },
+        "ivb_in": {
+          "eligible_profiles_with_value": 2734,
+          "profiles_with_value": 3899
+        },
+        "ml_active_spin": {
+          "eligible_profiles_with_value": 0,
+          "profiles_with_value": 0
+        },
+        "observed_direction": {
+          "eligible_profiles_with_value": 2734,
+          "profiles_with_value": 3899
+        },
+        "release_x": {
+          "eligible_profiles_with_value": 2734,
+          "profiles_with_value": 3899
+        },
+        "release_y": {
+          "eligible_profiles_with_value": 2734,
+          "profiles_with_value": 3899
+        },
+        "release_z": {
+          "eligible_profiles_with_value": 2734,
+          "profiles_with_value": 3899
+        },
+        "rpm": {
+          "eligible_profiles_with_value": 2734,
+          "profiles_with_value": 3871
+        },
+        "spin_direction": {
+          "eligible_profiles_with_value": 2734,
+          "profiles_with_value": 3871
+        },
+        "velocity": {
+          "eligible_profiles_with_value": 2734,
+          "profiles_with_value": 3899
+        }
+      },
+      "reference_checks": [
+        {
+          "excluded": {
+            "below_core_eligibility": 1592,
+            "different_throwing_hand": 720
+          },
+          "mode": "core_R",
+          "profiles": 2014,
+          "reference_id": "14d8e3813273669031eeb860159baf217d345348547549b42e707ef31553b5d4",
+          "state": "available"
+        },
+        {
+          "excluded": {
+            "below_core_eligibility": 1592,
+            "different_throwing_hand": 2014
+          },
+          "mode": "core_L",
+          "profiles": 720,
+          "reference_id": "d7835d85457728c9647e807786866e65cd82451cd49447c2c30556e2d59fe197",
+          "state": "available"
+        },
+        {
+          "excluded": {
+            "below_core_eligibility": 1592
+          },
+          "mode": "core_arm_side",
+          "profiles": 2734,
+          "reference_id": "86e006cf46ed946903290ebf5819b820d949ad267dcb157d4daeb9ed9a6ae476",
+          "state": "available"
+        },
+        {
+          "excluded": {
+            "below_core_eligibility": 1592,
+            "insufficient_support:rpm": 1
+          },
+          "mode": "spin_observed",
+          "profiles": 2733,
+          "reference_id": "dc38453e19f7d2facdbe0999baf335c55b9719cb0e75c4619838e4d4fce6f99a",
+          "state": "available"
+        },
+        {
+          "excluded": {
+            "below_core_eligibility": 1592,
+            "different_throwing_hand": 720,
+            "insufficient_support:arm_angle": 6
+          },
+          "mode": "pose",
+          "profiles": 2008,
+          "reference_id": "57f5cef7ecad714cde534f780fbcac757c11adc7a6256be9e951d0242b283501",
+          "state": "available"
+        }
+      ],
+      "reference_checks_sha256": "0682f33361eb731bed228207c75bab66600e56ff72eb2c8b2ac5d028ecb2b95f",
+      "unadmitted_sources": [
+        {
+          "path": "C:\\intern\\project_transfer\\data\\MLB2023\\mlb_2023_active-spin.csv",
+          "reason": "No local official aggregate; no fetch attempted",
+          "state": "missing"
+        }
+      ],
+      "year": 2023
+    },
+    {
+      "audit": {
+        "conflicting_analysis_identity_rows": 0,
+        "deduplicated_rows": 711899,
+        "eligible_players": 693,
+        "eligible_profiles": 2782,
+        "exact_duplicate_rows": 0,
+        "invalid_identity_rows": 0,
+        "players": 855,
+        "profiles": 4316,
+        "raw_tracking_n": {
+          "arm_angle": 706209,
+          "extension": 708317,
+          "hb_in": 709318,
+          "ivb_in": 709318,
+          "release_x": 709318,
+          "release_y": 709318,
+          "release_z": 709318,
+          "rpm": 705919,
+          "spin_axis": 705919,
+          "velocity": 709321
+        },
+        "regular_rows_all_years": 711899,
+        "regular_rows_in_year": 711899,
+        "source_rows": 711899
+      },
+      "coverage_sha256": "72c71f5b6f561e580edc41065be80319e8b9b8fce850cf95a6cb6aeba344437c",
+      "dataset_version": "6733196bd784a28eb9bd57206b2ec16144d9f00ead679667ad864e47dd28c6c9",
+      "features": {
+        "arm_angle": {
+          "eligible_profiles_with_value": 2782,
+          "profiles_with_value": 3836
+        },
+        "arm_side_hb_in": {
+          "eligible_profiles_with_value": 2782,
+          "profiles_with_value": 3920
+        },
+        "direction_deviation": {
+          "eligible_profiles_with_value": 2782,
+          "profiles_with_value": 3907
+        },
+        "extension": {
+          "eligible_profiles_with_value": 2782,
+          "profiles_with_value": 3910
+        },
+        "hb_in": {
+          "eligible_profiles_with_value": 2782,
+          "profiles_with_value": 3920
+        },
+        "ivb_in": {
+          "eligible_profiles_with_value": 2782,
+          "profiles_with_value": 3920
+        },
+        "ml_active_spin": {
+          "eligible_profiles_with_value": 0,
+          "profiles_with_value": 0
+        },
+        "observed_direction": {
+          "eligible_profiles_with_value": 2782,
+          "profiles_with_value": 3920
+        },
+        "release_x": {
+          "eligible_profiles_with_value": 2782,
+          "profiles_with_value": 3920
+        },
+        "release_y": {
+          "eligible_profiles_with_value": 2782,
+          "profiles_with_value": 3920
+        },
+        "release_z": {
+          "eligible_profiles_with_value": 2782,
+          "profiles_with_value": 3920
+        },
+        "rpm": {
+          "eligible_profiles_with_value": 2782,
+          "profiles_with_value": 3907
+        },
+        "spin_direction": {
+          "eligible_profiles_with_value": 2782,
+          "profiles_with_value": 3907
+        },
+        "velocity": {
+          "eligible_profiles_with_value": 2782,
+          "profiles_with_value": 3920
+        }
+      },
+      "reference_checks": [
+        {
+          "excluded": {
+            "below_core_eligibility": 1534,
+            "different_throwing_hand": 728
+          },
+          "mode": "core_R",
+          "profiles": 2054,
+          "reference_id": "f06cba0d5334aa12a8f48f2093a3ba9729fdc21733607e368610fd7cddca4790",
+          "state": "available"
+        },
+        {
+          "excluded": {
+            "below_core_eligibility": 1534,
+            "different_throwing_hand": 2054
+          },
+          "mode": "core_L",
+          "profiles": 728,
+          "reference_id": "93c407336772777bf46aaff5d1f00824cf9e93f2e0f5f15159e8f30a52635cce",
+          "state": "available"
+        },
+        {
+          "excluded": {
+            "below_core_eligibility": 1534
+          },
+          "mode": "core_arm_side",
+          "profiles": 2782,
+          "reference_id": "cef7f4b97174d4c04e82e2d840ec11947ebbf845f817387588167969a909b4af",
+          "state": "available"
+        },
+        {
+          "excluded": {
+            "below_core_eligibility": 1534,
+            "insufficient_support:rpm": 4
+          },
+          "mode": "spin_observed",
+          "profiles": 2778,
+          "reference_id": "6c25155339e469dd8bea3172896a2612e48d89b3d5b0522059f735c9c933c9a0",
+          "state": "available"
+        },
+        {
+          "excluded": {
+            "below_core_eligibility": 1534,
+            "different_throwing_hand": 728,
+            "insufficient_support:arm_angle": 1
+          },
+          "mode": "pose",
+          "profiles": 2053,
+          "reference_id": "47d8d0ca65ebb6bc529e4c63881fbeee557a8293ace95aaef2674accc84568d6",
+          "state": "available"
+        }
+      ],
+      "reference_checks_sha256": "81698b1f792dc9aebd0dbffa9b03f41fe833ea9db67c927c82f60f4c519b9364",
+      "unadmitted_sources": [
+        {
+          "path": "C:\\intern\\project_transfer\\data\\MLB2024\\mlb_2024_active-spin.csv",
+          "reason": "No local official aggregate; no fetch attempted",
+          "state": "missing"
+        }
+      ],
+      "year": 2024
+    },
+    {
+      "audit": {
+        "conflicting_analysis_identity_rows": 0,
+        "deduplicated_rows": 712528,
+        "eligible_players": 706,
+        "eligible_profiles": 2901,
+        "exact_duplicate_rows": 0,
+        "invalid_identity_rows": 0,
+        "players": 873,
+        "profiles": 4408,
+        "raw_tracking_n": {
+          "arm_angle": 708797,
+          "extension": 709872,
+          "hb_in": 709831,
+          "ivb_in": 709964,
+          "release_x": 709965,
+          "release_y": 709965,
+          "release_z": 709965,
+          "rpm": 708196,
+          "spin_axis": 708193,
+          "velocity": 709968
+        },
+        "regular_rows_all_years": 712528,
+        "regular_rows_in_year": 712528,
+        "source_rows": 712528
+      },
+      "coverage_sha256": "9b1092f73ffce0e851425cbe53397bdf8fbc3a3c5c5b5f04a953a3d206089866",
+      "dataset_version": "1522aecf91d2561db113f4a0f9dd856a17f98a69c4100d1f437c3ef790cc6069",
+      "features": {
+        "arm_angle": {
+          "eligible_profiles_with_value": 2901,
+          "profiles_with_value": 3940
+        },
+        "arm_side_hb_in": {
+          "eligible_profiles_with_value": 2901,
+          "profiles_with_value": 3991
+        },
+        "direction_deviation": {
+          "eligible_profiles_with_value": 2901,
+          "profiles_with_value": 3979
+        },
+        "extension": {
+          "eligible_profiles_with_value": 2901,
+          "profiles_with_value": 3981
+        },
+        "hb_in": {
+          "eligible_profiles_with_value": 2901,
+          "profiles_with_value": 3991
+        },
+        "ivb_in": {
+          "eligible_profiles_with_value": 2901,
+          "profiles_with_value": 3991
+        },
+        "ml_active_spin": {
+          "eligible_profiles_with_value": 0,
+          "profiles_with_value": 0
+        },
+        "observed_direction": {
+          "eligible_profiles_with_value": 2901,
+          "profiles_with_value": 3991
+        },
+        "release_x": {
+          "eligible_profiles_with_value": 2901,
+          "profiles_with_value": 3991
+        },
+        "release_y": {
+          "eligible_profiles_with_value": 2901,
+          "profiles_with_value": 3991
+        },
+        "release_z": {
+          "eligible_profiles_with_value": 2901,
+          "profiles_with_value": 3991
+        },
+        "rpm": {
+          "eligible_profiles_with_value": 2901,
+          "profiles_with_value": 3979
+        },
+        "spin_direction": {
+          "eligible_profiles_with_value": 2901,
+          "profiles_with_value": 3979
+        },
+        "velocity": {
+          "eligible_profiles_with_value": 2901,
+          "profiles_with_value": 3991
+        }
+      },
+      "reference_checks": [
+        {
+          "excluded": {
+            "below_core_eligibility": 1507,
+            "different_throwing_hand": 735
+          },
+          "mode": "core_R",
+          "profiles": 2166,
+          "reference_id": "46bb4513f0d7e8c1de434c3296711f2b191e8138e0f47dd625a0eed0fa3d592b",
+          "state": "available"
+        },
+        {
+          "excluded": {
+            "below_core_eligibility": 1507,
+            "different_throwing_hand": 2166
+          },
+          "mode": "core_L",
+          "profiles": 735,
+          "reference_id": "b26028d0f1fefae32b7029b8319b9eb3cb6f71d0ba6e8264256e2df48cd2f05c",
+          "state": "available"
+        },
+        {
+          "excluded": {
+            "below_core_eligibility": 1507
+          },
+          "mode": "core_arm_side",
+          "profiles": 2901,
+          "reference_id": "99276d86d031db180bfdcb8c7759f9106e8ce9328dfe07c247cda036bc4533f7",
+          "state": "available"
+        },
+        {
+          "excluded": {
+            "below_core_eligibility": 1507,
+            "insufficient_support:rpm": 2
+          },
+          "mode": "spin_observed",
+          "profiles": 2899,
+          "reference_id": "5cf656f125e4460f60be7d0b751035908f3a3ec329247a959bc6a5ff51446a07",
+          "state": "available"
+        },
+        {
+          "excluded": {
+            "below_core_eligibility": 1507,
+            "different_throwing_hand": 735,
+            "insufficient_support:arm_angle": 1
+          },
+          "mode": "pose",
+          "profiles": 2165,
+          "reference_id": "8a03c0161a3b47c9e62d389f8dd0dd057b5ae5b1f916989016ee1e483d2683f7",
+          "state": "available"
+        }
+      ],
+      "reference_checks_sha256": "be62f4d1be5fd8aead18f2fd7adbb1cf3450957cf352350e04fcdd76d284c0b3",
+      "unadmitted_sources": [
+        {
+          "path": "C:\\intern\\project_transfer\\data\\MLB2025\\mlb_2025_active-spin.csv",
+          "reason": "No local official aggregate; no fetch attempted",
+          "state": "missing"
+        }
+      ],
+      "year": 2025
+    },
+    {
+      "audit": {
+        "conflicting_analysis_identity_rows": 0,
+        "deduplicated_rows": 716792,
+        "eligible_players": 706,
+        "eligible_profiles": 3033,
+        "exact_duplicate_rows": 0,
+        "invalid_identity_rows": 0,
+        "players": 868,
+        "profiles": 4513,
+        "raw_tracking_n": {
+          "arm_angle": 711971,
+          "extension": 713451,
+          "hb_in": 714125,
+          "ivb_in": 714125,
+          "release_x": 714126,
+          "release_y": 714126,
+          "release_z": 714126,
+          "rpm": 712950,
+          "spin_axis": 712953,
+          "velocity": 714124
+        },
+        "regular_rows_all_years": 716792,
+        "regular_rows_in_year": 716792,
+        "source_rows": 716792
+      },
+      "coverage_sha256": "ced973e7fe24d60fa86c794bb48aa64e0b7b2ff1efe812c4ab238eb0c09dffa3",
+      "dataset_version": "3963f00691b5035874af09d205d2b7b35b69ae995898cac9a8b6e66ca279e01a",
+      "features": {
+        "arm_angle": {
+          "eligible_profiles_with_value": 3033,
+          "profiles_with_value": 4063
+        },
+        "arm_side_hb_in": {
+          "eligible_profiles_with_value": 3033,
+          "profiles_with_value": 4092
+        },
+        "direction_deviation": {
+          "eligible_profiles_with_value": 3033,
+          "profiles_with_value": 4085
+        },
+        "extension": {
+          "eligible_profiles_with_value": 3033,
+          "profiles_with_value": 4088
+        },
+        "hb_in": {
+          "eligible_profiles_with_value": 3033,
+          "profiles_with_value": 4092
+        },
+        "ivb_in": {
+          "eligible_profiles_with_value": 3033,
+          "profiles_with_value": 4092
+        },
+        "ml_active_spin": {
+          "eligible_profiles_with_value": 0,
+          "profiles_with_value": 0
+        },
+        "observed_direction": {
+          "eligible_profiles_with_value": 3033,
+          "profiles_with_value": 4092
+        },
+        "release_x": {
+          "eligible_profiles_with_value": 3033,
+          "profiles_with_value": 4092
+        },
+        "release_y": {
+          "eligible_profiles_with_value": 3033,
+          "profiles_with_value": 4092
+        },
+        "release_z": {
+          "eligible_profiles_with_value": 3033,
+          "profiles_with_value": 4092
+        },
+        "rpm": {
+          "eligible_profiles_with_value": 3033,
+          "profiles_with_value": 4085
+        },
+        "spin_direction": {
+          "eligible_profiles_with_value": 3033,
+          "profiles_with_value": 4085
+        },
+        "velocity": {
+          "eligible_profiles_with_value": 3033,
+          "profiles_with_value": 4092
+        }
+      },
+      "reference_checks": [
+        {
+          "excluded": {
+            "below_core_eligibility": 1480,
+            "different_throwing_hand": 894
+          },
+          "mode": "core_R",
+          "profiles": 2139,
+          "reference_id": "9c13cd6cd8d4d4a6d7daabf84b83da0a4fb1c3c8abf873673e7d35ff5e170650",
+          "state": "available"
+        },
+        {
+          "excluded": {
+            "below_core_eligibility": 1480,
+            "different_throwing_hand": 2139
+          },
+          "mode": "core_L",
+          "profiles": 894,
+          "reference_id": "cf5459e96b62f608f7ba3d0f548b701f93247aaba3182cfdb193e44b2dedd5a3",
+          "state": "available"
+        },
+        {
+          "excluded": {
+            "below_core_eligibility": 1480
+          },
+          "mode": "core_arm_side",
+          "profiles": 3033,
+          "reference_id": "16cf646301d82df12a00827ee329745d41717383492804cd76b1456006c8e930",
+          "state": "available"
+        },
+        {
+          "excluded": {
+            "below_core_eligibility": 1480,
+            "insufficient_support:rpm": 1
+          },
+          "mode": "spin_observed",
+          "profiles": 3032,
+          "reference_id": "17b53b5e767ee4e35cdba42b96cc3513c68495f9a16d67d1c56043df61932f47",
+          "state": "available"
+        },
+        {
+          "excluded": {
+            "below_core_eligibility": 1480,
+            "different_throwing_hand": 894
+          },
+          "mode": "pose",
+          "profiles": 2139,
+          "reference_id": "f76653d94cf4d6853770953fe8ef86afc4e4a8905fb9df49ee2a11938aa23137",
+          "state": "available"
+        }
+      ],
+      "reference_checks_sha256": "7b19844e34658d975eedce06d62276cef2edea11a810fc8afad6fd566371badc",
+      "unadmitted_sources": [
+        {
+          "columns": [
+            "entity_name",
+            "entity_id",
+            "pitch_hand",
+            "active_spin_fourseam",
+            "active_spin_sinker",
+            "active_spin_cutter",
+            "active_spin_changeup",
+            "active_spin_splitter",
+            "active_spin_curve",
+            "active_spin_slider",
+            "active_spin_sweeper",
+            "active_spin_slurve"
+          ],
+          "path": "C:\\intern\\project_transfer\\data\\MLB2026\\mlb_2026_active-spin.csv",
+          "reason": "Official aggregate, not the old ML-estimated Active Spin; scope/identity/model-version adapter remains B3",
+          "rows": 527,
+          "sha256": "d24bc832d53dc7a7b7c2d2ba7e74a6fa27f32d2be5c2fe74e2a4698ad49878e9",
+          "state": "not_joined"
+        }
+      ],
+      "year": 2026
+    }
+  ]
+}

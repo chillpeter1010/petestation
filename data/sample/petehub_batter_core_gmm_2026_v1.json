@@ -1,0 +1,1457 @@
+{
+  "artifact_directory": "C:\\intern\\project_transfer\\data\\research\\batter_core_gmm_v1\\2026\\runs\\16f859e83d360a79d9500c2d8aaf59a0acd9aef55b0bfea730c20a7cd9ef4fe8",
+  "data_through": "2026-09-27",
+  "example_680779": {
+    "decision": {
+      "bbe": 198,
+      "diagnostics": {
+        "ev90": {
+          "coverage": 1.0,
+          "denominator": "tracked non-bunt BBE; reference only",
+          "n": 190,
+          "value": 105.24000000000001
+        },
+        "k_minus_bb_pct": {
+          "coverage": 1.0,
+          "denominator": "terminal PA; outcome, not a selection input",
+          "n": 298,
+          "value": 11.74496644295302
+        },
+        "sweet_spot_pct": {
+          "coverage": 1.0,
+          "denominator": "tracked LA BBE; reference only",
+          "n": 197,
+          "value": 29.441624365482234
+        }
+      },
+      "fit_reference": true,
+      "group": 1,
+      "membership": 1.0,
+      "name": "Henry Davis",
+      "pa": 298,
+      "pitches": 1121,
+      "player_id": 680779,
+      "probabilities": {
+        "1": 1.0
+      },
+      "reason": null,
+      "style_all_bbe_shares": {
+        "oppo_air": 13.636363636363637,
+        "oppo_gb": 2.0202020202020203,
+        "pull_air": 30.303030303030305,
+        "pull_gb": 22.22222222222222,
+        "straight_air": 19.19191919191919,
+        "straight_gb": 12.626262626262626
+      },
+      "style_counts": {
+        "oppo_air": 27,
+        "oppo_gb": 4,
+        "pull_air": 60,
+        "pull_gb": 44,
+        "straight_air": 38,
+        "straight_gb": 25
+      },
+      "style_missing_bbe": 0,
+      "teams": [
+        "PIT"
+      ],
+      "values": {
+        "avg_bat_speed": {
+          "coverage": 1.0,
+          "denominator": "official competitive swings",
+          "n": 511,
+          "value": 74.205985753
+        },
+        "centered_pct": {
+          "coverage": 1.0,
+          "denominator": "official Timing summary swings",
+          "n": 556,
+          "value": 67.26618705035972
+        },
+        "chase_pct": {
+          "coverage": 1.0,
+          "denominator": "located outside-zone pitches",
+          "n": 634,
+          "value": 34.22712933753943
+        },
+        "contact_pct": {
+          "coverage": 1.0,
+          "denominator": "all swings; Contact=1-Whiff shared taxonomy",
+          "n": 594,
+          "value": 74.41077441077441
+        },
+        "first_pitch_swing_pct": {
+          "coverage": 1.0,
+          "denominator": "first_n",
+          "n": 300,
+          "value": 41.333333333333336
+        },
+        "lined_up_pct": {
+          "coverage": 1.0,
+          "denominator": "official Timing summary swings",
+          "n": 556,
+          "value": 61.69064748201439
+        },
+        "max_ev": {
+          "coverage": 1.0,
+          "denominator": "tracked non-bunt BBE",
+          "n": 190,
+          "value": 112.3
+        },
+        "on_time_pct": {
+          "coverage": 1.0,
+          "denominator": "official Timing summary swings",
+          "n": 556,
+          "value": 63.66906474820144
+        },
+        "oppo_air": {
+          "coverage": 1.0,
+          "denominator": "direction AND type classified BBE",
+          "n": 198,
+          "value": 13.636363636363637
+        },
+        "oppo_gb": {
+          "coverage": 1.0,
+          "denominator": "direction AND type classified BBE",
+          "n": 198,
+          "value": 2.0202020202020203
+        },
+        "pull_air": {
+          "coverage": 1.0,
+          "denominator": "direction AND type classified BBE",
+          "n": 198,
+          "value": 30.303030303030305
+        },
+        "pull_gb": {
+          "coverage": 1.0,
+          "denominator": "direction AND type classified BBE",
+          "n": 198,
+          "value": 22.22222222222222
+        },
+        "straight_air": {
+          "coverage": 1.0,
+          "denominator": "direction AND type classified BBE",
+          "n": 198,
+          "value": 19.19191919191919
+        },
+        "straight_gb": {
+          "coverage": 1.0,
+          "denominator": "direction AND type classified BBE",
+          "n": 198,
+          "value": 12.626262626262626
+        },
+        "zone_swing_pct": {
+          "coverage": 1.0,
+          "denominator": "zone_n",
+          "n": 487,
+          "value": 77.41273100616016
+        }
+      }
+    },
+    "execution": {
+      "bbe": 198,
+      "diagnostics": {
+        "ev90": {
+          "coverage": 1.0,
+          "denominator": "tracked non-bunt BBE; reference only",
+          "n": 190,
+          "value": 105.24000000000001
+        },
+        "k_minus_bb_pct": {
+          "coverage": 1.0,
+          "denominator": "terminal PA; outcome, not a selection input",
+          "n": 298,
+          "value": 11.74496644295302
+        },
+        "sweet_spot_pct": {
+          "coverage": 1.0,
+          "denominator": "tracked LA BBE; reference only",
+          "n": 197,
+          "value": 29.441624365482234
+        }
+      },
+      "fit_reference": true,
+      "group": 2,
+      "membership": 0.9471192947883842,
+      "name": "Henry Davis",
+      "pa": 298,
+      "pitches": 1121,
+      "player_id": 680779,
+      "probabilities": {
+        "1": 0.052880705211615975,
+        "2": 0.9471192947883842
+      },
+      "reason": null,
+      "style_all_bbe_shares": {
+        "oppo_air": 13.636363636363637,
+        "oppo_gb": 2.0202020202020203,
+        "pull_air": 30.303030303030305,
+        "pull_gb": 22.22222222222222,
+        "straight_air": 19.19191919191919,
+        "straight_gb": 12.626262626262626
+      },
+      "style_counts": {
+        "oppo_air": 27,
+        "oppo_gb": 4,
+        "pull_air": 60,
+        "pull_gb": 44,
+        "straight_air": 38,
+        "straight_gb": 25
+      },
+      "style_missing_bbe": 0,
+      "teams": [
+        "PIT"
+      ],
+      "values": {
+        "avg_bat_speed": {
+          "coverage": 1.0,
+          "denominator": "official competitive swings",
+          "n": 511,
+          "value": 74.205985753
+        },
+        "centered_pct": {
+          "coverage": 1.0,
+          "denominator": "official Timing summary swings",
+          "n": 556,
+          "value": 67.26618705035972
+        },
+        "chase_pct": {
+          "coverage": 1.0,
+          "denominator": "located outside-zone pitches",
+          "n": 634,
+          "value": 34.22712933753943
+        },
+        "contact_pct": {
+          "coverage": 1.0,
+          "denominator": "all swings; Contact=1-Whiff shared taxonomy",
+          "n": 594,
+          "value": 74.41077441077441
+        },
+        "first_pitch_swing_pct": {
+          "coverage": 1.0,
+          "denominator": "first_n",
+          "n": 300,
+          "value": 41.333333333333336
+        },
+        "lined_up_pct": {
+          "coverage": 1.0,
+          "denominator": "official Timing summary swings",
+          "n": 556,
+          "value": 61.69064748201439
+        },
+        "max_ev": {
+          "coverage": 1.0,
+          "denominator": "tracked non-bunt BBE",
+          "n": 190,
+          "value": 112.3
+        },
+        "on_time_pct": {
+          "coverage": 1.0,
+          "denominator": "official Timing summary swings",
+          "n": 556,
+          "value": 63.66906474820144
+        },
+        "oppo_air": {
+          "coverage": 1.0,
+          "denominator": "direction AND type classified BBE",
+          "n": 198,
+          "value": 13.636363636363637
+        },
+        "oppo_gb": {
+          "coverage": 1.0,
+          "denominator": "direction AND type classified BBE",
+          "n": 198,
+          "value": 2.0202020202020203
+        },
+        "pull_air": {
+          "coverage": 1.0,
+          "denominator": "direction AND type classified BBE",
+          "n": 198,
+          "value": 30.303030303030305
+        },
+        "pull_gb": {
+          "coverage": 1.0,
+          "denominator": "direction AND type classified BBE",
+          "n": 198,
+          "value": 22.22222222222222
+        },
+        "straight_air": {
+          "coverage": 1.0,
+          "denominator": "direction AND type classified BBE",
+          "n": 198,
+          "value": 19.19191919191919
+        },
+        "straight_gb": {
+          "coverage": 1.0,
+          "denominator": "direction AND type classified BBE",
+          "n": 198,
+          "value": 12.626262626262626
+        },
+        "zone_swing_pct": {
+          "coverage": 1.0,
+          "denominator": "zone_n",
+          "n": 487,
+          "value": 77.41273100616016
+        }
+      }
+    },
+    "power": {
+      "bbe": 198,
+      "diagnostics": {
+        "ev90": {
+          "coverage": 1.0,
+          "denominator": "tracked non-bunt BBE; reference only",
+          "n": 190,
+          "value": 105.24000000000001
+        },
+        "k_minus_bb_pct": {
+          "coverage": 1.0,
+          "denominator": "terminal PA; outcome, not a selection input",
+          "n": 298,
+          "value": 11.74496644295302
+        },
+        "sweet_spot_pct": {
+          "coverage": 1.0,
+          "denominator": "tracked LA BBE; reference only",
+          "n": 197,
+          "value": 29.441624365482234
+        }
+      },
+      "fit_reference": true,
+      "group": 2,
+      "membership": 0.9180485433753093,
+      "name": "Henry Davis",
+      "pa": 298,
+      "pitches": 1121,
+      "player_id": 680779,
+      "probabilities": {
+        "1": 0.08195145662469067,
+        "2": 0.9180485433753093
+      },
+      "reason": null,
+      "style_all_bbe_shares": {
+        "oppo_air": 13.636363636363637,
+        "oppo_gb": 2.0202020202020203,
+        "pull_air": 30.303030303030305,
+        "pull_gb": 22.22222222222222,
+        "straight_air": 19.19191919191919,
+        "straight_gb": 12.626262626262626
+      },
+      "style_counts": {
+        "oppo_air": 27,
+        "oppo_gb": 4,
+        "pull_air": 60,
+        "pull_gb": 44,
+        "straight_air": 38,
+        "straight_gb": 25
+      },
+      "style_missing_bbe": 0,
+      "teams": [
+        "PIT"
+      ],
+      "values": {
+        "avg_bat_speed": {
+          "coverage": 1.0,
+          "denominator": "official competitive swings",
+          "n": 511,
+          "value": 74.205985753
+        },
+        "centered_pct": {
+          "coverage": 1.0,
+          "denominator": "official Timing summary swings",
+          "n": 556,
+          "value": 67.26618705035972
+        },
+        "chase_pct": {
+          "coverage": 1.0,
+          "denominator": "located outside-zone pitches",
+          "n": 634,
+          "value": 34.22712933753943
+        },
+        "contact_pct": {
+          "coverage": 1.0,
+          "denominator": "all swings; Contact=1-Whiff shared taxonomy",
+          "n": 594,
+          "value": 74.41077441077441
+        },
+        "first_pitch_swing_pct": {
+          "coverage": 1.0,
+          "denominator": "first_n",
+          "n": 300,
+          "value": 41.333333333333336
+        },
+        "lined_up_pct": {
+          "coverage": 1.0,
+          "denominator": "official Timing summary swings",
+          "n": 556,
+          "value": 61.69064748201439
+        },
+        "max_ev": {
+          "coverage": 1.0,
+          "denominator": "tracked non-bunt BBE",
+          "n": 190,
+          "value": 112.3
+        },
+        "on_time_pct": {
+          "coverage": 1.0,
+          "denominator": "official Timing summary swings",
+          "n": 556,
+          "value": 63.66906474820144
+        },
+        "oppo_air": {
+          "coverage": 1.0,
+          "denominator": "direction AND type classified BBE",
+          "n": 198,
+          "value": 13.636363636363637
+        },
+        "oppo_gb": {
+          "coverage": 1.0,
+          "denominator": "direction AND type classified BBE",
+          "n": 198,
+          "value": 2.0202020202020203
+        },
+        "pull_air": {
+          "coverage": 1.0,
+          "denominator": "direction AND type classified BBE",
+          "n": 198,
+          "value": 30.303030303030305
+        },
+        "pull_gb": {
+          "coverage": 1.0,
+          "denominator": "direction AND type classified BBE",
+          "n": 198,
+          "value": 22.22222222222222
+        },
+        "straight_air": {
+          "coverage": 1.0,
+          "denominator": "direction AND type classified BBE",
+          "n": 198,
+          "value": 19.19191919191919
+        },
+        "straight_gb": {
+          "coverage": 1.0,
+          "denominator": "direction AND type classified BBE",
+          "n": 198,
+          "value": 12.626262626262626
+        },
+        "zone_swing_pct": {
+          "coverage": 1.0,
+          "denominator": "zone_n",
+          "n": 487,
+          "value": 77.41273100616016
+        }
+      }
+    },
+    "style": {
+      "bbe": 198,
+      "diagnostics": {
+        "ev90": {
+          "coverage": 1.0,
+          "denominator": "tracked non-bunt BBE; reference only",
+          "n": 190,
+          "value": 105.24000000000001
+        },
+        "k_minus_bb_pct": {
+          "coverage": 1.0,
+          "denominator": "terminal PA; outcome, not a selection input",
+          "n": 298,
+          "value": 11.74496644295302
+        },
+        "sweet_spot_pct": {
+          "coverage": 1.0,
+          "denominator": "tracked LA BBE; reference only",
+          "n": 197,
+          "value": 29.441624365482234
+        }
+      },
+      "fit_reference": true,
+      "group": 1,
+      "membership": 0.9523073189746999,
+      "name": "Henry Davis",
+      "pa": 298,
+      "pitches": 1121,
+      "player_id": 680779,
+      "probabilities": {
+        "1": 0.9523073189746999,
+        "2": 0.047692681025299895
+      },
+      "reason": null,
+      "style_all_bbe_shares": {
+        "oppo_air": 13.636363636363637,
+        "oppo_gb": 2.0202020202020203,
+        "pull_air": 30.303030303030305,
+        "pull_gb": 22.22222222222222,
+        "straight_air": 19.19191919191919,
+        "straight_gb": 12.626262626262626
+      },
+      "style_counts": {
+        "oppo_air": 27,
+        "oppo_gb": 4,
+        "pull_air": 60,
+        "pull_gb": 44,
+        "straight_air": 38,
+        "straight_gb": 25
+      },
+      "style_missing_bbe": 0,
+      "teams": [
+        "PIT"
+      ],
+      "values": {
+        "avg_bat_speed": {
+          "coverage": 1.0,
+          "denominator": "official competitive swings",
+          "n": 511,
+          "value": 74.205985753
+        },
+        "centered_pct": {
+          "coverage": 1.0,
+          "denominator": "official Timing summary swings",
+          "n": 556,
+          "value": 67.26618705035972
+        },
+        "chase_pct": {
+          "coverage": 1.0,
+          "denominator": "located outside-zone pitches",
+          "n": 634,
+          "value": 34.22712933753943
+        },
+        "contact_pct": {
+          "coverage": 1.0,
+          "denominator": "all swings; Contact=1-Whiff shared taxonomy",
+          "n": 594,
+          "value": 74.41077441077441
+        },
+        "first_pitch_swing_pct": {
+          "coverage": 1.0,
+          "denominator": "first_n",
+          "n": 300,
+          "value": 41.333333333333336
+        },
+        "lined_up_pct": {
+          "coverage": 1.0,
+          "denominator": "official Timing summary swings",
+          "n": 556,
+          "value": 61.69064748201439
+        },
+        "max_ev": {
+          "coverage": 1.0,
+          "denominator": "tracked non-bunt BBE",
+          "n": 190,
+          "value": 112.3
+        },
+        "on_time_pct": {
+          "coverage": 1.0,
+          "denominator": "official Timing summary swings",
+          "n": 556,
+          "value": 63.66906474820144
+        },
+        "oppo_air": {
+          "coverage": 1.0,
+          "denominator": "direction AND type classified BBE",
+          "n": 198,
+          "value": 13.636363636363637
+        },
+        "oppo_gb": {
+          "coverage": 1.0,
+          "denominator": "direction AND type classified BBE",
+          "n": 198,
+          "value": 2.0202020202020203
+        },
+        "pull_air": {
+          "coverage": 1.0,
+          "denominator": "direction AND type classified BBE",
+          "n": 198,
+          "value": 30.303030303030305
+        },
+        "pull_gb": {
+          "coverage": 1.0,
+          "denominator": "direction AND type classified BBE",
+          "n": 198,
+          "value": 22.22222222222222
+        },
+        "straight_air": {
+          "coverage": 1.0,
+          "denominator": "direction AND type classified BBE",
+          "n": 198,
+          "value": 19.19191919191919
+        },
+        "straight_gb": {
+          "coverage": 1.0,
+          "denominator": "direction AND type classified BBE",
+          "n": 198,
+          "value": 12.626262626262626
+        },
+        "zone_swing_pct": {
+          "coverage": 1.0,
+          "denominator": "zone_n",
+          "n": 487,
+          "value": 77.41273100616016
+        }
+      }
+    }
+  },
+  "facets": [
+    {
+      "candidates": [
+        {
+          "accepted": true,
+          "bic": 2893.6957358905815,
+          "converged": true,
+          "covariance": "full",
+          "k": 1,
+          "minimum_group": 572,
+          "warnings": []
+        },
+        {
+          "accepted": true,
+          "bic": 2854.7446148131294,
+          "converged": true,
+          "covariance": "full",
+          "k": 2,
+          "minimum_group": 100,
+          "warnings": []
+        },
+        {
+          "accepted": true,
+          "bic": 2861.9668209095053,
+          "converged": true,
+          "covariance": "full",
+          "k": 3,
+          "minimum_group": 46,
+          "warnings": []
+        },
+        {
+          "accepted": true,
+          "bic": 2893.3815965842346,
+          "converged": true,
+          "covariance": "full",
+          "k": 4,
+          "minimum_group": 42,
+          "warnings": []
+        },
+        {
+          "accepted": true,
+          "bic": 2919.557381400905,
+          "converged": true,
+          "covariance": "full",
+          "k": 5,
+          "minimum_group": 16,
+          "warnings": []
+        },
+        {
+          "accepted": true,
+          "bic": 3271.9284911759996,
+          "converged": true,
+          "covariance": "diag",
+          "k": 1,
+          "minimum_group": 572,
+          "warnings": []
+        },
+        {
+          "accepted": true,
+          "bic": 3098.66255089043,
+          "converged": true,
+          "covariance": "diag",
+          "k": 2,
+          "minimum_group": 281,
+          "warnings": []
+        },
+        {
+          "accepted": true,
+          "bic": 2962.8040383341913,
+          "converged": true,
+          "covariance": "diag",
+          "k": 3,
+          "minimum_group": 70,
+          "warnings": []
+        },
+        {
+          "accepted": true,
+          "bic": 2898.206704060843,
+          "converged": true,
+          "covariance": "diag",
+          "k": 4,
+          "minimum_group": 45,
+          "warnings": []
+        },
+        {
+          "accepted": true,
+          "bic": 2905.3004940273668,
+          "converged": true,
+          "covariance": "diag",
+          "k": 5,
+          "minimum_group": 40,
+          "warnings": []
+        }
+      ],
+      "complete_n": 656,
+      "fields": [
+        {
+          "key": "max_ev",
+          "label": "Max EV",
+          "unit": "mph"
+        },
+        {
+          "key": "avg_bat_speed",
+          "label": "競爭揮棒速度",
+          "unit": "mph"
+        }
+      ],
+      "fit_n": 572,
+      "groups": [
+        {
+          "assigned_n": 175,
+          "fit_n": 100,
+          "group": 1,
+          "label": "群 1",
+          "means": {
+            "avg_bat_speed": 69.65803919514,
+            "max_ev": 105.64800000000001
+          },
+          "median_bbe": 73.0,
+          "median_pa": 107.0,
+          "median_support": 69.5,
+          "representatives": [
+            {
+              "name": "TJ Friedl",
+              "player_id": 670770
+            },
+            {
+              "name": "Nick Morabito",
+              "player_id": 703492
+            },
+            {
+              "name": "Lourdes Gurriel Jr.",
+              "player_id": 666971
+            }
+          ]
+        },
+        {
+          "assigned_n": 481,
+          "fit_n": 472,
+          "group": 2,
+          "label": "群 2",
+          "means": {
+            "avg_bat_speed": 72.25239710598306,
+            "max_ev": 110.51546610169493
+          },
+          "median_bbe": 223.0,
+          "median_pa": 330.0,
+          "median_support": 217.0,
+          "representatives": [
+            {
+              "name": "Brandon Nimmo",
+              "player_id": 607043
+            },
+            {
+              "name": "Joc Pederson",
+              "player_id": 592626
+            },
+            {
+              "name": "Yoán Moncada",
+              "player_id": 660162
+            }
+          ]
+        }
+      ],
+      "key": "power",
+      "label": "力量／輸出潛力",
+      "missing_n": 6,
+      "observed_n": 662,
+      "projection_n": 84,
+      "selected": {
+        "bic": 2854.7446148131294,
+        "covariance": "full",
+        "k": 2,
+        "seed_checks": [
+          {
+            "ari": 1.0,
+            "converged": true,
+            "seed": 20261208
+          },
+          {
+            "ari": 1.0,
+            "converged": true,
+            "seed": 20261209
+          },
+          {
+            "ari": 1.0,
+            "converged": true,
+            "seed": 20261210
+          }
+        ],
+        "silhouette": 0.331169926658859
+      },
+      "state": "ready",
+      "transform": {
+        "center": [
+          109.66451048951042,
+          71.7988380306608
+        ],
+        "scale": [
+          3.279063049204636,
+          2.6797009287076112
+        ],
+        "transform": "native_z"
+      }
+    },
+    {
+      "candidates": [
+        {
+          "accepted": true,
+          "bic": 6261.291431300446,
+          "converged": true,
+          "covariance": "full",
+          "k": 1,
+          "minimum_group": 628,
+          "warnings": []
+        },
+        {
+          "accepted": true,
+          "bic": 6170.605331750543,
+          "converged": true,
+          "covariance": "full",
+          "k": 2,
+          "minimum_group": 149,
+          "warnings": []
+        },
+        {
+          "accepted": true,
+          "bic": 6233.150535816255,
+          "converged": true,
+          "covariance": "full",
+          "k": 3,
+          "minimum_group": 114,
+          "warnings": []
+        },
+        {
+          "accepted": true,
+          "bic": 6301.957340380385,
+          "converged": true,
+          "covariance": "full",
+          "k": 4,
+          "minimum_group": 91,
+          "warnings": []
+        },
+        {
+          "accepted": true,
+          "bic": 6365.418850214699,
+          "converged": true,
+          "covariance": "full",
+          "k": 5,
+          "minimum_group": 62,
+          "warnings": []
+        },
+        {
+          "accepted": true,
+          "bic": 7180.288766479237,
+          "converged": true,
+          "covariance": "diag",
+          "k": 1,
+          "minimum_group": 628,
+          "warnings": []
+        },
+        {
+          "accepted": true,
+          "bic": 6744.671178014235,
+          "converged": true,
+          "covariance": "diag",
+          "k": 2,
+          "minimum_group": 296,
+          "warnings": []
+        },
+        {
+          "accepted": true,
+          "bic": 6504.305318446059,
+          "converged": true,
+          "covariance": "diag",
+          "k": 3,
+          "minimum_group": 151,
+          "warnings": []
+        },
+        {
+          "accepted": true,
+          "bic": 6436.633777657386,
+          "converged": true,
+          "covariance": "diag",
+          "k": 4,
+          "minimum_group": 74,
+          "warnings": []
+        },
+        {
+          "accepted": true,
+          "bic": 6423.111037038251,
+          "converged": true,
+          "covariance": "diag",
+          "k": 5,
+          "minimum_group": 18,
+          "warnings": []
+        }
+      ],
+      "complete_n": 657,
+      "fields": [
+        {
+          "key": "contact_pct",
+          "label": "Contact%",
+          "unit": "%"
+        },
+        {
+          "key": "centered_pct",
+          "label": "Centered%",
+          "unit": "%"
+        },
+        {
+          "key": "on_time_pct",
+          "label": "On Time%",
+          "unit": "%"
+        },
+        {
+          "key": "lined_up_pct",
+          "label": "Lined Up%",
+          "unit": "%"
+        }
+      ],
+      "fit_n": 628,
+      "groups": [
+        {
+          "assigned_n": 175,
+          "fit_n": 149,
+          "group": 1,
+          "label": "群 1",
+          "means": {
+            "centered_pct": 63.673669939836664,
+            "contact_pct": 68.99510149278466,
+            "lined_up_pct": 53.74008282085473,
+            "on_time_pct": 61.60307540756919
+          },
+          "median_bbe": 33.0,
+          "median_pa": 59.0,
+          "median_support": 110.0,
+          "representatives": [
+            {
+              "name": "Ben Malgeri",
+              "player_id": 701162
+            },
+            {
+              "name": "Josh Lowe",
+              "player_id": 666139
+            },
+            {
+              "name": "Eddys Leonard",
+              "player_id": 678760
+            }
+          ]
+        },
+        {
+          "assigned_n": 482,
+          "fit_n": 479,
+          "group": 2,
+          "label": "群 2",
+          "means": {
+            "centered_pct": 65.72723335743846,
+            "contact_pct": 75.17408754471522,
+            "lined_up_pct": 63.74559101466004,
+            "on_time_pct": 64.68007191876181
+          },
+          "median_bbe": 223.0,
+          "median_pa": 330.0,
+          "median_support": 567.0,
+          "representatives": [
+            {
+              "name": "Anthony Volpe",
+              "player_id": 683011
+            },
+            {
+              "name": "Andrés Giménez",
+              "player_id": 665926
+            },
+            {
+              "name": "Victor Scott II",
+              "player_id": 687363
+            }
+          ]
+        }
+      ],
+      "key": "execution",
+      "label": "觸球與對位",
+      "missing_n": 5,
+      "observed_n": 662,
+      "projection_n": 29,
+      "selected": {
+        "bic": 6170.605331750543,
+        "covariance": "full",
+        "k": 2,
+        "seed_checks": [
+          {
+            "ari": 1.0,
+            "converged": true,
+            "seed": 20261208
+          },
+          {
+            "ari": 1.0,
+            "converged": true,
+            "seed": 20261209
+          },
+          {
+            "ari": 1.0,
+            "converged": true,
+            "seed": 20261210
+          }
+        ],
+        "silhouette": 0.24571762709275857
+      },
+      "state": "ready",
+      "transform": {
+        "center": [
+          73.70805422984637,
+          65.24000254657432,
+          63.95002019874964,
+          61.371672669314535
+        ],
+        "scale": [
+          7.478771509349856,
+          6.531620344235157,
+          6.020374904695621,
+          8.355500848128726
+        ],
+        "transform": "native_z"
+      }
+    },
+    {
+      "candidates": [
+        {
+          "accepted": true,
+          "bic": 4512.784308238748,
+          "converged": true,
+          "covariance": "full",
+          "k": 1,
+          "minimum_group": 602,
+          "warnings": []
+        },
+        {
+          "accepted": true,
+          "bic": 4526.426429094048,
+          "converged": true,
+          "covariance": "full",
+          "k": 2,
+          "minimum_group": 231,
+          "warnings": []
+        },
+        {
+          "accepted": true,
+          "bic": 4582.980549273381,
+          "converged": true,
+          "covariance": "full",
+          "k": 3,
+          "minimum_group": 165,
+          "warnings": []
+        },
+        {
+          "accepted": true,
+          "bic": 4628.609470507174,
+          "converged": true,
+          "covariance": "full",
+          "k": 4,
+          "minimum_group": 51,
+          "warnings": []
+        },
+        {
+          "accepted": true,
+          "bic": 4687.415841031611,
+          "converged": true,
+          "covariance": "full",
+          "k": 5,
+          "minimum_group": 61,
+          "warnings": []
+        },
+        {
+          "accepted": true,
+          "bic": 5163.608428404485,
+          "converged": true,
+          "covariance": "diag",
+          "k": 1,
+          "minimum_group": 602,
+          "warnings": []
+        },
+        {
+          "accepted": true,
+          "bic": 4720.436452457185,
+          "converged": true,
+          "covariance": "diag",
+          "k": 2,
+          "minimum_group": 276,
+          "warnings": []
+        },
+        {
+          "accepted": true,
+          "bic": 4639.992819089622,
+          "converged": true,
+          "covariance": "diag",
+          "k": 3,
+          "minimum_group": 173,
+          "warnings": []
+        },
+        {
+          "accepted": true,
+          "bic": 4622.56325695942,
+          "converged": true,
+          "covariance": "diag",
+          "k": 4,
+          "minimum_group": 67,
+          "warnings": []
+        },
+        {
+          "accepted": true,
+          "bic": 4637.508211328778,
+          "converged": true,
+          "covariance": "diag",
+          "k": 5,
+          "minimum_group": 48,
+          "warnings": []
+        }
+      ],
+      "complete_n": 659,
+      "fields": [
+        {
+          "key": "zone_swing_pct",
+          "label": "區內出棒率",
+          "unit": "%"
+        },
+        {
+          "key": "chase_pct",
+          "label": "追打率",
+          "unit": "%"
+        },
+        {
+          "key": "first_pitch_swing_pct",
+          "label": "首球出棒率",
+          "unit": "%"
+        }
+      ],
+      "fit_n": 602,
+      "groups": [
+        {
+          "assigned_n": 659,
+          "fit_n": 602,
+          "group": 1,
+          "label": "群 1",
+          "means": {
+            "chase_pct": 33.78127141503344,
+            "first_pitch_swing_pct": 32.932127917237956,
+            "zone_swing_pct": 67.85504968482915
+          },
+          "median_bbe": 171.0,
+          "median_pa": 266.0,
+          "median_support": 266.0,
+          "representatives": [
+            {
+              "name": "Nolan Gorman",
+              "player_id": 669357
+            },
+            {
+              "name": "MJ Melendez",
+              "player_id": 669004
+            },
+            {
+              "name": "Kody Clemens",
+              "player_id": 665019
+            }
+          ]
+        }
+      ],
+      "key": "decision",
+      "label": "出棒決策",
+      "missing_n": 3,
+      "observed_n": 662,
+      "projection_n": 57,
+      "selected": {
+        "bic": 4512.784308238748,
+        "covariance": "full",
+        "k": 1,
+        "seed_checks": [
+          {
+            "ari": 1.0,
+            "converged": true,
+            "seed": 20261208
+          },
+          {
+            "ari": 1.0,
+            "converged": true,
+            "seed": 20261209
+          },
+          {
+            "ari": 1.0,
+            "converged": true,
+            "seed": 20261210
+          }
+        ],
+        "silhouette": null
+      },
+      "state": "ready",
+      "transform": {
+        "center": [
+          67.85504968482915,
+          33.781271415033444,
+          32.93212791723797
+        ],
+        "scale": [
+          5.846451989180645,
+          6.552660344831278,
+          8.66281066781127
+        ],
+        "transform": "native_z"
+      }
+    },
+    {
+      "candidates": [
+        {
+          "accepted": true,
+          "bic": 7938.640893164916,
+          "converged": true,
+          "covariance": "full",
+          "k": 1,
+          "minimum_group": 575,
+          "warnings": []
+        },
+        {
+          "accepted": true,
+          "bic": 7667.415575122353,
+          "converged": true,
+          "covariance": "full",
+          "k": 2,
+          "minimum_group": 120,
+          "warnings": []
+        },
+        {
+          "accepted": true,
+          "bic": 7746.489097905913,
+          "converged": true,
+          "covariance": "full",
+          "k": 3,
+          "minimum_group": 51,
+          "warnings": []
+        },
+        {
+          "accepted": true,
+          "bic": 7801.448725985245,
+          "converged": true,
+          "covariance": "full",
+          "k": 4,
+          "minimum_group": 33,
+          "warnings": []
+        },
+        {
+          "accepted": true,
+          "bic": 7884.523090201924,
+          "converged": true,
+          "covariance": "full",
+          "k": 5,
+          "minimum_group": 23,
+          "warnings": []
+        },
+        {
+          "accepted": true,
+          "bic": 8222.441701920327,
+          "converged": true,
+          "covariance": "diag",
+          "k": 1,
+          "minimum_group": 575,
+          "warnings": []
+        },
+        {
+          "accepted": true,
+          "bic": 7993.74436495952,
+          "converged": true,
+          "covariance": "diag",
+          "k": 2,
+          "minimum_group": 193,
+          "warnings": []
+        },
+        {
+          "accepted": true,
+          "bic": 7833.476166671378,
+          "converged": true,
+          "covariance": "diag",
+          "k": 3,
+          "minimum_group": 116,
+          "warnings": []
+        },
+        {
+          "accepted": true,
+          "bic": 7775.585774559726,
+          "converged": true,
+          "covariance": "diag",
+          "k": 4,
+          "minimum_group": 75,
+          "warnings": []
+        },
+        {
+          "accepted": true,
+          "bic": 7778.1282934269875,
+          "converged": true,
+          "covariance": "diag",
+          "k": 5,
+          "minimum_group": 70,
+          "warnings": []
+        }
+      ],
+      "complete_n": 658,
+      "fields": [
+        {
+          "key": "pull_gb",
+          "label": "拉打 滾地",
+          "unit": "%"
+        },
+        {
+          "key": "pull_air",
+          "label": "拉打 空中",
+          "unit": "%"
+        },
+        {
+          "key": "straight_gb",
+          "label": "中間 滾地",
+          "unit": "%"
+        },
+        {
+          "key": "straight_air",
+          "label": "中間 空中",
+          "unit": "%"
+        },
+        {
+          "key": "oppo_gb",
+          "label": "反方向 滾地",
+          "unit": "%"
+        },
+        {
+          "key": "oppo_air",
+          "label": "反方向 空中",
+          "unit": "%"
+        }
+      ],
+      "fit_n": 575,
+      "groups": [
+        {
+          "assigned_n": 461,
+          "fit_n": 455,
+          "group": 1,
+          "label": "群 1",
+          "means": {
+            "oppo_air": 18.739675815131015,
+            "oppo_gb": 5.166427777996639,
+            "pull_air": 18.567992726717893,
+            "pull_gb": 21.028622767808454,
+            "straight_air": 20.209662720854354,
+            "straight_gb": 16.28761819149164
+          },
+          "median_bbe": 240.0,
+          "median_pa": 358.0,
+          "median_support": 240.0,
+          "representatives": [
+            {
+              "name": "Lourdes Gurriel Jr.",
+              "player_id": 666971
+            },
+            {
+              "name": "Julio Rodríguez",
+              "player_id": 677594
+            },
+            {
+              "name": "Bryce Harper",
+              "player_id": 547180
+            }
+          ]
+        },
+        {
+          "assigned_n": 197,
+          "fit_n": 120,
+          "group": 2,
+          "label": "群 2",
+          "means": {
+            "oppo_air": 18.5427358882767,
+            "oppo_gb": 6.046287163325987,
+            "pull_air": 16.640623076291924,
+            "pull_gb": 22.17346709222431,
+            "straight_air": 20.31891415864145,
+            "straight_gb": 16.277972621239634
+          },
+          "median_bbe": 48.5,
+          "median_pa": 78.5,
+          "median_support": 48.5,
+          "representatives": [
+            {
+              "name": "Blaze Jordan",
+              "player_id": 691458
+            },
+            {
+              "name": "Ali Sánchez",
+              "player_id": 645305
+            },
+            {
+              "name": "Jase Bowen",
+              "player_id": 687749
+            }
+          ]
+        }
+      ],
+      "key": "style",
+      "label": "擊球方向與型態",
+      "missing_n": 4,
+      "observed_n": 662,
+      "projection_n": 83,
+      "selected": {
+        "bic": 7667.415575122353,
+        "covariance": "full",
+        "k": 2,
+        "seed_checks": [
+          {
+            "ari": 1.0,
+            "converged": true,
+            "seed": 20261208
+          },
+          {
+            "ari": 1.0,
+            "converged": true,
+            "seed": 20261209
+          },
+          {
+            "ari": 1.0,
+            "converged": true,
+            "seed": 20261210
+          }
+        ],
+        "silhouette": 0.2718923091983112
+      },
+      "state": "ready",
+      "transform": {
+        "center": [
+          0.13991759224772524,
+          0.1584055109463619,
+          -0.09802076390904774,
+          1.1729202765255209,
+          -0.24538463994250403
+        ],
+        "scale": [
+          0.33038752589209447,
+          0.4060242134157001,
+          0.25099145846020027,
+          0.5617377642172432,
+          0.2536799965043107
+        ],
+        "transform": "ilr"
+      }
+    }
+  ],
+  "generated_at": "2026-12-07T02:50:33.033490+00:00",
+  "players": 662,
+  "run_id": "16f859e83d360a79d9500c2d8aaf59a0acd9aef55b0bfea730c20a7cd9ef4fe8",
+  "version": "batter_core_gmm_v1",
+  "warnings": [
+    "完整球季描述性研究，不是能力評分、未來預測或因果結論。",
+    "20筆是本輪分群參考的操作設定，不是可靠性認證；不足20但數值完整仍投影，原始樣本不隱藏。",
+    "群號與顏色沒有好壞順序；membership是模型歸屬比例，不是正確率或球員能力機率。",
+    "型態輸入以方向及型態皆已知BBE為分母；全部BBE比例及未知數另保留。0.5僅用於log-ratio計算，不改原始觀測。",
+    "每面向獨立擬合，並非同一套四群；允許BIC選一群，沒有硬湊球員類型。",
+    "本次沒有六種對戰情境模型、Stuff校正、跨年穩定驗證或雷達能力分數。"
+  ],
+  "year": 2026
+}

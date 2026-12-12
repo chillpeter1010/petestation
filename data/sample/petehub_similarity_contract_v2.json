@@ -1,0 +1,341 @@
+{
+  "algorithm_version": "similarity_distance_v2a",
+  "api_design": {
+    "manual": {
+      "method": "POST",
+      "path": "/api/similarity/manual-shape",
+      "state": "design only; no handler; C1",
+      "synthetic_identity": true
+    },
+    "search": {
+      "method": "GET",
+      "path": "/api/similarity/search",
+      "planned_request": [
+        "year",
+        "pitcher_id",
+        "mode",
+        "hand_mode",
+        "top_n",
+        "display_team",
+        "display_search"
+      ],
+      "planned_response": [
+        "scope",
+        "dataset_version",
+        "algorithm_version",
+        "reference_id",
+        "eligibility",
+        "candidates",
+        "exclusions",
+        "pair_explanations",
+        "sources",
+        "warnings"
+      ],
+      "state": "existing empty handler; B1 not implemented"
+    }
+  },
+  "core": {
+    "definitions": [
+      {
+        "family": "shape",
+        "key": "hb_in",
+        "mirror_angle": false,
+        "mirror_sign": true,
+        "period": null,
+        "scale_floor": 1.5,
+        "support": "hb_in_n",
+        "unit": "in"
+      },
+      {
+        "family": "shape",
+        "key": "ivb_in",
+        "mirror_angle": false,
+        "mirror_sign": false,
+        "period": null,
+        "scale_floor": 1.5,
+        "support": "ivb_in_n",
+        "unit": "in"
+      },
+      {
+        "family": "velocity",
+        "key": "velocity",
+        "mirror_angle": false,
+        "mirror_sign": false,
+        "period": null,
+        "scale_floor": 1.0,
+        "support": "velocity_n",
+        "unit": "mph"
+      },
+      {
+        "family": "spin",
+        "key": "rpm",
+        "mirror_angle": false,
+        "mirror_sign": false,
+        "period": null,
+        "scale_floor": 100.0,
+        "support": "rpm_n",
+        "unit": "rpm"
+      },
+      {
+        "family": "spin",
+        "key": "spin_direction",
+        "mirror_angle": true,
+        "mirror_sign": false,
+        "period": 360.0,
+        "scale_floor": 30.0,
+        "support": "spin_direction_n",
+        "unit": "deg"
+      },
+      {
+        "family": "spin",
+        "key": "observed_direction",
+        "mirror_angle": true,
+        "mirror_sign": false,
+        "period": 360.0,
+        "scale_floor": 30.0,
+        "support": "observed_direction_n",
+        "unit": "deg"
+      },
+      {
+        "family": "spin",
+        "key": "direction_deviation",
+        "mirror_angle": false,
+        "mirror_sign": false,
+        "period": null,
+        "scale_floor": 7.5,
+        "support": "direction_deviation_n",
+        "unit": "deg"
+      },
+      {
+        "family": "pose",
+        "key": "arm_angle",
+        "mirror_angle": false,
+        "mirror_sign": false,
+        "period": null,
+        "scale_floor": 8.0,
+        "support": "arm_angle_n",
+        "unit": "deg"
+      },
+      {
+        "family": "pose",
+        "key": "extension",
+        "mirror_angle": false,
+        "mirror_sign": false,
+        "period": null,
+        "scale_floor": 0.45,
+        "support": "extension_n",
+        "unit": "ft"
+      },
+      {
+        "family": "pose",
+        "key": "release_x",
+        "mirror_angle": false,
+        "mirror_sign": true,
+        "period": null,
+        "scale_floor": 0.25,
+        "support": "release_x_n",
+        "unit": "ft"
+      },
+      {
+        "family": "pose",
+        "key": "release_y",
+        "mirror_angle": false,
+        "mirror_sign": false,
+        "period": null,
+        "scale_floor": 0.45,
+        "support": "release_y_n",
+        "unit": "ft"
+      },
+      {
+        "family": "pose",
+        "key": "release_z",
+        "mirror_angle": false,
+        "mirror_sign": false,
+        "period": null,
+        "scale_floor": 0.25,
+        "support": "release_z_n",
+        "unit": "ft"
+      }
+    ],
+    "family_weights": {
+      "pose": 0.35,
+      "shape": 1.0,
+      "spin": 0.35,
+      "velocity": 0.15
+    },
+    "features": [
+      "hb_in",
+      "ivb_in",
+      "velocity"
+    ],
+    "formula": "sqrt(sum_family(weight_family * mean_feature((delta/scale)^2))/sum_active_family_weights)",
+    "missingness": "Required fixed-feature and joint tracking support; incomplete candidate rejected, no pairwise feature dropping",
+    "reference": "Equal eligible pitcher/pitch-type profiles, same season and hand scope, built before display filters; multi-pitch pitchers contribute multiple profiles",
+    "same_hand": "Explicit L/R reference; unknown/conflicting hand ineligible",
+    "scaling": "Sample std (or circular std) with declared unit floors; zero variation and undefined circular mean reject the reference",
+    "score": "100*exp(-0.6*distance), uncalibrated descriptive transform, not probability or ability percentile",
+    "thresholds": {
+      "min_tracking_fraction": 0.8,
+      "pitch_core": 20,
+      "player_core": 120,
+      "reference_profiles": 3,
+      "status": "Initial descriptive eligibility, not empirically calibrated reliability"
+    },
+    "units": "HB=-12*pfx_x, IVB=12*pfx_z; L HB and release-X sign and circular direction mirror only for arm_side mode",
+    "unsupported": [
+      "ML-estimated Active Spin",
+      "API search/ranking",
+      "optimal arsenal matching v2",
+      "manual synthetic vector validation",
+      "arbitrary date/count/handedness splits",
+      "cross-year search",
+      "predictive/causal claims"
+    ]
+  },
+  "legacy": {
+    "actual_case_cohort": "Deterministic up-to-64 ID-strided candidates plus representative query IDs; not whole-league top matches",
+    "ast_parity_functions": 11,
+    "baseline_candidate_players": 68,
+    "cases": 8,
+    "frozen_version": "v1",
+    "limitations": [
+      "Exact frozen numerical algorithm on the new shared A2 cohort; NOT end-to-end parity with the old loader.",
+      "A2 scope/identity/team/complete-core aggregation differ from the old live loader; no historical full-pool ranking certification.",
+      "ML Active Spin left unavailable; no calibrator trained. Old missing-term and unmatched-shape behavior intentionally preserved.",
+      "Current revised local data and current numerical runtime, not original historical as-of data.",
+      "Baseline rankings use a bounded representative candidate cohort, not whole-league top matches."
+    ],
+    "source_files": 15
+  },
+  "observed_and_estimated": "Direct source tracking/derived geometry separated from model estimates. Official Active Spin aggregates not automatically equivalent to ML Active Spin.",
+  "owners": {
+    "data_and_distance": "FastAPI/Python",
+    "rendering": "existing shared tables/charts/headshots",
+    "route_and_controls": "Nuxt/Vue"
+  },
+  "routes": {
+    "batter": {
+      "path": "/batters/lab/similarity",
+      "state": "reserved design only; D3"
+    },
+    "pitcher": {
+      "path": "/pitcher-similarity",
+      "state": "existing UI stub; keep canonical"
+    }
+  },
+  "scope": {
+    "game_type": "R",
+    "grain": "pitcher_pitch_type_season",
+    "retrospective": true,
+    "role": "pitcher",
+    "years": [
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ]
+  },
+  "source_features": {
+    "arm_angle": {
+      "formula": "mean finite arm_angle * 1; joint core rows",
+      "kind": "measured",
+      "source": "arm_angle",
+      "support": "arm_angle_n",
+      "unit": "deg"
+    },
+    "arm_side_hb_in": {
+      "formula": "hb_in for R; -hb_in for L; unknown hand excluded",
+      "kind": "derived",
+      "source": "pfx_x,p_throws",
+      "support": "core_n",
+      "unit": "in"
+    },
+    "direction_deviation": {
+      "formula": "mean absolute shortest per-pitch spin/observed direction gap",
+      "kind": "derived",
+      "source": "spin_axis,pfx_x,pfx_z",
+      "support": "direction_deviation_n",
+      "unit": "deg"
+    },
+    "extension": {
+      "formula": "mean finite release_extension * 1; joint core rows",
+      "kind": "measured",
+      "source": "release_extension",
+      "support": "extension_n",
+      "unit": "ft"
+    },
+    "hb_in": {
+      "formula": "mean finite pfx_x * -12; joint core rows",
+      "kind": "measured",
+      "source": "pfx_x",
+      "support": "hb_in_n",
+      "unit": "in"
+    },
+    "ivb_in": {
+      "formula": "mean finite pfx_z * 12; joint core rows",
+      "kind": "measured",
+      "source": "pfx_z",
+      "support": "ivb_in_n",
+      "unit": "in"
+    },
+    "ml_active_spin": {
+      "formula": "Not calculated or joined in A2; official player/pitch aggregate is not pitch tracking",
+      "kind": "model",
+      "source": "unadmitted model artifact",
+      "support": null,
+      "unit": "%"
+    },
+    "observed_direction": {
+      "formula": "circular mean atan2(hb_in,ivb_in); zero vector => missing",
+      "kind": "derived",
+      "source": "pfx_x,pfx_z",
+      "support": "observed_direction_n",
+      "unit": "deg"
+    },
+    "release_x": {
+      "formula": "mean finite release_pos_x * 1; joint core rows",
+      "kind": "measured",
+      "source": "release_pos_x",
+      "support": "release_x_n",
+      "unit": "ft"
+    },
+    "release_y": {
+      "formula": "mean finite release_pos_y * 1; joint core rows",
+      "kind": "measured",
+      "source": "release_pos_y",
+      "support": "release_y_n",
+      "unit": "ft"
+    },
+    "release_z": {
+      "formula": "mean finite release_pos_z * 1; joint core rows",
+      "kind": "measured",
+      "source": "release_pos_z",
+      "support": "release_z_n",
+      "unit": "ft"
+    },
+    "rpm": {
+      "formula": "mean finite release_spin_rate * 1; joint core rows",
+      "kind": "measured",
+      "source": "release_spin_rate",
+      "support": "rpm_n",
+      "unit": "rpm"
+    },
+    "spin_direction": {
+      "formula": "circular mean (spin_axis-180) mod 360; zero resultant => missing",
+      "kind": "derived",
+      "source": "spin_axis",
+      "support": "spin_direction_n",
+      "unit": "deg"
+    },
+    "velocity": {
+      "formula": "mean finite release_speed * 1; joint core rows",
+      "kind": "measured",
+      "source": "release_speed",
+      "support": "velocity_n",
+      "unit": "mph"
+    }
+  },
+  "version": "similarity_contract_v2a"
+}

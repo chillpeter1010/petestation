@@ -327,6 +327,7 @@ DAILY_GAME_PIPELINE_STEPS = (
     "batter_supplement_sources",
     "batter_direction_labels",
     "batter_research_artifacts",
+    "batter_similarity_artifacts",
 )
 DAILY_ALWAYS_PIPELINE_STEPS = (
     "transactions",
@@ -338,6 +339,9 @@ DAILY_PIPELINE_STEPS = DAILY_GAME_PIPELINE_STEPS + DAILY_ALWAYS_PIPELINE_STEPS
 def run_daily_pipeline_step(name: str, year: int = 2026) -> dict[str, object]:
     target = str(name)
     season = int(year)
+    if target == "batter_similarity_artifacts":
+        from app.services.batter_similarity_service import refresh_existing_snapshot
+        return refresh_existing_snapshot(season)
     if target == "pitch_data":
         return run_pitch_source_refresh(season)
     if target == "video_lookup":

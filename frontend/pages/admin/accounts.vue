@@ -2,7 +2,7 @@
   <main class="accounts-page">
     <header>
       <div><p>ACCESS CONTROL</p><h1>Account approvals</h1><span>Approve new registrations or disable existing access.</span></div>
-      <NuxtLink to="/">Back to dashboard</NuxtLink>
+      <NuxtLink class="site-action-link" to="/">Back to dashboard</NuxtLink>
     </header>
 
     <p v-if="errorMessage" class="message message--error" role="alert">{{ errorMessage }}</p>

@@ -1,0 +1,941 @@
+{
+  "version": "batter_similarity_source_audit_v1",
+  "date": "2026-12-06",
+  "coverage": [
+    {
+      "year": 2021,
+      "players": 1049,
+      "missing_names": 41,
+      "registry": 117,
+      "admitted_fields": 33,
+      "modes": {
+        "discipline": 463,
+        "contact": 462,
+        "trajectory": 462,
+        "direction": 0,
+        "bat_tracking": 0,
+        "timing": 0,
+        "performance": 450
+      },
+      "identity_audit": {
+        "conflicting_keys": 0,
+        "identical_duplicates": 0,
+        "invalid_rows": 0
+      },
+      "dataset_version": "0cd42496132b2cd199f38fa6be83e2869cbe6e31ecda1805d7fc104476c648aa",
+      "options_service_ms": 151.85
+    },
+    {
+      "year": 2022,
+      "players": 693,
+      "missing_names": 44,
+      "registry": 117,
+      "admitted_fields": 33,
+      "modes": {
+        "discipline": 469,
+        "contact": 469,
+        "trajectory": 469,
+        "direction": 0,
+        "bat_tracking": 0,
+        "timing": 0,
+        "performance": 457
+      },
+      "identity_audit": {
+        "conflicting_keys": 0,
+        "identical_duplicates": 0,
+        "invalid_rows": 0
+      },
+      "dataset_version": "f9e311eed80d43386d6266af3939d822aeecee9f1a3e6f5e8a4dd787111050de",
+      "options_service_ms": 170.26
+    },
+    {
+      "year": 2023,
+      "players": 656,
+      "missing_names": 29,
+      "registry": 117,
+      "admitted_fields": 33,
+      "modes": {
+        "discipline": 461,
+        "contact": 461,
+        "trajectory": 461,
+        "direction": 0,
+        "bat_tracking": 0,
+        "timing": 399,
+        "performance": 449
+      },
+      "identity_audit": {
+        "conflicting_keys": 0,
+        "identical_duplicates": 0,
+        "invalid_rows": 0
+      },
+      "dataset_version": "f3c6eb6aa9c3ab092ecc78d5e42273a160ca107a56da225a1cb3c81f6bc629c6",
+      "options_service_ms": 351.82
+    },
+    {
+      "year": 2024,
+      "players": 651,
+      "missing_names": 0,
+      "registry": 117,
+      "admitted_fields": 33,
+      "modes": {
+        "discipline": 455,
+        "contact": 455,
+        "trajectory": 455,
+        "direction": 0,
+        "bat_tracking": 0,
+        "timing": 455,
+        "performance": 439
+      },
+      "identity_audit": {
+        "conflicting_keys": 0,
+        "identical_duplicates": 0,
+        "invalid_rows": 0
+      },
+      "dataset_version": "d0b69d6072dfff5cf63ef5f69c1b84a143b7a7c226c6c4291d057e754740ac35",
+      "options_service_ms": 244.85
+    },
+    {
+      "year": 2025,
+      "players": 673,
+      "missing_names": 0,
+      "registry": 117,
+      "admitted_fields": 33,
+      "modes": {
+        "discipline": 461,
+        "contact": 460,
+        "trajectory": 460,
+        "direction": 0,
+        "bat_tracking": 0,
+        "timing": 461,
+        "performance": 443
+      },
+      "identity_audit": {
+        "conflicting_keys": 0,
+        "identical_duplicates": 0,
+        "invalid_rows": 0
+      },
+      "dataset_version": "3e8a262f489b589ed611c6029c27fed0f58379f0d26e522d7b387ee361b8f1a3",
+      "options_service_ms": 212.42
+    },
+    {
+      "year": 2026,
+      "players": 662,
+      "missing_names": 0,
+      "registry": 117,
+      "admitted_fields": 33,
+      "modes": {
+        "discipline": 465,
+        "contact": 465,
+        "trajectory": 465,
+        "direction": 465,
+        "bat_tracking": 465,
+        "timing": 465,
+        "performance": 455
+      },
+      "identity_audit": {
+        "conflicting_keys": 0,
+        "identical_duplicates": 0,
+        "invalid_rows": 0
+      },
+      "dataset_version": "fe2f3aaf23b65042452ff8e0a83279a00be8ede760c87ddeb15364f5f25773b7",
+      "options_service_ms": 248.48
+    }
+  ],
+  "cases": [
+    {
+      "year": 2021,
+      "mode": "discipline",
+      "state": "available",
+      "query_id": 543760,
+      "candidate_id": 456715,
+      "candidates": 462,
+      "reference_id": "47e5354a8771698378d1a4244f69f016ca82606c686badd814c1036a592b85c5",
+      "result_version": "247f5b966746ea5193ed5d16c08ff36e29ef4eaf72463f3f2ccb029eaaf91f95",
+      "service_ms": 23.75,
+      "payload_bytes": 131519
+    },
+    {
+      "year": 2021,
+      "mode": "discipline",
+      "state": "available",
+      "query_id": 518626,
+      "candidate_id": 571875,
+      "candidates": 462,
+      "reference_id": "47e5354a8771698378d1a4244f69f016ca82606c686badd814c1036a592b85c5",
+      "result_version": "de0309bffc63f6cc9dae97ec0b87a4db63c38f7022e4cc0f099fb82e47cb4d2e",
+      "service_ms": 24.03,
+      "payload_bytes": 131510
+    },
+    {
+      "year": 2021,
+      "mode": "contact",
+      "state": "available",
+      "query_id": 543760,
+      "candidate_id": 645277,
+      "candidates": 461,
+      "reference_id": "6eb598f1e68b56054e5a191ab70f5e6eb91604725eeb47f14e300b34fe8d9924",
+      "result_version": "56a6fd2bfa1bd80c32d5ad5eeac92a1dcd27a4acda8631a1383d3ad18493b787",
+      "service_ms": 24.36,
+      "payload_bytes": 129798
+    },
+    {
+      "year": 2021,
+      "mode": "contact",
+      "state": "available",
+      "query_id": 543281,
+      "candidate_id": 571466,
+      "candidates": 461,
+      "reference_id": "6eb598f1e68b56054e5a191ab70f5e6eb91604725eeb47f14e300b34fe8d9924",
+      "result_version": "ecc1b691212cceadb2ceeb683902ebef7fea3dd31412af00b8f0a9c9d3bd7803",
+      "service_ms": 23.42,
+      "payload_bytes": 129802
+    },
+    {
+      "year": 2021,
+      "mode": "trajectory",
+      "state": "available",
+      "query_id": 543760,
+      "candidate_id": 656555,
+      "candidates": 461,
+      "reference_id": "9986fd1b40cb23072c0ba075fdf03a530b2e8200bb63b9b5e39458d00a6d0d27",
+      "result_version": "b42ec224e039558e40efb557cd084f52b7c9bd67f19baa404fed2205700332c9",
+      "service_ms": 32.64,
+      "payload_bytes": 127734
+    },
+    {
+      "year": 2021,
+      "mode": "trajectory",
+      "state": "available",
+      "query_id": 543281,
+      "candidate_id": 606192,
+      "candidates": 461,
+      "reference_id": "9986fd1b40cb23072c0ba075fdf03a530b2e8200bb63b9b5e39458d00a6d0d27",
+      "result_version": "5018f6cf12fdb613646254eef8c96e77f0e858f295192c9e756d83aebe51ba81",
+      "service_ms": 28.64,
+      "payload_bytes": 127834
+    },
+    {
+      "year": 2021,
+      "mode": "direction",
+      "state": "unavailable",
+      "reason": "此年度／模式沒有至少3名完整且達支持門檻的打者。主要原因：缺欄位：pull_pct"
+    },
+    {
+      "year": 2021,
+      "mode": "bat_tracking",
+      "state": "unavailable",
+      "reason": "此年度／模式沒有至少3名完整且達支持門檻的打者。主要原因：缺欄位：avg_bat_speed"
+    },
+    {
+      "year": 2021,
+      "mode": "timing",
+      "state": "unavailable",
+      "reason": "此年度／模式沒有至少3名完整且達支持門檻的打者。主要原因：缺欄位：tied_up_pct"
+    },
+    {
+      "year": 2021,
+      "mode": "performance",
+      "state": "available",
+      "query_id": 543760,
+      "candidate_id": 624413,
+      "candidates": 449,
+      "reference_id": "ebb75b9666acc0bd6510feb6565eccd77e212f47a1fd54035d904bd15700b0bc",
+      "result_version": "8f7b43b7a02ff8bf199a9b904881ffdf44e8b2a7e92aa3c8cb388499437d9353",
+      "service_ms": 30.61,
+      "payload_bytes": 124044
+    },
+    {
+      "year": 2021,
+      "mode": "performance",
+      "state": "available",
+      "query_id": 605137,
+      "candidate_id": 605141,
+      "candidates": 449,
+      "reference_id": "ebb75b9666acc0bd6510feb6565eccd77e212f47a1fd54035d904bd15700b0bc",
+      "result_version": "025c67768bfff8ed46b7c41af9e6b3198ae4a7a69e0e80abcb0b36e32f674e1e",
+      "service_ms": 29.67,
+      "payload_bytes": 124031
+    },
+    {
+      "year": 2022,
+      "mode": "discipline",
+      "state": "available",
+      "query_id": 543760,
+      "candidate_id": 514917,
+      "candidates": 468,
+      "reference_id": "cd2ef636610e96b551748a68f594ef478063f2d4802172aa2587b0b94d45dca5",
+      "result_version": "c53cec9fc24a0749c61caaff00e9ed0b1219e6fa365f16993302be658a3dced2",
+      "service_ms": 35.51,
+      "payload_bytes": 132319
+    },
+    {
+      "year": 2022,
+      "mode": "discipline",
+      "state": "available",
+      "query_id": 666139,
+      "candidate_id": 666801,
+      "candidates": 468,
+      "reference_id": "cd2ef636610e96b551748a68f594ef478063f2d4802172aa2587b0b94d45dca5",
+      "result_version": "3600e96611eacda51220c84558aade5204a39cdd3900e6b5b87e552fc1859c24",
+      "service_ms": 36.48,
+      "payload_bytes": 132259
+    },
+    {
+      "year": 2022,
+      "mode": "contact",
+      "state": "available",
+      "query_id": 543760,
+      "candidate_id": 519058,
+      "candidates": 468,
+      "reference_id": "3abe135dd84ef0f4bc7ea082110df10eabdb5197fe62f1d294776c02b34456d0",
+      "result_version": "f5768e52dda8ac88f8310e6192a8b81832a160538fdc3af45fde40901d9b2867",
+      "service_ms": 76.6,
+      "payload_bytes": 132832
+    },
+    {
+      "year": 2022,
+      "mode": "contact",
+      "state": "available",
+      "query_id": 666139,
+      "candidate_id": 543877,
+      "candidates": 468,
+      "reference_id": "3abe135dd84ef0f4bc7ea082110df10eabdb5197fe62f1d294776c02b34456d0",
+      "result_version": "daa931bcd8ff7aaf277bb8c506a536de0a960b77cbdedf3bc383d9765f7f9a5b",
+      "service_ms": 35.22,
+      "payload_bytes": 132840
+    },
+    {
+      "year": 2022,
+      "mode": "trajectory",
+      "state": "available",
+      "query_id": 543760,
+      "candidate_id": 519203,
+      "candidates": 468,
+      "reference_id": "bc84368814a67063ce506865e6f70ed5488c5dfab27a8069ecb5755a02172766",
+      "result_version": "8b31920d80d441f34cb220fe26d5af1b19e4350dc79f39901d94d1e19894875f",
+      "service_ms": 57.3,
+      "payload_bytes": 129751
+    },
+    {
+      "year": 2022,
+      "mode": "trajectory",
+      "state": "available",
+      "query_id": 666139,
+      "candidate_id": 518692,
+      "candidates": 468,
+      "reference_id": "bc84368814a67063ce506865e6f70ed5488c5dfab27a8069ecb5755a02172766",
+      "result_version": "76973c38ee4d8d3f90a9b117efdd34d694b133e6f85783e708d79c5fbca76313",
+      "service_ms": 48.85,
+      "payload_bytes": 129695
+    },
+    {
+      "year": 2022,
+      "mode": "direction",
+      "state": "unavailable",
+      "reason": "此年度／模式沒有至少3名完整且達支持門檻的打者。主要原因：缺欄位：pull_pct"
+    },
+    {
+      "year": 2022,
+      "mode": "bat_tracking",
+      "state": "unavailable",
+      "reason": "此年度／模式沒有至少3名完整且達支持門檻的打者。主要原因：缺欄位：avg_bat_speed"
+    },
+    {
+      "year": 2022,
+      "mode": "timing",
+      "state": "unavailable",
+      "reason": "此年度／模式沒有至少3名完整且達支持門檻的打者。主要原因：缺欄位：tied_up_pct"
+    },
+    {
+      "year": 2022,
+      "mode": "performance",
+      "state": "available",
+      "query_id": 543760,
+      "candidate_id": 647304,
+      "candidates": 456,
+      "reference_id": "0c800dbf4ce5416aa30613d947c9ac3548e8f7cf6735526de77ba59b7b2056d9",
+      "result_version": "97f7af71e59bf30977ff484b8a9785fd05a43878aab7bedbb4c9bf2f990b0efa",
+      "service_ms": 37.54,
+      "payload_bytes": 125934
+    },
+    {
+      "year": 2022,
+      "mode": "performance",
+      "state": "available",
+      "query_id": 666139,
+      "candidate_id": 642350,
+      "candidates": 456,
+      "reference_id": "0c800dbf4ce5416aa30613d947c9ac3548e8f7cf6735526de77ba59b7b2056d9",
+      "result_version": "2e45ee6381d16402e246246296d9cc2a4b38d7c32f04a7dedcda505109b51501",
+      "service_ms": 37.17,
+      "payload_bytes": 125960
+    },
+    {
+      "year": 2023,
+      "mode": "discipline",
+      "state": "available",
+      "query_id": 543760,
+      "candidate_id": 553882,
+      "candidates": 460,
+      "reference_id": "e08ff7b70bfc9cba6340fb1a23337889e32a7d472554defd10392bd9b9ca466d",
+      "result_version": "fe49cfda2399125ab2f73f7b9630f7ec1bcd6f68e68f139467f453c0c3e83f53",
+      "service_ms": 44.23,
+      "payload_bytes": 132848
+    },
+    {
+      "year": 2023,
+      "mode": "discipline",
+      "state": "available",
+      "query_id": 543281,
+      "candidate_id": 595956,
+      "candidates": 460,
+      "reference_id": "e08ff7b70bfc9cba6340fb1a23337889e32a7d472554defd10392bd9b9ca466d",
+      "result_version": "3978994d7e033ee1d39b0b264a03b36a53dfe17cdc266602d81f90a9e784e336",
+      "service_ms": 43.78,
+      "payload_bytes": 132876
+    },
+    {
+      "year": 2023,
+      "mode": "contact",
+      "state": "available",
+      "query_id": 543760,
+      "candidate_id": 686681,
+      "candidates": 460,
+      "reference_id": "27670ac700a8a9915e48e045224107c9924e152d72f27663f8584d6a72a0f588",
+      "result_version": "d956505e402e2d1fe043c23c272a150b4dac3a409990cbc7a37763156522f368",
+      "service_ms": 40.65,
+      "payload_bytes": 129948
+    },
+    {
+      "year": 2023,
+      "mode": "contact",
+      "state": "available",
+      "query_id": 543281,
+      "candidate_id": 663538,
+      "candidates": 460,
+      "reference_id": "27670ac700a8a9915e48e045224107c9924e152d72f27663f8584d6a72a0f588",
+      "result_version": "aac5a097575e4a3576b1d337cb77b0ef4accaf8457629b5b829cc6468ad5ad45",
+      "service_ms": 36.4,
+      "payload_bytes": 130003
+    },
+    {
+      "year": 2023,
+      "mode": "trajectory",
+      "state": "available",
+      "query_id": 543760,
+      "candidate_id": 553993,
+      "candidates": 460,
+      "reference_id": "cf77bd8d02f56091426b6c1f2a10d541b6f66ad5d35d710fb9b4d8ec1b988f62",
+      "result_version": "dfb6577fca06dbc7b516bc6ca525356a5e8c9c84923792ef7b8bdd2b24dfa276",
+      "service_ms": 34.78,
+      "payload_bytes": 127780
+    },
+    {
+      "year": 2023,
+      "mode": "trajectory",
+      "state": "available",
+      "query_id": 543281,
+      "candidate_id": 624431,
+      "candidates": 460,
+      "reference_id": "cf77bd8d02f56091426b6c1f2a10d541b6f66ad5d35d710fb9b4d8ec1b988f62",
+      "result_version": "28eb798a13ad4c01f59f5696699eff4751a176b30955c8de5bcd85d88b21de60",
+      "service_ms": 51.87,
+      "payload_bytes": 127763
+    },
+    {
+      "year": 2023,
+      "mode": "direction",
+      "state": "unavailable",
+      "reason": "此年度／模式沒有至少3名完整且達支持門檻的打者。主要原因：缺欄位：pull_pct"
+    },
+    {
+      "year": 2023,
+      "mode": "bat_tracking",
+      "state": "unavailable",
+      "reason": "此年度／模式沒有至少3名完整且達支持門檻的打者。主要原因：缺欄位：avg_bat_speed"
+    },
+    {
+      "year": 2023,
+      "mode": "timing",
+      "state": "available",
+      "query_id": 543760,
+      "candidate_id": 641598,
+      "candidates": 398,
+      "reference_id": "4c24c1054e2e99edfd4b966c5ff3eb29c554ac5b47f520ac471ed19579fdc1f7",
+      "result_version": "2dd0ccd62e77e3abf97ea4dce2542e302c10d50208db95934495866f75bb3f66",
+      "service_ms": 56.16,
+      "payload_bytes": 112721
+    },
+    {
+      "year": 2023,
+      "mode": "timing",
+      "state": "available",
+      "query_id": 518626,
+      "candidate_id": 543877,
+      "candidates": 398,
+      "reference_id": "4c24c1054e2e99edfd4b966c5ff3eb29c554ac5b47f520ac471ed19579fdc1f7",
+      "result_version": "48bb26a1b631f9a5f8b2dfe3276e7bd2f5b753d98f877bf88260f76f61d6bafd",
+      "service_ms": 84.98,
+      "payload_bytes": 112714
+    },
+    {
+      "year": 2023,
+      "mode": "performance",
+      "state": "available",
+      "query_id": 543760,
+      "candidate_id": 677551,
+      "candidates": 448,
+      "reference_id": "3639d4350efb0c54295f0a6898f6052bfecbf1fdaf092bb3a5de8d9ac542516f",
+      "result_version": "2accd6d049469a33048be15e2a119d9631ad9b826e9a11dc5aaaaaab5c7baf0e",
+      "service_ms": 41.07,
+      "payload_bytes": 123968
+    },
+    {
+      "year": 2023,
+      "mode": "performance",
+      "state": "available",
+      "query_id": 666139,
+      "candidate_id": 680776,
+      "candidates": 448,
+      "reference_id": "3639d4350efb0c54295f0a6898f6052bfecbf1fdaf092bb3a5de8d9ac542516f",
+      "result_version": "119c213e4b532b74f6f3c37e243436de94970a92cbb093be1ed245be17e90023",
+      "service_ms": 42.42,
+      "payload_bytes": 123949
+    },
+    {
+      "year": 2024,
+      "mode": "discipline",
+      "state": "available",
+      "query_id": 680776,
+      "candidate_id": 456781,
+      "candidates": 454,
+      "reference_id": "d7f799cdaeb467053cb048fb716c4dd8aeab82d85d47f1e6844a0488a97dd1fe",
+      "result_version": "af1f990d0a14296a9720ab74e202251ad70a47712db39d6826f5ae4e7058d820",
+      "service_ms": 33.97,
+      "payload_bytes": 131132
+    },
+    {
+      "year": 2024,
+      "mode": "discipline",
+      "state": "available",
+      "query_id": 578428,
+      "candidate_id": 682641,
+      "candidates": 454,
+      "reference_id": "d7f799cdaeb467053cb048fb716c4dd8aeab82d85d47f1e6844a0488a97dd1fe",
+      "result_version": "dd8392b996dd5f79ce5239563343d603117b52616eb5742129febd8a9aa6bbd2",
+      "service_ms": 38.69,
+      "payload_bytes": 131160
+    },
+    {
+      "year": 2024,
+      "mode": "contact",
+      "state": "available",
+      "query_id": 680776,
+      "candidate_id": 691023,
+      "candidates": 454,
+      "reference_id": "fc3c8304ab674921d90422f7e875edbc33a40936c7943aeabca7285009af18e1",
+      "result_version": "017fd797793e6d95502e58c83b3ce4a0bf9dcec8db3e07f71fe358143fd58ac7",
+      "service_ms": 34.35,
+      "payload_bytes": 128749
+    },
+    {
+      "year": 2024,
+      "mode": "contact",
+      "state": "available",
+      "query_id": 578428,
+      "candidate_id": 609280,
+      "candidates": 454,
+      "reference_id": "fc3c8304ab674921d90422f7e875edbc33a40936c7943aeabca7285009af18e1",
+      "result_version": "6e591cec556413a93cb18fa66e8fa1f0fb5760be8b62ede434e77d85271dc21b",
+      "service_ms": 35.13,
+      "payload_bytes": 128776
+    },
+    {
+      "year": 2024,
+      "mode": "trajectory",
+      "state": "available",
+      "query_id": 680776,
+      "candidate_id": 665833,
+      "candidates": 454,
+      "reference_id": "b82da12f71b1a1a18eb54f47a1a2e86e8eb507fb3dd318f5b6097302023065db",
+      "result_version": "28040797a74d04547746d28013f493f302131030707ebffad23917cfbc494d3e",
+      "service_ms": 32.62,
+      "payload_bytes": 126292
+    },
+    {
+      "year": 2024,
+      "mode": "trajectory",
+      "state": "available",
+      "query_id": 578428,
+      "candidate_id": 672580,
+      "candidates": 454,
+      "reference_id": "b82da12f71b1a1a18eb54f47a1a2e86e8eb507fb3dd318f5b6097302023065db",
+      "result_version": "21f87bb4a7cc929b75dcd07a7c80a4376926c669c4704bbd3679c1ea84eaca53",
+      "service_ms": 33.46,
+      "payload_bytes": 126274
+    },
+    {
+      "year": 2024,
+      "mode": "direction",
+      "state": "unavailable",
+      "reason": "此年度／模式沒有至少3名完整且達支持門檻的打者。主要原因：缺欄位：pull_pct"
+    },
+    {
+      "year": 2024,
+      "mode": "bat_tracking",
+      "state": "unavailable",
+      "reason": "此年度／模式沒有至少3名完整且達支持門檻的打者。主要原因：缺欄位：avg_bat_speed"
+    },
+    {
+      "year": 2024,
+      "mode": "timing",
+      "state": "available",
+      "query_id": 680776,
+      "candidate_id": 671218,
+      "candidates": 454,
+      "reference_id": "989944fa705384853a1759338639feffa220a3ce69712fcc7a270b3da018bec2",
+      "result_version": "4fcd2504cc28446b96d9c54a81e689c7f2a5b9b3a49e365794ba875dc577f700",
+      "service_ms": 46.71,
+      "payload_bytes": 127954
+    },
+    {
+      "year": 2024,
+      "mode": "timing",
+      "state": "available",
+      "query_id": 578428,
+      "candidate_id": 609280,
+      "candidates": 454,
+      "reference_id": "989944fa705384853a1759338639feffa220a3ce69712fcc7a270b3da018bec2",
+      "result_version": "c3d819bdf23fb2693481df6be6862d122cb6d62065a20e677ea7fc6823eeb790",
+      "service_ms": 48.17,
+      "payload_bytes": 127921
+    },
+    {
+      "year": 2024,
+      "mode": "performance",
+      "state": "available",
+      "query_id": 680776,
+      "candidate_id": 665487,
+      "candidates": 438,
+      "reference_id": "c8ea3a0f7b6c4abfad928e7b8b71f037db768c4a0581be159f0548a10d169540",
+      "result_version": "fee11655cfafce96b9ac342e3f4783ab99412671c9c8f6a036bebefd0bc30933",
+      "service_ms": 30.85,
+      "payload_bytes": 121471
+    },
+    {
+      "year": 2024,
+      "mode": "performance",
+      "state": "available",
+      "query_id": 578428,
+      "candidate_id": 650859,
+      "candidates": 438,
+      "reference_id": "c8ea3a0f7b6c4abfad928e7b8b71f037db768c4a0581be159f0548a10d169540",
+      "result_version": "db3390e912fc471b73a76302bb0726709d2842216fd46449ceafe73f885635a7",
+      "service_ms": 30.78,
+      "payload_bytes": 121487
+    },
+    {
+      "year": 2025,
+      "mode": "discipline",
+      "state": "available",
+      "query_id": 596019,
+      "candidate_id": 691182,
+      "candidates": 460,
+      "reference_id": "95cabcc6d87886c178aebcb999e3b745f75f96110361a98d4eb6f47ce463b9c3",
+      "result_version": "25fd2ce9d775cd5c1a7156b8d76614940277d0212ec9b959d887ecbc689d8267",
+      "service_ms": 32.81,
+      "payload_bytes": 131997
+    },
+    {
+      "year": 2025,
+      "mode": "discipline",
+      "state": "available",
+      "query_id": 514888,
+      "candidate_id": 647304,
+      "candidates": 460,
+      "reference_id": "95cabcc6d87886c178aebcb999e3b745f75f96110361a98d4eb6f47ce463b9c3",
+      "result_version": "059d1b54fae83ce267c3ccccdf12f5590e0fb80d1e7a2b90cd92e563441e9f6b",
+      "service_ms": 31.99,
+      "payload_bytes": 131984
+    },
+    {
+      "year": 2025,
+      "mode": "contact",
+      "state": "available",
+      "query_id": 596019,
+      "candidate_id": 676475,
+      "candidates": 459,
+      "reference_id": "0599545866289aace5fd41dc72b01ed20b67e3b912fa913227eb41a2f2f06359",
+      "result_version": "58c7be6a09acd72781213ed52c53fa0cf10388860890df62372e8d225744a2da",
+      "service_ms": 37.68,
+      "payload_bytes": 130222
+    },
+    {
+      "year": 2025,
+      "mode": "contact",
+      "state": "available",
+      "query_id": 514888,
+      "candidate_id": 641584,
+      "candidates": 459,
+      "reference_id": "0599545866289aace5fd41dc72b01ed20b67e3b912fa913227eb41a2f2f06359",
+      "result_version": "615359946609e20feaf7e057fac7dcd6bd86e8ad62cb6f2a88336511c0c48af8",
+      "service_ms": 32.03,
+      "payload_bytes": 130222
+    },
+    {
+      "year": 2025,
+      "mode": "trajectory",
+      "state": "available",
+      "query_id": 596019,
+      "candidate_id": 672695,
+      "candidates": 459,
+      "reference_id": "f94b385f4f7bc16a22425f4a8693d803c2d1bbd8d790de0b59c44581dc4885e7",
+      "result_version": "d0e10523e2fd3c3f76757f3a3a81471db7f39e6d633c93844d5b0f2b566c14dc",
+      "service_ms": 33.97,
+      "payload_bytes": 127622
+    },
+    {
+      "year": 2025,
+      "mode": "trajectory",
+      "state": "available",
+      "query_id": 514888,
+      "candidate_id": 643289,
+      "candidates": 459,
+      "reference_id": "f94b385f4f7bc16a22425f4a8693d803c2d1bbd8d790de0b59c44581dc4885e7",
+      "result_version": "3722b249660aa2671efec28be4841e5782190ca6a10c3af2b2f7a867f65e9664",
+      "service_ms": 28.05,
+      "payload_bytes": 127551
+    },
+    {
+      "year": 2025,
+      "mode": "direction",
+      "state": "unavailable",
+      "reason": "此年度／模式沒有至少3名完整且達支持門檻的打者。主要原因：缺欄位：pull_pct"
+    },
+    {
+      "year": 2025,
+      "mode": "bat_tracking",
+      "state": "unavailable",
+      "reason": "此年度／模式沒有至少3名完整且達支持門檻的打者。主要原因：缺欄位：avg_bat_speed"
+    },
+    {
+      "year": 2025,
+      "mode": "timing",
+      "state": "available",
+      "query_id": 596019,
+      "candidate_id": 683011,
+      "candidates": 460,
+      "reference_id": "e38f8995271ced81348d32bcf9542f0acd1825a7c2f5e0bf84d80110e34e2083",
+      "result_version": "e479fad6ab2750ff022e83d01649ae2b94b862ed981278e4886342f298618600",
+      "service_ms": 46.13,
+      "payload_bytes": 129522
+    },
+    {
+      "year": 2025,
+      "mode": "timing",
+      "state": "available",
+      "query_id": 514888,
+      "candidate_id": 624512,
+      "candidates": 460,
+      "reference_id": "e38f8995271ced81348d32bcf9542f0acd1825a7c2f5e0bf84d80110e34e2083",
+      "result_version": "f646edd71b2369e27496401a76c51ac29ed01ceb33a117d2bc0932076c694cc4",
+      "service_ms": 41.81,
+      "payload_bytes": 129524
+    },
+    {
+      "year": 2025,
+      "mode": "performance",
+      "state": "available",
+      "query_id": 596019,
+      "candidate_id": 514888,
+      "candidates": 442,
+      "reference_id": "59d22ecff9c0c63e210a23c74d4ff8a343c01e3d582f905b965198e21c4aa64a",
+      "result_version": "28ff833e9c9beada323c5ad21fd2f0fa8d1eda94ab391d62c9d976fe2e31497b",
+      "service_ms": 30.32,
+      "payload_bytes": 122429
+    },
+    {
+      "year": 2025,
+      "mode": "performance",
+      "state": "available",
+      "query_id": 624585,
+      "candidate_id": 691723,
+      "candidates": 442,
+      "reference_id": "59d22ecff9c0c63e210a23c74d4ff8a343c01e3d582f905b965198e21c4aa64a",
+      "result_version": "e337219a96c6a01cf6837b09fd84af31c147216704d64281e2b18f51b028d7dc",
+      "service_ms": 31.05,
+      "payload_bytes": 122402
+    },
+    {
+      "year": 2026,
+      "mode": "discipline",
+      "state": "available",
+      "query_id": 691718,
+      "candidate_id": 677951,
+      "candidates": 464,
+      "reference_id": "fe7cb627512733ad4068a4f7533ccd225d25fe31ac18043bf670579045fdb8d4",
+      "result_version": "4ab277f6e489b1f7d8b535f24176d5a638116934d47fc6c13d510a13481d0e2a",
+      "service_ms": 33.73,
+      "payload_bytes": 133890
+    },
+    {
+      "year": 2026,
+      "mode": "discipline",
+      "state": "available",
+      "query_id": 687597,
+      "candidate_id": 694212,
+      "candidates": 464,
+      "reference_id": "fe7cb627512733ad4068a4f7533ccd225d25fe31ac18043bf670579045fdb8d4",
+      "result_version": "f677476c6bb11b3324ed687708b8c68172e09149e445aca38242c0940222701a",
+      "service_ms": 34.68,
+      "payload_bytes": 133886
+    },
+    {
+      "year": 2026,
+      "mode": "contact",
+      "state": "available",
+      "query_id": 691718,
+      "candidate_id": 678246,
+      "candidates": 464,
+      "reference_id": "fc2105b5b2390515264f099abe2711101d8c7d9a6c627a3aa5cac0a329e574fe",
+      "result_version": "6ecff123f9bcf2e4abf094ee1f8ece17840428528483b2b1f531cf76a0578d8a",
+      "service_ms": 33.47,
+      "payload_bytes": 132608
+    },
+    {
+      "year": 2026,
+      "mode": "contact",
+      "state": "available",
+      "query_id": 687597,
+      "candidate_id": 645277,
+      "candidates": 464,
+      "reference_id": "fc2105b5b2390515264f099abe2711101d8c7d9a6c627a3aa5cac0a329e574fe",
+      "result_version": "225325c673f89afcf765d556e1d3016e741175b267ec9594ef875837bb466362",
+      "service_ms": 28.63,
+      "payload_bytes": 132536
+    },
+    {
+      "year": 2026,
+      "mode": "trajectory",
+      "state": "available",
+      "query_id": 691718,
+      "candidate_id": 678246,
+      "candidates": 464,
+      "reference_id": "8a354226ab597f08ea3dda1d13962169af9e9865d829cea93704df0d2cbb7cec",
+      "result_version": "e9c5047ab8c68f0a3ffd539219907502592cf08573d0ac0157bf294332958b73",
+      "service_ms": 29.83,
+      "payload_bytes": 129659
+    },
+    {
+      "year": 2026,
+      "mode": "trajectory",
+      "state": "available",
+      "query_id": 687597,
+      "candidate_id": 592518,
+      "candidates": 464,
+      "reference_id": "8a354226ab597f08ea3dda1d13962169af9e9865d829cea93704df0d2cbb7cec",
+      "result_version": "dc59b15d72182738591e0e93abd76b6147bb70b3f27f91923b17af5a3e4f9733",
+      "service_ms": 31.63,
+      "payload_bytes": 129733
+    },
+    {
+      "year": 2026,
+      "mode": "direction",
+      "state": "available",
+      "query_id": 691718,
+      "candidate_id": 672960,
+      "candidates": 464,
+      "reference_id": "37c134826879e1f9ea775752a10fb1e9ca9c6a6f1a95318fd7997e152febadbe",
+      "result_version": "7491daf2686f413108c778c39a45e0d48df80239747580742c20d5a985d35a67",
+      "service_ms": 30.46,
+      "payload_bytes": 129382
+    },
+    {
+      "year": 2026,
+      "mode": "direction",
+      "state": "available",
+      "query_id": 687597,
+      "candidate_id": 666181,
+      "candidates": 464,
+      "reference_id": "37c134826879e1f9ea775752a10fb1e9ca9c6a6f1a95318fd7997e152febadbe",
+      "result_version": "c684b9cbd2b25248cc7ba8dd93742c3cd4ba386ae2edf1d8e13c9be4d54e4108",
+      "service_ms": 32.64,
+      "payload_bytes": 129431
+    },
+    {
+      "year": 2026,
+      "mode": "bat_tracking",
+      "state": "available",
+      "query_id": 691718,
+      "candidate_id": 670242,
+      "candidates": 464,
+      "reference_id": "af685ede0ed7af508cbe1652b05433123a7cdecafcba3fcaf2e4f01ae6d4da13",
+      "result_version": "a98426f80464e50435a28d345e87ef6e2e5b38670f7a56cbe703aa308290454a",
+      "service_ms": 30.66,
+      "payload_bytes": 128733
+    },
+    {
+      "year": 2026,
+      "mode": "bat_tracking",
+      "state": "available",
+      "query_id": 687597,
+      "candidate_id": 668952,
+      "candidates": 464,
+      "reference_id": "af685ede0ed7af508cbe1652b05433123a7cdecafcba3fcaf2e4f01ae6d4da13",
+      "result_version": "8ca4ba2b00e25cfcb5b15067238509c4f97f9cd02a7a85a2a3cbfb767a62aca3",
+      "service_ms": 29.52,
+      "payload_bytes": 128748
+    },
+    {
+      "year": 2026,
+      "mode": "timing",
+      "state": "available",
+      "query_id": 691718,
+      "candidate_id": 642715,
+      "candidates": 464,
+      "reference_id": "07c77e5f4c22740e5292a224dfd337c804431c24aeac6d528f577bb673718af5",
+      "result_version": "97731f6cc5c8b781ad32351005ccd5402d2e09b2a2eb84bb8e6b623af141f9db",
+      "service_ms": 49.73,
+      "payload_bytes": 131357
+    },
+    {
+      "year": 2026,
+      "mode": "timing",
+      "state": "available",
+      "query_id": 687597,
+      "candidate_id": 681297,
+      "candidates": 464,
+      "reference_id": "07c77e5f4c22740e5292a224dfd337c804431c24aeac6d528f577bb673718af5",
+      "result_version": "ecf666f3576d70dc44b3454c527a9f01d9f63d930e5951bc8ed0cd66d8da76a5",
+      "service_ms": 46.72,
+      "payload_bytes": 131321
+    },
+    {
+      "year": 2026,
+      "mode": "performance",
+      "state": "available",
+      "query_id": 691718,
+      "candidate_id": 665953,
+      "candidates": 454,
+      "reference_id": "15c3602212a59df96635331f5d03e386bd32ac139e33a325918ccab052f536af",
+      "result_version": "7a785b7e0c2d81e58edf84798d5a6f2ab9e7dede51d4524255d80eb44770b476",
+      "service_ms": 38.39,
+      "payload_bytes": 126454
+    },
+    {
+      "year": 2026,
+      "mode": "performance",
+      "state": "available",
+      "query_id": 691783,
+      "candidate_id": 682674,
+      "candidates": 454,
+      "reference_id": "15c3602212a59df96635331f5d03e386bd32ac139e33a325918ccab052f536af",
+      "result_version": "789190a981f3a4b6afb739241e112674c9026802bdc0b56934f9b47c937ee4dd",
+      "service_ms": 37.0,
+      "payload_bytes": 126433
+    }
+  ],
+  "checks": 72,
+  "scope": "Direct read-only service checks only. No UI, HTTP/auth, predictive quality, uncertainty or ranking stability certification.",
+  "methodology": "Fixed same-year complete profiles. Scalar families use standardized distances; compositions use group Hellinger, retaining unknown mass."
+}

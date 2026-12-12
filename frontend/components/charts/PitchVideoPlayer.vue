@@ -2,7 +2,7 @@
   <div class="pitch-video-player" :aria-busy="loading">
     <video v-if="directUrl && !failed" ref="player" :key="directUrl" :src="directUrl" :autoplay="autoplay" controls playsinline preload="metadata" aria-label="Selected pitch video" @error="failed=true" />
     <p v-else-if="loading" role="status">Loading video…</p>
-    <p v-else role="alert">Video unavailable. <button type="button" @click="resolve">Retry</button> <a v-if="sourceUrl" :href="sourceUrl" target="_blank" rel="noreferrer">Open original source</a></p>
+    <p v-else role="alert">Video unavailable. <button type="button" @click="resolve">Retry</button> <a v-if="sourceUrl" class="site-action-link" :href="sourceUrl" target="_blank" rel="noreferrer">Open original source <span aria-hidden="true">↗</span></a></p>
   </div>
 </template>
 <script setup lang="ts">

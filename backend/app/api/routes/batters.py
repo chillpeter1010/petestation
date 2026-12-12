@@ -26,6 +26,62 @@ from app.services.batter_service import (
 router = APIRouter()
 
 
+@router.get('/personal/period-report/options')
+def read_batter_report_options(year: int = Query(2026, ge=2021, le=2026)):
+    from duckdb import Error as DuckDBError
+    from app.services.batter_report_service import ReportDataError, ReportSourceChanged, report_options
+
+    try:
+        return report_options(year)
+    except FileNotFoundError as error:
+        raise HTTPException(status_code=404, detail=str(error)) from error
+    except (DuckDBError, OSError, ReportDataError, ReportSourceChanged) as error:
+        raise HTTPException(status_code=503, detail='週月報資料暫時無法讀取，請重試。') from error
+
+
+@router.get('/personal/period-report')
+def read_batter_report(
+    year: int = Query(2026, ge=2021, le=2026),
+    batter_id: int = Query(..., gt=0),
+    period: Literal['week','month'] = Query('week'),
+    anchor: date | None = Query(None),
+    baseline: Literal['season_through','season_before','previous_period'] = Query('season_through'),
+    hand: Literal['All','L','R'] = Query('All'),
+    family: Literal['all','fastball','breaking','offspeed','other'] = Query('all'),
+    count: Literal['all','first','pre2','two'] = Query('all'),
+    source_version: str | None = Query(None, min_length=64, max_length=64, pattern='^[0-9a-f]+$'),
+):
+    from duckdb import Error as DuckDBError
+    from app.services.batter_report_service import ReportDataError, ReportSourceChanged, get_batter_report
+
+    if anchor is not None and anchor.year!=year:
+        raise HTTPException(status_code=422, detail='日期錨點須位於所選球季年度。')
+    try:
+        return get_batter_report(year,batter_id,period,anchor,baseline,hand,family,count,source_version)
+    except FileNotFoundError as error:
+        raise HTTPException(status_code=404, detail=str(error)) from error
+    except ReportSourceChanged as error:
+        raise HTTPException(status_code=409, detail=str(error)) from error
+    except ValueError as error:
+        raise HTTPException(status_code=422, detail=str(error)) from error
+    except (DuckDBError, OSError, ReportDataError) as error:
+        raise HTTPException(status_code=503, detail='週月報資料暫時無法讀取，請重試。') from error
+
+
+@router.get('/lab/scouting')
+def read_batter_scout(request: Request, year: int = Query(2026, ge=2021, le=2026),
+                      batter_id: int | None = Query(None, gt=0)):
+    from app.services.batter_scout_service import read_scout
+    if set(request.query_params) - {'year','batter_id'}:
+        raise HTTPException(status_code=422, detail='僅支援凍結整季情蒐；沒有任意日期或對手篩選。')
+    try:
+        return read_scout(year,batter_id)
+    except (FileNotFoundError,KeyError) as error:
+        raise HTTPException(status_code=404, detail=str(error)) from error
+    except ValueError as error:
+        raise HTTPException(status_code=503, detail='情蒐快照無法讀取，請檢查離線匯出版本。') from error
+
+
 @router.get('/personal/standard')
 def read_batter_standard(year: int = Query(2026, ge=2021, le=2026), batter_id: int = Query(..., gt=0)):
     from app.services.batter_standard_service import get_batter_standard

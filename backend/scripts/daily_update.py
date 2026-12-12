@@ -31,6 +31,9 @@ from app.services.pipeline_reliability_service import (
 
 
 DEPENDENCIES = {
+    # Runs after optional sources in step order, even if their fetch failed. Valid last-good
+    # sources remain usable; this stage must still rebuild when direction/local data changed.
+    "batter_similarity_artifacts": {"pitch_data"},
     "ballpark_sources": {"pitch_data"},
     "batter_spray_sources": {"pitch_data", "ballpark_sources"},
     "batter_supplement_sources": {"pitch_data"},
@@ -84,6 +87,14 @@ def _result_summary(result: dict[str, object]) -> dict[str, object]:
     return summary
 
 
+def _with_similarity_refresh(selected):
+    affected={'pitch_data','batter_timing','batter_supplement_sources','batter_direction_labels'}
+    if affected.intersection(selected) and 'batter_similarity_artifacts' not in selected:
+        at=selected.index('data_freshness') if 'data_freshness' in selected else len(selected)
+        selected.insert(at,'batter_similarity_artifacts')
+    return selected
+
+
 def _selected_steps(
     args: argparse.Namespace,
     previous: dict[str, Any],
@@ -91,7 +102,7 @@ def _selected_steps(
     game_updates_enabled: bool | None = None,
 ) -> list[str]:
     if args.step:
-        return list(dict.fromkeys(args.step))
+        return _with_similarity_refresh(list(dict.fromkeys(args.step)))
     if args.retry_failed:
         retryable = {"failed", "interrupted", "blocked"}
         selected = [
@@ -101,7 +112,7 @@ def _selected_steps(
         ]
         if selected and "data_freshness" not in selected:
             selected.append("data_freshness")
-        return selected
+        return _with_similarity_refresh(selected)
     enabled = (
         read_daily_update_settings(settings.data_dir)["game_updates_enabled"]
         if game_updates_enabled is None

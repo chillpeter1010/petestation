@@ -1,33 +1,33 @@
 # Petehub Project Tracker
 
-Updated: 2026-12-05
+Updated: 2026-12-13
 
 This file is generated from `docs/PROJECT_TRACKER.json`. Update the JSON first.
 
 ## Player Similarity Migration
 
-- Status: **planned**
-- Progress: **0%** (0/18 slices)
+- Status: **in_progress**
+- Progress: **56%** (10/18 slices)
 - Owner area: Pitcher / Batter Lab and Personal
-- Updated: 2026-12-05
-- Summary: Planning only: 18 unstarted slices preserve legacy pitcher similarity, repair missingness and arsenal matching, restore manual tools, extend batter profiles and share Personal/Comparison integrations. Research Workbench E3-E6 and all existing acceptance remain separate; future browser-based 3D Ballpark work postponed until current plans are complete.
-- Next step: Next implementation candidate is Similarity A1 legacy freeze and migration mapping. This turn authorized planning only, not A1 implementation. Then A2-A3 contracts, B1-B4 pitcher, C1-C3 manual, D1-D3 batter, E1-E2 integrations and F1-F3 evaluation/cache/user acceptance. No browser, new game engine or actor work.
+- Updated: 2026-12-06
+- Summary: A1-B4 and D1-D3 complete (10/18); C1-C3 manual acceptance remains separate. Batter four-core plus six hand/family context feasibility audited read-only:465 PA100 players, only25 meet illustrative50-swings/20-BBE screens in every context. No new ability scores, GMM fit or UI release.
+- Next step: Discuss ten-facet definitions, neutral batted-ball style, duplicated/correlated features, sparse same-side offspeed and switch-hitter support; preserve official Timing summary grain versus event Stuff. Feasibility evidence and proposal in roadmap section12; no model fitting, fixed ten clusters, radar UI or Similarity E/F implementation yet.
 
 | Slice | Status | Deliverable | Verification |
 |---|---|---|---|
-| Similarity A1 舊功能凍結與搬遷對照 | planned | 凍結舊程式／依賴hash、模式與現站入口對照，選代表性左右投／混合角色／缺資料／轉隊／不同球種數的基準案例，定API與URL ownership。 | Planned; 不改舊站；不執行含副作用的頁面。記錄舊分數／排序語意及已知缺陷，區分相同模式parity與刻意修正；新端點先設計不冒充已發布。 |
-| Similarity A2 六年資料與特徵契約 | planned | 2021–2026投手×球種摘要與候選欄位盤點，定義逐球去重／賽事範圍、分母、usage、HB/IVB單位／視角、投手手別、arm angle／extension、旋轉及模型來源。 | Planned; A1。逐年欄位與實際樣本支持量、缺值原因；同年轉隊不拆成不同人。已測量與估計／模型版本分開，缺檔不自動下載。 |
-| Similarity A3 共用相似度核心與缺值規則 | planned | 版本化距離／特徵家族權重、固定參考尺度、固定特徵資格、樣本門檻、手別標準化、角度環形差、解釋欄與分數語意。 | Planned; A2。真0與缺值分開、零變異拒用、角度跨0正確、顯示篩選不變尺度、資料少不因跳項占便宜；家族避免大量相關欄重複加權。明訂query-directed與對稱距離用途。 |
-| Similarity B1 真實投手基礎搜尋 | planned | 保留GET搜尋邊界，接本地預建摘要，按HB／IVB／球速等已准入核心搜尋，列前N名及球數／覆蓋率，排除本人。 | Planned; A3。明確year／mode／hands／候選資格；同條件可重現，沒有完整樣本時回不可用，不從空殼回應推斷有結果。每一筆保留原ID。 |
-| Similarity B2 球種組合與最佳球形配對 | planned | 明確分開「同球種匹配」與「純球形配對」，處理不同球種數、未配對球路、usage權重與組合差異，提供逐對解釋。 | Planned; B1。保留舊named/manual／少於4與至少4球種基準對照，v2不暗中以exact arsenal插隊；dummy／未配對成本及雙側coverage先凍結再比，防止少一種球路假接近。 |
-| Similarity B3 姿態、旋轉與子類型 | planned | 加入完整來源支持的arm angle／extension、RPM、方向、ML Active Spin／deviation模式；恢復子類型Explorer與方向圖。 | Planned; A2、B2。缺特徵模式明示；跨手比較與視覺／距離一致。Active Spin標示估計及既有模型版本，GET不訓練；子類型是描述，不悄悄加進距離。 |
-| Similarity B4 投手Similarity工作台 | planned | 搜尋／模式／條件、共用排行頭像、選定對象、位移對照、分數拆解／支持量／差異表、loading／empty／error與結果匯出。 | Planned; B1–B3。網址可還原、跨球員／年度晚到保護；選中姓名／照片／目的ID一致；表格寬度、鍵盤與窄版交使用者。分析偏好不成第二份全域選人state。 |
-| Similarity C1 手動球路與姿態輸入 | planned | HB、IVB、球速、旋轉軸／RPM及可用姿態輸入，保留in／cm、mph／kmh，標記synthetic query，重用同一搜尋核心。 | Planned; A3、B2。單位來回、手別／負值／角度／邊界驗證，不製造真實球員ID或測量值；未提供usage採明示等權，不自動猜配球比例。 |
-| Similarity C2 手動互動圖與即時查詢 | planned | 圖上調整球形、表格與輸入雙向同步、重設與分享設定；沿用可解釋的一對一配對結果。 | Planned; C1、B4。快速操作合併／取消請求，舊結果不覆蓋新設定；不每次掃整季或預載影片。拖曳精度／鍵盤與手感由使用者驗收。 |
-| Similarity C3 旋轉與位移估計工具 | planned | 盤點舊movement↔spin模型、來源及訓練適用範圍，再恢復有證據的估計方向；與直接輸入分開。 | Planned; B3、C1。反推非唯一解、區間與域外提示、measured/estimated分明；需重訓時另凍結development／共同比較案例／允許年份／seed，不動Decision封存或正式Plus。來源不足保留不可用，手動搜尋不被阻塞。 |
-| Similarity D1 打者輪廓與資料准入 | planned | 定義擊球品質、紀律、揮棒、方向型態等分組；表現型可另選，先整季同年，盤點逐年支持量。 | Planned; A2、A3。大量相關比率／同分母不重複放大權重；2021–22棒速與Timing等來源限制保留。summary不能被當逐球／左右投split，無可靠欄位不硬補。 |
-| Similarity D2 打者相似搜尋API | planned | 以已准入輪廓共用距離／coverage規則，提供模式、候選、差異與排除原因，分開各問題的榜單。 | Planned; D1、B1。自我排除、轉隊合併、null／0、固定尺度及模式版本可重現；不能只換role就套投手球形配對或姿態公式。 |
-| Similarity D3 打者共用工作台 | planned | Batter Lab入口、球員搜尋與相似排名、輪廓／差異對照；沿用投手共用控制／來源／表格，角色專用圖分adapter。 | Planned; D2、B4。可還原條件、照片／ID／年度正確、過期回應保護及人工視覺驗收；不複製整個投手頁。 |
+| Similarity A1 舊功能凍結與搬遷對照 | done | 凍結舊程式／依賴hash、模式與現站入口對照，選代表性左右投／混合角色／缺資料／轉隊／不同球種數的基準案例，定API與URL ownership。 | Source-only complete: cfff505 pushed before work. Preserved 15 legacy sources with SHA256, 11 unchanged numerical functions verified by AST and 8 cases over 68 representative candidates. Not original-loader/full-league parity; no Streamlit loader, fetch, training or UI. Legacy defects and planned API/URL ownership documented. |
+| Similarity A2 六年資料與特徵契約 | done | 2021–2026投手×球種摘要與候選欄位盤點，定義逐球去重／賽事範圍、分母、usage、HB/IVB單位／視角、投手手別、arm angle／extension、旋轉及模型來源。 | Source-only complete: six-year read-only inventory, regular/year scope, integer identities, exact dedup/conflict quarantine, transfers combined, latest known team, units/hand/supports and unadmitted official Active Spin. 2026: 868 pitchers, 706 meet player core threshold, 3033 eligible pitcher/pitch-type profiles. Revised snapshots and provisional thresholds disclosed. Raw files unchanged; failed rebuild preserves prior artifact; no downloads. |
+| Similarity A3 共用相似度核心與缺值規則 | done | 版本化距離／特徵家族權重、固定參考尺度、固定特徵資格、樣本門檻、手別標準化、角度環形差、解釋欄與分數語意。 | Source-only complete: fixed-feature family distances, same-season references before display filters, circular/mirrored coordinates, tracking/joint-support rejection, unit conversion, constant-feature and dataset/code guards, explicit full query mass. Six years x five scopes = 30 actual references; 21 focused pytest including independent distance arithmetic, source failure preservation and frozen legacy defects. No search/ranking API or UI release; no stability/performance certification. |
+| Similarity B1 真實投手基礎搜尋 | done | 保留GET搜尋邊界，接本地預建摘要，按HB／IVB／球速等已准入核心搜尋，列前N名及球數／覆蓋率，排除本人。 | Read-only prebuilt JSON API, source/content guards, self exclusion, actual IDs and whole-season coverage. Fixed reference and original ranks survive display filters. Six-year real search audit; no GET raw aggregation or rebuilding. |
+| Similarity B2 球種組合與最佳球形配對 | done | 明確分開「同球種匹配」與「純球形配對」，處理不同球種數、未配對球路、usage權重與組合差異，提供逐對解釋。 | Mass-aware one-to-one Hungarian assignment with explicit dummy/gap costs for both sides and low-support residual mass. Named and shape modes separate; no exact-arsenal priority. Independent exhaustive partial assignments, symmetry/permutation and missing-feature rejection checks passed. |
+| Similarity B3 姿態、旋轉與子類型 | done | 加入完整來源支持的arm angle／extension、RPM、方向、ML Active Spin／deviation模式；恢復子類型Explorer與方向圖。 | Observed RPM/circular direction/deviation and arm-angle/extension modes, mirrored direction plots and physical subtype explorer implemented. Fixed-feature and joint support required. ML Active Spin disabled; physical Hard/Depth labels do not assert Gyro/Traditional. Source checks passed; user visual/interaction acceptance pending. User explicitly accepted B1-B4 on 2026-12-06. |
+| Similarity B4 投手Similarity工作台 | done | 搜尋／模式／條件、共用排行頭像、選定對象、位移對照、分數拆解／支持量／差異表、loading／empty／error與結果匯出。 | Shared DataTable/headshots/colors with independent Similarity workbench state. URL restoration, local display filters, abort/generation and leave guards, candidate identities, differences/support and JSON export implemented. Node source tests and vue-tsc passed; user UI acceptance pending. No browser automation. User explicitly accepted B1-B4 on 2026-12-06. |
+| Similarity C1 手動球路與姿態輸入 | active | HB、IVB、球速、旋轉軸／RPM及可用姿態輸入，保留in／cm、mph／kmh，標記synthetic query，重用同一搜尋核心。 | Implemented synthetic 1-8-pitch API with strict finite inputs, units/direction conversion, equal or explicit100% mass and fixed observed references/B2 assignment. No fake MLB ID, pitch counts or tracking support. 57 focused tests and 24 real-data cases passed. User UI acceptance pending. |
+| Similarity C2 手動互動圖與即時查詢 | active | 圖上調整球形、表格與輸入雙向同步、重設與分享設定；沿用可解釋的一對一配對結果。 | Implemented numeric/drag/keyboard editing, 350ms debounce, no search or route rewrite during dragging, immediate generation invalidation, candidate/geometry/leave guards, share URL and JSON export. Shared DataTable/headshots/colors/PairPlot. Node source checks and vue-tsc passed. User visual/interaction acceptance pending. |
+| Similarity C3 旋轉與位移估計工具 | active | 盤點舊movement↔spin模型、來源及訓練適用範圍，再恢復有證據的估計方向；與直接輸入分開。 | AST/artifact inventory complete: no admitted legacy movement/spin bundle; old project has0 recognized saved model artifacts and current data870 unrelated artifacts. Spin-to-movement/inverse/ML-spin remain explicitly unavailable without training. Deterministic synthetic geometry works, zero vector null, explicit apply only. Physical inverse and season-average claims rejected. User tool-display acceptance pending. |
+| Similarity D1 打者輪廓與資料准入 | done | 定義擊球品質、紀律、揮棒、方向型態等分組；表現型可另選，先整季同年，盤點逐年支持量。 | Six-year regular/identity/source admission; seven modes and33 unique distance fields within117-field registry. Fixed supports/80% coverage, unknown mass retained. Official Timing2023-26; Direction/Bat Tracking2026 only. Performance AVG/ISO/K/BB avoids incomplete wOBA. No downloads or fabricated splits. |
+| Similarity D2 打者相似搜尋API | done | 以已准入輪廓共用距離／coverage規則，提供模式、候選、差異與排除原因，分開各問題的榜單。 | Read-only prebuilt options/search/comparison APIs, fixed equal-player references, family scalar and group Hellinger distances, full-feature eligibility, self exclusion and version/source guards.67 pytest and72 actual six-year cases passed; shared pitcher numerical parity retained. |
+| Similarity D3 打者共用工作台 | done | Batter Lab入口、球員搜尋與相似排名、輪廓／差異對照；沿用投手共用控制／來源／表格，角色專用圖分adapter。 | Batter/global Lab entries, shared ranking/avatar/Personal identity, independent state and paired profile plot, differences/support, local display filters and export. Node URL/races/local-filter/leave/SFC checks and vue-tsc passed. User UI/manual acceptance pending; no browser automation. User reported stale-cache failure; repaired 2026 changed direction inputs, six-year snapshots and targeted DNS-failed source retries. Added offline daily/source-retry similarity refresh and integrity-verified last-good fallback with stale disclosure.23 focused repair tests plus72 real cases passed; user reacceptance pending. User explicitly accepted repaired D3 on2026-12-06; radar comparison inventory requested next, no radar implementation or E/F authorization. |
 | Similarity E1 個人頁相似球員摘要 | planned | 投手／打者Personal顯示前幾名與主要相似原因，一鍵帶原球員／年份／模式進完整頁。 | Planned; B4；打者部分需D3。重用相同摘要／分數，不在每張Personal額外跑全季聚合；新區塊局部懶載入，不拖慢Overview。現有選人與使用者已接受配置保留。 |
 | Similarity E2 Comparison雙人接線 | planned | 選相似對象後帶兩個ID／年度／角色／模式至現有對照；重用位移、數據、影片與回程條件，粒度不相容則明示。 | Planned; E1、D3。Comparison可直接開啟、返回還原來源條件；結果／年份／手別對齊，不混用另一球員的資料。未提供逐球來源不出假影片或日期split。 |
 | Similarity F1 算法與穩定性覆核 | planned | 完成舊新基準差異帳、極端／缺值／未配對案例、依場次重抽樣檢查排名穩定性，記錄有效樣本與可用域。 | Planned; A–D；各Slice自身檢查先做，此項為整體覆核。新權重以事先聲明目的／可用資料評估，不用漂亮名單倒調；分數不解讀為因果或未來成績保證。 |
@@ -414,12 +414,12 @@ This file is generated from `docs/PROJECT_TRACKER.json`. Update the JSON first.
 
 ## Player Archetypes & Pitch Strategy
 
-- Status: **done**
-- Progress: **100%** (13/13 slices)
+- Status: **planned**
+- Progress: **52%** (13/25 slices)
 - Owner area: Player and sequence research
-- Updated: 2026-10-26
-- Summary: Season-specific player tags, chronological pitch-selection beliefs, realized location, prior weapon/threat state, supported value and mixed-strategy diagnostics are complete through Slice 6D. Slice 3B adds separate Lab-first Pronation/Supination movement-shape and batter-side More Breaking Balls/More Offspeed profiles without changing frozen research artifacts. The movement rule is symmetric and suppresses dual-family XOR cases; Primary Pair remains reproducible in the artifact but is hidden from product views. Entropy remains aggregate research only; no individual strategy advice, biomechanics claim, true exploitability or causal claim is supported.
-- Next step: Treat Slice 0–6D and 3B as complete. Keep practical_v1 at monitor status while reviewing false positives and adjacent-season stability in the Pitcher Tag Lab; keep Primary Pair hidden unless a later validated definition is easier to interpret.
+- Updated: 2026-12-12
+- Summary: Season-specific player tags, chronological pitch-selection beliefs, realized location, prior weapon/threat state, supported value and mixed-strategy diagnostics are complete through Slice 6D. Slice 3B adds separate Lab-first Pronation/Supination movement-shape and batter-side More Breaking Balls/More Offspeed profiles without changing frozen research artifacts. The movement rule is symmetric and suppresses dual-family XOR cases; Primary Pair remains reproducible in the artifact but is hidden from product views. Entropy remains aggregate research only; no individual strategy advice, biomechanics claim, true exploitability or causal claim is supported. Future C1-C5 Chinese pitcher profiles and next-outing forecast experiment and D1-D7 pitch-choice research v2 are now scoped only; completed frozen slices and release limitations remain unchanged.
+- Next step: Batter weekly/monthly reports accepted. C1 source/role/context audit is next, followed by C2 Chinese pitcher labels. D1-D4 rebuild point-in-time features and compare choice prediction before D5-D7 strategy diagnostics. Caller identity, true command, intention and rationality remain unobserved; no automatic best-pitch advice. 2026 has prior diagnostic exposure.
 
 | Slice | Status | Deliverable | Verification |
 |---|---|---|---|
@@ -436,6 +436,18 @@ This file is generated from `docs/PROJECT_TRACKER.json`. Update the JSON first.
 | Slice 6B · Batter Threat Surface | done | Estimate reliability-aware Hunt+, Contact+ and Damage+ by batter, pitcher hand, count tier, pitch family and batter-relative location with league fallback | Generated 231,105 rows from 2021–2025 only: 230,785 batter cells and 320 league fallback cells, with zero null metrics or time-scope errors. Among 2026 chosen pitches, 67.31% map to high-support batter contexts, 14.79% limited, 8.06% sparse and 9.84% league fallback. Twelve targeted and all 265 backend tests passed. |
 | Slice 6C · Supported strategy value | done | Apply overlap and propensity gates before comparing observed strategy value or supported alternatives | Built a pre-pitch HistGradientBoosting value challenger with 2025 first-half development, 2025 second-half validation and untouched 2026 evaluation. All 3,910,760 candidate rows across 713,853 decisions score successfully; at the 2.5% propensity, 20-pitch weapon and 30-pitch threat gates, 582,185 decisions (81.56%) have at least two supported choices and 556,315 observed choices (77.93%) are supported. Validation RMSE is 0.228234 versus 0.228442 threat-only; 2026 RMSE is 0.224830 versus 0.225102. Effective sample size remains 347,572–507,134 across default-threshold weight caps, but the 90% single-pitch half-width is 0.294617 runs and zero alternative intervals separate, so only aggregate observational analysis is released; individual best-pitch and causal claims remain disabled. Four dedicated Slice 6C tests and eight Slice 6A–6C targeted tests passed. |
 | Slice 6D · Game-theory diagnostics | done | Report mixed-strategy entropy, supported deviations and exploitability sensitivity without factual-best-pitch claims | Verified the frozen Slice 6C SHA-256 before generating 2,303,246 unique threshold×decision diagnostics over four propensity gates. At the 2.5% gate, 582,185 decisions average normalized entropy 0.8571, 3.497 effective supported choices, 46.83% top-choice probability and 0.003188 runs/pitch one-sided supported deviation; zero deviations exceed the 0.294617-run single-pitch noise floor. Pitcher-cluster 90% intervals cover Overall, role, count-tier and platoon panels with no default subgroup below 500 decisions. Entropy changes by as much as 0.1051 across gates in BatterAhead counts, so an entropy leaderboard is withheld; deviation sensitivity is smaller at 0.000634. The Yamamoto–McCann case has 0.9271 normalized entropy and 5.265 effective choices, while the modeled SI-versus-FS gap remains far inside uncertainty. Aggregate diagnostics are research-ready, but true exploitability, individual advice and causal/factual-best claims remain disabled. Four dedicated Slice 6D tests and eight Slice 6C–6D targeted tests passed. |
+| C1 投手來源與聯盟PR口徑 | planned | Date grain, role, exact-pitch and hand references; observed location versus unavailable intended target. | Planned; distinguish release/shape/location proxies from true command. |
+| C2 投手中文標籤與規則 | planned | Six facets, about25-35 basic labels,4-6 salient features per pitcher; supported contextual profiles. | Planned after C1; raw metrics and no-label states remain inspectable. |
+| C3 投手近期狀態報告 | planned | Weekly/monthly/recent-outing comparisons with shared period insight service and sample support. | Planned after C2 and B4/B5; state changes are not future predictions. |
+| C4 投手三段情蒐與證據入口 | planned | Bernardino plus SP and sparse RP examples; Personal/outing evidence access without removing pitcher Movement. | Planned after C3; supplied card is a template, not verified player data. User UI/content review required. |
+| C5 下一次登板預報試驗 | planned | Separate forward prediction from recent-state summaries; begin with exact-pitch mean velocity and usage distribution, audit existing readiness/Performance State reuse before adding Stuff+. | Planned after C3; rolling-time evaluation against last-outing and rolling-mean baselines, intervals/calibration, source cutoffs; no injury or guaranteed-performance claims. |
+| D1 配球研究範圍與評估切分 | planned | Inventory prior models, decision clocks, candidate actions, forecast target and new split protocol. | Planned; preserve frozen runs;2026 is exposed and cannot be called new untouched test. |
+| D2 投球當下可用的投打特徵 | planned | Strictly lagged tags, continuous ability, context, previous pitch and catcher/pair inputs. | Planned after D1/C2; no same-season full-year feature leakage; previous pitches from unfiltered PA sequences. |
+| D3 層級信念更新與預測比較 | planned | Frequency/context/pitcher-only baselines, group/player/pair/H2H posterior and optional catcher/tag components. | Planned; log loss/Brier/calibration/top-k/cold-start and component ablations on permitted future windows. |
+| D4 情境配球模式解釋 | planned | Hand/count/previous-pitch patterns with support, counterevidence and linked pitches/videos. | Planned; consistency with a tactical hypothesis is not proof of catcher intention. |
+| D5 投球執行分布與結果模型 | planned | Separate achievable location distributions from outcomes; inspect overlap/ESS and value uncertainty. | Planned only after D3; no intended target means no true command measurement; unthrown alternatives remain modeled. |
+| D6 條件式賽局分析 | planned | Explicit actions/payoffs/information assumptions, mixed strategies and bounded-rationality sensitivity. | Planned only if D5 supports it; entropy is not rationality, and unknown intention/utility prevents individual rational/irrational claims. |
+| D7 後續監測與研究發布 | planned | Separate choice probabilities, outcome forecasts and strategy hypotheses in monitored evidence displays. | Planned; D3/D4 descriptive predictions can ship first; unsupported best-pitch/causal claims remain disabled. User UI review required. |
 
 ## Pitch Strategy Simulation & Game Theory
 
@@ -613,3 +625,77 @@ This file is generated from `docs/PROJECT_TRACKER.json`. Update the JSON first.
 - Updated: 2026-09-26
 - Summary: Captured idea for a page comparing player salary, contract cost and estimated on-field value.
 - Next step: Define trusted salary sources, the value model and slices before implementation.
+
+## Batter Core GMM Research
+
+- Status: **in_progress**
+- Progress: **83%** (5/6 slices)
+- Owner area: Batter Lab / descriptive research
+- Updated: 2026-12-11
+- Summary: Completed frozen-input EDA, v2 three-direction9-run comparison, and paper-inspired v3 within-facet PCA-GMM19-run comparison. v3p70 power/execution/decision select k1, style k2 but style PA100/BBE100/smoothedILR select k1. Retained interpretable PCs and raw support; no fixed player types published or UI/API/model-pointer changes.
+- Next step: User review of v3 report, PCA loadings and sensitivity. Preserve continuous facet descriptors and observed low-N data; current multi-component results are preprocessing/population sensitive. Do not auto-publish types or start a new model. A3 website manual acceptance remains pending.
+
+| Slice | Status | Deliverable | Verification |
+|---|---|---|---|
+| A1 source and feature contract | done | Four facet-specific raw inputs, sample denominators and immutable research protocol. | 662 regular-season batter profiles, transfers combined, no PA display cutoff. Reused verified local/official summaries; no downloads or old Tag model mutation. Classified-only style ILR retains raw zeros/all-BBE shares/unknown counts. |
+| A2 offline GMM research | done | Independent full/diag k1-5 comparison, per-player membership, source/model hashes and CSV/JSON. | Selected2/2/1/2 components. Fit572/628/602/575; projected84/29/57/83; missing6/5/3/4. Seed reproducibility and support/raw counts disclosed; style mean overlap and sample-background difference visible. Four focused tests plus actual saved-parameter checks; no predictive validation claim. |
+| A3 read-only research workbench | active | Batter Lab entry, frozen-read API, facet/group/sample controls, scatter and raw/support tables. | Shared DataTable/headshots/Personal links; local filters and pagination, no HTTP refit. Typecheck passed. Source-only checks do not replace manual browser acceptance; user review pending. |
+| Frozen-input EDA and clustering directions | done | Reproducible raw/support CSVs, pairwise Pearson/Spearman with N, distributions, three scientific figures, descriptive PCA and documented candidate feature sets. | 662 unique batter IDs; 465 PA100 sensitivity cases; per-feature support retained, missing not imputed. Source/current hashes unchanged. No GMM fitting, new published groups, downloads, UI changes or browser acceptance. |
+| Three-direction GMM and sensitivity comparison | done | Frozen nine-run protocol/results/parameters, all-player assignments, raw group profiles, bootstrap/seed records, comparison report, BIC figure and manifest. | Main references575/574/575 all select k1. PA100 and EV90/BBE100 sensitivity also k1; unsmoothed style k2, bootstrap median ARI .811/p10 .341. Three tests passed. Saved parameters independently reconstruct5908 probability rows, max error3.22e-15; old source/current hashes unchanged. No UI/API changes or manual acceptance. |
+| Paper-inspired within-facet PCA then GMM | done | 19 frozen primary/sensitivity results, retained-PC/coefficient/correlation-loading tables, all-player assignments, raw group profiles, bootstrap records, report, scientific figures and manifest. | 3 tests passed. Primary PCs1/3/1/3, GMM k1/1/1/2. Main style sample/geometry sensitive; no fixed-type claim. 12482 saved-parameter probability rows reconstructed, max error1.78e-15;662 unique players per setting; original source/current/v2 hashes unchanged. No UI/API modifications or manual UI acceptance. |
+
+## Batter Chinese PR Tags
+
+- Status: **active**
+- Progress: **83%** (5/6 slices)
+- Owner area: Batter Lab / descriptive tags
+- Updated: 2026-12-12
+- Summary: 情蒐 A1–A3 完成，使用者於 2026-12-12 回報目前內容審核通過。網站涵蓋 662 位打者、28 種基本標籤、14 個情境與三段證據摘要。初版離線比較檔的檢視另列 PR3。
+- Next step: 情蒐 A 區已驗收。後續週／月報進度由 batter-period-reports 管理，下個 Slice 是 B1 資料與口徑盤點。
+
+| Slice | Status | Deliverable | Verification |
+|---|---|---|---|
+| Sources and fixed-context league percentile contract | done | Local event aggregates, official weighted timing, league PR with support and references. | 716544 pitches, zero duplicate keys;14 contexts,46 metrics,418324 cells.274782 reference ranks independently reconstructed. Shared ties/reversal/singleton, nonreference interpolation and missingness tests passed. |
+| Chinese descriptive rule tags | done | Chinese labels, tendency/performance PR semantics and provisional sample status. | Source-level tests cover high tendency meaning more, not better; small observations do not alter reference. Horizontal Flail wording updated to outside per user. No clustering or overall ability score. |
+| Henry Davis and Nolan Arenado prototype review | active | Chinese comparison report, per-player full PR CSV, source/metric/context evidence and candidate text. | Overall PA/BBE/contact/timing/zone/outside rates reconciled to prior snapshot. Reports include hand/family and two-strike observations. Awaiting user content review; no browser or UI acceptance claimed. |
+| A1 核心中文標籤與情境整合 | done | Six facets, about25-30 basic labels; hand/family/count/date are context; merge complementary evidence without losing raw metrics. | 28 unique labels across6 facets; related/complementary evidence merged without changing fixed PR. Supported candidates preferred; low-N/missing/threshold tests pass. Wording remains open to user review. |
+| A2 有證據依據的三段情蒐 | done | Player profile, attack habits, contextual differences and review directions; claim-level values, support, dates and evidence. | 662 players exported with14 context reports and claim-level evidence. Henry/Nolan examples ready; source clocks and nulls preserved; no spatial/intent/causal fabrication.7 old/new targeted tests passed. |
+| A3 網站標籤與完整證據瀏覽 | done | Personal-page core labels and complete evidence with shared percentile contracts. | 網站與唯讀 API 已交付，vue-tsc 通過。重啟本機後端載入新路由後，使用者於 2026-12-12 明確回報目前內容審核通過。 |
+
+## Batter Weekly and Monthly Reports
+
+- Status: **done**
+- Progress: **100%** (9/9 slices)
+- Owner area: Batter Personal / period insights
+- Updated: 2026-12-13
+- Summary: B1-B9 accepted by the user on 2026-12-13. Weekly and monthly reports include paired dots, split pitch-mix comparisons, linked Movement and location charts, and report export.
+- Next step: Scouting C1 is next under player-archetypes-pitch-strategy. Pitcher source and reference population audit remains planned.
+
+| Slice | Status | Deliverable | Verification |
+|---|---|---|---|
+| B1 週月資料來源與口徑盤點 | done | 48 項週／月報指標的來源、年度可用性與比較口徑。 | 2026 有 18 項可計算、30 項視覆蓋率可計算。以實際 Henry／Nolan 週、月資料核對新增九項。歷年缺來源保留狀態。 |
+| B2 週月逐球資料聚合 | done | Terminal PA, swings,BBE,hand/family/direction aggregation with original pitch identities. | Historical windows, completed PA before filtering, original pitch keys and handedness/family/count. Henry season1121 pitches/298PA/198BBE, verified real doubleheader and July trade. |
+| B3 日期級揮棒資料核對 | done | Same-definition period bat speed and supported hitting-point sources; null where date grain is absent. | 2026 有 331,191 筆非空棒速、揮棒長度與攻擊角度。兩期採有效非觸擊揮棒。Squared-up 與九項擊球點／時機移出期間報告，保留為季報候選。 |
+| B4 自動洞見規則與差異計算 | done | Raw/percentage-point/relative differences, support, counterevidence, deduplication and3-6 salient observations. | Raw differences, percentage points and relative changes. Support, coverage, independent baseline sample, correlated evidence grouping and pitch-mix notes. Henry low-support week0 insights; Nolan same week6. |
+| B5 報告API與版本快取 | done | Player/period/cutoff/filter/source-version payload, read endpoint, snapshot and stale-response guards. | Read-only options/report API and typed cancellable frontend calls. Route-level checks covered200,404,409,422,empty windows, identity and cache.16 pytest plus vue-tsc passed. |
+| B6 中文週報與左右投圖表 | done | Summary, pitch mix with season comparison, left/right-pitcher zones and Movement, insights and metrics. | User accepted on 2026-12-13. Paired dots, mirrored season mix, 48 chart-based metric details and week selector. Vue types and scoped season mix checked. |
+| B7 逐球資訊與點擊影片 | done | Shared pitch detail/video, keyboard support, overlapping points and missing-coordinate list access. | User accepted on 2026-12-13. Hover details on location and Movement charts, event picker inside shared video dialog, scroll and focus restoration, missing-coordinate list. Nolan Sep 21–27 Movement coordinates verified for 88/88 pitches. |
+| B8 月報與三段摘要 | done | Month/previous-period comparisons and core-tag three-paragraph evidence narrative. | User accepted on 2026-12-13. Week/month/baseline and date-safe season tags. Narrative and data-source notes collapse by default. |
+| B9 報告匯出與更新收尾 | done | Shared report export/share, visible versions and last successful snapshot on update failure. | User accepted on 2026-12-13. Scoped share links, JSON, versioned same-scope snapshots, current API reads and shared white action links. |
+
+## Scouting Reports and Dual-Perspective Assistant
+
+- Status: **planned**
+- Progress: **0%** (0/5 slices)
+- Owner area: Shared evidence / website dialogue / optional Ballpark bridge
+- Updated: 2026-12-12
+- Summary: Scoped only: shared read-only facts and deterministic report rules with model narration, own-team/opponent views and website dialogue. Ballpark bridge remains deferred. No AI service, automation or UI implemented.
+- Next step: Build reliable period reports and pitcher profiles first, then E1-E4. Descriptive chat need not wait for strategy identification; F1 requires separate Ballpark activation and current gates.
+
+| Slice | Status | Deliverable | Verification |
+|---|---|---|---|
+| E1 共用事實與證據查詢 | planned | Player/date/context/report/pitch facts with identity,cutoff,support and source versions. | Planned after A2/B5/C3; missingness and past-only behavior checked. |
+| E2 有依據的情蒐報告生成 | planned | Fixed three-paragraph templates followed by optional language model; claim IDs and numerical verification. | Planned after E1/B8; distinguish observed fact, interpretation and hypothesis. |
+| E3 主隊與對手雙視角 | planned | Same evidence, different coaching/scouting purposes; pitcher feasibility and counterevidence retained. | Planned after E2/C4; quantified recommendations additionally require D5/D6 support. |
+| E4 網站情蒐對話 | planned | Follow-up context, player/date changes, evidence/video links, error handling and measured usage/latency. | Planned after E3; user owns UI/interaction acceptance. |
+| F1 Ballpark共用對話入口 | deferred | NPC passes identity/context to the same website chat/report service; DOM owns dialogue/focus/return. | Deferred until E4, existing Ballpark gates and explicit user activation; no new scene, role remake or restricted Slice starts. |

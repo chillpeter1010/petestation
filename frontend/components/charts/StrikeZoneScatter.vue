@@ -78,19 +78,21 @@
               :r="Math.max(10, (compact ? 7 : 6) * pointScale)"
               tabindex="0"
               role="button"
-              :aria-label="`${point.pitch}, ${point.description || 'result unavailable'}, ${point.velo}`"
-              @mouseenter="hoveredPoint = point"
-              @mouseleave="hoveredPoint = null"
-              @focus="hoveredPoint = point"
-              @blur="hoveredPoint = null"
+              :aria-label="pointLabel?.(point.raw) || `${point.pitch}, ${point.description || 'result unavailable'}, ${point.velo}`"
+              @mouseenter="previewPoint(point, $event)"
+              @mouseleave="previewPoint(null)"
+              @focus="previewPoint(point, $event)"
+              @blur="previewPoint(null)"
               @click="emit('select-point', point.raw)"
               @keydown.enter.prevent="emit('select-point', point.raw)"
               @keydown.space.prevent="emit('select-point', point.raw)"
-            />
+            >
+              <title v-if="pointLabel && !externalPreview">{{ pointLabel(point.raw) }}</title>
+            </circle>
           </g>
         </g>
 
-        <g v-if="hoveredPoint" class="hover-card">
+        <g v-if="hoveredPoint && !externalPreview" class="hover-card">
           <rect :x="hoverCard.x" :y="hoverCard.y" :width="hoverCard.width" height="272" rx="6" />
           <text :x="hoverCard.textX" :y="hoverCard.y + 26" class="hover-title">{{ hoveredPoint.date }}</text>
           <text :x="hoverCard.textX" :y="hoverCard.y + 50">Pitch {{ hoveredPoint.pitch }}</text>
@@ -131,12 +133,18 @@ const props = withDefaults(defineProps<{
   heatmapMode?: 'density' | 'bat-speed' | 'choice'
   heatmapMetricDomain?: [number, number] | null
   showPoints?: boolean
+  externalPreview?: boolean
+  rawPlateX?: boolean
+  coordinateDomain?: { x: [number, number]; z: [number, number] }
+  pointIdentity?: (point: Record<string, unknown>) => string
+  pointLabel?: (point: Record<string, unknown>) => string
 }>(), {
   showPoints: true
 })
 
 const emit = defineEmits<{
   'select-point': [point: Record<string, unknown>]
+  'point-preview': [point: Record<string, unknown> | null, event?: Event]
 }>()
 
 const compact = computed(() => Boolean(props.compact))
@@ -201,8 +209,8 @@ const plotTransform = computed(() => {
 const hoverCard = computed(() => compact.value
   ? { x: 270, y: 28, width: 222, textX: 284 }
   : { x: 482, y: 36, width: 234, textX: 498 })
-const xDomain = computed(() => compact.value ? [-2.2, 2.2] as const : [-3, 3] as const)
-const yDomain = computed(() => compact.value ? [0, 4.8] as const : [0, 5] as const)
+const xDomain = computed(() => props.coordinateDomain?.x ?? (compact.value ? [-2.2, 2.2] as const : [-3, 3] as const))
+const yDomain = computed(() => props.coordinateDomain?.z ?? (compact.value ? [0, 4.8] as const : [0, 5] as const))
 const xTicks = computed(() => compact.value ? [-2, -1, 0, 1, 2] : [-3, -2, -1, 0, 1, 2, 3])
 const yTicks = computed(() => compact.value ? [0, 1, 2, 3, 4] : [0, 1, 2, 3, 4, 5])
 const strikeZone = { x: -0.83, z: 1.5, w: 1.66, h: 2.0 }
@@ -244,7 +252,7 @@ const defaultPitchColor = '#8b949e'
 const plottedPoints = computed(() => {
   return props.points.flatMap((point) => {
     if(point.plate_x==null||point.plate_x===''||point.plate_z==null||point.plate_z==='')return []
-    const x = Number(point.plate_x) * -1
+    const x = Number(point.plate_x) * (props.rawPlateX ? 1 : -1)
     const z = Number(point.plate_z)
     if (!Number.isFinite(x) || !Number.isFinite(z)) {
       return []
@@ -265,11 +273,16 @@ const plottedPoints = computed(() => {
       expectedStuffPlus: formatPlusScore(point.stamina_expected_stuff_plus),
       batSpeed: nullableNumber(point.bat_speed),
       swung: Boolean(point.is_swing),
-      key: pitchPointKey(point),
+      key: props.pointIdentity?.(point) || pitchPointKey(point),
       raw: point
     }]
   })
 })
+
+function previewPoint(point: typeof hoveredPoint.value, event?: Event) {
+  hoveredPoint.value = point
+  emit('point-preview', point?.raw ?? null, event)
+}
 
 const legendItems = computed(() => {
   return [...new Set(plottedPoints.value.map((point) => point.pitch))]

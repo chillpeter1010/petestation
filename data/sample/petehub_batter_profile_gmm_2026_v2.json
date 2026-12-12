@@ -1,0 +1,3775 @@
+{
+  "version": "batter_profile_gmm_v2",
+  "run_id": "4631624779289c44df5bc8ff1c3dcca4d1a7648d0b5f8e40cf291bc7d0b168a9",
+  "generated_at": "2026-12-11T07:33:17.928107+00:00",
+  "source_run": "16f859e83d360a79d9500c2d8aaf59a0acd9aef55b0bfea730c20a7cd9ef4fe8",
+  "data_through": "2026-09-27",
+  "protocol": {
+    "version": "batter_profile_gmm_v2",
+    "year": 2026,
+    "seed": 20261211,
+    "target": "Retrospective descriptive batter profiles, exposed full 2026 season; no future target or ability score.",
+    "features": {
+      "behavior": [
+        "contact_pct",
+        "zone_swing_pct",
+        "chase_pct",
+        "air_pct",
+        "pull_minus_oppo"
+      ],
+      "overall": [
+        "contact_pct",
+        "zone_swing_pct",
+        "chase_pct",
+        "air_pct",
+        "pull_minus_oppo",
+        "avg_bat_speed",
+        "sweet_spot_pct"
+      ],
+      "style": [
+        "pull_gb",
+        "pull_air",
+        "straight_gb",
+        "straight_air",
+        "oppo_gb",
+        "oppo_air"
+      ]
+    },
+    "scenarios": {
+      "behavior": [
+        "main",
+        "pa100"
+      ],
+      "overall": [
+        "main",
+        "pa100",
+        "ev90"
+      ],
+      "style": [
+        "main",
+        "pa100",
+        "bbe100",
+        "unshrunk"
+      ]
+    },
+    "fit_support": 20,
+    "minimum_pa": null,
+    "k_candidates": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "covariance_candidates": [
+      "full",
+      "tied",
+      "diag"
+    ],
+    "n_init": 5,
+    "max_iter": 300,
+    "reg_covar": 0.001,
+    "selection": "Lowest BIC within each feature/transform/cohort among converged candidates without empty hard components; k1 allowed. BIC is not compared across recipes or transforms.",
+    "weights": "Each native feature standardized on eligible reference; each ILR coordinate standardized. Equal per-coordinate weight; seven-feature model gives more coordinates to decisions/style than power.",
+    "projection": "Complete positive-support rows outside reference are projected and separately flagged; missing values retained unassigned.",
+    "style_prior": "Reference-pooled classified six-cell counts normalized to probability; add 1/6 to each pooled cell only to ensure positive prior. Prior learned only from current fitting rows.",
+    "style_shrinkage": "Fixed exploratory total prior weight alpha=20; p=(counts+20*reference_prior)/(known_BBE+20). Not a validated reliability or talent estimator. Original zero/count/share/unknown fields unchanged.",
+    "style_transform": "log(smoothed proportions) @ orthonormal Helmert.T, then reference z-scaling. Unshrunk control log(counts+0.5) @ Helmert.T.",
+    "sensitivity": "PA100 refit for every recipe; overall substitutes EV90 for BatSpeed; style refits with >=100 classified BBE and without smoothing. No auto winner promotion.",
+    "stability": "20 player-row bootstrap refits of preprocessing/prior and selected k/covariance, fixed selection, ARI on original references. Does not include pitch measurement uncertainty or k selection uncertainty.",
+    "seed_checks": 3,
+    "bootstrap_repeats": 20,
+    "source_run": "16f859e83d360a79d9500c2d8aaf59a0acd9aef55b0bfea730c20a7cd9ef4fe8",
+    "source_sha256": {
+      "data\\research\\batter_core_gmm_v1\\2026\\current.json": "2f1db01fe888426b2c36ed4c9833c34447b01ef411947d0376fabc6777e8eddd",
+      "data\\research\\batter_core_gmm_v1\\2026\\runs\\16f859e83d360a79d9500c2d8aaf59a0acd9aef55b0bfea730c20a7cd9ef4fe8\\inputs.json": "567407d87ac23eae97f5c472f0003db8e23d725fa44e9bc5b8c92cd5f9654e1c",
+      "data\\research\\batter_core_gmm_v1\\2026\\runs\\16f859e83d360a79d9500c2d8aaf59a0acd9aef55b0bfea730c20a7cd9ef4fe8\\result.json": "373327f46ac7bfb1c9f04c6463deb53b5d703aa76a237e0abd977dfcba225f7a"
+    },
+    "source_dates": {
+      "bat_tracking": {
+        "definition": "https://baseballsavant.mlb.com/leaderboard/bat-tracking?type=batter&seasonStart=2026&seasonEnd=2026&gameType=R&minSwings=1&minGroupSwings=1&groupBy=playerid&csv=true",
+        "fetched_at": "2026-12-06T07:16:55+00:00",
+        "input_version": "a682d482c4c42c195ba41ad9fde419000cf4e23dd711f56056a6fa057207d32f",
+        "kind": "official_summary",
+        "source_through": null,
+        "stale": false
+      },
+      "batted_ball": {
+        "definition": "https://baseballsavant.mlb.com/leaderboard/batted-ball?type=batter&season%5B%5D=2026&gameType%5B%5D=R&min=1&minSplit=1&splitYear=1&csv=true",
+        "fetched_at": "2026-12-06T07:16:53+00:00",
+        "input_version": "59d52e2549d9646cdbb40e9d534a9bda3fbd93d9c055bc7b03c24b091957e191",
+        "kind": "official_summary",
+        "source_through": null,
+        "stale": false
+      },
+      "local": {
+        "definition": "既有A4 taxonomy的regular同年整季去重事件；轉隊合併",
+        "fetched_at": null,
+        "input_version": "4d6e3494857b9a706bebec4afb83863faefd1b5f6793fa967852ee902e51edbe",
+        "kind": "local_derived",
+        "source_through": "2026-09-27"
+      },
+      "timing": {
+        "definition": "Savant既算比例；完整pitch/side/team分組依n_swings加權，非逐球重建",
+        "fetched_at": null,
+        "input_version": "a93771f4fb9f4194799c94ba616e99431b565fc9bb8f81da4864449981df7cd1",
+        "kind": "official_summary",
+        "source_through": null
+      }
+    },
+    "data_through": "2026-09-27",
+    "code_sha256": "47df0c8f6bcaba21bfdf358f718a365bcdebe45a53d49d9adea9210b0b6e83d3",
+    "libraries": {
+      "numpy": "2.5.2",
+      "scipy": "1.18.0",
+      "scikit-learn": "1.8.0",
+      "pandas": "3.0.5"
+    }
+  },
+  "export_code_sha256": "9daad3498cecdf126f95a2fd883914310c6a1467c0e1f2f9555825627216c739",
+  "directory": "data\\research\\batter_profile_gmm_v2\\2026\\runs\\4631624779289c44df5bc8ff1c3dcca4d1a7648d0b5f8e40cf291bc7d0b168a9",
+  "models": [
+    {
+      "recipe": "behavior",
+      "scenario": "main",
+      "features": [
+        "contact_pct",
+        "zone_swing_pct",
+        "chase_pct",
+        "air_pct",
+        "pull_minus_oppo"
+      ],
+      "observed_n": 662,
+      "fit_n": 575,
+      "projection_n": 81,
+      "missing_n": 6,
+      "selected": {
+        "k": 1,
+        "covariance": "tied",
+        "bic": 8020.8139286991045,
+        "k1_bic": 8020.8139286991045,
+        "bic_gain_over_k1": 0.0,
+        "silhouette": null
+      },
+      "candidates": [
+        {
+          "k": 1,
+          "covariance": "full",
+          "bic": 8020.813928699105,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 575,
+          "warnings": []
+        },
+        {
+          "k": 2,
+          "covariance": "full",
+          "bic": 8030.456821155014,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 190,
+          "warnings": []
+        },
+        {
+          "k": 3,
+          "covariance": "full",
+          "bic": 8131.07419116034,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 58,
+          "warnings": []
+        },
+        {
+          "k": 4,
+          "covariance": "full",
+          "bic": 8221.089721727796,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 60,
+          "warnings": []
+        },
+        {
+          "k": 5,
+          "covariance": "full",
+          "bic": 8316.783801410027,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 44,
+          "warnings": []
+        },
+        {
+          "k": 1,
+          "covariance": "tied",
+          "bic": 8020.8139286991045,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 575,
+          "warnings": []
+        },
+        {
+          "k": 2,
+          "covariance": "tied",
+          "bic": 8047.297879863403,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 283,
+          "warnings": []
+        },
+        {
+          "k": 3,
+          "covariance": "tied",
+          "bic": 8049.986633814374,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 63,
+          "warnings": []
+        },
+        {
+          "k": 4,
+          "covariance": "tied",
+          "bic": 8072.547352110768,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 78,
+          "warnings": []
+        },
+        {
+          "k": 5,
+          "covariance": "tied",
+          "bic": 8089.251698050136,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 16,
+          "warnings": []
+        },
+        {
+          "k": 1,
+          "covariance": "diag",
+          "bic": 8222.441701920328,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 575,
+          "warnings": []
+        },
+        {
+          "k": 2,
+          "covariance": "diag",
+          "bic": 8093.3913437936,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 243,
+          "warnings": []
+        },
+        {
+          "k": 3,
+          "covariance": "diag",
+          "bic": 8091.450311266605,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 125,
+          "warnings": []
+        },
+        {
+          "k": 4,
+          "covariance": "diag",
+          "bic": 8097.404690110086,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 48,
+          "warnings": []
+        },
+        {
+          "k": 5,
+          "covariance": "diag",
+          "bic": 8124.109180589907,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 52,
+          "warnings": []
+        }
+      ],
+      "seed_checks": [
+        {
+          "seed": 20261212,
+          "converged": true,
+          "ari": 1.0
+        },
+        {
+          "seed": 20261213,
+          "converged": true,
+          "ari": 1.0
+        },
+        {
+          "seed": 20261214,
+          "converged": true,
+          "ari": 1.0
+        }
+      ],
+      "bootstrap": [
+        {
+          "repeat": 0,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 1,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 2,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 3,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 4,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 5,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 6,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 7,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 8,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 9,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 10,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 11,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 12,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 13,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 14,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 15,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 16,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 17,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 18,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 19,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        }
+      ],
+      "bootstrap_summary": {
+        "valid": 20,
+        "median_ari": 1.0,
+        "p10_ari": 1.0,
+        "one_group_trivial": true
+      },
+      "groups": [
+        {
+          "group": 1,
+          "fit_n": 575,
+          "assigned_n": 656,
+          "median_pa": 280.0,
+          "median_bbe": 183.0,
+          "median_known_bbe": 183.0,
+          "means": {
+            "contact_pct": 74.28346133522753,
+            "zone_swing_pct": 67.91306719856377,
+            "chase_pct": 33.67340194168993,
+            "air_pct": 57.09679739011338,
+            "pull_minus_oppo": 15.38467994637571,
+            "avg_bat_speed": 71.78044959087305,
+            "ev90": 103.48939130434783,
+            "max_ev": 109.62886956521739,
+            "centered_pct": 65.41965797153378,
+            "on_time_pct": 64.28737547930332,
+            "lined_up_pct": 62.17208546882359,
+            "first_pitch_swing_pct": 32.84827416538294,
+            "k_minus_bb_pct": 15.155913580371935
+          },
+          "profile_n": {
+            "contact_pct": 575,
+            "zone_swing_pct": 575,
+            "chase_pct": 575,
+            "air_pct": 575,
+            "pull_minus_oppo": 575,
+            "avg_bat_speed": 575,
+            "ev90": 575,
+            "max_ev": 575,
+            "centered_pct": 575,
+            "on_time_pct": 575,
+            "lined_up_pct": 575,
+            "first_pitch_swing_pct": 575,
+            "k_minus_bb_pct": 575
+          },
+          "sd": {
+            "contact_pct": 6.772653177775101,
+            "zone_swing_pct": 5.812712297468196,
+            "chase_pct": 6.452552719932816,
+            "air_pct": 7.58736263644169,
+            "pull_minus_oppo": 11.50786121218692
+          },
+          "representatives": [
+            {
+              "player_id": 665750,
+              "name": "Leody Taveras"
+            },
+            {
+              "player_id": 694374,
+              "name": "Tim Tawa"
+            },
+            {
+              "player_id": 672275,
+              "name": "Patrick Bailey"
+            },
+            {
+              "player_id": 592663,
+              "name": "J.T. Realmuto"
+            },
+            {
+              "player_id": 687093,
+              "name": "Vaughn Grissom"
+            }
+          ]
+        }
+      ],
+      "audit": {
+        "independent_probability_max_error": 0.0,
+        "unique_ids": 662
+      },
+      "version": "batter_profile_gmm_v2",
+      "run_id": "4631624779289c44df5bc8ff1c3dcca4d1a7648d0b5f8e40cf291bc7d0b168a9",
+      "generated_at": "2026-12-11T07:31:00.537868+00:00",
+      "best_multi": {
+        "k": 2,
+        "covariance": "full",
+        "delta_from_best_k1": 9.642892455909532
+      }
+    },
+    {
+      "recipe": "behavior",
+      "scenario": "pa100",
+      "features": [
+        "contact_pct",
+        "zone_swing_pct",
+        "chase_pct",
+        "air_pct",
+        "pull_minus_oppo"
+      ],
+      "observed_n": 662,
+      "fit_n": 465,
+      "projection_n": 191,
+      "missing_n": 6,
+      "selected": {
+        "k": 1,
+        "covariance": "full",
+        "bic": 6422.861839109768,
+        "k1_bic": 6422.861839109768,
+        "bic_gain_over_k1": 0.0,
+        "silhouette": null
+      },
+      "candidates": [
+        {
+          "k": 1,
+          "covariance": "full",
+          "bic": 6422.861839109768,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 465,
+          "warnings": []
+        },
+        {
+          "k": 2,
+          "covariance": "full",
+          "bic": 6511.607885227438,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 230,
+          "warnings": []
+        },
+        {
+          "k": 3,
+          "covariance": "full",
+          "bic": 6580.861616052301,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 113,
+          "warnings": []
+        },
+        {
+          "k": 4,
+          "covariance": "full",
+          "bic": 6679.071259004672,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 88,
+          "warnings": []
+        },
+        {
+          "k": 5,
+          "covariance": "full",
+          "bic": 6764.022373632758,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 66,
+          "warnings": []
+        },
+        {
+          "k": 1,
+          "covariance": "tied",
+          "bic": 6422.861839109769,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 465,
+          "warnings": []
+        },
+        {
+          "k": 2,
+          "covariance": "tied",
+          "bic": 6453.5223213920735,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 206,
+          "warnings": []
+        },
+        {
+          "k": 3,
+          "covariance": "tied",
+          "bic": 6482.917778726304,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 87,
+          "warnings": []
+        },
+        {
+          "k": 4,
+          "covariance": "tied",
+          "bic": 6493.962688491898,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 58,
+          "warnings": []
+        },
+        {
+          "k": 5,
+          "covariance": "tied",
+          "bic": 6517.445896653698,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 42,
+          "warnings": []
+        },
+        {
+          "k": 1,
+          "covariance": "diag",
+          "bic": 6659.485714409342,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 465,
+          "warnings": []
+        },
+        {
+          "k": 2,
+          "covariance": "diag",
+          "bic": 6544.378913187308,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 197,
+          "warnings": []
+        },
+        {
+          "k": 3,
+          "covariance": "diag",
+          "bic": 6546.357130367809,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 101,
+          "warnings": []
+        },
+        {
+          "k": 4,
+          "covariance": "diag",
+          "bic": 6572.490350174633,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 96,
+          "warnings": []
+        },
+        {
+          "k": 5,
+          "covariance": "diag",
+          "bic": 6588.2936805325035,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 52,
+          "warnings": []
+        }
+      ],
+      "seed_checks": [
+        {
+          "seed": 20261212,
+          "converged": true,
+          "ari": 1.0
+        },
+        {
+          "seed": 20261213,
+          "converged": true,
+          "ari": 1.0
+        },
+        {
+          "seed": 20261214,
+          "converged": true,
+          "ari": 1.0
+        }
+      ],
+      "bootstrap": [
+        {
+          "repeat": 0,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 1,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 2,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 3,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 4,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 5,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 6,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 7,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 8,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 9,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 10,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 11,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 12,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 13,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 14,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 15,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 16,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 17,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 18,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 19,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        }
+      ],
+      "bootstrap_summary": {
+        "valid": 20,
+        "median_ari": 1.0,
+        "p10_ari": 1.0,
+        "one_group_trivial": true
+      },
+      "groups": [
+        {
+          "group": 1,
+          "fit_n": 465,
+          "assigned_n": 656,
+          "median_pa": 356.0,
+          "median_bbe": 239.0,
+          "median_known_bbe": 239.0,
+          "means": {
+            "contact_pct": 74.69334964902833,
+            "zone_swing_pct": 67.65083371546717,
+            "chase_pct": 33.16782260464183,
+            "air_pct": 57.46553450098572,
+            "pull_minus_oppo": 15.971674350494114,
+            "avg_bat_speed": 71.87968909435914,
+            "ev90": 103.8354623655914,
+            "max_ev": 110.2741935483871,
+            "centered_pct": 65.63049910396944,
+            "on_time_pct": 64.54117174147827,
+            "lined_up_pct": 62.78927172135004,
+            "first_pitch_swing_pct": 32.09958699620534,
+            "k_minus_bb_pct": 14.160873863575114
+          },
+          "profile_n": {
+            "contact_pct": 465,
+            "zone_swing_pct": 465,
+            "chase_pct": 465,
+            "air_pct": 465,
+            "pull_minus_oppo": 465,
+            "avg_bat_speed": 465,
+            "ev90": 465,
+            "max_ev": 465,
+            "centered_pct": 465,
+            "on_time_pct": 465,
+            "lined_up_pct": 465,
+            "first_pitch_swing_pct": 465,
+            "k_minus_bb_pct": 465
+          },
+          "sd": {
+            "contact_pct": 6.3037232188012915,
+            "zone_swing_pct": 5.590353226100611,
+            "chase_pct": 6.063774206076819,
+            "air_pct": 6.907352637236595,
+            "pull_minus_oppo": 10.448041241426484
+          },
+          "representatives": [
+            {
+              "player_id": 665750,
+              "name": "Leody Taveras"
+            },
+            {
+              "player_id": 592663,
+              "name": "J.T. Realmuto"
+            },
+            {
+              "player_id": 687093,
+              "name": "Vaughn Grissom"
+            },
+            {
+              "player_id": 694374,
+              "name": "Tim Tawa"
+            },
+            {
+              "player_id": 683002,
+              "name": "Gunnar Henderson"
+            }
+          ]
+        }
+      ],
+      "audit": {
+        "independent_probability_max_error": 0.0,
+        "unique_ids": 662
+      },
+      "version": "batter_profile_gmm_v2",
+      "run_id": "4631624779289c44df5bc8ff1c3dcca4d1a7648d0b5f8e40cf291bc7d0b168a9",
+      "generated_at": "2026-12-11T07:31:06.559613+00:00",
+      "best_multi": {
+        "k": 2,
+        "covariance": "tied",
+        "delta_from_best_k1": 30.660482282305566
+      }
+    },
+    {
+      "recipe": "overall",
+      "scenario": "main",
+      "features": [
+        "contact_pct",
+        "zone_swing_pct",
+        "chase_pct",
+        "air_pct",
+        "pull_minus_oppo",
+        "avg_bat_speed",
+        "sweet_spot_pct"
+      ],
+      "observed_n": 662,
+      "fit_n": 574,
+      "projection_n": 81,
+      "missing_n": 7,
+      "selected": {
+        "k": 1,
+        "covariance": "full",
+        "bic": 11021.226373797746,
+        "k1_bic": 11021.226373797746,
+        "bic_gain_over_k1": 0.0,
+        "silhouette": null
+      },
+      "candidates": [
+        {
+          "k": 1,
+          "covariance": "full",
+          "bic": 11021.226373797746,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 574,
+          "warnings": []
+        },
+        {
+          "k": 2,
+          "covariance": "full",
+          "bic": 11082.692727753692,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 162,
+          "warnings": []
+        },
+        {
+          "k": 3,
+          "covariance": "full",
+          "bic": 11233.349191073195,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 117,
+          "warnings": []
+        },
+        {
+          "k": 4,
+          "covariance": "full",
+          "bic": 11379.686551630684,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 53,
+          "warnings": []
+        },
+        {
+          "k": 5,
+          "covariance": "full",
+          "bic": 11536.406652897569,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 53,
+          "warnings": []
+        },
+        {
+          "k": 1,
+          "covariance": "tied",
+          "bic": 11021.226373797746,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 574,
+          "warnings": []
+        },
+        {
+          "k": 2,
+          "covariance": "tied",
+          "bic": 11062.581544451356,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 223,
+          "warnings": []
+        },
+        {
+          "k": 3,
+          "covariance": "tied",
+          "bic": 11098.509721054226,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 117,
+          "warnings": []
+        },
+        {
+          "k": 4,
+          "covariance": "tied",
+          "bic": 11106.835839781232,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 63,
+          "warnings": []
+        },
+        {
+          "k": 5,
+          "covariance": "tied",
+          "bic": 11131.14295024031,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 40,
+          "warnings": []
+        },
+        {
+          "k": 1,
+          "covariance": "diag",
+          "bic": 11491.52887070557,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 574,
+          "warnings": []
+        },
+        {
+          "k": 2,
+          "covariance": "diag",
+          "bic": 11334.86520485895,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 231,
+          "warnings": []
+        },
+        {
+          "k": 3,
+          "covariance": "diag",
+          "bic": 11267.385103427838,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 151,
+          "warnings": []
+        },
+        {
+          "k": 4,
+          "covariance": "diag",
+          "bic": 11265.39517681537,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 18,
+          "warnings": []
+        },
+        {
+          "k": 5,
+          "covariance": "diag",
+          "bic": 11296.369333995697,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 47,
+          "warnings": []
+        }
+      ],
+      "seed_checks": [
+        {
+          "seed": 20261212,
+          "converged": true,
+          "ari": 1.0
+        },
+        {
+          "seed": 20261213,
+          "converged": true,
+          "ari": 1.0
+        },
+        {
+          "seed": 20261214,
+          "converged": true,
+          "ari": 1.0
+        }
+      ],
+      "bootstrap": [
+        {
+          "repeat": 0,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 1,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 2,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 3,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 4,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 5,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 6,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 7,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 8,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 9,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 10,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 11,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 12,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 13,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 14,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 15,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 16,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 17,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 18,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 19,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        }
+      ],
+      "bootstrap_summary": {
+        "valid": 20,
+        "median_ari": 1.0,
+        "p10_ari": 1.0,
+        "one_group_trivial": true
+      },
+      "groups": [
+        {
+          "group": 1,
+          "fit_n": 574,
+          "assigned_n": 655,
+          "median_pa": 280.0,
+          "median_bbe": 183.5,
+          "median_known_bbe": 183.5,
+          "means": {
+            "contact_pct": 74.2525962852889,
+            "zone_swing_pct": 67.89303462450923,
+            "chase_pct": 33.63888108776775,
+            "air_pct": 57.09173954584528,
+            "pull_minus_oppo": 15.428904127466954,
+            "avg_bat_speed": 71.78640510534147,
+            "sweet_spot_pct": 34.53351505056575,
+            "ev90": 103.49550522648083,
+            "max_ev": 109.64024390243902,
+            "centered_pct": 65.41501433318632,
+            "on_time_pct": 64.2844659473709,
+            "lined_up_pct": 62.161784038659555,
+            "first_pitch_swing_pct": 32.83732963469091,
+            "k_minus_bb_pct": 15.159593781276994
+          },
+          "profile_n": {
+            "contact_pct": 574,
+            "zone_swing_pct": 574,
+            "chase_pct": 574,
+            "air_pct": 574,
+            "pull_minus_oppo": 574,
+            "avg_bat_speed": 574,
+            "sweet_spot_pct": 574,
+            "ev90": 574,
+            "max_ev": 574,
+            "centered_pct": 574,
+            "on_time_pct": 574,
+            "lined_up_pct": 574,
+            "first_pitch_swing_pct": 574,
+            "k_minus_bb_pct": 574
+          },
+          "sd": {
+            "contact_pct": 6.737963409224312,
+            "zone_swing_pct": 5.797882192703303,
+            "chase_pct": 6.404817059704819,
+            "air_pct": 7.593010234180908,
+            "pull_minus_oppo": 11.46889066385403,
+            "avg_bat_speed": 2.6870347458818817,
+            "sweet_spot_pct": 5.138427853915509
+          },
+          "representatives": [
+            {
+              "player_id": 687093,
+              "name": "Vaughn Grissom"
+            },
+            {
+              "player_id": 686780,
+              "name": "Pedro Pagés"
+            },
+            {
+              "player_id": 672275,
+              "name": "Patrick Bailey"
+            },
+            {
+              "player_id": 680728,
+              "name": "Adrian Del Castillo"
+            },
+            {
+              "player_id": 592663,
+              "name": "J.T. Realmuto"
+            }
+          ]
+        }
+      ],
+      "audit": {
+        "independent_probability_max_error": 0.0,
+        "unique_ids": 662
+      },
+      "version": "batter_profile_gmm_v2",
+      "run_id": "4631624779289c44df5bc8ff1c3dcca4d1a7648d0b5f8e40cf291bc7d0b168a9",
+      "generated_at": "2026-12-11T07:31:12.604205+00:00",
+      "best_multi": {
+        "k": 2,
+        "covariance": "tied",
+        "delta_from_best_k1": 41.35517065360909
+      }
+    },
+    {
+      "recipe": "overall",
+      "scenario": "pa100",
+      "features": [
+        "contact_pct",
+        "zone_swing_pct",
+        "chase_pct",
+        "air_pct",
+        "pull_minus_oppo",
+        "avg_bat_speed",
+        "sweet_spot_pct"
+      ],
+      "observed_n": 662,
+      "fit_n": 465,
+      "projection_n": 190,
+      "missing_n": 7,
+      "selected": {
+        "k": 1,
+        "covariance": "full",
+        "bic": 8804.346112508107,
+        "k1_bic": 8804.346112508107,
+        "bic_gain_over_k1": 0.0,
+        "silhouette": null
+      },
+      "candidates": [
+        {
+          "k": 1,
+          "covariance": "full",
+          "bic": 8804.346112508107,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 465,
+          "warnings": []
+        },
+        {
+          "k": 2,
+          "covariance": "full",
+          "bic": 8973.748781283412,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 219,
+          "warnings": []
+        },
+        {
+          "k": 3,
+          "covariance": "full",
+          "bic": 9085.217041986958,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 102,
+          "warnings": []
+        },
+        {
+          "k": 4,
+          "covariance": "full",
+          "bic": 9222.99858251151,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 54,
+          "warnings": []
+        },
+        {
+          "k": 5,
+          "covariance": "full",
+          "bic": 9361.404534113579,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 41,
+          "warnings": []
+        },
+        {
+          "k": 1,
+          "covariance": "tied",
+          "bic": 8804.346112508107,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 465,
+          "warnings": []
+        },
+        {
+          "k": 2,
+          "covariance": "tied",
+          "bic": 8846.599633472237,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 189,
+          "warnings": []
+        },
+        {
+          "k": 3,
+          "covariance": "tied",
+          "bic": 8879.9734695816,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 101,
+          "warnings": []
+        },
+        {
+          "k": 4,
+          "covariance": "tied",
+          "bic": 8895.638606381794,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 68,
+          "warnings": []
+        },
+        {
+          "k": 5,
+          "covariance": "tied",
+          "bic": 8931.80153183968,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 40,
+          "warnings": []
+        },
+        {
+          "k": 1,
+          "covariance": "diag",
+          "bic": 9323.280000173081,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 465,
+          "warnings": []
+        },
+        {
+          "k": 2,
+          "covariance": "diag",
+          "bic": 9159.564189051967,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 201,
+          "warnings": []
+        },
+        {
+          "k": 3,
+          "covariance": "diag",
+          "bic": 9148.254452628855,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 110,
+          "warnings": []
+        },
+        {
+          "k": 4,
+          "covariance": "diag",
+          "bic": 9174.149457036794,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 75,
+          "warnings": []
+        },
+        {
+          "k": 5,
+          "covariance": "diag",
+          "bic": 9193.65017587028,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 43,
+          "warnings": []
+        }
+      ],
+      "seed_checks": [
+        {
+          "seed": 20261212,
+          "converged": true,
+          "ari": 1.0
+        },
+        {
+          "seed": 20261213,
+          "converged": true,
+          "ari": 1.0
+        },
+        {
+          "seed": 20261214,
+          "converged": true,
+          "ari": 1.0
+        }
+      ],
+      "bootstrap": [
+        {
+          "repeat": 0,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 1,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 2,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 3,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 4,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 5,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 6,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 7,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 8,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 9,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 10,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 11,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 12,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 13,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 14,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 15,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 16,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 17,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 18,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 19,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        }
+      ],
+      "bootstrap_summary": {
+        "valid": 20,
+        "median_ari": 1.0,
+        "p10_ari": 1.0,
+        "one_group_trivial": true
+      },
+      "groups": [
+        {
+          "group": 1,
+          "fit_n": 465,
+          "assigned_n": 655,
+          "median_pa": 356.0,
+          "median_bbe": 239.0,
+          "median_known_bbe": 239.0,
+          "means": {
+            "contact_pct": 74.69334964902833,
+            "zone_swing_pct": 67.65083371546717,
+            "chase_pct": 33.16782260464183,
+            "air_pct": 57.46553450098572,
+            "pull_minus_oppo": 15.971674350494114,
+            "avg_bat_speed": 71.87968909435914,
+            "sweet_spot_pct": 35.024660721539654,
+            "ev90": 103.8354623655914,
+            "max_ev": 110.2741935483871,
+            "centered_pct": 65.63049910396944,
+            "on_time_pct": 64.54117174147827,
+            "lined_up_pct": 62.78927172135004,
+            "first_pitch_swing_pct": 32.09958699620534,
+            "k_minus_bb_pct": 14.160873863575114
+          },
+          "profile_n": {
+            "contact_pct": 465,
+            "zone_swing_pct": 465,
+            "chase_pct": 465,
+            "air_pct": 465,
+            "pull_minus_oppo": 465,
+            "avg_bat_speed": 465,
+            "sweet_spot_pct": 465,
+            "ev90": 465,
+            "max_ev": 465,
+            "centered_pct": 465,
+            "on_time_pct": 465,
+            "lined_up_pct": 465,
+            "first_pitch_swing_pct": 465,
+            "k_minus_bb_pct": 465
+          },
+          "sd": {
+            "contact_pct": 6.3037232188012915,
+            "zone_swing_pct": 5.590353226100611,
+            "chase_pct": 6.063774206076819,
+            "air_pct": 6.907352637236595,
+            "pull_minus_oppo": 10.448041241426484,
+            "avg_bat_speed": 2.6431323023067788,
+            "sweet_spot_pct": 4.3635316276256235
+          },
+          "representatives": [
+            {
+              "player_id": 687093,
+              "name": "Vaughn Grissom"
+            },
+            {
+              "player_id": 592663,
+              "name": "J.T. Realmuto"
+            },
+            {
+              "player_id": 672275,
+              "name": "Patrick Bailey"
+            },
+            {
+              "player_id": 680728,
+              "name": "Adrian Del Castillo"
+            },
+            {
+              "player_id": 605137,
+              "name": "Josh Bell"
+            }
+          ]
+        }
+      ],
+      "audit": {
+        "independent_probability_max_error": 0.0,
+        "unique_ids": 662
+      },
+      "version": "batter_profile_gmm_v2",
+      "run_id": "4631624779289c44df5bc8ff1c3dcca4d1a7648d0b5f8e40cf291bc7d0b168a9",
+      "generated_at": "2026-12-11T07:31:18.506014+00:00",
+      "best_multi": {
+        "k": 2,
+        "covariance": "tied",
+        "delta_from_best_k1": 42.253520964130075
+      }
+    },
+    {
+      "recipe": "overall",
+      "scenario": "ev90",
+      "features": [
+        "contact_pct",
+        "zone_swing_pct",
+        "chase_pct",
+        "air_pct",
+        "pull_minus_oppo",
+        "ev90",
+        "sweet_spot_pct"
+      ],
+      "observed_n": 662,
+      "fit_n": 572,
+      "projection_n": 82,
+      "missing_n": 8,
+      "selected": {
+        "k": 1,
+        "covariance": "full",
+        "bic": 11057.700585773107,
+        "k1_bic": 11057.700585773107,
+        "bic_gain_over_k1": 0.0,
+        "silhouette": null
+      },
+      "candidates": [
+        {
+          "k": 1,
+          "covariance": "full",
+          "bic": 11057.700585773107,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 572,
+          "warnings": []
+        },
+        {
+          "k": 2,
+          "covariance": "full",
+          "bic": 11091.389742645335,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 145,
+          "warnings": []
+        },
+        {
+          "k": 3,
+          "covariance": "full",
+          "bic": 11246.424951392879,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 91,
+          "warnings": []
+        },
+        {
+          "k": 4,
+          "covariance": "full",
+          "bic": 11367.891844856733,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 30,
+          "warnings": []
+        },
+        {
+          "k": 5,
+          "covariance": "full",
+          "bic": 11522.626207778427,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 46,
+          "warnings": []
+        },
+        {
+          "k": 1,
+          "covariance": "tied",
+          "bic": 11057.700585773107,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 572,
+          "warnings": []
+        },
+        {
+          "k": 2,
+          "covariance": "tied",
+          "bic": 11096.632931601098,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 220,
+          "warnings": []
+        },
+        {
+          "k": 3,
+          "covariance": "tied",
+          "bic": 11104.970449485903,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 66,
+          "warnings": []
+        },
+        {
+          "k": 4,
+          "covariance": "tied",
+          "bic": 11144.383518933537,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 65,
+          "warnings": []
+        },
+        {
+          "k": 5,
+          "covariance": "tied",
+          "bic": 11111.576971837423,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 24,
+          "warnings": []
+        },
+        {
+          "k": 1,
+          "covariance": "diag",
+          "bic": 11451.749719116004,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 572,
+          "warnings": []
+        },
+        {
+          "k": 2,
+          "covariance": "diag",
+          "bic": 11330.62037334991,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 214,
+          "warnings": []
+        },
+        {
+          "k": 3,
+          "covariance": "diag",
+          "bic": 11247.775452786038,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 145,
+          "warnings": []
+        },
+        {
+          "k": 4,
+          "covariance": "diag",
+          "bic": 11259.699225903798,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 76,
+          "warnings": []
+        },
+        {
+          "k": 5,
+          "covariance": "diag",
+          "bic": 11306.468017586887,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 75,
+          "warnings": []
+        }
+      ],
+      "seed_checks": [
+        {
+          "seed": 20261212,
+          "converged": true,
+          "ari": 1.0
+        },
+        {
+          "seed": 20261213,
+          "converged": true,
+          "ari": 1.0
+        },
+        {
+          "seed": 20261214,
+          "converged": true,
+          "ari": 1.0
+        }
+      ],
+      "bootstrap": [
+        {
+          "repeat": 0,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 1,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 2,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 3,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 4,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 5,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 6,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 7,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 8,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 9,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 10,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 11,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 12,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 13,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 14,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 15,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 16,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 17,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 18,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 19,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        }
+      ],
+      "bootstrap_summary": {
+        "valid": 20,
+        "median_ari": 1.0,
+        "p10_ari": 1.0,
+        "one_group_trivial": true
+      },
+      "groups": [
+        {
+          "group": 1,
+          "fit_n": 572,
+          "assigned_n": 654,
+          "median_pa": 280.0,
+          "median_bbe": 184.0,
+          "median_known_bbe": 184.0,
+          "means": {
+            "contact_pct": 74.25893372983198,
+            "zone_swing_pct": 67.88685286812935,
+            "chase_pct": 33.65477157094683,
+            "air_pct": 57.09685854555906,
+            "pull_minus_oppo": 15.466958146984481,
+            "ev90": 103.5129020979021,
+            "sweet_spot_pct": 34.53983058316467,
+            "avg_bat_speed": 71.79883803066085,
+            "max_ev": 109.66451048951049,
+            "centered_pct": 65.44270218412103,
+            "on_time_pct": 64.29937739410265,
+            "lined_up_pct": 62.15171314932992,
+            "first_pitch_swing_pct": 32.799593697426516,
+            "k_minus_bb_pct": 15.146199407731162
+          },
+          "profile_n": {
+            "contact_pct": 572,
+            "zone_swing_pct": 572,
+            "chase_pct": 572,
+            "air_pct": 572,
+            "pull_minus_oppo": 572,
+            "ev90": 572,
+            "sweet_spot_pct": 572,
+            "avg_bat_speed": 572,
+            "max_ev": 572,
+            "centered_pct": 572,
+            "on_time_pct": 572,
+            "lined_up_pct": 572,
+            "first_pitch_swing_pct": 572,
+            "k_minus_bb_pct": 572
+          },
+          "sd": {
+            "contact_pct": 6.747786257062679,
+            "zone_swing_pct": 5.774753829963484,
+            "chase_pct": 6.400828266493627,
+            "air_pct": 7.591018167632648,
+            "pull_minus_oppo": 11.467670617413212,
+            "ev90": 2.884505494598142,
+            "sweet_spot_pct": 5.090882754816156
+          },
+          "representatives": [
+            {
+              "player_id": 687093,
+              "name": "Vaughn Grissom"
+            },
+            {
+              "player_id": 592663,
+              "name": "J.T. Realmuto"
+            },
+            {
+              "player_id": 686780,
+              "name": "Pedro Pagés"
+            },
+            {
+              "player_id": 672275,
+              "name": "Patrick Bailey"
+            },
+            {
+              "player_id": 694374,
+              "name": "Tim Tawa"
+            }
+          ]
+        }
+      ],
+      "audit": {
+        "independent_probability_max_error": 0.0,
+        "unique_ids": 662
+      },
+      "version": "batter_profile_gmm_v2",
+      "run_id": "4631624779289c44df5bc8ff1c3dcca4d1a7648d0b5f8e40cf291bc7d0b168a9",
+      "generated_at": "2026-12-11T07:31:46.899695+00:00",
+      "best_multi": {
+        "k": 2,
+        "covariance": "full",
+        "delta_from_best_k1": 33.68915687222761
+      }
+    },
+    {
+      "recipe": "style",
+      "scenario": "main",
+      "features": [
+        "pull_gb",
+        "pull_air",
+        "straight_gb",
+        "straight_air",
+        "oppo_gb",
+        "oppo_air"
+      ],
+      "observed_n": 662,
+      "fit_n": 575,
+      "projection_n": 83,
+      "missing_n": 4,
+      "selected": {
+        "k": 1,
+        "covariance": "full",
+        "bic": 7865.576944165713,
+        "k1_bic": 7865.576944165713,
+        "bic_gain_over_k1": 0.0,
+        "silhouette": null
+      },
+      "candidates": [
+        {
+          "k": 1,
+          "covariance": "full",
+          "bic": 7865.576944165713,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 575,
+          "warnings": []
+        },
+        {
+          "k": 2,
+          "covariance": "full",
+          "bic": 7955.409380120527,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 281,
+          "warnings": []
+        },
+        {
+          "k": 3,
+          "covariance": "full",
+          "bic": 8019.907809597974,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 160,
+          "warnings": []
+        },
+        {
+          "k": 4,
+          "covariance": "full",
+          "bic": 8077.269708089055,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 60,
+          "warnings": []
+        },
+        {
+          "k": 5,
+          "covariance": "full",
+          "bic": 8169.914260086792,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 73,
+          "warnings": []
+        },
+        {
+          "k": 1,
+          "covariance": "tied",
+          "bic": 7865.576944165713,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 575,
+          "warnings": []
+        },
+        {
+          "k": 2,
+          "covariance": "tied",
+          "bic": 7903.2101324760015,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 284,
+          "warnings": []
+        },
+        {
+          "k": 3,
+          "covariance": "tied",
+          "bic": 7939.427113430721,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 144,
+          "warnings": []
+        },
+        {
+          "k": 4,
+          "covariance": "tied",
+          "bic": 7954.382810393358,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 37,
+          "warnings": []
+        },
+        {
+          "k": 5,
+          "covariance": "tied",
+          "bic": 7950.904703884589,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 11,
+          "warnings": []
+        },
+        {
+          "k": 1,
+          "covariance": "diag",
+          "bic": 8222.441701920328,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 575,
+          "warnings": []
+        },
+        {
+          "k": 2,
+          "covariance": "diag",
+          "bic": 8021.931720087251,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 278,
+          "warnings": []
+        },
+        {
+          "k": 3,
+          "covariance": "diag",
+          "bic": 7959.251819606793,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 147,
+          "warnings": []
+        },
+        {
+          "k": 4,
+          "covariance": "diag",
+          "bic": 7979.895149630236,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 101,
+          "warnings": []
+        },
+        {
+          "k": 5,
+          "covariance": "diag",
+          "bic": 8009.609540413544,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 37,
+          "warnings": []
+        }
+      ],
+      "seed_checks": [
+        {
+          "seed": 20261212,
+          "converged": true,
+          "ari": 1.0
+        },
+        {
+          "seed": 20261213,
+          "converged": true,
+          "ari": 1.0
+        },
+        {
+          "seed": 20261214,
+          "converged": true,
+          "ari": 1.0
+        }
+      ],
+      "bootstrap": [
+        {
+          "repeat": 0,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 1,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 2,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 3,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 4,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 5,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 6,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 7,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 8,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 9,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 10,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 11,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 12,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 13,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 14,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 15,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 16,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 17,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 18,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 19,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        }
+      ],
+      "bootstrap_summary": {
+        "valid": 20,
+        "median_ari": 1.0,
+        "p10_ari": 1.0,
+        "one_group_trivial": true
+      },
+      "groups": [
+        {
+          "group": 1,
+          "fit_n": 575,
+          "assigned_n": 658,
+          "median_pa": 280.0,
+          "median_bbe": 183.0,
+          "median_known_bbe": 183.0,
+          "means": {
+            "pull_gb": 21.267546800730027,
+            "pull_air": 18.16575906054204,
+            "straight_gb": 16.28560520291731,
+            "straight_air": 20.232463020914267,
+            "oppo_gb": 5.350050606239285,
+            "oppo_air": 18.698575308657077,
+            "avg_bat_speed": 71.78044959087305,
+            "ev90": 103.48939130434783,
+            "max_ev": 109.62886956521739,
+            "centered_pct": 65.41965797153378,
+            "on_time_pct": 64.28737547930332,
+            "lined_up_pct": 62.17208546882359,
+            "first_pitch_swing_pct": 32.84827416538294,
+            "k_minus_bb_pct": 15.155913580371935
+          },
+          "profile_n": {
+            "pull_gb": 575,
+            "pull_air": 575,
+            "straight_gb": 575,
+            "straight_air": 575,
+            "oppo_gb": 575,
+            "oppo_air": 575,
+            "avg_bat_speed": 575,
+            "ev90": 575,
+            "max_ev": 575,
+            "centered_pct": 575,
+            "on_time_pct": 575,
+            "lined_up_pct": 575,
+            "first_pitch_swing_pct": 575,
+            "k_minus_bb_pct": 575
+          },
+          "sd": {
+            "pull_gb": 4.473353288349958,
+            "pull_air": 6.2875158165920615,
+            "straight_gb": 5.359642094396909,
+            "straight_air": 4.360234157717745,
+            "oppo_gb": 3.1428542524062535,
+            "oppo_air": 4.229007837672438
+          },
+          "representatives": [
+            {
+              "player_id": 666971,
+              "name": "Lourdes Gurriel Jr."
+            },
+            {
+              "player_id": 547180,
+              "name": "Bryce Harper"
+            },
+            {
+              "player_id": 686780,
+              "name": "Pedro Pagés"
+            },
+            {
+              "player_id": 681297,
+              "name": "Colton Cowser"
+            },
+            {
+              "player_id": 677594,
+              "name": "Julio Rodríguez"
+            }
+          ]
+        }
+      ],
+      "audit": {
+        "independent_probability_max_error": 0.0,
+        "unique_ids": 662
+      },
+      "version": "batter_profile_gmm_v2",
+      "run_id": "4631624779289c44df5bc8ff1c3dcca4d1a7648d0b5f8e40cf291bc7d0b168a9",
+      "generated_at": "2026-12-11T07:31:24.555144+00:00",
+      "best_multi": {
+        "k": 2,
+        "covariance": "tied",
+        "delta_from_best_k1": 37.63318831028846
+      }
+    },
+    {
+      "recipe": "style",
+      "scenario": "pa100",
+      "features": [
+        "pull_gb",
+        "pull_air",
+        "straight_gb",
+        "straight_air",
+        "oppo_gb",
+        "oppo_air"
+      ],
+      "observed_n": 662,
+      "fit_n": 465,
+      "projection_n": 193,
+      "missing_n": 4,
+      "selected": {
+        "k": 1,
+        "covariance": "full",
+        "bic": 6254.364831346919,
+        "k1_bic": 6254.364831346919,
+        "bic_gain_over_k1": 0.0,
+        "silhouette": null
+      },
+      "candidates": [
+        {
+          "k": 1,
+          "covariance": "full",
+          "bic": 6254.364831346919,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 465,
+          "warnings": []
+        },
+        {
+          "k": 2,
+          "covariance": "full",
+          "bic": 6332.226915921835,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 201,
+          "warnings": []
+        },
+        {
+          "k": 3,
+          "covariance": "full",
+          "bic": 6411.246063146496,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 118,
+          "warnings": []
+        },
+        {
+          "k": 4,
+          "covariance": "full",
+          "bic": 6497.230513507211,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 96,
+          "warnings": []
+        },
+        {
+          "k": 5,
+          "covariance": "full",
+          "bic": 6574.18419347856,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 40,
+          "warnings": []
+        },
+        {
+          "k": 1,
+          "covariance": "tied",
+          "bic": 6254.364831346919,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 465,
+          "warnings": []
+        },
+        {
+          "k": 2,
+          "covariance": "tied",
+          "bic": 6291.431642695349,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 207,
+          "warnings": []
+        },
+        {
+          "k": 3,
+          "covariance": "tied",
+          "bic": 6322.462954144692,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 141,
+          "warnings": []
+        },
+        {
+          "k": 4,
+          "covariance": "tied",
+          "bic": 6332.240638763353,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 37,
+          "warnings": []
+        },
+        {
+          "k": 5,
+          "covariance": "tied",
+          "bic": 6335.237942572425,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 6,
+          "warnings": []
+        },
+        {
+          "k": 1,
+          "covariance": "diag",
+          "bic": 6659.485714409342,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 465,
+          "warnings": []
+        },
+        {
+          "k": 2,
+          "covariance": "diag",
+          "bic": 6455.5151806757185,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 207,
+          "warnings": []
+        },
+        {
+          "k": 3,
+          "covariance": "diag",
+          "bic": 6366.442905045813,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 102,
+          "warnings": []
+        },
+        {
+          "k": 4,
+          "covariance": "diag",
+          "bic": 6384.77081657496,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 101,
+          "warnings": []
+        },
+        {
+          "k": 5,
+          "covariance": "diag",
+          "bic": 6417.474040449129,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 27,
+          "warnings": []
+        }
+      ],
+      "seed_checks": [
+        {
+          "seed": 20261212,
+          "converged": true,
+          "ari": 1.0
+        },
+        {
+          "seed": 20261213,
+          "converged": true,
+          "ari": 1.0
+        },
+        {
+          "seed": 20261214,
+          "converged": true,
+          "ari": 1.0
+        }
+      ],
+      "bootstrap": [
+        {
+          "repeat": 0,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 1,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 2,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 3,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 4,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 5,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 6,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 7,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 8,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 9,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 10,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 11,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 12,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 13,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 14,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 15,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 16,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 17,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 18,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 19,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        }
+      ],
+      "bootstrap_summary": {
+        "valid": 20,
+        "median_ari": 1.0,
+        "p10_ari": 1.0,
+        "one_group_trivial": true
+      },
+      "groups": [
+        {
+          "group": 1,
+          "fit_n": 465,
+          "assigned_n": 658,
+          "median_pa": 356.0,
+          "median_bbe": 239.0,
+          "median_known_bbe": 239.0,
+          "means": {
+            "pull_gb": 21.241451236925176,
+            "pull_air": 18.503742216383326,
+            "straight_gb": 16.16853837198497,
+            "straight_air": 20.31274907189214,
+            "oppo_gb": 5.124475890104129,
+            "oppo_air": 18.649043212710264,
+            "avg_bat_speed": 71.87968909435914,
+            "ev90": 103.8354623655914,
+            "max_ev": 110.2741935483871,
+            "centered_pct": 65.63049910396944,
+            "on_time_pct": 64.54117174147827,
+            "lined_up_pct": 62.78927172135004,
+            "first_pitch_swing_pct": 32.09958699620534,
+            "k_minus_bb_pct": 14.160873863575114
+          },
+          "profile_n": {
+            "pull_gb": 465,
+            "pull_air": 465,
+            "straight_gb": 465,
+            "straight_air": 465,
+            "oppo_gb": 465,
+            "oppo_air": 465,
+            "avg_bat_speed": 465,
+            "ev90": 465,
+            "max_ev": 465,
+            "centered_pct": 465,
+            "on_time_pct": 465,
+            "lined_up_pct": 465,
+            "first_pitch_swing_pct": 465,
+            "k_minus_bb_pct": 465
+          },
+          "sd": {
+            "pull_gb": 3.699963303596152,
+            "pull_air": 5.961378801339865,
+            "straight_gb": 4.649757206447907,
+            "straight_air": 3.518619103374248,
+            "oppo_gb": 2.59515298038105,
+            "oppo_air": 3.5916805927762785
+          },
+          "representatives": [
+            {
+              "player_id": 666971,
+              "name": "Lourdes Gurriel Jr."
+            },
+            {
+              "player_id": 547180,
+              "name": "Bryce Harper"
+            },
+            {
+              "player_id": 681297,
+              "name": "Colton Cowser"
+            },
+            {
+              "player_id": 686780,
+              "name": "Pedro Pagés"
+            },
+            {
+              "player_id": 677594,
+              "name": "Julio Rodríguez"
+            }
+          ]
+        }
+      ],
+      "audit": {
+        "independent_probability_max_error": 0.0,
+        "unique_ids": 662
+      },
+      "version": "batter_profile_gmm_v2",
+      "run_id": "4631624779289c44df5bc8ff1c3dcca4d1a7648d0b5f8e40cf291bc7d0b168a9",
+      "generated_at": "2026-12-11T07:31:30.217748+00:00",
+      "best_multi": {
+        "k": 2,
+        "covariance": "tied",
+        "delta_from_best_k1": 37.06681134842984
+      }
+    },
+    {
+      "recipe": "style",
+      "scenario": "bbe100",
+      "features": [
+        "pull_gb",
+        "pull_air",
+        "straight_gb",
+        "straight_air",
+        "oppo_gb",
+        "oppo_air"
+      ],
+      "observed_n": 662,
+      "fit_n": 406,
+      "projection_n": 252,
+      "missing_n": 4,
+      "selected": {
+        "k": 1,
+        "covariance": "tied",
+        "bic": 5408.838530757138,
+        "k1_bic": 5408.838530757138,
+        "bic_gain_over_k1": 0.0,
+        "silhouette": null
+      },
+      "candidates": [
+        {
+          "k": 1,
+          "covariance": "full",
+          "bic": 5408.838530757139,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 406,
+          "warnings": []
+        },
+        {
+          "k": 2,
+          "covariance": "full",
+          "bic": 5477.755977066684,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 177,
+          "warnings": []
+        },
+        {
+          "k": 3,
+          "covariance": "full",
+          "bic": 5576.69441558591,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 86,
+          "warnings": []
+        },
+        {
+          "k": 4,
+          "covariance": "full",
+          "bic": 5628.8127755431115,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 31,
+          "warnings": []
+        },
+        {
+          "k": 5,
+          "covariance": "full",
+          "bic": 5697.692966723909,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 7,
+          "warnings": []
+        },
+        {
+          "k": 1,
+          "covariance": "tied",
+          "bic": 5408.838530757138,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 406,
+          "warnings": []
+        },
+        {
+          "k": 2,
+          "covariance": "tied",
+          "bic": 5445.810850579839,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 170,
+          "warnings": []
+        },
+        {
+          "k": 3,
+          "covariance": "tied",
+          "bic": 5476.484866481709,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 118,
+          "warnings": []
+        },
+        {
+          "k": 4,
+          "covariance": "tied",
+          "bic": 5486.664286244291,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 34,
+          "warnings": []
+        },
+        {
+          "k": 5,
+          "covariance": "tied",
+          "bic": 5473.69484056084,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 2,
+          "warnings": []
+        },
+        {
+          "k": 1,
+          "covariance": "diag",
+          "bic": 5820.954990055174,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 406,
+          "warnings": []
+        },
+        {
+          "k": 2,
+          "covariance": "diag",
+          "bic": 5630.337394790442,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 176,
+          "warnings": []
+        },
+        {
+          "k": 3,
+          "covariance": "diag",
+          "bic": 5537.566795766022,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 84,
+          "warnings": []
+        },
+        {
+          "k": 4,
+          "covariance": "diag",
+          "bic": 5555.821988317273,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 80,
+          "warnings": []
+        },
+        {
+          "k": 5,
+          "covariance": "diag",
+          "bic": 5568.22766594344,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 15,
+          "warnings": []
+        }
+      ],
+      "seed_checks": [
+        {
+          "seed": 20261212,
+          "converged": true,
+          "ari": 1.0
+        },
+        {
+          "seed": 20261213,
+          "converged": true,
+          "ari": 1.0
+        },
+        {
+          "seed": 20261214,
+          "converged": true,
+          "ari": 1.0
+        }
+      ],
+      "bootstrap": [
+        {
+          "repeat": 0,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 1,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 2,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 3,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 4,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 5,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 6,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 7,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 8,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 9,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 10,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 11,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 12,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 13,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 14,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 15,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 16,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 17,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 18,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        },
+        {
+          "repeat": 19,
+          "converged": true,
+          "nonempty": true,
+          "ari": 1.0
+        }
+      ],
+      "bootstrap_summary": {
+        "valid": 20,
+        "median_ari": 1.0,
+        "p10_ari": 1.0,
+        "one_group_trivial": true
+      },
+      "groups": [
+        {
+          "group": 1,
+          "fit_n": 406,
+          "assigned_n": 658,
+          "median_pa": 408.0,
+          "median_bbe": 277.0,
+          "median_known_bbe": 277.0,
+          "means": {
+            "pull_gb": 21.238668330452935,
+            "pull_air": 18.466066939590295,
+            "straight_gb": 16.22632886625643,
+            "straight_air": 20.231692789234874,
+            "oppo_gb": 5.125638311803945,
+            "oppo_air": 18.71160476266152,
+            "avg_bat_speed": 71.89740873389655,
+            "ev90": 103.89334975369458,
+            "max_ev": 110.48374384236453,
+            "centered_pct": 65.77078794645365,
+            "on_time_pct": 64.67569552991306,
+            "lined_up_pct": 63.39113753061298,
+            "first_pitch_swing_pct": 31.993885758039358,
+            "k_minus_bb_pct": 13.342879795752388
+          },
+          "profile_n": {
+            "pull_gb": 406,
+            "pull_air": 406,
+            "straight_gb": 406,
+            "straight_air": 406,
+            "oppo_gb": 406,
+            "oppo_air": 406,
+            "avg_bat_speed": 406,
+            "ev90": 406,
+            "max_ev": 406,
+            "centered_pct": 406,
+            "on_time_pct": 406,
+            "lined_up_pct": 406,
+            "first_pitch_swing_pct": 406,
+            "k_minus_bb_pct": 406
+          },
+          "sd": {
+            "pull_gb": 3.3717482984202625,
+            "pull_air": 5.743676104304897,
+            "straight_gb": 4.3581541147014615,
+            "straight_air": 3.195128350928379,
+            "oppo_gb": 2.4606730132035244,
+            "oppo_air": 3.426188417535756
+          },
+          "representatives": [
+            {
+              "player_id": 666971,
+              "name": "Lourdes Gurriel Jr."
+            },
+            {
+              "player_id": 547180,
+              "name": "Bryce Harper"
+            },
+            {
+              "player_id": 686780,
+              "name": "Pedro Pagés"
+            },
+            {
+              "player_id": 681297,
+              "name": "Colton Cowser"
+            },
+            {
+              "player_id": 677594,
+              "name": "Julio Rodríguez"
+            }
+          ]
+        }
+      ],
+      "audit": {
+        "independent_probability_max_error": 0.0,
+        "unique_ids": 662
+      },
+      "version": "batter_profile_gmm_v2",
+      "run_id": "4631624779289c44df5bc8ff1c3dcca4d1a7648d0b5f8e40cf291bc7d0b168a9",
+      "generated_at": "2026-12-11T07:31:52.833290+00:00",
+      "best_multi": {
+        "k": 2,
+        "covariance": "tied",
+        "delta_from_best_k1": 36.97231982270114
+      }
+    },
+    {
+      "recipe": "style",
+      "scenario": "unshrunk",
+      "features": [
+        "pull_gb",
+        "pull_air",
+        "straight_gb",
+        "straight_air",
+        "oppo_gb",
+        "oppo_air"
+      ],
+      "observed_n": 662,
+      "fit_n": 575,
+      "projection_n": 83,
+      "missing_n": 4,
+      "selected": {
+        "k": 2,
+        "covariance": "full",
+        "bic": 7667.4158616634,
+        "k1_bic": 7938.640893164916,
+        "bic_gain_over_k1": 271.22503150151533,
+        "silhouette": 0.2718923091983112
+      },
+      "candidates": [
+        {
+          "k": 1,
+          "covariance": "full",
+          "bic": 7938.640893164916,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 575,
+          "warnings": []
+        },
+        {
+          "k": 2,
+          "covariance": "full",
+          "bic": 7667.4158616634,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 120,
+          "warnings": []
+        },
+        {
+          "k": 3,
+          "covariance": "full",
+          "bic": 7746.552684401753,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 52,
+          "warnings": []
+        },
+        {
+          "k": 4,
+          "covariance": "full",
+          "bic": 7778.506723613775,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 28,
+          "warnings": []
+        },
+        {
+          "k": 5,
+          "covariance": "full",
+          "bic": 7857.786958660784,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 2,
+          "warnings": []
+        },
+        {
+          "k": 1,
+          "covariance": "tied",
+          "bic": 7938.640893164916,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 575,
+          "warnings": []
+        },
+        {
+          "k": 2,
+          "covariance": "tied",
+          "bic": 7980.827306073694,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 276,
+          "warnings": []
+        },
+        {
+          "k": 3,
+          "covariance": "tied",
+          "bic": 7945.8549748073865,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 24,
+          "warnings": []
+        },
+        {
+          "k": 4,
+          "covariance": "tied",
+          "bic": 7890.28660984961,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 11,
+          "warnings": []
+        },
+        {
+          "k": 5,
+          "covariance": "tied",
+          "bic": 7817.120624534826,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 3,
+          "warnings": []
+        },
+        {
+          "k": 1,
+          "covariance": "diag",
+          "bic": 8222.441701920327,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 575,
+          "warnings": []
+        },
+        {
+          "k": 2,
+          "covariance": "diag",
+          "bic": 7993.802304599848,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 193,
+          "warnings": []
+        },
+        {
+          "k": 3,
+          "covariance": "diag",
+          "bic": 7833.8945870902935,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 118,
+          "warnings": []
+        },
+        {
+          "k": 4,
+          "covariance": "diag",
+          "bic": 7781.28342253659,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 76,
+          "warnings": []
+        },
+        {
+          "k": 5,
+          "covariance": "diag",
+          "bic": 7775.392402106061,
+          "accepted": true,
+          "converged": true,
+          "minimum_group": 2,
+          "warnings": []
+        }
+      ],
+      "seed_checks": [
+        {
+          "seed": 20261212,
+          "converged": true,
+          "ari": 1.0
+        },
+        {
+          "seed": 20261213,
+          "converged": true,
+          "ari": 1.0
+        },
+        {
+          "seed": 20261214,
+          "converged": true,
+          "ari": 1.0
+        }
+      ],
+      "bootstrap": [
+        {
+          "repeat": 0,
+          "converged": true,
+          "nonempty": true,
+          "ari": 0.006327825715421596
+        },
+        {
+          "repeat": 1,
+          "converged": true,
+          "nonempty": true,
+          "ari": 0.7729544321590741
+        },
+        {
+          "repeat": 2,
+          "converged": true,
+          "nonempty": true,
+          "ari": 0.8040205553407445
+        },
+        {
+          "repeat": 3,
+          "converged": true,
+          "nonempty": true,
+          "ari": 0.7786686985054885
+        },
+        {
+          "repeat": 4,
+          "converged": true,
+          "nonempty": true,
+          "ari": 0.893800495625849
+        },
+        {
+          "repeat": 5,
+          "converged": true,
+          "nonempty": true,
+          "ari": 0.8466386430884624
+        },
+        {
+          "repeat": 6,
+          "converged": true,
+          "nonempty": true,
+          "ari": 0.2575505680243835
+        },
+        {
+          "repeat": 7,
+          "converged": true,
+          "nonempty": true,
+          "ari": 0.862789484683304
+        },
+        {
+          "repeat": 8,
+          "converged": true,
+          "nonempty": true,
+          "ari": 0.6783319454376803
+        },
+        {
+          "repeat": 9,
+          "converged": true,
+          "nonempty": true,
+          "ari": 0.8183424877184601
+        },
+        {
+          "repeat": 10,
+          "converged": true,
+          "nonempty": true,
+          "ari": 0.35031473554732223
+        },
+        {
+          "repeat": 11,
+          "converged": true,
+          "nonempty": true,
+          "ari": 0.5412422154283217
+        },
+        {
+          "repeat": 12,
+          "converged": true,
+          "nonempty": true,
+          "ari": 0.8632112426732539
+        },
+        {
+          "repeat": 13,
+          "converged": true,
+          "nonempty": true,
+          "ari": 0.6797199729708514
+        },
+        {
+          "repeat": 14,
+          "converged": true,
+          "nonempty": true,
+          "ari": 0.7383272494986688
+        },
+        {
+          "repeat": 15,
+          "converged": true,
+          "nonempty": true,
+          "ari": 0.884862958838813
+        },
+        {
+          "repeat": 16,
+          "converged": true,
+          "nonempty": true,
+          "ari": 0.8652082064115862
+        },
+        {
+          "repeat": 17,
+          "converged": true,
+          "nonempty": true,
+          "ari": 0.8389988517132155
+        },
+        {
+          "repeat": 18,
+          "converged": true,
+          "nonempty": true,
+          "ari": 0.8362467577315907
+        },
+        {
+          "repeat": 19,
+          "converged": true,
+          "nonempty": true,
+          "ari": 0.8695673398984051
+        }
+      ],
+      "bootstrap_summary": {
+        "valid": 20,
+        "median_ari": 0.8111815215296023,
+        "p10_ari": 0.3410383187950284,
+        "one_group_trivial": false
+      },
+      "groups": [
+        {
+          "group": 1,
+          "fit_n": 455,
+          "assigned_n": 461,
+          "median_pa": 358.0,
+          "median_bbe": 240.0,
+          "median_known_bbe": 240.0,
+          "means": {
+            "pull_gb": 21.028622767808454,
+            "pull_air": 18.567992726717893,
+            "straight_gb": 16.28761819149164,
+            "straight_air": 20.209662720854354,
+            "oppo_gb": 5.166427777996639,
+            "oppo_air": 18.739675815131015,
+            "avg_bat_speed": 71.84878826865275,
+            "ev90": 103.72435164835164,
+            "max_ev": 110.14659340659341,
+            "centered_pct": 65.66635990574775,
+            "on_time_pct": 64.32512884540098,
+            "lined_up_pct": 62.942014877745315,
+            "first_pitch_swing_pct": 32.32436680096768,
+            "k_minus_bb_pct": 14.114610828036366
+          },
+          "profile_n": {
+            "pull_gb": 455,
+            "pull_air": 455,
+            "straight_gb": 455,
+            "straight_air": 455,
+            "oppo_gb": 455,
+            "oppo_air": 455,
+            "avg_bat_speed": 455,
+            "ev90": 455,
+            "max_ev": 455,
+            "centered_pct": 455,
+            "on_time_pct": 455,
+            "lined_up_pct": 455,
+            "first_pitch_swing_pct": 455,
+            "k_minus_bb_pct": 455
+          },
+          "sd": {
+            "pull_gb": 3.3720733984256728,
+            "pull_air": 5.609966238623621,
+            "straight_gb": 4.345338771999552,
+            "straight_air": 3.1586425049930895,
+            "oppo_gb": 2.526692963362236,
+            "oppo_air": 3.4423705462089154
+          },
+          "representatives": [
+            {
+              "player_id": 666971,
+              "name": "Lourdes Gurriel Jr."
+            },
+            {
+              "player_id": 677594,
+              "name": "Julio Rodríguez"
+            },
+            {
+              "player_id": 547180,
+              "name": "Bryce Harper"
+            },
+            {
+              "player_id": 681297,
+              "name": "Colton Cowser"
+            },
+            {
+              "player_id": 665750,
+              "name": "Leody Taveras"
+            }
+          ]
+        },
+        {
+          "group": 2,
+          "fit_n": 120,
+          "assigned_n": 197,
+          "median_pa": 78.5,
+          "median_bbe": 48.5,
+          "median_known_bbe": 48.5,
+          "means": {
+            "pull_gb": 22.17346709222431,
+            "pull_air": 16.640623076291924,
+            "straight_gb": 16.277972621239634,
+            "straight_air": 20.31891415864145,
+            "oppo_gb": 6.046287163325987,
+            "oppo_air": 18.5427358882767,
+            "avg_bat_speed": 71.52133210429169,
+            "ev90": 102.5985,
+            "max_ev": 107.66583333333334,
+            "centered_pct": 64.48424647097245,
+            "on_time_pct": 64.14422729951634,
+            "lined_up_pct": 59.252769793328724,
+            "first_pitch_swing_pct": 34.83475625545747,
+            "k_minus_bb_pct": 19.10418651631098
+          },
+          "profile_n": {
+            "pull_gb": 120,
+            "pull_air": 120,
+            "straight_gb": 120,
+            "straight_air": 120,
+            "oppo_gb": 120,
+            "oppo_air": 120,
+            "avg_bat_speed": 120,
+            "ev90": 120,
+            "max_ev": 120,
+            "centered_pct": 120,
+            "on_time_pct": 120,
+            "lined_up_pct": 120,
+            "first_pitch_swing_pct": 120,
+            "k_minus_bb_pct": 120
+          },
+          "sd": {
+            "pull_gb": 7.21775068098938,
+            "pull_air": 8.225272252356238,
+            "straight_gb": 8.156126428571728,
+            "straight_air": 7.323256877362112,
+            "oppo_gb": 4.761343391702603,
+            "oppo_air": 6.405199348677647
+          },
+          "representatives": [
+            {
+              "player_id": 691458,
+              "name": "Blaze Jordan"
+            },
+            {
+              "player_id": 645305,
+              "name": "Ali Sánchez"
+            },
+            {
+              "player_id": 687749,
+              "name": "Jase Bowen"
+            },
+            {
+              "player_id": 695670,
+              "name": "Harry Ford"
+            },
+            {
+              "player_id": 571912,
+              "name": "Luke Maile"
+            }
+          ]
+        }
+      ],
+      "audit": {
+        "independent_probability_max_error": 3.219646771412954e-15,
+        "unique_ids": 662
+      },
+      "version": "batter_profile_gmm_v2",
+      "run_id": "4631624779289c44df5bc8ff1c3dcca4d1a7648d0b5f8e40cf291bc7d0b168a9",
+      "generated_at": "2026-12-11T07:32:00.237303+00:00",
+      "best_multi": {
+        "k": 2,
+        "covariance": "full",
+        "delta_from_best_k1": -271.22503150151533
+      }
+    }
+  ],
+  "comparisons": [
+    {
+      "main": "behavior_main",
+      "alternate": "behavior_pa100",
+      "common_reference_n": 465,
+      "main_k": 1,
+      "alternate_k": 1,
+      "ari": 1.0,
+      "trivial_both_one": true
+    },
+    {
+      "main": "overall_main",
+      "alternate": "overall_pa100",
+      "common_reference_n": 465,
+      "main_k": 1,
+      "alternate_k": 1,
+      "ari": 1.0,
+      "trivial_both_one": true
+    },
+    {
+      "main": "overall_main",
+      "alternate": "overall_ev90",
+      "common_reference_n": 572,
+      "main_k": 1,
+      "alternate_k": 1,
+      "ari": 1.0,
+      "trivial_both_one": true
+    },
+    {
+      "main": "style_main",
+      "alternate": "style_pa100",
+      "common_reference_n": 465,
+      "main_k": 1,
+      "alternate_k": 1,
+      "ari": 1.0,
+      "trivial_both_one": true
+    },
+    {
+      "main": "style_main",
+      "alternate": "style_bbe100",
+      "common_reference_n": 406,
+      "main_k": 1,
+      "alternate_k": 1,
+      "ari": 1.0,
+      "trivial_both_one": true
+    },
+    {
+      "main": "style_main",
+      "alternate": "style_unshrunk",
+      "common_reference_n": 575,
+      "main_k": 1,
+      "alternate_k": 2,
+      "ari": 0.0,
+      "trivial_both_one": false
+    }
+  ],
+  "caveats": [
+    "BIC comparisons are within the same features, transform and reference only, not an across-recipe performance ranking.",
+    "One-component ARI=1 and membership=1 are trivial and provide no evidence for distinct or reliable player types.",
+    "Bootstrap resamples player rows and refits preprocessing at fixed selected k/covariance; it excludes measurement and selection uncertainty.",
+    "Smoothing alpha20 is a fixed exploratory choice, not a validated correction for all sample effects.",
+    "PA100 and BBE100 cohorts are sensitivity screens, not a claim that smaller observations have no value.",
+    "Frozen exposed 2026 summaries; not a temporal holdout, predictive validation or pure independent talent measurement."
+  ]
+}

@@ -2,6 +2,9 @@
   <main class="lab-hub">
     <section class="hub-hero"><span>Batter Lab</span><h1>Study the hitter’s response.</h1><p>Research workbenches separate swing decisions, bat-to-ball execution, and damage instead of compressing them into one grade.</p></section>
     <section class="study-grid">
+      <NuxtLink class="study-card" to="/batters/lab/scouting"><span>中文情蒐</span><h2>打者標籤與情蒐報告</h2><strong>核心特徵、三段摘要與完整PR證據</strong></NuxtLink>
+      <NuxtLink class="study-card" to="/batters/lab/gmm"><span>Descriptive clustering</span><h2>GMM 輪廓研究</h2><strong>力量、觸球對位、決策與擊球型態</strong></NuxtLink>
+      <NuxtLink class="study-card" to="/batters/lab/similarity"><span>Player similarity</span><h2>Batter Similarity</h2><strong>七種輪廓、來源支持與逐項比較</strong></NuxtLink>
       <NuxtLink class="study-card" to="/batters/lab/ml"><span>Temporal prediction</span><h2>ML 預測實驗</h2><strong>背景執行、時間驗證與模型比較</strong></NuxtLink>
       <NuxtLink class="study-card" to="/batters/lab/swing-path"><span>Swing mechanics</span><h2>Swing Path &amp; Attack Angle</h2><strong>左右投與球種分組</strong></NuxtLink>
       <NuxtLink class="study-card" to="/batters/lab/batted-ball"><span>Batted-ball shape</span><h2>Batted Ball Profile</h2><strong>擊球型態與方向分布</strong></NuxtLink>

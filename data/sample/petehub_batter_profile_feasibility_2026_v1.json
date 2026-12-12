@@ -1,0 +1,200 @@
+{
+  "version": "batter_profile_feasibility_v1",
+  "generated_at": "2026-12-06T09:42:07.500462+00:00",
+  "code_sha256": "31c0a3341b9b11dda21323fbc39844ac802836a13131c1d2e900d69eedf27447",
+  "year": 2026,
+  "cohort": "existing local full regular-season PA>=100; one batter, transfers combined",
+  "players": 465,
+  "observed_switch_hitters": 57,
+  "source_stamps": [
+    [
+      "C:\\intern\\project_transfer\\data\\MLB2026\\mlb_2026.duckdb",
+      416296960,
+      1796497738151033300
+    ],
+    [
+      "C:\\intern\\project_transfer\\data\\MLB2026\\mlb_2026.duckdb.wal",
+      0,
+      0
+    ],
+    [
+      "C:\\intern\\project_transfer\\data\\research\\player_similarity_v1\\batters\\2026.json",
+      5641556,
+      1796541619601658900
+    ]
+  ],
+  "stuff_model": "pete_stuff_outcome_probability_v3_312_contexts::2026-08-11T07:35:40.011653+00:00",
+  "stuff_snapshot": [
+    "C:\\intern\\project_transfer\\data\\derived\\pitch_stuff_scores.sqlite3",
+    1602826240,
+    1796498059733750100
+  ],
+  "timing_sources": [
+    [
+      "C:\\intern\\project_transfer\\data\\MissDistance\\2026_batter_timing_summary_L.csv",
+      1305434,
+      1792133040339571700
+    ],
+    [
+      "C:\\intern\\project_transfer\\data\\MissDistance\\2026_batter_timing_summary_R.csv",
+      1661447,
+      1792133046118148600
+    ]
+  ],
+  "totals": {
+    "pitches": 685935,
+    "terminal_pa": 175826,
+    "nonbunt_swings": 322297,
+    "nonbunt_bbe": 118050,
+    "stuff_joined": 683296,
+    "unknown_matchup_or_other_family": 4334
+  },
+  "tracking_finite_counts": {
+    "launch_speed": 226951,
+    "launch_angle": 227288,
+    "bat_speed": 316404,
+    "attack_angle": 316404,
+    "swing_length": 316404,
+    "intercept_ball_minus_batter_pos_x_inches": 315976,
+    "intercept_ball_minus_batter_pos_y_inches": 315976,
+    "miss_distance": 71652,
+    "delta_run_exp": 683649,
+    "estimated_woba_using_speedangle": 174054
+  },
+  "cells": [
+    {
+      "matchup": "same",
+      "family": "fastball",
+      "pitches": 163560,
+      "median_swings": 132.0,
+      "players_any": 414,
+      "players_50_swings": 354,
+      "players_20_bbe": 350,
+      "players_both": 344,
+      "players_stuff_50swings_20bbe": 344,
+      "players_timing_50swings": 352
+    },
+    {
+      "matchup": "same",
+      "family": "breaking",
+      "pitches": 100350,
+      "median_swings": 77.0,
+      "players_any": 419,
+      "players_50_swings": 300,
+      "players_20_bbe": 282,
+      "players_both": 278,
+      "players_stuff_50swings_20bbe": 278,
+      "players_timing_50swings": 294
+    },
+    {
+      "matchup": "same",
+      "family": "offspeed",
+      "pitches": 18857,
+      "median_swings": 13.0,
+      "players_any": 408,
+      "players_50_swings": 63,
+      "players_20_bbe": 33,
+      "players_both": 30,
+      "players_stuff_50swings_20bbe": 30,
+      "players_timing_50swings": 61
+    },
+    {
+      "matchup": "opposite",
+      "family": "fastball",
+      "pitches": 214393,
+      "median_swings": 167.0,
+      "players_any": 465,
+      "players_50_swings": 441,
+      "players_20_bbe": 431,
+      "players_both": 428,
+      "players_stuff_50swings_20bbe": 428,
+      "players_timing_50swings": 438
+    },
+    {
+      "matchup": "opposite",
+      "family": "breaking",
+      "pitches": 104374,
+      "median_swings": 74.0,
+      "players_any": 465,
+      "players_50_swings": 331,
+      "players_20_bbe": 282,
+      "players_both": 275,
+      "players_stuff_50swings_20bbe": 275,
+      "players_timing_50swings": 327
+    },
+    {
+      "matchup": "opposite",
+      "family": "offspeed",
+      "pitches": 80067,
+      "median_swings": 66.0,
+      "players_any": 465,
+      "players_50_swings": 306,
+      "players_20_bbe": 294,
+      "players_both": 280,
+      "players_stuff_50swings_20bbe": 280,
+      "players_timing_50swings": 299
+    }
+  ],
+  "players_all_six_50swings_20bbe": 25,
+  "switch_hitters_all_six": 1,
+  "players_all_six_timing_50swings": 45,
+  "exploratory_cached_correlations": {
+    "source": [
+      "C:\\intern\\project_transfer\\data\\Batter\\regression_cache\\2026.json",
+      7885729,
+      1796386603981331000
+    ],
+    "dataset_version": "4459b870bac098abe0db5093f206b2d9b32fe3ff59825afbe5b69104a126f063",
+    "pairs": [
+      {
+        "a": "max_ev",
+        "b": "avg_bat_speed",
+        "n": 465,
+        "pearson": 0.777825618701313,
+        "spearman": 0.7532152693266491
+      },
+      {
+        "a": "sweet_spot_rate",
+        "b": "centered_pct",
+        "n": 465,
+        "pearson": -0.010220214776980827,
+        "spearman": 0.004145769831249571
+      },
+      {
+        "a": "sweet_spot_rate",
+        "b": "on_time_pct",
+        "n": 465,
+        "pearson": -0.02285376348725338,
+        "spearman": -0.022538181002076472
+      },
+      {
+        "a": "k_bb_pct",
+        "b": "chase_pct",
+        "n": 465,
+        "pearson": 0.3964840053055001,
+        "spearman": 0.38997209165433505
+      },
+      {
+        "a": "avg_bat_speed",
+        "b": "fast_swing_pct",
+        "n": 465,
+        "pearson": 0.9387111671527447,
+        "spearman": 0.9824751327916553
+      },
+      {
+        "a": "hard_hit_rate",
+        "b": "barrel_rate",
+        "n": 465,
+        "pearson": 0.7823431899081172,
+        "spearman": 0.7873679810244458
+      }
+    ],
+    "meaning": "Existing cached snapshot, unadjusted pairwise complete cases. Correlation is not independence, ability, causality or a new current-source certification."
+  },
+  "caveats": [
+    "Counts are availability screens, not validated reliability/publication thresholds or ability estimates.",
+    "Timing is an official hand/side/pitch-type aggregate; it cannot be joined to event Stuff or arbitrary finer conditions.",
+    "Terminal outcomes describe PA-ending pitch contexts, not all pitches faced in the PA.",
+    "Full-season retrospective snapshots and exposed years are not blind prospective tests."
+  ]
+}

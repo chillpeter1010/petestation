@@ -907,8 +907,27 @@ The full artifact set is rebuilt outside HTTP requests with `python backend/scri
 
 ### Pitcher Similarity
 
-- `GET /api/similarity/search`
-- `POST /api/similarity/manual-shape`
+2026-12-05 B1–B4已接本機預建摘要。canonical URL `/pitcher-similarity`，Pitcher Lab有入口；打者`/batters/lab/similarity`仍為D3預留。沿既有身份驗證，不提供公開繞過。UI待本人驗收。
+
+- `GET /api/similarity/options?year=2026`：2021–2026年度投手目錄、可用特徵組、細分類定義、來源截止日／版本／門檻。ML Active Spin明示disabled，不以官方彙總替代。
+- `GET /api/similarity/search?year=2026&pitcher_id=694973&feature_set=core&match_mode=shape&hand_mode=same&limit=30`：`feature_set=core|spin|pose|spin_pose`、`match_mode=shape|named`、`hand_mode=same|arm_side`。`limit` 1–1000；`team`／`role=All|SP|RP|Mixed`／`find`只篩展示，不重算reference或排名。本人排除。response有`state`、`reason`、query身份、dataset／algorithm／result版本、reference尺度／權重、排除原因、候選原rank／score／distance／雙側coverage／共同usage／分項成本／未配對球種、warnings及門檻。
+- `GET /api/similarity/comparison`：同scope query再加`candidate_id`與可選`expected_version`。回兩人合格profiles、支持球數、配對indices、逐項原值／單位／環形或線性差／參考尺度／家族差異、未配對與來源剩餘mass。candidate必須在該scope母體；不自動換人。版本不符409。
+- `GET /api/similarity/subtypes?year=2026&subtype=All&hand=All&team=All&find=&offset=0&limit=100`：單位為投手×球種，`hand=All|L|R`，offset 0–5000、limit 1–100。物理規則細分、總列數及定義；Gyro／Traditional待模型准入。
+- `POST /api/similarity/manual-shape`：C1已實作，見下方手動契約。
+
+GET只讀來源指紋及預建JSON；不聚合母逐球、不下載、不訓練／回填。缺摘要、來源更新或內容校驗不合409；不存在年度球員404，模式／候選不合法422，讀檔失敗503。query支持不足回200 `state=unavailable`／reason／空候選；null不補0。reference固定同年scope、先於展示篩選。球路以雙側完整usage做一對一配對，未配對及不達支持球路皆保留成本；見主文件第8節。`compute_ms`為首次server計算，非每次HTTP或UI載入時間。
+
+工作台URL保存`year,pitcher_id,candidate_id,feature_set,match_mode,hand_mode,team,role,search,top_n,tab,subtype,subtype_hand,subtype_team,subtype_search,offset`；不是舊設計的`mode`／`top_n` API參數。URL還原與離頁request guard獨立於全域Personal選人state。
+
+#### C1–C3 手動假想球路（2026-12-06）
+
+- `POST /api/similarity/manual-shape` body：`year,hand,feature_set,match_mode,hand_mode,length_unit=in|cm,speed_unit=mph|kmh,extension_unit=ft|cm,spin_convention=savant|statcast_axis,usage_mode=equal|explicit,pitches`。1–8種不重複球種；每項`pitch_type,hb,ivb,velocity`與可選`usage_pct,rpm,spin_direction,direction_deviation,arm_angle,extension`。欄位有限且拒額外key／bool／非有限值；進階模式要求完整值。equal必須省略或null個別usage；explicit每項>0且合計100%（浮點容差1e−6）。邊界見主文件第9節及Pydantic schema。
+- response：`query_identity.kind=synthetic`／hash（無MLBAM ID）、`manual_version`、canonical query（in／mph／ft／Savant方向）、年度／reference／dataset／result版本、完整候選／原rank／score／配對coverage／共同mass／成本／排除與warnings。無本人排除，假想不進reference。來源支持不可造值：query profiles的pitch_count／core_n為null、supports為空。
+- `POST /api/similarity/manual-comparison?candidate_id=...&expected_version=...`：相同body，版本不符409、候選不合422；回真實B身份、兩側profiles、一對一匹配、原值／尺度／差異，A支持量null、B支持量實測。新輸入或源資料版本不得套用舊結果。
+- `GET /api/similarity/conversion-options`：幾何available、模型conversion／ML Active Spin disabled，附來源盤點hash／日期／缺口。沒有可呼叫的訓練端點，未deserialize舊模型。
+- `POST /api/similarity/shape-geometry` body：`hb,ivb,length_unit,spin_direction?,spin_convention`。回`kind=synthetic_geometry`、Savant方向、atan2位移方向及最短絕對方向差；零向量方向／差null。不是物理逆解或整季方向差。
+
+手動工作台`/pitcher-similarity-manual`與真實查詢分開state，URL以`manual` JSON保存條件（最多12000字元／8球種），另存`year,candidate_id,pitch,team,role,search,top_n`。字串錯誤／不完整或未知key明示錯誤，原A1設計JSON保留作歷史凍結，不再當作端點尚未實作的依據。所有API沿既有登入；不掃母表、下載、訓練、回填或造支持量。
 
 ### Pitcher Comparison
 
@@ -1135,6 +1154,50 @@ Candidate `RecoveryState` retains fast/chronic physical-load units through role 
 The18.6 catalog is limited to fast-time multipliers.8/1/1.25 with current primary1, fixed capacity/cost/chronic/age scales, no selection executed. Primary later calibration proxy: future first10 actual pitches' research Stuff+ deviation from pre-entry same-exact-type/reference-model baseline, >=8 valid and>=20 prior reference pitches; short/missing follow-up remains unknown. Secondary Location+/raw speed diagnostics do not replace the primary after inspection. Temporal2021–23 internal fit/cal,2024 exposed diagnostic,2025 sealed. Lack of identifiability/support permits keeping assumptions instead of fitting. Prediction improvement is19; causal benefit remains21–22. Initial source-selection and historical-clock corrections are retained under attempt0 paths, without parameter changes.
 
 Keep URLs stable during MVP. If a breaking response change is needed, add a new field first, migrate frontend, then remove the old field later.
+## Batter Similarity D1–D3 (2026-12-06)
+
+### Independent four-facet GMM study (2026-12-07)
+
+`GET /api/similarity/batters/core-gmm?year=2026` returns the published `batter_core_gmm_v1` snapshot under existing auth. Only2026 initially (other years422); missing artifact503, invalid/hash-mismatched artifact422. It never fits, downloads, scans the season DB or refreshes a model on GET. Frozen source timestamps and run identity distinguish this retrospective study from a live leaderboard.
+
+Response: `version/run_id/year/generated_at/data_through/players/sources/warnings/facets`. Four facets (`power|execution|decision|style`) expose raw field definitions, fit/projection/missing counts, candidate BIC diagnostics, selected model summary, group means and PA/BBE/support medians, representatives and all player rows. Each row retains actual player identity/teams, PA/pitches/BBE, facet-specific `{value,n,denominator,coverage}`, group/membership/probabilities, `fit_reference`, reason and style unknown/all-BBE shares. No raw missing values become0. Complete support1–19 rows are projected without entering fit; missing-feature rows remain visible and unassigned. Group membership is not confidence/accuracy/ability. Public payload omits duplicated unrelated inputs and numeric model internals (full artifacts remain on disk).
+
+Offline builder `backend/scripts/build_batter_core_gmm.py --year 2026` freezes protocol before fitting, compares k1–5/full/diag under fixed settings, uses the complete per-feature>=20 reference, then atomically publishes a content-verified run. ILR uses measured style counts plus0.5 only in transformation; raw and all-BBE counts remain unchanged. Existing Tag Lab and Similarity distance contracts are untouched. Canonical study and acceptance: `docs/BATTER_CORE_GMM_RESEARCH.md`. Page `/batters/lab/gmm?facet=power`; local filters do not call API/refit.
+
+Authenticated read-only endpoints under `/api/similarity/batters`:
+
+- `GET /options?year=2026&minimum_pa=100`: player directory with `available_modes`, seven mode definitions/eligibility reasons, source inventory and metadata.
+- `GET /search?year=2026&batter_id=680779&mode=discipline&minimum_pa=100`: query identity, fixed reference, exclusion counts, sorted/self-excluded candidates with original rank, distance, uncalibrated score, PA/BBE/support/coverage, result version; `state=available|unavailable` with reason.
+- `GET /comparison` with the same scope plus positive `candidate_id` and optional `expected_version` (max64 chars): selected identity, per-feature A/B/delta, source cells, reference center/scale/z and squared distance contributions summing to distance squared.
+
+Years2021–2026; minimum PA integer50–700; modes exactly `discipline|contact|trajectory|direction|bat_tracking|timing|performance`. Whole regular player-season only; transfers combine. Unknown year/player404, invalid inputs/candidate422, missing/stale/hash/version mismatch409. Insufficient query/mode support returns explicit unavailable without changing ID. GET never builds/aggregates raw data. Builder is `build_batter_similarity.py --year YEAR`, with atomically published `data/research/player_similarity_v1/batters/YEAR.json` and source/code/content guards.
+
+`batter_similarity_v1` uses fixed complete profiles: scalar family-standardized distance or composition group Hellinger including unknown mass, version `batter_profile_distance_v1`. Minimum PA changes the same-year equal-player reference; display team/observed bat side/name/Top N are client-only and retain reference/rank. Minimum3 peers, declared feature support and80% tracking, no candidate-specific dimension dropping. Score100*exp(-.6*d) is descriptive and uncalibrated, not PR/probability/prediction or cross-mode comparable. Performance uses AVG/ISO/K/BB, not incomplete-weight wOBA. Bat Tracking/Direction local admitted sources only2026; Timing2023–2026. Older missing modes remain unavailable. Official fetch time is separate from source-through (null if not provided), local cutoff is not substituted. S means both observed sides in that year, not registered career Bats. See roadmap section10 for all fields, denominators and counts.
+
+Frontend canonical `/batters/lab/similarity`; URL keys year/batter_id/mode/minimum_pa/candidate_id/team/side/search/top_n. Own state and request generations preserve exact Personal `/batter-personal?year=YEAR&batter_id=ID` identity; no global analysis-filter mutation. Shared ranking wrapper with pitchers preserves existing avatar fallback and keyboard expansion. No predictive fit, downloads or browser acceptance in D1–D3.
+
+Cache repair addendum: offline daily `batter_similarity_artifacts` refreshes already-published years after source stages, including source-only/retry CLI selections; optional fetch failure does not block it. Missing prior years are skipped. Unchanged source reuses artifact, changed source rebuilds atomically. A failed supplement fetch can retain current last-good data only after scope, raw SHA256 and parsed CSV/JSON consistency verification; `sources[kind].stale=true` and fetch timestamp remain disclosed. GET still refuses changed artifacts until offline refresh and never launches a rebuild. This does not certify snapshot freshness or make missing historical modes available.
+
+# Chinese batter scouting · 情蒐 A1–A3
+
+`GET /api/batters/lab/scouting?year=2026` returns a frozen `batter_scout_v1` index: `run_id/source_run/year/data_through/roster/facets/vocabulary/contexts/warnings`. Add positive `batter_id` to return one player's `cells` and `reports[context]`, containing at most six selected tags and three evidence-bound paragraphs. Cell IDs are `context:metric`; tags and sentences carry `evidence_ids`. Cells retain raw value, unit, PR meaning/direction, support, actual denominator, reference membership/count, coverage, source and source-specific cutoff. Missing values stay null. Official summary cutoff remains null where unknown rather than inheriting the local-pitch cutoff.
+
+Only frozen whole-season year/player query parameters are supported. Unknown parameters return422; unavailable snapshot/player404; integrity/identity failure503. Existing application auth is unchanged. Read paths validate manifest-linked JSON hashes and player/year/run identity, use bounded stat/version-keyed caches, and never calculate rankings, fetch sources or rebuild on GET. Offline export: `backend/scripts/build_batter_scout.py`. Source is the immutable Chinese PR run, not a newly fitted model. Frontend route `/batters/lab/scouting`; source checks and manual UI acceptance are separate. Weekly reports and per-pitch video are future 情蒐 B slices.
+
+# Batter weekly and monthly reports · 情蒐 B1–B5
+
+`GET /api/batters/personal/period-report/options?year=2026` returns the season's available dates, source version, tracked-row counts, and 48 metric definitions with availability and source notes. `batter-period-report-v2` moves the ten season-only candidates out of period reports and adds nine event-derived metrics.
+
+`GET /api/batters/personal/period-report` accepts `year`, positive `batter_id`, `period=week|month`, optional ISO `anchor`, `baseline=season_through|season_before|previous_period`, `hand=All|L|R`, `family=all|fastball|breaking|offspeed|other`, `count=all|first|pre2|two`, and optional `source_version`. Default period is the most recent complete week. A month request without an anchor selects the most recent complete calendar month. Dates use source MLB game dates. Windows are start-inclusive and end-exclusive. An explicitly selected unfinished period reports the effective observed end and `complete=false`.
+
+The response includes player/year/context, observed cutoff, period and reference windows, sample totals, overlapping pitch count, left/right pitch mix, metric comparisons, automated observations with actual pitch keys, and current-period pitch details. Each metric keeps current and reference value, numerator, denominator, support, coverage and missing reason. Percent-rate differences use percentage points. Relative changes require a positive baseline. The `season_through` reference ends at the observed report cutoff. Dates after that cutoff cannot enter the comparison. Event identities are fixed before context filters.
+
+`batter-period-report-v3` adds per-pitch `h_break = -12 × pfx_x` and `v_break = 12 × pfx_z` in inches, matching Game Center Movement. Missing or nonfinite components are null. The fields use the same pitch identity and scope as location and video. Week and month choices in the UI are built from the reported season dates. Existing ISO anchors still resolve to their containing period.
+
+`batter-period-report-v4` adds `season_pitch_mix` with the same `all`, `L`, and `R` shape as `pitch_mix`. The season comparison uses the report filters from season start through the report's observed end. Changing the metric baseline does not change these pitch percentages.
+
+Requests read local sources with the existing site authentication. Cache keys include the query scope and DB/WAL/direction-file version. Empty data for a valid player/window returns `200/no_pitches`. Missing season or player returns 404, an outdated source version returns 409, and invalid query values return 422. A temporary read failure returns 503. The client methods in `useApi.ts` accept an AbortSignal. Page interaction and matching video playback are B6–B7 deliverables.
+
 # Ballpark D4 avatar profile (draft, not D5-released)
 
 `PATCH /api/auth/avatar` requires the existing authenticated session and accepts `{ "avatar": { "avatar_version": 1, "body_id": "tone_2", "uniform_id": "neutral_home", "palette_id": "orange", "number": null, "bats": "R", "throws": "R" } }`. `body_id` is `tone_1`–`tone_4`; uniform is `neutral_home` or `neutral_away`; palette is `orange`, `teal` or `slate`; number is null or 0–99. Both bats and throws accept `R`/`L`/`S`; `unknown` remains accepted only for old-save compatibility. New defaults and legacy-unknown creator drafts use `R`; opening/cancelling does not overwrite the saved profile. Unknown versions and invalid values are rejected with 422. The response is the existing `AuthResponse`, whose `user.avatar` contains the saved v1 appearance and `user.avatar_recovery_needed` reports an unreadable stored payload. `GET /api/auth/me` and login return the same fields. Favorite-team identity colors are derived from `user.favorite_team_code` at render time in the creator and walk runtime, never from temporary Viewing team; no avatar-version migration or saved-team mutation is required. Uniform home/away remains the saved colorway selection; a chosen favorite team overrides the manual accent, retaining the saved palette for neutral fallback. These are pixel team-color uniforms, not official jersey/logo replicas. Invalid stored data is preserved server-side while the API shows a neutral fallback. The avatar has no MLB logo, player identity, or client-side authoritative game state. Auth responses remain `Cache-Control: no-store`.

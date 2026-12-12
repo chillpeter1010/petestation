@@ -24,9 +24,13 @@
       <button type="button" :class="{ active: activeTab === 'discipline' }" @click="activeTab = 'discipline'">打擊紀律 Discipline</button>
       <button v-if="catcherYears.includes(year)" type="button" :class="{ active: activeTab === 'defense' }" @click="activeTab = 'defense'">Catcher Defense</button>
       <button v-if="selectedBatterId" type="button" :class="{active:activeTab==='batted'}" @click="activeTab='batted'">Batted Ball Profile</button>
+      <button v-if="selectedBatterId" type="button" :class="{active:activeTab==='period-report'}" @click="activeTab='period-report'">打者週／月報</button>
+      <NuxtLink v-if="selectedBatterId && year===2026" class="scouting-link" :to="{path:'/batters/lab/scouting',query:{batter_id:String(selectedBatterId)}}">中文情蒐 ↗</NuxtLink>
     </nav>
 
-    <div v-if="pending" class="loading-grid" aria-label="Loading batter page"><span v-for="item in 5" :key="item" /></div>
+    <BatterPeriodReportTab v-if="activeTab === 'period-report' && selectedBatterId"
+      :year="year" :batter-id="selectedBatterId" :player-name="reportPlayerName" />
+    <div v-else-if="pending" class="loading-grid" aria-label="Loading batter page"><span v-for="item in 5" :key="item" /></div>
     <p v-else-if="pageError" class="state-card" role="alert">Unable to load this batter season. Please try again.</p>
     <p v-else-if="!selectedBatterId" class="state-card">Select a batter to load the page.</p>
     <BatterOverviewTab v-else-if="activeTab === 'overview'" :overview="overview" :timing="timing" :timing-loading="timingPending" />
@@ -67,6 +71,7 @@ import PitchVideoDialog from '~/components/charts/PitchVideoDialog.vue'
 import { LayoutDashboard, ScanSearch, SlidersHorizontal, Timer } from '@lucide/vue'
 import type { AnalysisResponse, BatterOption, SwingTimingPlayerDetailResponse } from '~/types/api'
 
+const BatterPeriodReportTab = defineAsyncComponent(() => import('~/components/batter/BatterPeriodReportTab.vue'))
 const route = useRoute()
 const router = useRouter()
 const api = useApi()
@@ -89,7 +94,9 @@ const timingPending = ref(false)
 const timingError = ref(false)
 const selectedPitch = ref<Record<string, unknown> | null>(null)
 const videoModalOpen = ref(false)
-const activeTab = ref<'overview' | 'timing' | 'zone' | 'discipline' | 'defense' | 'batted'>('overview')
+const activeTab = ref<'overview' | 'timing' | 'zone' | 'discipline' | 'defense' | 'batted' | 'period-report'>(
+  route.query.tab === 'period-report' ? 'period-report' : 'overview'
+)
 let timingRequestId = 0
 
 const timingPitchGroup = ref(queryString(route.query.timing_pitch_group, 'all'))
@@ -106,6 +113,11 @@ const timingPitchGroups = [{ value: 'all', label: 'All pitch types' }, ...timing
 const selectedBatter = computed(
   () => batterOptions.value.find((batter) => batter.value === selectedBatterId.value) || null
 )
+const reportPlayerName = computed(() => {
+  if (selectedBatter.value?.name) return selectedBatter.value.name
+  const player = overview.value?.charts?.selected_batter as Record<string, unknown> | undefined
+  return player && Number(player.batter_id) === selectedBatterId.value ? String(player.name || '') : ''
+})
 const selectedName = computed(() => {
   const selected = overview.value?.charts?.selected_batter as Record<string, unknown> | undefined
   return selected?.name ? String(selected.name) : selectedBatter.value?.name || 'Select Batter'
@@ -162,6 +174,11 @@ watch(
 )
 watch(activeTab, (tab) => {
   if (tab === 'timing' && !timing.value && !timingPending.value) loadTiming()
+  if (tab === 'period-report' || route.query.tab === 'period-report') syncRoute()
+})
+watch(() => route.query.tab, (tab, oldTab) => {
+  if (tab === 'period-report') activeTab.value = 'period-report'
+  else if (oldTab === 'period-report' && activeTab.value === 'period-report') activeTab.value = 'overview'
 })
 watch(timingPitchGroup, () => {
   const allowed = new Set(visibleTimingPitchTypes.value.map(option => option.value))
@@ -282,6 +299,7 @@ function syncRoute() {
   router.replace({
     query: {
       ...route.query,
+      tab: activeTab.value === 'period-report' ? 'period-report' : route.query.tab === 'period-report' ? undefined : route.query.tab,
       year: String(year.value),
       team: team.value,
       batter_id: selectedBatterId.value ? String(selectedBatterId.value) : undefined,
@@ -368,7 +386,7 @@ input {
   padding: 5px;
   background: var(--color-surface);
 }
-.tabs button, .tabs .batted-ball-link {
+.tabs button, .tabs .batted-ball-link, .tabs .scouting-link {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -382,7 +400,7 @@ input {
   font-size: 14px;
   font-weight: 850;
 }
-.tabs .batted-ball-link { text-decoration: none; }
+.tabs .batted-ball-link, .tabs .scouting-link { text-decoration: none; }
 .tabs button.active {
   color: #111;
   background: var(--color-primary);

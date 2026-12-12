@@ -41,9 +41,11 @@ const emit = defineEmits<{
 const chartElement = ref<HTMLDivElement | null>(null)
 let chart: EChartsType | null = null
 let resizeObserver: ResizeObserver | null = null
+let disposed = false
 
-onMounted(() => {
-  if (!chartElement.value) {
+onMounted(async () => {
+  await nextTick()
+  if (disposed || !chartElement.value) {
     return
   }
   chart = init(chartElement.value)
@@ -55,6 +57,7 @@ onMounted(() => {
 })
 
 onBeforeUnmount(() => {
+  disposed = true
   window.removeEventListener('resize', resizeChart)
   resizeObserver?.disconnect()
   resizeObserver = null

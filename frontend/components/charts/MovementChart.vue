@@ -10,7 +10,7 @@
           <button type="button" :class="{ active: colorMode === 'pitch' }" @click="colorMode = 'pitch'">Pitch</button>
           <button type="button" :class="{ active: colorMode === 'stuff' }" @click="showStuffColors">{{ stuffColorLoading ? 'Loading…' : 'Stuff+' }}</button>
         </div>
-        <div class="mode-toggle" role="group" aria-label="Movement chart mode">
+        <div v-if="!scatterOnly" class="mode-toggle" role="group" aria-label="Movement chart mode">
           <button type="button" :class="{ active: mode === 'scatter' }" @click="$emit('update:mode', 'scatter')">Scatter</button>
           <button type="button" :class="{ active: mode === 'average' }" @click="$emit('update:mode', 'average')">Average</button>
         </div>
@@ -31,28 +31,33 @@
         <g class="axis-labels">
           <text v-for="tick in xTicks" :key="`xl-${tick}`" :x="scaleX(tick)" :y="plot.bottom + 28">{{ tick }}</text>
           <text v-for="tick in yTicks" :key="`yl-${tick}`" :x="plot.left - 22" :y="scaleY(tick) + 4">{{ tick }}</text>
-          <text :x="plot.left + plot.width / 2" :y="plot.bottom + 58">Horizontal Break (in)</text>
-          <text :x="22" :y="plot.top + plot.height / 2" transform="rotate(-90 22 220)">Induced Vertical Break (in)</text>
+          <text :x="plot.left + plot.width / 2" :y="plot.bottom + 58">{{ scatterOnly ? 'HB 水平位移（英吋）' : 'Horizontal Break (in)' }}</text>
+          <text :x="22" :y="plot.top + plot.height / 2" transform="rotate(-90 22 220)">{{ scatterOnly ? 'IVB 誘導垂直位移（英吋）' : 'Induced Vertical Break (in)' }}</text>
         </g>
         <circle
-          v-for="(point, index) in scatterPoints"
-          :key="index"
+          v-for="point in scatterPoints"
+          :key="point.key"
           :cx="scaleX(point.x)"
           :cy="scaleY(point.y)"
-          r="4.2"
+          :r="scatterOnly ? 6 : 4.2"
           :fill="pointColor(point)"
           stroke="#020617"
           stroke-width="1.4"
           vector-effect="non-scaling-stroke"
           class="pitch-dot"
-          :class="{ selected: selectedKey && selectedKey === point.key }"
+          :class="{ selected: selectedKey && selectedKey === point.key, dimmed: highlightedKeys && !highlightedKeys.has(point.key) }"
+          :aria-label="pointLabel?.(point.raw)"
           tabindex="0"
           role="button"
+          @mouseenter="emit('point-preview', point.raw, $event)"
+          @mouseleave="emit('point-preview', null)"
+          @focus="emit('point-preview', point.raw, $event)"
+          @blur="emit('point-preview', null)"
           @click="emit('select-point', point.raw)"
           @keydown.enter.prevent="emit('select-point', point.raw)"
           @keydown.space.prevent="emit('select-point', point.raw)"
         >
-          <title>{{ scatterTooltip(point) }}</title>
+          <title v-if="!pointLabel">{{ scatterTooltip(point) }}</title>
         </circle>
       </svg>
     </div>
@@ -190,6 +195,11 @@ const props = withDefaults(defineProps<{
   showPointOutline?: boolean
   showProfileInfo?: boolean
   selectedKey?: string | null
+  scatterOnly?: boolean
+  scatterDomain?: { x: readonly [number, number]; y: readonly [number, number] }
+  highlightedKeys?: ReadonlySet<string> | null
+  pointIdentity?: (point: Record<string, unknown>) => string
+  pointLabel?: (point: Record<string, unknown>) => string
 }>(), {
   showPointOutline: true,
   showProfileInfo: true,
@@ -201,6 +211,7 @@ const emit = defineEmits<{
   'update:mode': [mode: 'scatter' | 'average']
   'request-stuff-colors': []
   'select-point': [point: Record<string, unknown>]
+  'point-preview': [point: Record<string, unknown> | null, event?: Event]
 }>()
 
 const plot = {
@@ -250,12 +261,12 @@ const colorMode = ref<'pitch' | 'stuff'>('pitch')
 const stuffColorRequested = ref(false)
 
 const scatterPoints = computed(() => props.scatterRows.flatMap((row, index) => {
-  const x = Number(row.h_break)
-  const y = Number(row.v_break)
-  if (!Number.isFinite(x) || !Number.isFinite(y)) {
+  const x = numberOrNull(row.h_break)
+  const y = numberOrNull(row.v_break)
+  if (x === null || y === null) {
     return []
   }
-  const key = `movement:${index}:${pitchPointKey(row)}`
+  const key = props.pointIdentity?.(row) ?? `movement:${index}:${pitchPointKey(row)}`
   return [{
     x,
     y,
@@ -333,7 +344,7 @@ const subtitle = computed(() => {
   if (props.mode === 'average') {
     return `${averagePoints.value.length.toLocaleString()} pitch types`
   }
-  return `${scatterPoints.value.length.toLocaleString()} pitches`
+  return `${scatterPoints.value.length.toLocaleString()}${props.scatterOnly ? `／${props.scatterRows.length} 球有位移` : ' pitches'}`
 })
 
 const leagueAverageLabel = computed(() => {
@@ -352,11 +363,13 @@ const armAngleLines = computed(() => {
 })
 
 function scaleX(value: number) {
-  return plot.left + ((value - xDomain[0]) / (xDomain[1] - xDomain[0])) * plot.width
+  const [min, max] = props.scatterDomain?.x ?? xDomain
+  return plot.left + ((value - min) / (max - min)) * plot.width
 }
 
 function scaleY(value: number) {
-  return plot.bottom - ((value - yDomain[0]) / (yDomain[1] - yDomain[0])) * plot.height
+  const [min, max] = props.scatterDomain?.y ?? yDomain
+  return plot.bottom - ((value - min) / (max - min)) * plot.height
 }
 
 function profileScaleValue(value: number) {
@@ -630,6 +643,10 @@ function pitchPointKey(row: Record<string, unknown>) {
 
 .scatter-svg .pitch-dot[role="button"] {
   cursor: pointer;
+}
+
+.scatter-svg .pitch-dot.dimmed {
+  opacity: .16;
 }
 
 .scatter-svg .pitch-dot[role="button"].selected,

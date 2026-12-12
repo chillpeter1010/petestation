@@ -1,5 +1,190 @@
 # Petehub 新對話交接
 
+## 2026-12-13 打者週／月報 B1–B9 驗收完成
+
+使用者確認至 B9 均通過。最終版包含摘要雙點圖、同條件賽季配球比例虛線、左右投逐球 Movement 與進壘圖、選週／選月、逐球影片、同範圍快照與匯出。下方待驗收紀錄為歷程。情蒐 C1–C5 已規劃，等待開始 C1 盤點投手來源、角色與 PR 口徑。
+
+## 2026-12-13 週／月報 B6–B9 依回饋改版，待重驗
+
+使用者要求用圖表取代大段文字，參考投手 Outing Report 並修正點球晃動。主畫面改計分帶、配對條圖、左右投鏡像來球分布與進壘圖。自動觀察及 48 項指標採條圖，文字、分母、覆蓋率與來源可展開。指標本期粗體，明確好壞採紅優綠差，對照組藍字。重疊球選單放進共用影片彈窗，固定圖下資訊區高度，保留開關前的捲動及焦點。使用者透過對話框選擇「白字＋操作按鈕」，已設全站普通連結白字，獨立操作用共用按鈕，另修正打者 GMM 的藍色選手連結。Vue 型別、條圖數值與色彩規則、模板及 237 個連結來源檢查通過。人工重驗沿同一 Nolan 連結，B6–B9 繼續 active。
+
+## 2026-12-13 情蒐 B6–B9 已實作，待人工驗收
+
+使用者確認前面驗收完畢並授權 B6–B9。新增打者個人頁「打者週／月報」頁籤、六項可選摘要、左右投兩圖、逐球選擇及共用影片。月報沿用週報口徑與基準，可看三段摘要和可追溯整季標籤對照。分享連結還原期間與篩選，JSON 保存完整報告及來源版本。更新失敗保留同條件上次成功報告，避免切人時串資料。
+
+驗收網址 `/batter-personal?year=2026&batter_id=571448&tab=period-report&report_anchor=2026-06-14`。Nolan 115 球，右投 92、左投 23、三球缺座標。右投圖 Rhett Lowder／Ryan Gusto 伸卡球有重疊。缺影片例為打者 683748 的 2026-09-27 PA 58 第 4 球。Vue 型別與讀取、回退、晚回應、影片鍵及分享範圍的程式檢查通過。B6–B9 狀態為 active，使用者驗收後再改 done。情蒐 C1 尚未開工。
+
+## 2026-12-12 週／月報指標更新為 48 項
+
+使用者要求十項整季指標先不放週報，並補足 45–50 項。週／月報 API v2 保留原 39 項可計算候選，增加全壘打率、長打占打席比、BABIP、CSW%、SwStr%、兩好球界外延續率、揮棒形成場內擊球率、軟弱擊球比例、擊球 xwOBA，共 48 項。2026 有 18 項可計算與 30 項視覆蓋率可計算。Squared-up% 與擊球點／時機九項保留為季報候選。以 Henry、Nolan 的實際週、月資料核對新增九項，16 項 pytest 通過。現有自動觀察上限維持六則。B6 未開始。
+
+## 2026-12-12 情蒐 B1–B5 完成
+
+B1–B5 已交付週月來源盤點、逐球及終結打席聚合、追蹤揮棒口徑、自動觀察與版本化報告 API。文件 `docs/BATTER_PERIOD_REPORTS.md` 包含完整驗證案例。2026 的 49 項候選有 12 項可計算、27 項視來源和樣本可計算、10 項缺來源。缺項為 Squared-up% 與九項日期級擊球點／時機比例。2026-06-08 至 06-14 的 Henry 有 6 PA、0 則觀察，Nolan 有 27 PA、6 則觀察。Henry 期末季基準為 1,121 球、298 PA、198 BBE。
+
+API 為 `/api/batters/personal/period-report` 和 `/api/batters/personal/period-report/options`。週／月、日期錨點、基準、左右投、球種家族及球數進快取，同一來源版本可重讀。回傳左右投球種分布、逐球身分、觀察的證據球次及每項的分母、覆蓋率和缺值原因。前端 `useApi.ts` 已有具型別且可取消的查詢。16 項 pytest、Vue 型別與 ASGI 路由資料檢查通過。B6–B9 尚在排程，下一個是 B6 中文週報與左右投圖表。人工頁面驗收安排在 B6–B7。
+
+## 2026-12-12：情蒐 A1–A3 驗收通過
+
+使用者回報「目前內容看起來沒啥問題 審核通過」。已將 A3 記為 done。使用者接著詢問 B 區交付和驗收重點，B1 目前為 planned。
+
+首次驗收遇到 API 404，原因是 8000 埠的後端尚未載入新路由。重啟並開啟 `app` 目錄自動重載後，後端健康檢查與 3000 埠 API 轉送正常，情蒐路由可讀出 662 位名單及 Henry／Nolan 各 14 個情境。使用者重試後回報審核通過。
+
+使用者授權 A1–A3 並要求不要耗在代理視覺驗證。已完成六面向28詞彙、相關指標合併／證據、每位14情境三段文字與網站瀏覽。新服務 `batter_scout_service.py`、離線 `build_batter_scout.py`；沿凍結 PR run，不重算PR、不訓練、不改原快照。新 run `8992cc91588acc9ea9d8c90ec7eca2d4715027fe9d8a994496860c78bd4a1485` 位於 `data/research/batter_scout_v1/2026/runs/`，662位個別JSON＋index／manifest／current；小型證據 `data/sample/petehub_batter_scout_a1_a3_v1.json`。
+
+API `/api/batters/lab/scouting?year=2026[&batter_id=ID]`，網站 `/batters/lab/scouting?batter_id=680779`，入口位於 Batter Lab 卡片與 2026 個人頁「中文情蒐」。可搜尋球員、切換 14 種情境，查看標籤與文字依據、原值、PR、樣本、覆蓋率及來源截止日。情境切換沿用已載入的快照。初版離線比較檔另列 PR3。
+
+7 項 pytest 與 vue-tsc 通過，網站人工驗收依使用者回報記錄。下一個 Slice 為情蒐 B1，預計先交付週／月報欄位可用性與比較口徑表。
+
+## 必讀：使用者的 Slice 編號習慣（2026-12-12）
+
+排程一律先用 A／B／C 分階段，再用 A1／A2／B1／B2 列工作，搭配清楚中文名稱。不能再把自創領域縮寫作主要編號。此規則亦已寫入根目錄 `AGENTS.md`。本次情蒐排程已同步修正文件與 tracker；舊代碼僅留在 `legacy_id` 作追溯，已完成／凍結研究編號和驗收狀態不改。
+
+| 情蒐階段 | Slice | 內容 |
+| --- | --- | --- |
+| A：打者標籤與文字 | A1–A3 | 核心詞彙、三段情蒐、網站證據瀏覽 |
+| B：打者週／月報 | B1–B9 | 來源盤點、資料聚合、洞見、報告、逐球影片、月報與匯出 |
+| C：投手標籤與預報 | C1–C5 | 中文標籤、近況、報告、下一次登板預報 |
+| D：配球研究 | D1–D7 | 時間序特徵、信念更新、配球解釋、結果與賽局研究 |
+| E：情蒐對話 | E1–E4 | 事實查詢、報告生成、雙視角、網站對話 |
+| F：Ballpark 對話入口 | F1 | 後續選配，尚未啟動 |
+
+最新進度為情蒐 A1–A3 驗收通過，B1 待啟動。本表編號屬於情蒐專案。
+
+## 2026-12-12：週／月報、投手標籤、配球研究與對話後續排程
+
+本輪使用者要求先排程，未要求立即實作整批功能。新增 `docs/BATTER_PERIOD_REPORTS.md`（專案 `batter-period-reports`，B1–B9）與 `docs/SCOUTING_REPORT_ASSISTANT.md`（`scouting-report-assistant`，E1–E4 與 F1），擴充既有 `BATTER_PR_TAGS.md` A1–A3、`PLAYER_ARCHETYPES_PITCH_STRATEGY.md` C1–C5／D1–D7。新 slices 均 planned，Ballpark F1 deferred；PR3 仍待內容檢視。沒有新 UI/API／模型／資料／自動化／場景，也沒有人工驗收聲明。
+
+順序：A1–A2 核心詞彙與證據三段 → B1–B7 週報資料、洞見、中文左右投圖與逐球影片 → B8–B9 月報／匯出／收尾（A3 可後接）→ C1–C4 投手中文標籤與近況 → C5 下一次登板預報獨立驗證、D1–D4 配球預測與解釋，D5–D7 依結果進策略研究 → E1–E4 共用事實查詢與雙視角網站對話。F1 Ballpark 只保留未來入口，既有 gate／另行啟動規則仍適用。
+
+週報規劃 40 種 insight 規則候選，每份挑 3～6 條；九種擊球點／時機需日期來源才可增至 49 種。B1 必須盤點可用程度，不能宣稱 40 種都已有週資料。72→74 mph 為 +2 mph／+2.78%；30%→25% 追打為 −5 百分點／相對 −16.67%。本期與本季截至期末同口徑（含本期，揭露重疊），可另選期前基準；官方全季 Timing 不得拆造週資料。打者版不放 Movement，改左右投兩圖，hover／選球／影片沿共用元件；不刪現有投手 Movement。
+
+舊配球 Slice 0–6D／3B 維持完成及 immutable。舊層級更新 log loss 0.846456、pitcher-only 0.847472，捕手單獨權重縮至 0；不能宣稱更多 tag 已證明捕手意圖。`fielder_2` 非叫球者證據，沒有 intended target 不稱真 command，entropy／可預測性非理性判斷。新模型須重建 point-in-time tags；2026 已看過結果，不再叫全新未見 holdout。先驗／posterior 是研究者估計，不是已知球隊心中信念。新功能尚未開工；下一個可啟動交付為 A1–A2，再 B1 支持矩陣。
+
+## 2026-12-12：中文PR標籤離線試作；「伸展」改「外側」
+
+使用者要求新一版以聯盟PR描述棒速／擊球初速／觸球／擊球角度，對位改稱擊球點，細分左右投×速球系／變化球系／變速系，區內外改好球帶內外，擊球高低改擊球型態；每項盡量用PR判斷型態。模板可參考，但腳程／防守／投手應戰策略先不做。中途明確改「伸展→外側」，目前報表與標籤均用水平擊球點外側比例／偏外側，非帶外位置。
+
+新增獨立`batter-pr-tags`專案，主文件`docs/BATTER_PR_TAGS.md`；PR1/PR2 done、PR3原型待使用者內容檢視。純規則`backend/app/services/batter_pr_tag_service.py`，build/export scripts `build_batter_pr_tags.py`／`export_batter_pr_tags.py --run ID`。現行run `5cada92a1a3404b1d690e5008ee42c4ac70225de2174fca2e21f88368640bb25`位於`data/research/batter_pr_tags_v1/2026/runs/`；中文報告`comparison_zh.md`，680779/571448的`_pr_zh.csv`，摘要`data/sample/petehub_batter_pr_tags_2026_v1.json`。舊f4e056...用詞版本原樣保留；沒有動GMM/Tag Lab/UI/API／母資料。
+
+662打者、716544球、14情境、46指標、418324 cells；同條件支持>=20作固定聯盟母體，低N仍觀察PR不進母體、缺值不補0。表現PR對K/Whiff反轉；風格／方向／型態／出棒傾向PR高表示較多，不上好壞色階。五段分位與未round80/20候選標籤分開，與共用tie endpoint公式一致。家族及兩好球的AVG/OPS是終結球情境，不代表全打席球種效果；擊球點是官方摘要，不能展成逐球或任意2strike。官方棒速無拆分則空，部分wOBA缺完整貢獻也留空，改看可完整OPS等。
+
+Henry：棒速PR82、EV90 72、觸球51、甜蜜角度15、好球帶內出棒94、首球84、拉打96／空中拉打96；對右OPS40／左OPS8。Nolan：棒速42、EV90 28、觸球60、甜蜜角度45、拉打91／空中拉打96；對右OPS75／左OPS89。完整左右投×三家族擊球點九分類及原值/n/母體人數在CSV/JSON。不從模板硬補「高觸球、難三振」、空間位置、刻意破壞或投手策略。
+
+3精準pytest已通過；274782參考列用獨立pandas rank及CSV round_trip讀取重建（預設CSV浮點解析會微改tie，export已明確round_trip）。兩位全季PA/BBE/觸球/Timing/帶內外比與舊快照核對。大DB只size/mtime/WAL+事件/日期守衛，小檔SHA，勿宣稱大DB全內容hash；產物manifest另核對。沒有瀏覽器／DOM／截圖／新增網站頁面／UI驗收。
+
+## 2026-12-11：依論文方法重跑v3，19組完成
+
+使用者已明確授權「參考她的方法重跑」。已新增`build_batter_pca_gmm.py`及`export_batter_pca_gmm.py`，原四面向內標準化→PCA→GMM，主70%、對照85/95%及各面向PA100；型態另未平滑ILR、平滑ILR、BBE100，共19組。不是NPB115指標／WAR選樣／R設定的精確復現。先freeze後fit，主run `39d6b4c4843655a8c18dfa8acf3f797af42156d73c1fb8d8abc457c9ac60b294`於`data/research/batter_pca_gmm_v3/2026/runs/`；摘要`data/sample/petehub_batter_pca_gmm_2026_v3.json`。未改v1／v2／Tag Lab／API／網站／pointer；A3仍待本人驗收。
+
+主設定力量／觸球／決策／型態PC數1/3/1/3，保留85.7/87.3/71.9/74.3%，群數1/1/1/2。觸球前2PC69.54%故依最低達70%規則取3；PC1Contact/Timing，PC2SweetSpot+.938，並非全部同質。力量PC1共同輸出載荷棒速+.904/EV90+.957/MaxEV+.915；決策PC1是一般積極度（Chase亦正），不能叫選球能力；85%保留區內外對比後仍1群。
+
+型態主2群123/452人，PA中位105/347.5、BBE68/231.5，bootstrap ARI中位 .747/p10 .540，silhouette .279。型態PA100／BBE100／平滑ILR都k1；與85/95%分法ARI .706/.508，未平滑ILR同k2但ARI .431。力量／觸球95%才k2且bootstrap中位 .604/.627、樣本背景差異大；不發布固定類型，先保留連續可讀PC。不要把出現群數或PC正交當自然類型／獨立能力。
+
+3項pytest通過（參考限定、PCA達標／符號／載荷、保存投影、六格秩／真0、缺值與低N）；19組各662唯一球員及候選最低BIC／支持量／機率核對；保存參數獨立重建12482完整觀測×設定，max機率誤差1.78e-15。科學PNG非網站截圖；manifest與各來源hash核對。原值、scaler、PCA係數／相關載荷分開、全部模型與bootstrap、19份逐人CSV、主成分圖及比較報告均保存。tracker新增PCA3 done，沒有自動開始下一模型／Slice。
+
+## 2026-12-11：三方向GMM v2九組完成；使用者提供PCA論文
+
+使用者授權跑EDA三方向，已完成離線v2：`backend/scripts/build_batter_profile_gmm.py`先freeze，再recipe behavior/overall/style各main/pa100，另overall/ev90及style/bbe100/unshrunk；`export_batter_profile_gmm.py`彙整。主run `4631624779289c44df5bc8ff1c3dcca4d1a7648d0b5f8e40cf291bc7d0b168a9`，位於`data/research/batter_profile_gmm_v2/2026/runs/`；摘要`data/sample/petehub_batter_profile_gmm_2026_v2.json`。主模型參考575/574/575均k1，所有PA100與EV90／BBE100對照仍k1；只有六格未平滑count+.5控制k2、silhouette .2719、20bootstrap ARI中位 .811／p10 .341，樣本及轉換敏感，不命名固定類型。alpha20平滑是先凍結探索值，不是經驗證的完整誤差校正。
+
+保留662人，低N完整觀測投影、缺值未指派；每組k1–5×full/tied/diag，不能跨配方比較BIC。3個pytest通過、9組身份／支持／機率及最低BIC核對；保存參數獨立重建5908球員×設定機率，max誤差3.22e-15；來源／v1 current及產物manifest hash核對。第一次ba91ad...在PA100唯讀遮罩錯誤，原程式及attempt_note保留；修正以新hash完整重跑，沒混用。無UI／HTTP／Tag Lab／舊模型pointer變動；A3仍待本人驗收。
+
+途中使用者提供Frontiers Oda/Hirotsu2026 DOI1612463全文，已讀方法／結果及DOI1823801勘誤；主文件追加對照。其方法為面向內標準化→PCA約70%→GMM，與v2少量原值不同；值得另立對照，但本輪未執行PCA分群。不能照搬WAR篩選／預設多群，不能將正交等同獨立能力；保留k1、載荷、重要行為差異與樣本原值。文章的Plate discipline亦一群，勘誤僅書籍出版地。使用者最新訊息是「參考一下這篇」，不要自行當成授權修改已凍結v2或開始新PCA模型。
+
+## 2026-12-11：打者EDA完成，未重訓分群
+
+使用者不滿力量×觸球圖效果，要求先EDA再給方向。`backend/scripts/explore_batter_core.py`唯讀凍結GMM inputs/result，最終證據`data/research/batter_core_gmm_v1/2026/eda_v1/682b72d7b94516b3/`（eda.json、4個CSV、3科學PNG），非網站截圖。662人全留，PA100且成對n20子集465人，主要Pearson：BatSpeed/EV90 .882、BatSpeed/MaxEV .777、BatSpeed/Contact -.573、Contact/SweetSpot -.041、Centered/SweetSpot -.011、ZSwing/FirstSwing .800。MaxEV和支持量Spearman .587，EV90 .348，棒速 .141；不能當因果／穩定性證明。舊型態群均值近、SD／BBE背景差很大，不宜命名為固定球風。
+
+主文件追加EDA。建議先五欄Contact/ZSwing/Chase/AIR/Pull−Oppo研究打法；再七欄加BatSpeed/SweetSpot，EV90只作棒速替代試驗；或專注六格composition但先處理樣本分散。描述性PCA不是群別證據，無新GMM／群數／能力分數，未改網站或來源pointer。tracker追加EDA1 done，原A3仍待人工驗收；不得自行認定圖通過或開始新模型。
+
+## 2026-12-11：觸球橫軸／力量縱軸，待本人驗收
+
+使用者質疑同質特徵各自分群的意義，已確認原四套是探索原型，不能把共同高低／樣本差異直接稱為球員類型。依本次要求，`/batters/lab/gmm` 頁首先加跨面向散點：X＝Contact%，Y＝平均Bat Speed，可切Max EV；`BatterPowerContactScatter.vue`以player_id串接既有快照，不重訓／不覆寫產物／不套用舊群色。雙分母>=20圓點，任一1–19菱形，缺值不補0；圖點及選單可選人，顯示兩軸分母及Personal連結。平均棒速660人可繪（小樣本36、缺2），MaxEV656人可繪（小樣本84、缺6）。vue-tsc及UTF8／實際ID配對核對通過，無瀏覽器驗證；人工驗收仍待使用者。後續跨面向GMM尚未實作，勿自行啟動。
+
+## 2026-12-07：四面向打者GMM已完成，研究頁待本人驗收
+
+使用者明確要求先做力量／輸出潛力、觸球與對位、出棒決策、方向型態四項GMM，允許小樣本如實呈現。已另建`batter-core-gmm-research`專案（A1來源、A2模型done；A3頁面active）；唯一主文件`docs/BATTER_CORE_GMM_RESEARCH.md`。不是Similarity E/F，也沒有覆寫任何舊Tag Lab。前面「未授權訓練」是歷史，被此授權覆蓋。
+
+2026共662觀測球員，不設PA展示門檻。各欄至少20筆參考擬合，完整但1–19筆仍小樣本投影，缺欄仍列原值不虛構群別。四套full/diag、k1–5最低BIC分別選2/2/1/2群；fit572/628/602/575，投影84/29/57/83，缺欄6/5/3/4。決策一群不是故障，型態兩群均值接近、分散與樣本背景不同；樣本中位數與觀測照樣公開，沒有能力等級或事後美化命名。三seed ARI1只是同資料重現，非跨年／預測證明。
+
+腳本`backend/scripts/build_batter_core_gmm.py --year 2026`，另存run `16f859e83d360a79d9500c2d8aaf59a0acd9aef55b0bfea730c20a7cd9ef4fe8`於`data/research/batter_core_gmm_v1/2026/runs/`，有protocol/inputs/result/UTF8-BOM assignments.csv及數值參數；current原子發布，來源／程式／套件版本入identity。證據`data/sample/petehub_batter_core_gmm_2026_v1.json`。不下載新資料、不訓練新Stuff，不做六情境／雷達。
+
+入口`http://127.0.0.1:3000/batters/lab/gmm`（Batter Lab新卡），API `GET /api/similarity/batters/core-gmm?year=2026`只讀已發布JSON與hash，約2.18MB未壓縮，不傳完整重複模型；GET不fit。四面向／群／搜尋／樣本／分頁純前端，DataTable及頭像／Personal身份共用。點圖或列選人，原值／n／coverage與型態all-BBE明細可查，JSON可匯出。EChart補nextTick容器及卸載保護。
+
+4精準pytest、四套實際N/概率/支持量核對、12實際球員以保存Gaussian參數獨立重建membership及vue-tsc通過。無瀏覽器／DOM／截圖或代驗。五組人工清單見主文件。原8000受控重啟launcher48920／worker17596，8000與3000代理health200、未登入新API401；前端45340未重啟。logs `backend/uvicorn-batter-core-gmm-20261207.stdout.log`／`.stderr.log`。所有18個既有project物件保留，新專案另外追加；沒有commit/push。
+
+## 2026-12-06：打者四核心＋六情境GMM／量化可行性，尚未建模
+
+使用者提出力量、技巧、選球、型態及同／異側×三球種家族，共十面向，詢問初步能力值／雷達及GMM；中斷後已續完唯讀盤點。不是先固定十群。主文件`docs/PLAYER_SIMILARITY_ROADMAP.md`第12節、腳本`backend/scripts/audit_batter_profile_feasibility.py --year 2026`、證據`data/sample/petehub_batter_profile_feasibility_2026_v1.json`。465位PA>=100、685935球，683296可接Stuff；按每球stand/p_throws分同異側。以50非觸擊揮棒＋20非觸擊BBE作未驗證的樣本篩查，六格344/278/30/428/275/280人，完整六格僅25；57位觀測左右開弓中僅1位六格皆達。不得缺格補0或把先驗均值當觀測能力。
+
+Timing與Swing Path2023–26已有左右投×打擊側×球種摘要，能聚合六格但不能按逐球Stuff再切；母表X/Y不是完整逐球九分類／Z。2026未校正cached Pearson MaxEV/BatSpeed .778、BatSpeed/FastSwing .939；SweetSpot/Centered −.010，不能把SweetSpot直接當Timing。型態非單一能力、K−BB非純選球、六格表現與整體力量技巧必然重疊。建議先核心GMM、再試情境校正增量；GMM與顯示尺度分離、稀疏格部分池化且保留不確定性、開發期選尺度與群數，不能把已曝光2026稱新盲測。未訓練／下載／改UI／重啟／動舊Tag artifact，未開始E/F。source鍵／PA／六格總數／artifact code hash已核對。
+
+2026-12-06後續方向：使用者取消雷達圖，改討論以K-means／分群利用現有投打資料，並要求回顧Tag Lab。已唯讀核對slice2／slice3與slice5成果：既有為規則＋GMM多面向、k2–5/BIC、player bootstrap30次；SP arsenal失敗、batter swing-shape coverage不足監看。分群是完整球季描述，retention非準確率或未來盲測。尚未授權重訓、建立新Slice、覆寫舊模型或實作介面；雷達規劃留歷史、不執行。
+
+## 2026-12-06：修復後D3本人通過，下一步僅雷達圖盤點
+
+使用者明確回報「驗收通過」，D3已done，相似度A1–B4及D1–D3共10/18；C1–C3仍保留待另行明確驗收。使用者接著要求盤點投打可用雷達面向，尚未授權實作。候選／尺度／來源限制見`docs/PLAYER_SIMILARITY_ROADMAP.md`第11節：表現圖固定同年同角色合格PR，風格圖中性比例或標準化；缺值不補0、不用面積當分數、不更改相似排序。現有EChart尚未註冊Radar，可共用圖層及role/facet adapter；無須新套件。未做UI修改、未重啟、未開始E/F或其他專案。
+
+## 2026-12-06：修復D3摘要失效與球場來源更新失敗，待本人重驗
+
+使用者截圖回報Similarity409及spray stale。2026方向檔在建置後更新，而每日流程缺Similarity重建；球場與補充來源另有DNS失敗。透過既有daily CLI定向重試`ballpark_sources`／`batter_supplement_sources`均completed；未重跑全站或全部球員下載。新增`batter_similarity_artifacts`離線stage（含來源指定／retry時追加），僅刷新已發布年份，未變不重建、GET仍拒絕過期並不建置。optional來源失敗仍能刷新本地變更；只有scope／rawSHA256／CSV與JSON一致的last-good補充來源可用，stale與fetch時間保留。六年已重建，72實際案例及23故障修復測試、前端來源檢查通過。
+
+2026七模式465／465／465／465／465／465／455名；Henry Davis Similarity available，spray venues及points均available（184/198官方相符點）。檢查網址仍`/batters/lab/similarity?year=2026&batter_id=680779`與`/batter-personal?year=2026&batter_id=680779`。未代驗瀏覽器，D3維持active；無E／F或push。
+
+原8000已重啟為launcher14128／worker17608，前端3000仍45340。8000與3000代理health200、未登入options401；無登入fixture。logs `backend/uvicorn-similarity-cache-repair-20261206.stdout.log`及`.stderr.log`。daily恢復紀錄在`data/admin_job_logs/daily_update_20261206T071645_554009Z.stdout.log`（來源重試）及`daily_update_20261206T072009_064486Z.stdout.log`（摘要重建）。下方runtime為歷史。
+
+## 2026-12-06：Similarity D1–D3已實作，D3待本人驗收
+
+使用者授權「那開始繼續D1-3」。本次是Player Similarity，不是Ballpark。D1／D2 source/numeric done，A1–B4及D1–D2共9/18；C1–C3、D3 active待明確人工通過。主文件`docs/PLAYER_SIMILARITY_ROADMAP.md`第10節、tracker已同步。未開始Similarity E/F或其他專案，沒有下載／訓練／Git push。
+
+打者入口`http://127.0.0.1:3000/batters/lab/similarity?year=2026&batter_id=680779`，Batter Lab及全域Lab有按鈕。七種分開輪廓：discipline、contact、trajectory、direction、bat_tracking、timing、performance。33唯一距離欄（含unknown bucket及模式重用）不是117目錄全部開放；Direction/Bat Tracking本地只2026、Timing2023–26。Performance採AVG/ISO/K/BB，避免本地不完整wOBA權重假補。官方摘要不當逐球或split，fetch不當資料截止。歷史缺來源模式顯示原因。
+
+六年離線摘要`data/research/player_similarity_v1/batters/YEAR.json`；GET options/search/comparison只讀JSON與有界LRU，source/code/content失效409，不掃母表或建置。預設100PA，可50–700；各欄固定支持與80%覆蓋，缺任一維不准入。scalar沿共用家族數值核心；distribution用Hellinger保留未知mass。相似分數不是PR／預測且不可跨模式比較。新共用排行wrapper也接投手；打者獨立state、abort/generation／URL／Personal身份；展示隊伍／打擊側／姓名／TopN純本地，Minimum PA才改母體。
+
+67 pytest、72六年實際案例（60可用／12明確來源不足）、打者及原投手Node reactivity/race/本地展示／SFC來源檢查、vue-tsc與UTF-8檢查通過。證據`data/sample/petehub_batter_similarity_d1_d3_v1.json`；direct-service搜尋8.41–56.13ms不是HTTP或畫面承諾。沒有瀏覽器／DOM／截圖或自行宣稱人工通過。五組驗收見主文件第10節末。
+
+已核對並重啟同一8000後端載入D API，launcher14008／worker19040；logs `backend/uvicorn-similarity-d1-d3-20261206.stdout.log`／`.stderr.log`。8000及3000代理health200，未登入打者options401（沿既有auth、未繞過）。前端3000仍45340、未另開server。以下「D未開始」及舊runtime段落為歷史，以上述新交付為準。
+
+2026-12-06: Similarity HB/IVB display rounded to two decimals in manual input (on blur), editor/comparison tooltips and profile/subtype tables; input step .01. Preserve underlying numerical precision and unit roundtrips. C1-C3 still await explicit user acceptance; next planned D1-D3 are batter similarity, not started. Missing C3 conversion models do not block D1.
+
+## 2026-12-06：B1–B4本人通過，C1–C3已實作待驗收
+
+使用者明確「B1-B4感覺還行 通過 開始C1-3」，Similarity B3／B4已done；A1–B4共7/18，C1–C3 active待人工。唯一主文件`docs/PLAYER_SIMILARITY_ROADMAP.md`第9節。未開始Similarity D／其他專案，沒有本批commit／push。
+
+新增`/pitcher-similarity-manual?year=2026`，真實工作台有按鈕。1–8種假想球路、in/cm、mph/kmh、ft/cm、Savant或原始spin_axis方向格式、等權／explicit100%比例、四完整特徵模式，沿同年reference與B2配對。synthetic無假MLBAM ID／支持球數，不加入reference；A支持null、B支持實測。圖／數字雙向、鍵盤、拖曳放開才請求、350ms debounce、等待期即失效、候選／幾何晚到防護、URL分享／JSON、展示篩選不請求。共用DataTable／頭像／pitchColors／PairPlot；原B工作台保留。
+
+C3只AST／檔案盤點，舊專案0保存模型，本專案870模型檔中無對應換算模型；舊工具操作時用2021–25 fit ExtraTrees，沒有已准入產物／適用域／驗證與區間。spin↔movement與ML Active Spin disabled、原因可展開，不訓練或冒用官方Active Spin／Plus。幾何API可算atan2與最短方向差，零向量null；明確點套用才寫假想方向差，不等於整季逐球平均。證據`petehub_similarity_conversion_audit_v1.json`。
+
+57項pytest、24組六年真實母體手動比對、Node純數值／reactivity／race／分享／SFC編譯與原B檢查、vue-tsc通過；`petehub_similarity_c1_c3_v1.json`。direct-service99.34–553.05ms非HTTP／UI秒數。已重啟同一8000後端launcher37156／worker27224，8000／3000代理health200；未登入新options401，未繞過登入。logs `backend/uvicorn-similarity-c1-c3-final-20261206.stdout.log`及`.stderr.log`，前端仍45340。
+
+人工網址`http://127.0.0.1:3000/pitcher-similarity-manual?year=2026`，五組驗收見主文件末。沒有瀏覽器／截圖／DOM或自行宣稱畫面通過；C3交付來源不足保留不可用的邊界，不能說ML模型已恢復可用。以下B待驗收／舊runtime段落為歷史，被本段覆蓋。
+
+## 2026-12-06：使用者授權重啟原後端，runtime待辦已完成
+
+依使用者「那你能自己重啟吧」授權，核對8000程序身份後停止原launcher35556／worker48844，重啟同一backend環境與8000端口，沒有另開UI server。新launcher15136／worker36788，啟動完成；8000 `/api/health`與3000代理均200。未登入Similarity options為401，沿既有身份驗證，未建立登入fixture或繞過。logs：`backend/uvicorn-similarity-20261206.stdout.log`／`.stderr.log`。前端仍PID45340。下方「runtime仍待重啟」為本次以前的記錄，已由本段覆蓋；B3／B4人工驗收仍pending，不開始下一Slice。
+
+## 2026-12-05：Similarity B1–B4已實作，B3／B4待本人驗收
+
+本批只做Player Similarity B1–B4；主文件`docs/PLAYER_SIMILARITY_ROADMAP.md`第8節。B1／B2 source/numeric done，B3／B4已接線、人工pending，進度5/18。下方A1–A3時期的「search仍空殼」為歷史，不覆蓋本段。canonical `/pitcher-similarity`已接工作台、Pitcher Lab有入口。沒有開始手動C／打者D／Personal摘要E或Ballpark，沒有本批commit／push。
+
+GET options／search／comparison／subtypes只讀A2預建摘要，來源或內容hash不合409，不掃逐球／下載／訓練。B2分named與shape、Hungarian＋dummy、完整雙側usage與未追蹤剩餘mass成本，GAP2.75與至少80%保留mass明示。四特徵模式core／spin／pose／spin_pose；完整特徵及joint支持，不缺項折扣。ML Active Spin缺可重現既有模型而disabled，無官方彙總代替。細分類為版本化物理規則；Hard／Depth不是Gyro認證，不判Gyro／Traditional。
+
+共用DataTable／MlbPlayerHeadshot與pitchColors；新工作台／雙套平均位移及方向圖保留ID／source／分數拆解／支持量／未配對球路。展示篩選純前端，不重請求；query／candidate／Explorer request abort+generation、URL ownership與離頁guard，未接全域AnalysisFilters。照片沿已接受來源，未改投打既有頁；無逐球平均圖假影片。可匯出URL條件／rank／detail JSON。
+
+32精準pytest、192組六年實際搜尋（含2021代表投手pose不足明示unavailable）、Node來源狀態／race／query／編譯檢查及vue-tsc通過；證據`petehub_similarity_b1_b4_v1.json`。direct service首次1.67–437.32ms、warm0.77–9.45ms，非HTTP／UI秒數。UI本人驗收網址：`http://127.0.0.1:3000/pitcher-similarity?year=2026&pitcher_id=694973`。驗收最多五組列於主文件末；不得代驗或自行續C。
+
+重要runtime待辦：既有8000無autoreload；本批停止／重啟原後端遭自動核准檢查拒絕（`blocked by policy`），整條指令未執行。原launcher35556／worker48844及前端3000 PID45340仍在。已告知使用者在原後端終端Ctrl+C後於backend執行`.\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000`。新API尚需該重載才能生效，不能宣稱已測runtime／HTTP新端點。未改前端server、沒有另開服務或登入fixture。
+
+## 2026-12-05：先push檢查點，再完成Similarity A1–A3（3/18）
+
+使用者明確要求「先把目前更新git push，然後開始a1-a3」。已先commit/push `cfff505`至origin/main，後開始本批；A1–A3新檔仍在工作樹，沒有自動再push。主文件`docs/PLAYER_SIMILARITY_ROADMAP.md`第7節，專案`player-similarity-migration` A1/A2/A3 done，其餘planned，下一項B1未開始。下方18項未開始為歷史規劃，不覆蓋本段。
+
+A1只AST解析並凍結15份舊來源，11純數值函式保留在`similarity_legacy_v1.py`，不import舊Streamlit loader，不下載／訓練。8組case在新A2輸入＋68代表候選上重跑舊函式，非原全聯盟／完整舊loader parity；舊缺RPM折扣／未配對形狀無成本作明示缺陷保留。A2 `similarity_data.py`建六年read-only本地摘要，regular/date/identity去重／衝突隔離、轉隊合併、手別／單位／分母／支持量與來源盤點；2026 868投手、706達球員core門檻、3033可用投手×球種。官方Active Spin只盤點未join，ML Active Spin留B3。
+
+A3 `similarity_core.py`固定特徵／家族／參考尺度與版本，缺項拒算，保留真0、環形角度、L/R標準化、joint tracking及完整query mass。六年×五scope共30 reference實際profile數值檢查；21精準pytest通過。資料為事後修訂快照、門檻及score未校準，無預測／因果／排名品質認證。證據`data/sample/petehub_similarity_a1_v1.json`、`petehub_similarity_contract_v2.json`、`petehub_similarity_a1_a3_v1.json`；四支freeze/audit/check/export scripts可重跑。完整快取在`data/research/player_similarity_v1/`。
+
+本批無UI／API搜尋接線、無瀏覽器、無服務重載、無其他Slice。GET `/api/similarity/search`仍空殼，POST manual-shape尚無handler，不能叫使用者開stub驗收。Research Workbench及Ballpark狀態不改，3D互動仍留目前規劃完成後另排。
+
 ## 2026-12-05：球員相似度搬遷規劃，18個Slice未開始
 
 使用者要求先規劃舊站相似度功能搬運；新獨立專案`player-similarity-migration`，唯一主文件`docs/PLAYER_SIMILARITY_ROADMAP.md`，A1–A3契約／資料、B1–B4投手、C1–C3手動球路、D1–D3打者、E1–E2個人頁／Comparison、F1–F3覆核／快取／人工交接，共18個planned。下一個可執行為此專案A1，本輪只規劃，沒有搬程式、下載、訓練、啟動服務或驗收。保留`/pitcher-similarity`舊入口；打者候選`/batters/lab/similarity`於A1凍結。POST manual-shape目前仍未實作，不因歷史API文件而說已可用。
@@ -1149,11 +1334,11 @@ Extension答覆：有逐球release_extension與release XYZ，球路起點未改�
 2026-11-02 最新補充（優先於後方歷史摘要）：使用者已明確回報 D4 與全部 followup「都通過，進入 D5」。**D4 Done，22／51**；favorite-team 隊色、R／L／S、移除樣本按鈕、圍網與 70vw 頁寬不再待驗。現行 v3 **133 collision／82 foreground／16 portals**。D5 已授權並補齊角色／來源／組合／紋理 source-only gate，零 findings、十項 focused tests PASS，證據在 `data/sample/petehub_ballpark_d5_source_gate_v1.json`。PNG 12.44 MiB，單房＋User RGBA8 估算 18.70 MiB，不是實測 GPU／heap。D5 只剩載入／depth／邊緣、窄版／實機、reduced-motion、缺圖 fallback 的使用者結果；不可重問 D4 功能或同張素材。`production_ready=false`，D5 保持 in_progress，無代理瀏覽器／截圖／操作驗收。FPS／LCP／cleanup 的 E6 尚未開始，不自動進入 Section E。
 
 <!-- PROJECT_PROGRESS:START -->
-Tracker updated: 2026-12-05
+Tracker updated: 2026-12-13
 
 | Project | Status | Slices | Current direction |
 | --- | --- | ---: | --- |
-| Player Similarity Migration | planned | 0/18 | Next implementation candidate is Similarity A1 legacy freeze and migration mapping. This turn authorized planning only, not A1 implementation. Then A2-A3 contracts, B1-B4 pitcher, C1-C3 manual, D1-D3 batter, E1-E2 integrations and F1-F3 evaluation/cache/user acceptance. No browser, new game engine or actor work. |
+| Player Similarity Migration | in_progress | 10/18 | Discuss ten-facet definitions, neutral batted-ball style, duplicated/correlated features, sparse same-side offspeed and switch-hitter support; preserve official Timing summary grain versus event Stuff. Feasibility evidence and proposal in roadmap section12; no model fitting, fixed ten clusters, radar UI or Similarity E/F implementation yet. |
 | Research Workbenches & Batter Data Expansion | in_progress | 18/28 | User checks: pitcher Regression data/role/IP/photos; both-role multiple-X fits and invalidation; compatible count GLMs and missingness; both-role ML submission/progress/cancel/history/export; model comparison/coverage/prediction scatter and contained responsive layout. Core implementation through G3 delivered, no visual acceptance inferred. Next detailed pitcher-content work is planned E3-E6, beginning with user-directed E3 overview design; do not auto-start H1. |
 | Batter Comparison & Research | done | 10/10 | Only reopen when a verified exact timing, stance, roster or injury source becomes available. |
 | Pitch Quality Leaderboards | in_progress | 12/13 | Keep Stuff+ v2/v5 research-only; allow Location+ v2 to enter shadow monitoring, then proceed to Slice 11 historical backfill/release gate only after prospective checks. |
@@ -1164,13 +1349,17 @@ Tracker updated: 2026-12-05
 | Stamina+ Research & Lab | done | 24/24 | Treat Slice 0–19 as complete. Reopen only for a genuinely untouched season validation, or begin the separate Player Health & Availability research with its event-source audit. |
 | Pitcher Metric Explorer | done | 1/3 | Slice 2 can add a separate pitcher-game explorer for Game Score, WPA, pitch count and the aligned Quality／Physical／Command game states; it must not mix game rows into the season-level regression. |
 | Pitcher Performance State, Collapse & Rebound | active | 28/28 | Keep the strict 2026 replay locked and wait for untouched 2027 prospective rows; compare the frozen Primary and shadow candidates append-only before any production integration. Upgrade the Lab player timeline only after a point-in-time v2 artifact is specified. |
-| Player Archetypes & Pitch Strategy | done | 13/13 | Treat Slice 0–6D and 3B as complete. Keep practical_v1 at monitor status while reviewing false positives and adjacent-season stability in the Pitcher Tag Lab; keep Primary Pair hidden unless a later validated definition is easier to interpret. |
+| Player Archetypes & Pitch Strategy | planned | 13/25 | Batter weekly/monthly reports accepted. C1 source/role/context audit is next, followed by C2 Chinese pitcher labels. D1-D4 rebuild point-in-time features and compare choice prediction before D5-D7 strategy diagnostics. Caller identity, true command, intention and rationality remain unobserved; no automatic best-pitch advice. 2026 has prior diagnostic exposure. |
 | Pitch Strategy Simulation & Game Theory | planned | 0/8 | Begin Slice 0 by freezing the completed Slice 4–6D inputs, chronology, pre/post-pitch boundary and replay vocabulary before adding any new location, transition or simulation model. |
 | Catcher Descriptive Metrics | done | 9/9 | No required catcher-descriptive Slice remains. Reopen only if the park-factor source URL/methodology and an exposure-weighted adjustment formula are frozen, or if a separately validated batter-response layer changes the strategy release boundary; otherwise preserve the current no-composite, no-causal-value contract. |
 | Game Center Analysis Modules | in_progress | 6/18 | User validates 3I count/previous-pitch/hand context updates, season-PR toggle, empirical Scout target/probabilities, low-history fallback and pause/rapid selection. Keep 3I in_progress; no prediction-validation, visual/device PASS or resumed actor motion is implied. Existing full-season Sequence branch remains descriptive. |
 | Petehub Ballpark Game System | in_progress | 40/66 | User acceptance only for latest F2 revision: pitcher/large diagram/Selected Pitch table removed; aligned heatmap/View/Compare controls and outer-right matchup sidebar; automatic Conditioned branch based on exact count/L-R batter/previous pitch, preserving PA descendants; native video-only popup in Game and Personal; original heatmap/R return. F2.4/F2.6/F2.7 still in_progress, F2.5/G motion deferred. Do not start F3 before this handoff/acceptance; E6/F2.6 performance/device release evidence remains outstanding. |
 | Player Health & Availability Research | planned | 0/7 | Begin with Slice 0: audit and, if the official source is stable, backfill immutable year-scoped transaction/IL event caches before fitting any alert model. |
 | Player Salary & Value | idea | 0/0 | Define trusted salary sources, the value model and slices before implementation. |
+| Batter Core GMM Research | in_progress | 5/6 | User review of v3 report, PCA loadings and sensitivity. Preserve continuous facet descriptors and observed low-N data; current multi-component results are preprocessing/population sensitive. Do not auto-publish types or start a new model. A3 website manual acceptance remains pending. |
+| Batter Chinese PR Tags | active | 5/6 | 情蒐 A 區已驗收。後續週／月報進度由 batter-period-reports 管理，下個 Slice 是 B1 資料與口徑盤點。 |
+| Batter Weekly and Monthly Reports | done | 9/9 | Scouting C1 is next under player-archetypes-pitch-strategy. Pitcher source and reference population audit remains planned. |
+| Scouting Reports and Dual-Perspective Assistant | planned | 0/5 | Build reliable period reports and pitcher profiles first, then E1-E4. Descriptive chat need not wait for strategy identification; F1 requires separate Ballpark activation and current gates. |
 <!-- PROJECT_PROGRESS:END -->
 
 上表只作快速導航；完整 Slice deliverable、verification與next step仍以`PROJECT_TRACKER.json`為準。已完成專案不得因新對話自動重跑；新需求若是不同研究問題，先在tracker建立獨立Slice或專案。

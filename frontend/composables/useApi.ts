@@ -1,4 +1,5 @@
 import type { ResearchDataset } from '~/types/researchWorkbench'
+import type { BatterReport, BatterReportOptions, BatterReportQuery } from '~/types/batterReport'
 import type { PitchDataset } from '~/utils/pitchFilterDataset'
 import type {
   BatterZoneRatesResponse,
@@ -86,6 +87,12 @@ export function useApi() {
   const $fetch = globalThis.$fetch.create({ credentials: 'include', headers: forwardedHeaders })
 
   return {
+    batterReportOptions: (year: number, signal?: AbortSignal) =>
+      $fetch<BatterReportOptions>(`${apiBase}/batters/personal/period-report/options`, {query:{year},signal,cache:'no-store'}),
+    batterReport: (query: BatterReportQuery, signal?: AbortSignal) =>
+      $fetch<BatterReport>(`${apiBase}/batters/personal/period-report`, {query,signal,cache:'no-store'}),
+    batterScoutIndex: (year=2026, signal?:AbortSignal) => $fetch<import('~/types/batterScout').ScoutIndex>(`${apiBase}/batters/lab/scouting`, {query:{year},signal}),
+    batterScoutReport: (batterId:number,year=2026,signal?:AbortSignal) => $fetch<import('~/types/batterScout').ScoutReport>(`${apiBase}/batters/lab/scouting`, {query:{year,batter_id:batterId},signal}),
     pitchingOverview: (params: { year: number; minimumPitches?: number; minimumInnings?: number }) =>
       $fetch<PitchingOverviewResponse>(`${apiBase}/pitching/overview`, {
         query: {
@@ -256,6 +263,18 @@ export function useApi() {
         cache: 'no-store'
       }),
     pitcherRegression: (year:number,signal?:AbortSignal) => $fetch<ResearchDataset>(`${apiBase}/pitchers/lab/regression`,{query:{year},signal}),
+    similarityOptions: (year:number,signal?:AbortSignal) => $fetch<import('~/types/similarity').SimilarityOptions>(`${apiBase}/similarity/options`,{query:{year},signal}),
+    similaritySearch: (query:Record<string,string|number|undefined>,signal?:AbortSignal) => $fetch<import('~/types/similarity').SimilaritySearch>(`${apiBase}/similarity/search`,{query,signal}),
+    similarityComparison: (query:Record<string,string|number|undefined>,signal?:AbortSignal) => $fetch<import('~/types/similarity').SimilarityComparison>(`${apiBase}/similarity/comparison`,{query,signal}),
+    similaritySubtypes: (query:Record<string,string|number|undefined>,signal?:AbortSignal) => $fetch<import('~/types/similarity').SimilaritySubtypeResponse>(`${apiBase}/similarity/subtypes`,{query,signal}),
+    similarityManualSearch: (body:import('~/types/similarity').ManualRequest,signal?:AbortSignal) => $fetch<import('~/types/similarity').ManualSearch>(`${apiBase}/similarity/manual-shape`,{method:'POST',body,signal}),
+    similarityManualComparison: (body:import('~/types/similarity').ManualRequest,candidate_id:number,expected_version:string,signal?:AbortSignal) => $fetch<import('~/types/similarity').ManualComparison>(`${apiBase}/similarity/manual-comparison`,{method:'POST',body,query:{candidate_id,expected_version},signal}),
+    similarityConversionOptions: (signal?:AbortSignal) => $fetch<import('~/types/similarity').ConversionOptions>(`${apiBase}/similarity/conversion-options`,{signal}),
+    similarityGeometry: (body:{hb:number;ivb:number;length_unit:'in'|'cm';spin_direction:number|null;spin_convention:'savant'|'statcast_axis'},signal?:AbortSignal) => $fetch<import('~/types/similarity').ShapeGeometry>(`${apiBase}/similarity/shape-geometry`,{method:'POST',body,signal}),
+    batterCoreGmm: (year=2026,signal?:AbortSignal) => $fetch<import('~/types/batterCoreGmm').CoreGmmStudy>(`${apiBase}/similarity/batters/core-gmm`,{query:{year},signal}),
+    batterSimilarityOptions: (year:number,minimum_pa:number,signal?:AbortSignal) => $fetch<import('~/types/batterSimilarity').BatterSimilarityOptions>(`${apiBase}/similarity/batters/options`,{query:{year,minimum_pa},signal}),
+    batterSimilaritySearch: (query:Record<string,string|number|undefined>,signal?:AbortSignal) => $fetch<import('~/types/batterSimilarity').BatterSimilaritySearch>(`${apiBase}/similarity/batters/search`,{query,signal}),
+    batterSimilarityComparison: (query:Record<string,string|number|undefined>,signal?:AbortSignal) => $fetch<import('~/types/batterSimilarity').BatterSimilarityComparison>(`${apiBase}/similarity/batters/comparison`,{query,signal}),
     researchMethods: () => $fetch<import('~/types/researchModels').ResearchMethods>(`${apiBase}/research/methods`),
     researchFit: (body:import('~/types/researchModels').ModelFitRequest,signal?:AbortSignal) => $fetch<import('~/types/researchModels').ModelFitResult>(`${apiBase}/research/fit`,{method:'POST',body,signal}),
     researchTask: (role:'batter'|'pitcher',signal?:AbortSignal) => $fetch<import('~/types/researchModels').MLTask>(`${apiBase}/research/tasks`,{query:{role},signal}),

@@ -1,6 +1,8 @@
 <template>
-  <main class="analysis-page">
-    <h1>Pitcher Similarity</h1>
-    <FiltersPanel />
-  </main>
+  <SimilarityWorkbench :workspace="workspace" />
 </template>
+<script setup lang="ts">
+import SimilarityWorkbench from '~/components/similarity/SimilarityWorkbench.vue'
+import {useSimilarityWorkspace} from '~/composables/useSimilarityWorkspace'
+const workspace=useSimilarityWorkspace()
+</script>

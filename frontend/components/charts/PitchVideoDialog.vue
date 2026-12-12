@@ -2,15 +2,18 @@
   <DialogRoot v-model:open="open">
     <DialogPortal>
       <DialogOverlay class="pitch-video-dialog-overlay" />
-      <DialogContent class="pitch-video-dialog-content">
+      <DialogContent class="pitch-video-dialog-content" :data-stable-page="preserveScroll || undefined"
+        @open-auto-focus="focusOnOpen" @close-auto-focus="restoreFocus">
         <div class="pitch-video-dialog-header">
           <div>
             <DialogTitle class="pitch-video-dialog-title">{{ sourceTitle || title }}</DialogTitle>
             <DialogDescription :class="description ? 'pitch-video-dialog-description' : 'pitch-video-dialog-hidden'">{{ description || 'Selected pitch video' }}</DialogDescription>
           </div>
-          <DialogClose class="pitch-video-dialog-close" aria-label="Close video"><X :size="20" /></DialogClose>
+          <DialogClose as-child><button ref="closeButton" type="button" class="pitch-video-dialog-close" aria-label="關閉影片"><X :size="20" /></button></DialogClose>
         </div>
-        <PitchVideoPlayer v-if="open" :key="url" :url="url" autoplay @title="sourceTitle = $event" />
+        <slot name="selection" />
+        <PitchVideoPlayer v-if="open && (url || !preserveScroll)" :key="url" :url="url" autoplay @title="sourceTitle = $event" />
+        <p v-else-if="open" class="pitch-video-dialog-empty" role="status">這球未提供影片</p>
       </DialogContent>
     </DialogPortal>
   </DialogRoot>
@@ -20,9 +23,30 @@
 import { X } from '@lucide/vue'
 import { DialogClose, DialogContent, DialogDescription, DialogOverlay, DialogPortal, DialogRoot, DialogTitle } from 'reka-ui'
 import PitchVideoPlayer from '~/components/charts/PitchVideoPlayer.vue'
-const props=withDefaults(defineProps<{url:string;title:string;description?:string}>(),{description:''})
+const props=withDefaults(defineProps<{url:string;title:string;description?:string;preserveScroll?:boolean}>(),{description:''})
 const open=defineModel<boolean>('open',{required:true})
 const sourceTitle=ref('')
+const closeButton = ref<HTMLButtonElement>()
+let opener: HTMLElement | SVGElement | null = null
+
+watch(open, value => {
+  if (!props.preserveScroll || !value) return
+  const element = document.activeElement
+  opener = element instanceof HTMLElement || element instanceof SVGElement ? element : null
+}, { flush: 'sync' })
+
+function focusOnOpen(event: Event) {
+  if (!props.preserveScroll || !closeButton.value) return
+  event.preventDefault()
+  closeButton.value.focus({ preventScroll: true })
+}
+
+function restoreFocus(event: Event) {
+  if (!props.preserveScroll) return
+  event.preventDefault()
+  if (opener?.isConnected) opener.focus({ preventScroll: true })
+  opener = null
+}
 watch([()=>props.url,open],()=>{sourceTitle.value=''})
 </script>
 
@@ -35,5 +59,6 @@ watch([()=>props.url,open],()=>{sourceTitle.value=''})
 .pitch-video-dialog-close{display:grid;place-items:center;flex-shrink:0;width:40px;height:40px;border:1px solid var(--color-border);border-radius:var(--radius-sm,10px);background:#000;color:var(--color-text);cursor:pointer}
 .pitch-video-dialog-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .pitch-video-dialog-content :deep(.pitch-video-player){border-radius:var(--radius-md,12px)}
+.pitch-video-dialog-empty{margin:0;padding:32px;text-align:center;color:var(--color-muted-text)}
 @media(max-width:600px){.pitch-video-dialog-content{padding:16px;gap:14px}}
 </style>

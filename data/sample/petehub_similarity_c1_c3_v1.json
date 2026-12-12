@@ -1,0 +1,273 @@
+{
+  "version": "similarity_manual_source_v1",
+  "date": "2026-12-06",
+  "cases": [
+    {
+      "year": 2021,
+      "mode": "core",
+      "candidates": 712,
+      "first": 459429,
+      "source_service_ms": 210.33,
+      "dataset_version": "5a80b1dc98b6ce174caf6d4566339dc562d64caa8ac7cfd94c519f7ea14e91ae",
+      "result_version": "c87a492bc94bd208d2257958f8ca309dacd45487cf22e7d4d5cbaa1286e01d0f",
+      "reference_id": "a4cf799636636b363cf0fe4ce74b2a17a5ae5ba13cac6ac09c0be1c35080b520",
+      "payload_bytes": 436259
+    },
+    {
+      "year": 2021,
+      "mode": "spin",
+      "candidates": 711,
+      "first": 663558,
+      "source_service_ms": 106.56,
+      "dataset_version": "5a80b1dc98b6ce174caf6d4566339dc562d64caa8ac7cfd94c519f7ea14e91ae",
+      "result_version": "130dfd32ffda44866e8408c966859f23c6711515c46a7f020886ce66031ed874",
+      "reference_id": "a1cc1a73fc8eeb14226c4af254edcfe5d8a7a79a159881c9de1e09361320f54f",
+      "payload_bytes": 431160
+    },
+    {
+      "year": 2021,
+      "mode": "pose",
+      "candidates": 678,
+      "first": 628345,
+      "source_service_ms": 99.34,
+      "dataset_version": "5a80b1dc98b6ce174caf6d4566339dc562d64caa8ac7cfd94c519f7ea14e91ae",
+      "result_version": "b6b817ee1c97700ec6d8e59c3daaf30ab8f47077a573122827104e27b412a0d6",
+      "reference_id": "b1883a932ee4328295ca45ad42176950b6aa3bd13d0afbbd7a0ab057e17da2aa",
+      "payload_bytes": 412409
+    },
+    {
+      "year": 2021,
+      "mode": "spin_pose",
+      "candidates": 677,
+      "first": 628345,
+      "source_service_ms": 216.42,
+      "dataset_version": "5a80b1dc98b6ce174caf6d4566339dc562d64caa8ac7cfd94c519f7ea14e91ae",
+      "result_version": "bdba8200e81509945dd5e5cef083e1881d8ab876b06e64c4cbc86a547a7687e8",
+      "reference_id": "710a49ffa02292762941581a618f955b0f920cf2f57ba871e5b1751cba487bb4",
+      "payload_bytes": 412416
+    },
+    {
+      "year": 2022,
+      "mode": "core",
+      "candidates": 688,
+      "first": 650671,
+      "source_service_ms": 553.05,
+      "dataset_version": "bf167e9ce2e8f8016976c8cf2036641991cffdca2c3aa432c00c6d882d3b0d4a",
+      "result_version": "93b61b16aa3737de1c700d375123e7e78b56b75d7fcc0ec6d6bdba3a6b2e93b6",
+      "reference_id": "acdad5a974d67d55a5ecad3930ae1ad74b2a80591df0fac3786e82f8d5c604e9",
+      "payload_bytes": 422164
+    },
+    {
+      "year": 2022,
+      "mode": "spin",
+      "candidates": 685,
+      "first": 663558,
+      "source_service_ms": 218.67,
+      "dataset_version": "bf167e9ce2e8f8016976c8cf2036641991cffdca2c3aa432c00c6d882d3b0d4a",
+      "result_version": "1021aaffd3a6e447ace3e2af114440906c582742c28bfc399b10f72203d1c248",
+      "reference_id": "9c27182245ed78661943a32254556145c93d0d0311773c84af7cdf89445cfc7a",
+      "payload_bytes": 415660
+    },
+    {
+      "year": 2022,
+      "mode": "pose",
+      "candidates": 683,
+      "first": 663558,
+      "source_service_ms": 244.29,
+      "dataset_version": "bf167e9ce2e8f8016976c8cf2036641991cffdca2c3aa432c00c6d882d3b0d4a",
+      "result_version": "0af6db2638fa5d5afcb7fab5d1c00549068869cae56864132ba223fa62f9d9aa",
+      "reference_id": "1751765368accc0f4dc92746d505bbf9f1b7715e585de5d569d7d5e0eabadf67",
+      "payload_bytes": 415541
+    },
+    {
+      "year": 2022,
+      "mode": "spin_pose",
+      "candidates": 681,
+      "first": 663558,
+      "source_service_ms": 459.29,
+      "dataset_version": "bf167e9ce2e8f8016976c8cf2036641991cffdca2c3aa432c00c6d882d3b0d4a",
+      "result_version": "b437faa689afe9348db70b54ffb52b3a3c3f3e27794bca8c282df002658fefe6",
+      "reference_id": "b8f78750170ff8aa336714f027fb741de51ef6de8a6c85e0707b2cf546e5bfe2",
+      "payload_bytes": 414948
+    },
+    {
+      "year": 2023,
+      "mode": "core",
+      "candidates": 696,
+      "first": 650671,
+      "source_service_ms": 433.21,
+      "dataset_version": "83855fde44f95f2a631ab00f00d8dd1010f176997ad5cd5b66c8ada892f62bc2",
+      "result_version": "2333cf065c02db902ffe9fc8da1c3f8befffa6560cf6b740456893a7e89457d0",
+      "reference_id": "86e006cf46ed946903290ebf5819b820d949ad267dcb157d4daeb9ed9a6ae476",
+      "payload_bytes": 427392
+    },
+    {
+      "year": 2023,
+      "mode": "spin",
+      "candidates": 695,
+      "first": 663558,
+      "source_service_ms": 213.62,
+      "dataset_version": "83855fde44f95f2a631ab00f00d8dd1010f176997ad5cd5b66c8ada892f62bc2",
+      "result_version": "b5272e8d7399b97b2e36e29bda646864d3ea4eafc267c7988a2956c5330fec7a",
+      "reference_id": "dc38453e19f7d2facdbe0999baf335c55b9719cb0e75c4619838e4d4fce6f99a",
+      "payload_bytes": 422145
+    },
+    {
+      "year": 2023,
+      "mode": "pose",
+      "candidates": 689,
+      "first": 543518,
+      "source_service_ms": 234.61,
+      "dataset_version": "83855fde44f95f2a631ab00f00d8dd1010f176997ad5cd5b66c8ada892f62bc2",
+      "result_version": "6479b3c975f35ae9fe94d3a2dbdd3bea38ce4b1b26d2b21ec57f349a6095e366",
+      "reference_id": "b4d6cd3019abde1ee5d7d1af1ebfd6013ce364cee0da50072e8f58467ed15dc2",
+      "payload_bytes": 419633
+    },
+    {
+      "year": 2023,
+      "mode": "spin_pose",
+      "candidates": 688,
+      "first": 543518,
+      "source_service_ms": 235.3,
+      "dataset_version": "83855fde44f95f2a631ab00f00d8dd1010f176997ad5cd5b66c8ada892f62bc2",
+      "result_version": "48ed5cdad53e0407742325793f7ca7299ba718395e3a47d757ee2fcb914b7e79",
+      "reference_id": "e237f3ba37bb59418b1e03ddd9edfef5e9e2655f87a904f05e8fd9e151bd7b32",
+      "payload_bytes": 419559
+    },
+    {
+      "year": 2024,
+      "mode": "core",
+      "candidates": 688,
+      "first": 650671,
+      "source_service_ms": 337.23,
+      "dataset_version": "6733196bd784a28eb9bd57206b2ec16144d9f00ead679667ad864e47dd28c6c9",
+      "result_version": "daeed69a6520fb9b3fb5d809c19315208e677b6b3b7ae136d7e9d24156a4c692",
+      "reference_id": "cef7f4b97174d4c04e82e2d840ec11947ebbf845f817387588167969a909b4af",
+      "payload_bytes": 423311
+    },
+    {
+      "year": 2024,
+      "mode": "spin",
+      "candidates": 685,
+      "first": 669062,
+      "source_service_ms": 204.82,
+      "dataset_version": "6733196bd784a28eb9bd57206b2ec16144d9f00ead679667ad864e47dd28c6c9",
+      "result_version": "495c247424be405dfa1da341ec4f627657b1ba5964a8612be5889bc776d6502c",
+      "reference_id": "6c25155339e469dd8bea3172896a2612e48d89b3d5b0522059f735c9c933c9a0",
+      "payload_bytes": 417810
+    },
+    {
+      "year": 2024,
+      "mode": "pose",
+      "candidates": 687,
+      "first": 593576,
+      "source_service_ms": 184.42,
+      "dataset_version": "6733196bd784a28eb9bd57206b2ec16144d9f00ead679667ad864e47dd28c6c9",
+      "result_version": "aff9130b446fa54cabd9357b438bcd8667c642374460d44a0466f2dd60019fbf",
+      "reference_id": "7ebbe8e07f8183d5172ec95a256f0ab36b1c7b348ac7040e4e7599d5eac4db88",
+      "payload_bytes": 419051
+    },
+    {
+      "year": 2024,
+      "mode": "spin_pose",
+      "candidates": 685,
+      "first": 593576,
+      "source_service_ms": 244.97,
+      "dataset_version": "6733196bd784a28eb9bd57206b2ec16144d9f00ead679667ad864e47dd28c6c9",
+      "result_version": "6a72869b457b31f4cc2d9017d49b5d599cecc1060c0cf5a171b4693c669042ce",
+      "reference_id": "25ad459ab75b4fa1091789b8f71ffa72cd18a6e84f0d1221bec186967e9e48b1",
+      "payload_bytes": 418270
+    },
+    {
+      "year": 2025,
+      "mode": "core",
+      "candidates": 700,
+      "first": 656629,
+      "source_service_ms": 358.28,
+      "dataset_version": "1522aecf91d2561db113f4a0f9dd856a17f98a69c4100d1f437c3ef790cc6069",
+      "result_version": "b3fb5075aee3078073d405a40653efdfcaa19815c28e6fc1fb682c6961d27da6",
+      "reference_id": "99276d86d031db180bfdcb8c7759f9106e8ce9328dfe07c247cda036bc4533f7",
+      "payload_bytes": 431171
+    },
+    {
+      "year": 2025,
+      "mode": "spin",
+      "candidates": 698,
+      "first": 656222,
+      "source_service_ms": 231.83,
+      "dataset_version": "1522aecf91d2561db113f4a0f9dd856a17f98a69c4100d1f437c3ef790cc6069",
+      "result_version": "5b95790f4948583902afe4f7a2aa11039612a678be2688dd8eadb95e91270998",
+      "reference_id": "5cf656f125e4460f60be7d0b751035908f3a3ec329247a959bc6a5ff51446a07",
+      "payload_bytes": 426022
+    },
+    {
+      "year": 2025,
+      "mode": "pose",
+      "candidates": 698,
+      "first": 820862,
+      "source_service_ms": 203.34,
+      "dataset_version": "1522aecf91d2561db113f4a0f9dd856a17f98a69c4100d1f437c3ef790cc6069",
+      "result_version": "cdbc4143485a707a7c7a4f381ce766e8f13a946fc9a347dec8214793453bfb88",
+      "reference_id": "18bc8a2fdc1a2ab2d741d10a29d7c4e6aab8c1928dd5c9e22c0d842f1648794c",
+      "payload_bytes": 425825
+    },
+    {
+      "year": 2025,
+      "mode": "spin_pose",
+      "candidates": 696,
+      "first": 643338,
+      "source_service_ms": 394.05,
+      "dataset_version": "1522aecf91d2561db113f4a0f9dd856a17f98a69c4100d1f437c3ef790cc6069",
+      "result_version": "7a438e24f027f261aa6224e847188c7bba58ff67be00e8a325fb7a068733c8ed",
+      "reference_id": "5ddfd19186b37a7f5158a0a744a512c2af51d3d4898dc5be705d7105b257aa52",
+      "payload_bytes": 425296
+    },
+    {
+      "year": 2026,
+      "mode": "core",
+      "candidates": 697,
+      "first": 696519,
+      "source_service_ms": 424.9,
+      "dataset_version": "3963f00691b5035874af09d205d2b7b35b69ae995898cac9a8b6e66ca279e01a",
+      "result_version": "94df2dabcb8e9225f0be703e5c78c0e763e8ecc65fea972538c8f010f2cf588b",
+      "reference_id": "16cf646301d82df12a00827ee329745d41717383492804cd76b1456006c8e930",
+      "payload_bytes": 429867
+    },
+    {
+      "year": 2026,
+      "mode": "spin",
+      "candidates": 696,
+      "first": 641329,
+      "source_service_ms": 251.01,
+      "dataset_version": "3963f00691b5035874af09d205d2b7b35b69ae995898cac9a8b6e66ca279e01a",
+      "result_version": "a3a6356aa7eaeeb83bd76e21011763e05081d89d872eb9134a3349e461c9d854",
+      "reference_id": "17b53b5e767ee4e35cdba42b96cc3513c68495f9a16d67d1c56043df61932f47",
+      "payload_bytes": 426370
+    },
+    {
+      "year": 2026,
+      "mode": "pose",
+      "candidates": 697,
+      "first": 700270,
+      "source_service_ms": 219.92,
+      "dataset_version": "3963f00691b5035874af09d205d2b7b35b69ae995898cac9a8b6e66ca279e01a",
+      "result_version": "658c7ce3d1d98e58b01fd1d5d2b28a06b382c8e0421a385a23642a93ae7aebf2",
+      "reference_id": "006a5420305cf4847dc1c6942cb6c3b0611985a22e66177a2e200e9ca63b2bca",
+      "payload_bytes": 425816
+    },
+    {
+      "year": 2026,
+      "mode": "spin_pose",
+      "candidates": 696,
+      "first": 641329,
+      "source_service_ms": 266.44,
+      "dataset_version": "3963f00691b5035874af09d205d2b7b35b69ae995898cac9a8b6e66ca279e01a",
+      "result_version": "1d21fcf6ab61643ae6246c6608399fc6ef12188142145c46fc1911aeb0a43829",
+      "reference_id": "f4b73b3df2174a626dec22c73de27af6cd57592078714a304b00553730b434b9",
+      "payload_bytes": 425814
+    }
+  ],
+  "checks": 24,
+  "scope": "Direct service only. No HTTP/browser/interaction acceptance or model quality certification.",
+  "conversion": "Geometry available; ML conversion not admitted. See petehub_similarity_conversion_audit_v1.json."
+}
