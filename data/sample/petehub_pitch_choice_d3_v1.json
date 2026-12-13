@@ -1,0 +1,4806 @@
+{
+  "version": "pitch-choice-v2-d3-v1",
+  "run_id": "7e71ebdf4b1d7d476ed3d23b009630fe9efab3257c3376b319fb273c9b725242",
+  "protocol": {
+    "development": "2021–2024 league exact-code priors; nested role, count/side, preceding family, and past-tag strata.",
+    "tuning": "2025-03-18 through 2025-05-15. Fixed grids for pitcher strength and positive optional weights, minimize family log loss.",
+    "calibration": "2025-05-16 through 2025-06-30. Exact-code scalar temperature fitted for each variant; family sums use the same vector.",
+    "selection": "2025-07-01 onward. Compare pitcher-only and pitcher-context, then add optional components only to the winning pitcher-context family.",
+    "gate": {
+      "minimum_absolute_family_log_loss_gain": 0.0005,
+      "maximum_exact_log_loss_regression": 0.0005,
+      "paired_family_interval": "90% percentile interval of pitch-weighted loss differences, clustered by pitcher",
+      "bootstrap_resamples": 1000
+    },
+    "diagnostics": "2026 was previously exposed. Kept out of D3 fitting and selection. No independent holdout claim.",
+    "target_support": "Common full-vocabulary cases, including cold starts and actual codes outside the candidate set.",
+    "hierarchy": "Smoothed empirical counts, with previous-role-season and earlier-game counts in the pitcher layer. Context, catcher, pair and H2H may share observations, so these are predictive adjustments, not independent evidence or caller attribution."
+  },
+  "code_sha256": {
+    "app/services/pitch_choice_v2_d3_service.py": "69cd0ce2296fb112910db89840e422161ccd053dcbbe3b749cd14e6c58d4b30c",
+    "app/services/player_archetype_slice5_service.py": "115efb5e01832368b1bd20cac4832b5abfafa03a8547b226acd0404865f553e7",
+    "scripts/evaluate_pitch_choice_v2.py": "443a7c129c452df8acad45e1691f57fe93425888146081c965e8e6366e7549ca"
+  },
+  "input_fingerprint": "6d299366c3b20c8789607e139de1a09c50f1c134028fcf6701a75d10b6f33086",
+  "support": {
+    "development": 2838168,
+    "tuning": 191018,
+    "calibration": 177482,
+    "validation": 340212,
+    "retrospective": 713496,
+    "retrospective_pitchers": 868
+  },
+  "selection": {
+    "selected": "pitcher_context+pair+h2h",
+    "variants": {
+      "frequency": [],
+      "context": [],
+      "pitcher_only": [],
+      "pitcher_context": [],
+      "pitcher_context+catcher": [
+        "catcher"
+      ],
+      "pitcher_context+pair": [
+        "pair"
+      ],
+      "pitcher_context+h2h": [
+        "h2h"
+      ],
+      "pitcher_context+tags": [
+        "tags"
+      ],
+      "pitcher_context+catcher+pair": [
+        "catcher",
+        "pair"
+      ],
+      "pitcher_context+catcher+h2h": [
+        "catcher",
+        "h2h"
+      ],
+      "pitcher_context+catcher+tags": [
+        "catcher",
+        "tags"
+      ],
+      "pitcher_context+pair+h2h": [
+        "pair",
+        "h2h"
+      ],
+      "pitcher_context+pair+tags": [
+        "pair",
+        "tags"
+      ],
+      "pitcher_context+h2h+tags": [
+        "h2h",
+        "tags"
+      ],
+      "pitcher_context+catcher+pair+h2h": [
+        "catcher",
+        "pair",
+        "h2h"
+      ],
+      "pitcher_context+catcher+pair+tags": [
+        "catcher",
+        "pair",
+        "tags"
+      ],
+      "pitcher_context+catcher+h2h+tags": [
+        "catcher",
+        "h2h",
+        "tags"
+      ],
+      "pitcher_context+pair+h2h+tags": [
+        "pair",
+        "h2h",
+        "tags"
+      ],
+      "pitcher_context+catcher+pair+h2h+tags": [
+        "catcher",
+        "pair",
+        "h2h",
+        "tags"
+      ]
+    },
+    "params": {
+      "pitcher_strength": 75.0,
+      "context": 1.5,
+      "catcher": 0.025,
+      "pair": 0.5,
+      "h2h": 1.0,
+      "tags": 1.0
+    },
+    "temperatures": {
+      "frequency": 1.1079017531971838,
+      "context": 1.1025627164968694,
+      "pitcher_only": 0.8416328583434878,
+      "pitcher_context": 0.9149921234477154,
+      "pitcher_context+catcher": 0.8742863771416287,
+      "pitcher_context+pair": 0.9219516383176108,
+      "pitcher_context+h2h": 0.9147524394326763,
+      "pitcher_context+tags": 0.9152752255147143,
+      "pitcher_context+catcher+pair": 0.8835490748753684,
+      "pitcher_context+catcher+h2h": 0.875091798190148,
+      "pitcher_context+catcher+tags": 0.8744003305425877,
+      "pitcher_context+pair+h2h": 0.9212396707239231,
+      "pitcher_context+pair+tags": 0.9222478663806002,
+      "pitcher_context+h2h+tags": 0.9150260832984409,
+      "pitcher_context+catcher+pair+h2h": 0.8837801845326919,
+      "pitcher_context+catcher+pair+tags": 0.8836746597866926,
+      "pitcher_context+catcher+h2h+tags": 0.8752015020248872,
+      "pitcher_context+pair+h2h+tags": 0.9215248849028449,
+      "pitcher_context+catcher+pair+h2h+tags": 0.8839004587619181
+    },
+    "grid_scores": {
+      "pitcher_strength": {
+        "10.0": 0.8830862641334534,
+        "30.0": 0.8812400102615356,
+        "75.0": 0.8803694248199463
+      },
+      "context": {
+        "0.0": 0.8803694248199463,
+        "0.25": 0.8668991327285767,
+        "0.75": 0.8573352694511414,
+        "1.5": 0.853202223777771
+      },
+      "catcher": {
+        "0.025": 0.853091299533844,
+        "0.1": 0.8532021641731262,
+        "0.3": 0.8547661304473877
+      },
+      "pair": {
+        "0.1": 0.8530914783477783,
+        "0.5": 0.8528539538383484,
+        "1.0": 0.8528805375099182
+      },
+      "h2h": {
+        "0.1": 0.8531013131141663,
+        "0.5": 0.8528693914413452,
+        "1.0": 0.852798581123352
+      },
+      "tags": {
+        "0.25": 0.8531769514083862,
+        "0.5": 0.853155791759491,
+        "1.0": 0.8531255722045898
+      }
+    },
+    "trace": [
+      {
+        "from": "pitcher_only",
+        "to": "pitcher_context",
+        "contrast": {
+          "family": {
+            "delta": -0.05389539148359747,
+            "interval90": [
+              -0.05665753278022185,
+              -0.05095391702589907
+            ]
+          },
+          "exact": {
+            "delta": -0.10481945489735195,
+            "interval90": [
+              -0.10996552535238148,
+              -0.09931038124913541
+            ]
+          }
+        },
+        "passes": true
+      },
+      {
+        "from": "pitcher_context",
+        "to": "pitcher_context+catcher",
+        "contrast": {
+          "family": {
+            "delta": -0.0001758378001758931,
+            "interval90": [
+              -0.0004160971023048495,
+              6.69917191460389e-05
+            ]
+          },
+          "exact": {
+            "delta": 0.006556657387508867,
+            "interval90": [
+              0.005750416326818221,
+              0.00730617137252557
+            ]
+          }
+        },
+        "passes": false
+      },
+      {
+        "from": "pitcher_context",
+        "to": "pitcher_context+pair",
+        "contrast": {
+          "family": {
+            "delta": -0.0008724422768587573,
+            "interval90": [
+              -0.0010197916616369461,
+              -0.0007183051282590522
+            ]
+          },
+          "exact": {
+            "delta": -0.0011786012403654184,
+            "interval90": [
+              -0.0014407444967834886,
+              -0.0008933983081348316
+            ]
+          }
+        },
+        "passes": true
+      },
+      {
+        "from": "pitcher_context",
+        "to": "pitcher_context+h2h",
+        "contrast": {
+          "family": {
+            "delta": -0.0007480032374775852,
+            "interval90": [
+              -0.0010554764518571453,
+              -0.00045196429478845494
+            ]
+          },
+          "exact": {
+            "delta": -0.0021193481216092895,
+            "interval90": [
+              -0.002756849588090977,
+              -0.0014392345329783509
+            ]
+          }
+        },
+        "passes": true
+      },
+      {
+        "from": "pitcher_context",
+        "to": "pitcher_context+tags",
+        "contrast": {
+          "family": {
+            "delta": -2.784076075783606e-05,
+            "interval90": [
+              -4.423331660523578e-05,
+              -1.1230451292077143e-05
+            ]
+          },
+          "exact": {
+            "delta": -7.360236102967925e-05,
+            "interval90": [
+              -0.00017073277244736743,
+              6.673430887606999e-06
+            ]
+          }
+        },
+        "passes": false
+      },
+      {
+        "from": "pitcher_context+pair",
+        "to": "pitcher_context+catcher+pair",
+        "contrast": {
+          "family": {
+            "delta": -2.4206165765406205e-05,
+            "interval90": [
+              -0.0002441487145952739,
+              0.00018523221627475507
+            ]
+          },
+          "exact": {
+            "delta": 0.0056576796721129145,
+            "interval90": [
+              0.004958722261107793,
+              0.0063267202627543175
+            ]
+          }
+        },
+        "passes": false
+      },
+      {
+        "from": "pitcher_context+pair",
+        "to": "pitcher_context+pair+h2h",
+        "contrast": {
+          "family": {
+            "delta": -0.0007959390389860624,
+            "interval90": [
+              -0.0011073708479312837,
+              -0.0005019422242178054
+            ]
+          },
+          "exact": {
+            "delta": -0.002201000328803471,
+            "interval90": [
+              -0.002860543831183159,
+              -0.001521507850289375
+            ]
+          }
+        },
+        "passes": true
+      },
+      {
+        "from": "pitcher_context+pair",
+        "to": "pitcher_context+pair+tags",
+        "contrast": {
+          "family": {
+            "delta": -2.7564010373729242e-05,
+            "interval90": [
+              -4.398380886498677e-05,
+              -1.1246953232603508e-05
+            ]
+          },
+          "exact": {
+            "delta": -7.310188404266427e-05,
+            "interval90": [
+              -0.00016953337268523413,
+              7.240869486137376e-06
+            ]
+          }
+        },
+        "passes": false
+      },
+      {
+        "from": "pitcher_context+pair+h2h",
+        "to": "pitcher_context+catcher+pair+h2h",
+        "contrast": {
+          "family": {
+            "delta": -8.847623990540108e-05,
+            "interval90": [
+              -0.00030400238304110637,
+              0.00011828975589557633
+            ]
+          },
+          "exact": {
+            "delta": 0.005155774701579453,
+            "interval90": [
+              0.004502866185494791,
+              0.005801430371619298
+            ]
+          }
+        },
+        "passes": false
+      },
+      {
+        "from": "pitcher_context+pair+h2h",
+        "to": "pitcher_context+pair+h2h+tags",
+        "contrast": {
+          "family": {
+            "delta": -2.5244802481937615e-05,
+            "interval90": [
+              -4.1511235011200167e-05,
+              -8.897943584395634e-06
+            ]
+          },
+          "exact": {
+            "delta": -7.347464535839617e-05,
+            "interval90": [
+              -0.00016879202574629623,
+              6.452976300412455e-06
+            ]
+          }
+        },
+        "passes": false
+      }
+    ],
+    "validation_cases": 340212,
+    "validation_pitchers": 722,
+    "input_fingerprint": "6d299366c3b20c8789607e139de1a09c50f1c134028fcf6701a75d10b6f33086",
+    "code_sha256": {
+      "app/services/pitch_choice_v2_d3_service.py": "69cd0ce2296fb112910db89840e422161ccd053dcbbe3b749cd14e6c58d4b30c",
+      "app/services/player_archetype_slice5_service.py": "115efb5e01832368b1bd20cac4832b5abfafa03a8547b226acd0404865f553e7",
+      "scripts/evaluate_pitch_choice_v2.py": "443a7c129c452df8acad45e1691f57fe93425888146081c965e8e6366e7549ca"
+    }
+  },
+  "selection_sha256": "389e545e332128b7e25c414eba0ac7c3a192217e0840cae32cb8622c5eac3a29",
+  "validation_2025": {
+    "frequency": {
+      "SP": {
+        "family": {
+          "rows": 196199,
+          "status": "ready",
+          "log_loss": 0.977751,
+          "brier": 0.585819,
+          "top1_accuracy": 0.549039,
+          "top2_accuracy": 0.850361,
+          "macro_recall": 0.333333,
+          "ece_10": 0.006458,
+          "mean_confidence": 0.542582
+        },
+        "exact": {
+          "rows": 196199,
+          "status": "ready",
+          "log_loss": 1.975786,
+          "brier": 0.823976,
+          "top1_accuracy": 0.330343,
+          "top2_accuracy": 0.457128,
+          "macro_recall": 0.076923,
+          "ece_10": 0.02522,
+          "mean_confidence": 0.305124
+        }
+      },
+      "RP": {
+        "family": {
+          "rows": 144013,
+          "status": "ready",
+          "log_loss": 0.967513,
+          "brier": 0.575552,
+          "top1_accuracy": 0.551978,
+          "top2_accuracy": 0.877747,
+          "macro_recall": 0.25,
+          "ece_10": 0.009396,
+          "mean_confidence": 0.542582
+        },
+        "exact": {
+          "rows": 144013,
+          "status": "ready",
+          "log_loss": 1.97377,
+          "brier": 0.824091,
+          "top1_accuracy": 0.312507,
+          "top2_accuracy": 0.482949,
+          "macro_recall": 0.066667,
+          "ece_10": 0.007383,
+          "mean_confidence": 0.305124
+        }
+      },
+      "cold_pitcher": {
+        "family": {
+          "rows": 167,
+          "status": "ready",
+          "log_loss": 1.022696,
+          "brier": 0.468764,
+          "top1_accuracy": 0.784431,
+          "top2_accuracy": 0.922156,
+          "macro_recall": 0.25,
+          "ece_10": 0.241849,
+          "mean_confidence": 0.542582
+        },
+        "exact": {
+          "rows": 167,
+          "status": "ready",
+          "log_loss": 2.046488,
+          "brier": 0.763847,
+          "top1_accuracy": 0.479042,
+          "top2_accuracy": 0.550898,
+          "macro_recall": 0.1,
+          "ece_10": 0.173918,
+          "mean_confidence": 0.305124
+        }
+      },
+      "cold_candidates": {
+        "family": {
+          "rows": 1506,
+          "status": "ready",
+          "log_loss": 1.089784,
+          "brier": 0.585753,
+          "top1_accuracy": 0.559761,
+          "top2_accuracy": 0.85923,
+          "macro_recall": 0.25,
+          "ece_10": 0.017179,
+          "mean_confidence": 0.542582
+        },
+        "exact": {
+          "rows": 1506,
+          "status": "ready",
+          "log_loss": 2.15852,
+          "brier": 0.831613,
+          "top1_accuracy": 0.322709,
+          "top2_accuracy": 0.464143,
+          "macro_recall": 0.076923,
+          "ece_10": 0.017586,
+          "mean_confidence": 0.305124
+        }
+      },
+      "actual_outside_candidates": {
+        "family": {
+          "rows": 4083,
+          "status": "ready",
+          "log_loss": 1.193917,
+          "brier": 0.669553,
+          "top1_accuracy": 0.428361,
+          "top2_accuracy": 0.785697,
+          "macro_recall": 0.25,
+          "ece_10": 0.11422,
+          "mean_confidence": 0.542582
+        },
+        "exact": {
+          "rows": 4083,
+          "status": "ready",
+          "log_loss": 2.343917,
+          "brier": 0.897921,
+          "top1_accuracy": 0.172667,
+          "top2_accuracy": 0.319863,
+          "macro_recall": 0.071429,
+          "ece_10": 0.132456,
+          "mean_confidence": 0.305123
+        }
+      },
+      "overall": {
+        "family": {
+          "rows": 340212,
+          "status": "ready",
+          "log_loss": 0.973417,
+          "brier": 0.581473,
+          "top1_accuracy": 0.550283,
+          "top2_accuracy": 0.861954,
+          "macro_recall": 0.25,
+          "ece_10": 0.007702,
+          "mean_confidence": 0.542582
+        },
+        "exact": {
+          "rows": 340212,
+          "status": "ready",
+          "log_loss": 1.974933,
+          "brier": 0.824025,
+          "top1_accuracy": 0.322793,
+          "top2_accuracy": 0.468058,
+          "macro_recall": 0.0625,
+          "ece_10": 0.017669,
+          "mean_confidence": 0.305124
+        },
+        "conditional_exact_log_loss": 1.00151526927948
+      }
+    },
+    "context": {
+      "SP": {
+        "family": {
+          "rows": 196199,
+          "status": "ready",
+          "log_loss": 0.945703,
+          "brier": 0.567939,
+          "top1_accuracy": 0.550976,
+          "top2_accuracy": 0.859087,
+          "macro_recall": 0.343683,
+          "ece_10": 0.008881,
+          "mean_confidence": 0.542432
+        },
+        "exact": {
+          "rows": 196199,
+          "status": "ready",
+          "log_loss": 1.927076,
+          "brier": 0.813013,
+          "top1_accuracy": 0.330593,
+          "top2_accuracy": 0.507036,
+          "macro_recall": 0.077523,
+          "ece_10": 0.020448,
+          "mean_confidence": 0.310311
+        }
+      },
+      "RP": {
+        "family": {
+          "rows": 144013,
+          "status": "ready",
+          "log_loss": 0.906571,
+          "brier": 0.546221,
+          "top1_accuracy": 0.561984,
+          "top2_accuracy": 0.897225,
+          "macro_recall": 0.315345,
+          "ece_10": 0.006463,
+          "mean_confidence": 0.560898
+        },
+        "exact": {
+          "rows": 144013,
+          "status": "ready",
+          "log_loss": 1.886002,
+          "brier": 0.806839,
+          "top1_accuracy": 0.315735,
+          "top2_accuracy": 0.527237,
+          "macro_recall": 0.097004,
+          "ece_10": 0.003674,
+          "mean_confidence": 0.312077
+        }
+      },
+      "cold_pitcher": {
+        "family": {
+          "rows": 167,
+          "status": "ready",
+          "log_loss": 0.939947,
+          "brier": 0.444856,
+          "top1_accuracy": 0.784431,
+          "top2_accuracy": 0.922156,
+          "macro_recall": 0.25,
+          "ece_10": 0.199528,
+          "mean_confidence": 0.584903
+        },
+        "exact": {
+          "rows": 167,
+          "status": "ready",
+          "log_loss": 1.917961,
+          "brier": 0.753481,
+          "top1_accuracy": 0.479042,
+          "top2_accuracy": 0.700599,
+          "macro_recall": 0.1,
+          "ece_10": 0.165781,
+          "mean_confidence": 0.313261
+        }
+      },
+      "cold_candidates": {
+        "family": {
+          "rows": 1506,
+          "status": "ready",
+          "log_loss": 0.960318,
+          "brier": 0.554527,
+          "top1_accuracy": 0.573041,
+          "top2_accuracy": 0.885126,
+          "macro_recall": 0.319921,
+          "ece_10": 0.03178,
+          "mean_confidence": 0.554124
+        },
+        "exact": {
+          "rows": 1506,
+          "status": "ready",
+          "log_loss": 1.985875,
+          "brier": 0.814656,
+          "top1_accuracy": 0.328021,
+          "top2_accuracy": 0.503984,
+          "macro_recall": 0.108844,
+          "ece_10": 0.024238,
+          "mean_confidence": 0.309935
+        }
+      },
+      "actual_outside_candidates": {
+        "family": {
+          "rows": 4083,
+          "status": "ready",
+          "log_loss": 1.112092,
+          "brier": 0.642537,
+          "top1_accuracy": 0.449424,
+          "top2_accuracy": 0.800637,
+          "macro_recall": 0.303193,
+          "ece_10": 0.0987,
+          "mean_confidence": 0.547434
+        },
+        "exact": {
+          "rows": 4083,
+          "status": "ready",
+          "log_loss": 2.225562,
+          "brier": 0.883988,
+          "top1_accuracy": 0.180749,
+          "top2_accuracy": 0.359784,
+          "macro_recall": 0.095736,
+          "ece_10": 0.126729,
+          "mean_confidence": 0.307479
+        }
+      },
+      "overall": {
+        "family": {
+          "rows": 340212,
+          "status": "ready",
+          "log_loss": 0.929138,
+          "brier": 0.558746,
+          "top1_accuracy": 0.555636,
+          "top2_accuracy": 0.875231,
+          "macro_recall": 0.301469,
+          "ece_10": 0.007796,
+          "mean_confidence": 0.550249
+        },
+        "exact": {
+          "rows": 340212,
+          "status": "ready",
+          "log_loss": 1.909689,
+          "brier": 0.8104,
+          "top1_accuracy": 0.324304,
+          "top2_accuracy": 0.515587,
+          "macro_recall": 0.087795,
+          "ece_10": 0.013245,
+          "mean_confidence": 0.311059
+        },
+        "conditional_exact_log_loss": 0.98055100440979
+      }
+    },
+    "pitcher_only": {
+      "SP": {
+        "family": {
+          "rows": 196199,
+          "status": "ready",
+          "log_loss": 0.924022,
+          "brier": 0.561299,
+          "top1_accuracy": 0.55536,
+          "top2_accuracy": 0.868842,
+          "macro_recall": 0.352225,
+          "ece_10": 0.026256,
+          "mean_confidence": 0.581009
+        },
+        "exact": {
+          "rows": 196199,
+          "status": "ready",
+          "log_loss": 1.48269,
+          "brier": 0.733043,
+          "top1_accuracy": 0.386383,
+          "top2_accuracy": 0.630543,
+          "macro_recall": 0.141238,
+          "ece_10": 0.039092,
+          "mean_confidence": 0.425439
+        }
+      },
+      "RP": {
+        "family": {
+          "rows": 144013,
+          "status": "ready",
+          "log_loss": 0.83178,
+          "brier": 0.519507,
+          "top1_accuracy": 0.584017,
+          "top2_accuracy": 0.913772,
+          "macro_recall": 0.357076,
+          "ece_10": 0.024352,
+          "mean_confidence": 0.608134
+        },
+        "exact": {
+          "rows": 144013,
+          "status": "ready",
+          "log_loss": 1.257173,
+          "brier": 0.658507,
+          "top1_accuracy": 0.450084,
+          "top2_accuracy": 0.736322,
+          "macro_recall": 0.235313,
+          "ece_10": 0.015742,
+          "mean_confidence": 0.465206
+        }
+      },
+      "cold_pitcher": {
+        "family": {
+          "rows": 167,
+          "status": "ready",
+          "log_loss": 1.044214,
+          "brier": 0.4244,
+          "top1_accuracy": 0.784431,
+          "top2_accuracy": 0.922156,
+          "macro_recall": 0.25,
+          "ece_10": 0.177641,
+          "mean_confidence": 0.60679
+        },
+        "exact": {
+          "rows": 167,
+          "status": "ready",
+          "log_loss": 2.090263,
+          "brier": 0.738655,
+          "top1_accuracy": 0.479042,
+          "top2_accuracy": 0.550898,
+          "macro_recall": 0.1,
+          "ece_10": 0.095731,
+          "mean_confidence": 0.383311
+        }
+      },
+      "cold_candidates": {
+        "family": {
+          "rows": 1506,
+          "status": "ready",
+          "log_loss": 1.006157,
+          "brier": 0.573753,
+          "top1_accuracy": 0.559761,
+          "top2_accuracy": 0.85923,
+          "macro_recall": 0.25,
+          "ece_10": 0.046581,
+          "mean_confidence": 0.606342
+        },
+        "exact": {
+          "rows": 1506,
+          "status": "ready",
+          "log_loss": 1.908595,
+          "brier": 0.801791,
+          "top1_accuracy": 0.322709,
+          "top2_accuracy": 0.538513,
+          "macro_recall": 0.076923,
+          "ece_10": 0.103738,
+          "mean_confidence": 0.379991
+        }
+      },
+      "actual_outside_candidates": {
+        "family": {
+          "rows": 4083,
+          "status": "ready",
+          "log_loss": 1.285889,
+          "brier": 0.728169,
+          "top1_accuracy": 0.425422,
+          "top2_accuracy": 0.755572,
+          "macro_recall": 0.256716,
+          "ece_10": 0.181893,
+          "mean_confidence": 0.607303
+        },
+        "exact": {
+          "rows": 4083,
+          "status": "ready",
+          "log_loss": 2.590947,
+          "brier": 0.985643,
+          "top1_accuracy": 0.14842,
+          "top2_accuracy": 0.289983,
+          "macro_recall": 0.061398,
+          "ece_10": 0.252756,
+          "mean_confidence": 0.401176
+        }
+      },
+      "overall": {
+        "family": {
+          "rows": 340212,
+          "status": "ready",
+          "log_loss": 0.884976,
+          "brier": 0.543608,
+          "top1_accuracy": 0.56749,
+          "top2_accuracy": 0.887861,
+          "macro_recall": 0.333653,
+          "ece_10": 0.025139,
+          "mean_confidence": 0.592491
+        },
+        "exact": {
+          "rows": 340212,
+          "status": "ready",
+          "log_loss": 1.387228,
+          "brier": 0.701492,
+          "top1_accuracy": 0.413348,
+          "top2_accuracy": 0.67532,
+          "macro_recall": 0.193123,
+          "ece_10": 0.029092,
+          "mean_confidence": 0.442272
+        },
+        "conditional_exact_log_loss": 0.5022522211074829
+      }
+    },
+    "pitcher_context": {
+      "SP": {
+        "family": {
+          "rows": 196199,
+          "status": "ready",
+          "log_loss": 0.873757,
+          "brier": 0.535464,
+          "top1_accuracy": 0.568025,
+          "top2_accuracy": 0.888109,
+          "macro_recall": 0.410964,
+          "ece_10": 0.013432,
+          "mean_confidence": 0.581168
+        },
+        "exact": {
+          "rows": 196199,
+          "status": "ready",
+          "log_loss": 1.378578,
+          "brier": 0.6972,
+          "top1_accuracy": 0.418988,
+          "top2_accuracy": 0.685518,
+          "macro_recall": 0.275007,
+          "ece_10": 0.025863,
+          "mean_confidence": 0.444846
+        }
+      },
+      "RP": {
+        "family": {
+          "rows": 144013,
+          "status": "ready",
+          "log_loss": 0.772939,
+          "brier": 0.489107,
+          "top1_accuracy": 0.60539,
+          "top2_accuracy": 0.935645,
+          "macro_recall": 0.485323,
+          "ece_10": 0.013218,
+          "mean_confidence": 0.618592
+        },
+        "exact": {
+          "rows": 144013,
+          "status": "ready",
+          "log_loss": 1.15139,
+          "brier": 0.61934,
+          "top1_accuracy": 0.488879,
+          "top2_accuracy": 0.789075,
+          "macro_recall": 0.329394,
+          "ece_10": 0.007681,
+          "mean_confidence": 0.495569
+        }
+      },
+      "cold_pitcher": {
+        "family": {
+          "rows": 167,
+          "status": "ready",
+          "log_loss": 0.943471,
+          "brier": 0.417384,
+          "top1_accuracy": 0.784431,
+          "top2_accuracy": 0.922156,
+          "macro_recall": 0.25,
+          "ece_10": 0.155031,
+          "mean_confidence": 0.6294
+        },
+        "exact": {
+          "rows": 167,
+          "status": "ready",
+          "log_loss": 1.927955,
+          "brier": 0.736839,
+          "top1_accuracy": 0.479042,
+          "top2_accuracy": 0.700599,
+          "macro_recall": 0.1,
+          "ece_10": 0.116388,
+          "mean_confidence": 0.362654
+        }
+      },
+      "cold_candidates": {
+        "family": {
+          "rows": 1506,
+          "status": "ready",
+          "log_loss": 0.927056,
+          "brier": 0.542512,
+          "top1_accuracy": 0.577025,
+          "top2_accuracy": 0.884462,
+          "macro_recall": 0.349051,
+          "ece_10": 0.030336,
+          "mean_confidence": 0.591489
+        },
+        "exact": {
+          "rows": 1506,
+          "status": "ready",
+          "log_loss": 1.818539,
+          "brier": 0.784646,
+          "top1_accuracy": 0.331341,
+          "top2_accuracy": 0.545153,
+          "macro_recall": 0.116812,
+          "ece_10": 0.061094,
+          "mean_confidence": 0.355456
+        }
+      },
+      "actual_outside_candidates": {
+        "family": {
+          "rows": 4083,
+          "status": "ready",
+          "log_loss": 1.231099,
+          "brier": 0.696653,
+          "top1_accuracy": 0.43228,
+          "top2_accuracy": 0.781533,
+          "macro_recall": 0.32292,
+          "ece_10": 0.162497,
+          "mean_confidence": 0.592377
+        },
+        "exact": {
+          "rows": 4083,
+          "status": "ready",
+          "log_loss": 2.573352,
+          "brier": 0.9659,
+          "top1_accuracy": 0.151849,
+          "top2_accuracy": 0.307862,
+          "macro_recall": 0.084553,
+          "ece_10": 0.232298,
+          "mean_confidence": 0.383846
+        }
+      },
+      "overall": {
+        "family": {
+          "rows": 340212,
+          "status": "ready",
+          "log_loss": 0.83108,
+          "brier": 0.515841,
+          "top1_accuracy": 0.583842,
+          "top2_accuracy": 0.908231,
+          "macro_recall": 0.459417,
+          "ece_10": 0.013168,
+          "mean_confidence": 0.59701
+        },
+        "exact": {
+          "rows": 340212,
+          "status": "ready",
+          "log_loss": 1.282409,
+          "brier": 0.664242,
+          "top1_accuracy": 0.448573,
+          "top2_accuracy": 0.729354,
+          "macro_recall": 0.320448,
+          "ece_10": 0.017771,
+          "mean_confidence": 0.466317
+        },
+        "conditional_exact_log_loss": 0.4513281285762787
+      }
+    },
+    "pitcher_context+catcher": {
+      "SP": {
+        "family": {
+          "rows": 196199,
+          "status": "ready",
+          "log_loss": 0.872975,
+          "brier": 0.535037,
+          "top1_accuracy": 0.568744,
+          "top2_accuracy": 0.888333,
+          "macro_recall": 0.408748,
+          "ece_10": 0.018846,
+          "mean_confidence": 0.58758
+        },
+        "exact": {
+          "rows": 196199,
+          "status": "ready",
+          "log_loss": 1.384007,
+          "brier": 0.697301,
+          "top1_accuracy": 0.419533,
+          "top2_accuracy": 0.686104,
+          "macro_recall": 0.269958,
+          "ece_10": 0.02921,
+          "mean_confidence": 0.44874
+        }
+      },
+      "RP": {
+        "family": {
+          "rows": 144013,
+          "status": "ready",
+          "log_loss": 0.773589,
+          "brier": 0.488918,
+          "top1_accuracy": 0.606286,
+          "top2_accuracy": 0.935797,
+          "macro_recall": 0.483551,
+          "ece_10": 0.015683,
+          "mean_confidence": 0.621814
+        },
+        "exact": {
+          "rows": 144013,
+          "status": "ready",
+          "log_loss": 1.159484,
+          "brier": 0.61972,
+          "top1_accuracy": 0.488914,
+          "top2_accuracy": 0.78879,
+          "macro_recall": 0.321142,
+          "ece_10": 0.00735,
+          "mean_confidence": 0.496019
+        }
+      },
+      "cold_pitcher": {
+        "family": {
+          "rows": 167,
+          "status": "ready",
+          "log_loss": 0.937142,
+          "brier": 0.404815,
+          "top1_accuracy": 0.784431,
+          "top2_accuracy": 0.922156,
+          "macro_recall": 0.25,
+          "ece_10": 0.13433,
+          "mean_confidence": 0.650101
+        },
+        "exact": {
+          "rows": 167,
+          "status": "ready",
+          "log_loss": 1.919671,
+          "brier": 0.725664,
+          "top1_accuracy": 0.479042,
+          "top2_accuracy": 0.694611,
+          "macro_recall": 0.1,
+          "ece_10": 0.095517,
+          "mean_confidence": 0.383525
+        }
+      },
+      "cold_candidates": {
+        "family": {
+          "rows": 1506,
+          "status": "ready",
+          "log_loss": 0.928699,
+          "brier": 0.542629,
+          "top1_accuracy": 0.575033,
+          "top2_accuracy": 0.88579,
+          "macro_recall": 0.339523,
+          "ece_10": 0.026642,
+          "mean_confidence": 0.600715
+        },
+        "exact": {
+          "rows": 1506,
+          "status": "ready",
+          "log_loss": 1.819275,
+          "brier": 0.784691,
+          "top1_accuracy": 0.333333,
+          "top2_accuracy": 0.543825,
+          "macro_recall": 0.116447,
+          "ece_10": 0.05759,
+          "mean_confidence": 0.367708
+        }
+      },
+      "actual_outside_candidates": {
+        "family": {
+          "rows": 4083,
+          "status": "ready",
+          "log_loss": 1.226565,
+          "brier": 0.69839,
+          "top1_accuracy": 0.43326,
+          "top2_accuracy": 0.782513,
+          "macro_recall": 0.322918,
+          "ece_10": 0.169841,
+          "mean_confidence": 0.600354
+        },
+        "exact": {
+          "rows": 4083,
+          "status": "ready",
+          "log_loss": 2.51965,
+          "brier": 0.968348,
+          "top1_accuracy": 0.153808,
+          "top2_accuracy": 0.309086,
+          "macro_recall": 0.085343,
+          "ece_10": 0.240117,
+          "mean_confidence": 0.393628
+        }
+      },
+      "overall": {
+        "family": {
+          "rows": 340212,
+          "status": "ready",
+          "log_loss": 0.830905,
+          "brier": 0.515515,
+          "top1_accuracy": 0.584635,
+          "top2_accuracy": 0.908425,
+          "macro_recall": 0.457752,
+          "ece_10": 0.017436,
+          "mean_confidence": 0.602071
+        },
+        "exact": {
+          "rows": 340212,
+          "status": "ready",
+          "log_loss": 1.288965,
+          "brier": 0.664461,
+          "top1_accuracy": 0.448902,
+          "top2_accuracy": 0.729572,
+          "macro_recall": 0.313963,
+          "ece_10": 0.019883,
+          "mean_confidence": 0.468753
+        },
+        "conditional_exact_log_loss": 0.458060622215271
+      }
+    },
+    "pitcher_context+pair": {
+      "SP": {
+        "family": {
+          "rows": 196199,
+          "status": "ready",
+          "log_loss": 0.872726,
+          "brier": 0.534779,
+          "top1_accuracy": 0.568494,
+          "top2_accuracy": 0.888058,
+          "macro_recall": 0.412601,
+          "ece_10": 0.013943,
+          "mean_confidence": 0.582335
+        },
+        "exact": {
+          "rows": 196199,
+          "status": "ready",
+          "log_loss": 1.377202,
+          "brier": 0.696372,
+          "top1_accuracy": 0.419722,
+          "top2_accuracy": 0.686191,
+          "macro_recall": 0.276515,
+          "ece_10": 0.026399,
+          "mean_confidence": 0.446102
+        }
+      },
+      "RP": {
+        "family": {
+          "rows": 144013,
+          "status": "ready",
+          "log_loss": 0.772283,
+          "brier": 0.488644,
+          "top1_accuracy": 0.606272,
+          "top2_accuracy": 0.935777,
+          "macro_recall": 0.485386,
+          "ece_10": 0.012093,
+          "mean_confidence": 0.618254
+        },
+        "exact": {
+          "rows": 144013,
+          "status": "ready",
+          "log_loss": 1.150481,
+          "brier": 0.618799,
+          "top1_accuracy": 0.489185,
+          "top2_accuracy": 0.789762,
+          "macro_recall": 0.329076,
+          "ece_10": 0.007214,
+          "mean_confidence": 0.49508
+        }
+      },
+      "cold_pitcher": {
+        "family": {
+          "rows": 167,
+          "status": "ready",
+          "log_loss": 0.943069,
+          "brier": 0.418434,
+          "top1_accuracy": 0.784431,
+          "top2_accuracy": 0.922156,
+          "macro_recall": 0.25,
+          "ece_10": 0.156905,
+          "mean_confidence": 0.627526
+        },
+        "exact": {
+          "rows": 167,
+          "status": "ready",
+          "log_loss": 1.92701,
+          "brier": 0.737455,
+          "top1_accuracy": 0.479042,
+          "top2_accuracy": 0.700599,
+          "macro_recall": 0.1,
+          "ece_10": 0.118558,
+          "mean_confidence": 0.360484
+        }
+      },
+      "cold_candidates": {
+        "family": {
+          "rows": 1506,
+          "status": "ready",
+          "log_loss": 0.926849,
+          "brier": 0.542494,
+          "top1_accuracy": 0.577025,
+          "top2_accuracy": 0.88579,
+          "macro_recall": 0.349051,
+          "ece_10": 0.033186,
+          "mean_confidence": 0.58994
+        },
+        "exact": {
+          "rows": 1506,
+          "status": "ready",
+          "log_loss": 1.818358,
+          "brier": 0.784647,
+          "top1_accuracy": 0.331341,
+          "top2_accuracy": 0.545153,
+          "macro_recall": 0.116812,
+          "ece_10": 0.059774,
+          "mean_confidence": 0.353425
+        }
+      },
+      "actual_outside_candidates": {
+        "family": {
+          "rows": 4083,
+          "status": "ready",
+          "log_loss": 1.229165,
+          "brier": 0.695681,
+          "top1_accuracy": 0.433015,
+          "top2_accuracy": 0.782758,
+          "macro_recall": 0.323349,
+          "ece_10": 0.159451,
+          "mean_confidence": 0.590966
+        },
+        "exact": {
+          "rows": 4083,
+          "status": "ready",
+          "log_loss": 2.571244,
+          "brier": 0.964755,
+          "top1_accuracy": 0.151849,
+          "top2_accuracy": 0.307862,
+          "macro_recall": 0.084553,
+          "ece_10": 0.230363,
+          "mean_confidence": 0.381911
+        }
+      },
+      "overall": {
+        "family": {
+          "rows": 340212,
+          "status": "ready",
+          "log_loss": 0.830208,
+          "brier": 0.51525,
+          "top1_accuracy": 0.584486,
+          "top2_accuracy": 0.908257,
+          "macro_recall": 0.4599,
+          "ece_10": 0.013054,
+          "mean_confidence": 0.597539
+        },
+        "exact": {
+          "rows": 340212,
+          "status": "ready",
+          "log_loss": 1.28123,
+          "brier": 0.663535,
+          "top1_accuracy": 0.449126,
+          "top2_accuracy": 0.730033,
+          "macro_recall": 0.321006,
+          "ece_10": 0.01773,
+          "mean_confidence": 0.466834
+        },
+        "conditional_exact_log_loss": 0.4510219991207123
+      }
+    },
+    "pitcher_context+h2h": {
+      "SP": {
+        "family": {
+          "rows": 196199,
+          "status": "ready",
+          "log_loss": 0.872901,
+          "brier": 0.535021,
+          "top1_accuracy": 0.568627,
+          "top2_accuracy": 0.888496,
+          "macro_recall": 0.408646,
+          "ece_10": 0.011913,
+          "mean_confidence": 0.58017
+        },
+        "exact": {
+          "rows": 196199,
+          "status": "ready",
+          "log_loss": 1.376522,
+          "brier": 0.696306,
+          "top1_accuracy": 0.419768,
+          "top2_accuracy": 0.686956,
+          "macro_recall": 0.272481,
+          "ece_10": 0.023736,
+          "mean_confidence": 0.443501
+        }
+      },
+      "RP": {
+        "family": {
+          "rows": 144013,
+          "status": "ready",
+          "log_loss": 0.772339,
+          "brier": 0.488841,
+          "top1_accuracy": 0.605702,
+          "top2_accuracy": 0.935561,
+          "macro_recall": 0.485145,
+          "ece_10": 0.012209,
+          "mean_confidence": 0.617911
+        },
+        "exact": {
+          "rows": 144013,
+          "status": "ready",
+          "log_loss": 1.149184,
+          "brier": 0.618719,
+          "top1_accuracy": 0.489546,
+          "top2_accuracy": 0.78972,
+          "macro_recall": 0.327988,
+          "ece_10": 0.006284,
+          "mean_confidence": 0.495024
+        }
+      },
+      "cold_pitcher": {
+        "family": {
+          "rows": 167,
+          "status": "ready",
+          "log_loss": 0.941663,
+          "brier": 0.415736,
+          "top1_accuracy": 0.784431,
+          "top2_accuracy": 0.922156,
+          "macro_recall": 0.25,
+          "ece_10": 0.166582,
+          "mean_confidence": 0.627969
+        },
+        "exact": {
+          "rows": 167,
+          "status": "ready",
+          "log_loss": 1.893049,
+          "brier": 0.727057,
+          "top1_accuracy": 0.48503,
+          "top2_accuracy": 0.700599,
+          "macro_recall": 0.102703,
+          "ece_10": 0.133492,
+          "mean_confidence": 0.361408
+        }
+      },
+      "cold_candidates": {
+        "family": {
+          "rows": 1506,
+          "status": "ready",
+          "log_loss": 0.923403,
+          "brier": 0.5406,
+          "top1_accuracy": 0.579017,
+          "top2_accuracy": 0.885126,
+          "macro_recall": 0.351648,
+          "ece_10": 0.029979,
+          "mean_confidence": 0.58973
+        },
+        "exact": {
+          "rows": 1506,
+          "status": "ready",
+          "log_loss": 1.791505,
+          "brier": 0.778255,
+          "top1_accuracy": 0.338645,
+          "top2_accuracy": 0.555113,
+          "macro_recall": 0.121039,
+          "ece_10": 0.052888,
+          "mean_confidence": 0.35382
+        }
+      },
+      "actual_outside_candidates": {
+        "family": {
+          "rows": 4083,
+          "status": "ready",
+          "log_loss": 1.228416,
+          "brier": 0.695624,
+          "top1_accuracy": 0.43179,
+          "top2_accuracy": 0.782513,
+          "macro_recall": 0.322783,
+          "ece_10": 0.160625,
+          "mean_confidence": 0.591688
+        },
+        "exact": {
+          "rows": 4083,
+          "status": "ready",
+          "log_loss": 2.559059,
+          "brier": 0.962673,
+          "top1_accuracy": 0.154788,
+          "top2_accuracy": 0.31227,
+          "macro_recall": 0.086004,
+          "ece_10": 0.2289,
+          "mean_confidence": 0.383482
+        }
+      },
+      "overall": {
+        "family": {
+          "rows": 340212,
+          "status": "ready",
+          "log_loss": 0.830332,
+          "brier": 0.515473,
+          "top1_accuracy": 0.584321,
+          "top2_accuracy": 0.908419,
+          "macro_recall": 0.458251,
+          "ece_10": 0.011825,
+          "mean_confidence": 0.596146
+        },
+        "exact": {
+          "rows": 340212,
+          "status": "ready",
+          "log_loss": 1.280289,
+          "brier": 0.663463,
+          "top1_accuracy": 0.449305,
+          "top2_accuracy": 0.730456,
+          "macro_recall": 0.318682,
+          "ece_10": 0.016037,
+          "mean_confidence": 0.465311
+        },
+        "conditional_exact_log_loss": 0.44995683431625366
+      }
+    },
+    "pitcher_context+tags": {
+      "SP": {
+        "family": {
+          "rows": 196199,
+          "status": "ready",
+          "log_loss": 0.873734,
+          "brier": 0.535447,
+          "top1_accuracy": 0.56802,
+          "top2_accuracy": 0.888103,
+          "macro_recall": 0.410967,
+          "ece_10": 0.013384,
+          "mean_confidence": 0.581141
+        },
+        "exact": {
+          "rows": 196199,
+          "status": "ready",
+          "log_loss": 1.378492,
+          "brier": 0.697178,
+          "top1_accuracy": 0.419013,
+          "top2_accuracy": 0.685534,
+          "macro_recall": 0.275033,
+          "ece_10": 0.02579,
+          "mean_confidence": 0.444799
+        }
+      },
+      "RP": {
+        "family": {
+          "rows": 144013,
+          "status": "ready",
+          "log_loss": 0.772905,
+          "brier": 0.48908,
+          "top1_accuracy": 0.605445,
+          "top2_accuracy": 0.935742,
+          "macro_recall": 0.485906,
+          "ece_10": 0.013145,
+          "mean_confidence": 0.618591
+        },
+        "exact": {
+          "rows": 144013,
+          "status": "ready",
+          "log_loss": 1.151333,
+          "brier": 0.619273,
+          "top1_accuracy": 0.488907,
+          "top2_accuracy": 0.789172,
+          "macro_recall": 0.32947,
+          "ece_10": 0.007809,
+          "mean_confidence": 0.495512
+        }
+      },
+      "cold_pitcher": {
+        "family": {
+          "rows": 167,
+          "status": "ready",
+          "log_loss": 0.939468,
+          "brier": 0.41505,
+          "top1_accuracy": 0.784431,
+          "top2_accuracy": 0.922156,
+          "macro_recall": 0.25,
+          "ece_10": 0.1627,
+          "mean_confidence": 0.630417
+        },
+        "exact": {
+          "rows": 167,
+          "status": "ready",
+          "log_loss": 1.925477,
+          "brier": 0.735805,
+          "top1_accuracy": 0.479042,
+          "top2_accuracy": 0.700599,
+          "macro_recall": 0.1,
+          "ece_10": 0.117349,
+          "mean_confidence": 0.361693
+        }
+      },
+      "cold_candidates": {
+        "family": {
+          "rows": 1506,
+          "status": "ready",
+          "log_loss": 0.926124,
+          "brier": 0.541984,
+          "top1_accuracy": 0.578353,
+          "top2_accuracy": 0.883798,
+          "macro_recall": 0.350836,
+          "ece_10": 0.031419,
+          "mean_confidence": 0.59151
+        },
+        "exact": {
+          "rows": 1506,
+          "status": "ready",
+          "log_loss": 1.816209,
+          "brier": 0.78379,
+          "top1_accuracy": 0.330677,
+          "top2_accuracy": 0.545817,
+          "macro_recall": 0.116052,
+          "ece_10": 0.05837,
+          "mean_confidence": 0.354616
+        }
+      },
+      "actual_outside_candidates": {
+        "family": {
+          "rows": 4083,
+          "status": "ready",
+          "log_loss": 1.22952,
+          "brier": 0.696215,
+          "top1_accuracy": 0.43228,
+          "top2_accuracy": 0.781043,
+          "macro_recall": 0.323069,
+          "ece_10": 0.162622,
+          "mean_confidence": 0.592205
+        },
+        "exact": {
+          "rows": 4083,
+          "status": "ready",
+          "log_loss": 2.571758,
+          "brier": 0.965107,
+          "top1_accuracy": 0.152094,
+          "top2_accuracy": 0.307372,
+          "macro_recall": 0.084635,
+          "ece_10": 0.231393,
+          "mean_confidence": 0.383186
+        }
+      },
+      "overall": {
+        "family": {
+          "rows": 340212,
+          "status": "ready",
+          "log_loss": 0.831053,
+          "brier": 0.515819,
+          "top1_accuracy": 0.583862,
+          "top2_accuracy": 0.908269,
+          "macro_recall": 0.459962,
+          "ece_10": 0.013131,
+          "mean_confidence": 0.596994
+        },
+        "exact": {
+          "rows": 340212,
+          "status": "ready",
+          "log_loss": 1.282335,
+          "brier": 0.6642,
+          "top1_accuracy": 0.4486,
+          "top2_accuracy": 0.729404,
+          "macro_recall": 0.320583,
+          "ece_10": 0.017689,
+          "mean_confidence": 0.466266
+        },
+        "conditional_exact_log_loss": 0.45128241181373596
+      }
+    },
+    "pitcher_context+catcher+pair": {
+      "SP": {
+        "family": {
+          "rows": 196199,
+          "status": "ready",
+          "log_loss": 0.872239,
+          "brier": 0.5346,
+          "top1_accuracy": 0.568718,
+          "top2_accuracy": 0.888114,
+          "macro_recall": 0.411038,
+          "ece_10": 0.019402,
+          "mean_confidence": 0.588121
+        },
+        "exact": {
+          "rows": 196199,
+          "status": "ready",
+          "log_loss": 1.38146,
+          "brier": 0.696585,
+          "top1_accuracy": 0.419977,
+          "top2_accuracy": 0.686726,
+          "macro_recall": 0.272622,
+          "ece_10": 0.030494,
+          "mean_confidence": 0.45047
+        }
+      },
+      "RP": {
+        "family": {
+          "rows": 144013,
+          "status": "ready",
+          "log_loss": 0.772888,
+          "brier": 0.488468,
+          "top1_accuracy": 0.606272,
+          "top2_accuracy": 0.935936,
+          "macro_recall": 0.483414,
+          "ece_10": 0.01517,
+          "mean_confidence": 0.621203
+        },
+        "exact": {
+          "rows": 144013,
+          "status": "ready",
+          "log_loss": 1.158045,
+          "brier": 0.619102,
+          "top1_accuracy": 0.489088,
+          "top2_accuracy": 0.789304,
+          "macro_recall": 0.321684,
+          "ece_10": 0.006766,
+          "mean_confidence": 0.495462
+        }
+      },
+      "cold_pitcher": {
+        "family": {
+          "rows": 167,
+          "status": "ready",
+          "log_loss": 0.936427,
+          "brier": 0.406208,
+          "top1_accuracy": 0.784431,
+          "top2_accuracy": 0.922156,
+          "macro_recall": 0.25,
+          "ece_10": 0.137093,
+          "mean_confidence": 0.647338
+        },
+        "exact": {
+          "rows": 167,
+          "status": "ready",
+          "log_loss": 1.918001,
+          "brier": 0.726493,
+          "top1_accuracy": 0.479042,
+          "top2_accuracy": 0.694611,
+          "macro_recall": 0.1,
+          "ece_10": 0.098752,
+          "mean_confidence": 0.38029
+        }
+      },
+      "cold_candidates": {
+        "family": {
+          "rows": 1506,
+          "status": "ready",
+          "log_loss": 0.928291,
+          "brier": 0.542532,
+          "top1_accuracy": 0.573705,
+          "top2_accuracy": 0.88579,
+          "macro_recall": 0.339188,
+          "ece_10": 0.025756,
+          "mean_confidence": 0.598493
+        },
+        "exact": {
+          "rows": 1506,
+          "status": "ready",
+          "log_loss": 1.818736,
+          "brier": 0.784603,
+          "top1_accuracy": 0.333333,
+          "top2_accuracy": 0.543825,
+          "macro_recall": 0.116447,
+          "ece_10": 0.058896,
+          "mean_confidence": 0.364769
+        }
+      },
+      "actual_outside_candidates": {
+        "family": {
+          "rows": 4083,
+          "status": "ready",
+          "log_loss": 1.223747,
+          "brier": 0.69709,
+          "top1_accuracy": 0.432525,
+          "top2_accuracy": 0.783493,
+          "macro_recall": 0.322546,
+          "ece_10": 0.167633,
+          "mean_confidence": 0.598297
+        },
+        "exact": {
+          "rows": 4083,
+          "status": "ready",
+          "log_loss": 2.515815,
+          "brier": 0.96673,
+          "top1_accuracy": 0.153808,
+          "top2_accuracy": 0.309086,
+          "macro_recall": 0.085343,
+          "ece_10": 0.237339,
+          "mean_confidence": 0.390849
+        }
+      },
+      "overall": {
+        "family": {
+          "rows": 340212,
+          "status": "ready",
+          "log_loss": 0.830184,
+          "brier": 0.515072,
+          "top1_accuracy": 0.584615,
+          "top2_accuracy": 0.908357,
+          "macro_recall": 0.458435,
+          "ece_10": 0.01751,
+          "mean_confidence": 0.602125
+        },
+        "exact": {
+          "rows": 340212,
+          "status": "ready",
+          "log_loss": 1.286888,
+          "brier": 0.663786,
+          "top1_accuracy": 0.449232,
+          "top2_accuracy": 0.730148,
+          "macro_recall": 0.315414,
+          "ece_10": 0.020328,
+          "mean_confidence": 0.469515
+        },
+        "conditional_exact_log_loss": 0.45670387148857117
+      }
+    },
+    "pitcher_context+catcher+h2h": {
+      "SP": {
+        "family": {
+          "rows": 196199,
+          "status": "ready",
+          "log_loss": 0.872119,
+          "brier": 0.534619,
+          "top1_accuracy": 0.56907,
+          "top2_accuracy": 0.888781,
+          "macro_recall": 0.406549,
+          "ece_10": 0.017405,
+          "mean_confidence": 0.586369
+        },
+        "exact": {
+          "rows": 196199,
+          "status": "ready",
+          "log_loss": 1.381332,
+          "brier": 0.696431,
+          "top1_accuracy": 0.420308,
+          "top2_accuracy": 0.687379,
+          "macro_recall": 0.268433,
+          "ece_10": 0.02742,
+          "mean_confidence": 0.447725
+        }
+      },
+      "RP": {
+        "family": {
+          "rows": 144013,
+          "status": "ready",
+          "log_loss": 0.772915,
+          "brier": 0.488645,
+          "top1_accuracy": 0.606251,
+          "top2_accuracy": 0.935568,
+          "macro_recall": 0.483285,
+          "ece_10": 0.014905,
+          "mean_confidence": 0.621085
+        },
+        "exact": {
+          "rows": 144013,
+          "status": "ready",
+          "log_loss": 1.156794,
+          "brier": 0.61906,
+          "top1_accuracy": 0.489435,
+          "top2_accuracy": 0.789276,
+          "macro_recall": 0.319855,
+          "ece_10": 0.006303,
+          "mean_confidence": 0.495646
+        }
+      },
+      "cold_pitcher": {
+        "family": {
+          "rows": 167,
+          "status": "ready",
+          "log_loss": 0.935401,
+          "brier": 0.40341,
+          "top1_accuracy": 0.784431,
+          "top2_accuracy": 0.922156,
+          "macro_recall": 0.25,
+          "ece_10": 0.141314,
+          "mean_confidence": 0.648036
+        },
+        "exact": {
+          "rows": 167,
+          "status": "ready",
+          "log_loss": 1.885242,
+          "brier": 0.715583,
+          "top1_accuracy": 0.48503,
+          "top2_accuracy": 0.694611,
+          "macro_recall": 0.102703,
+          "ece_10": 0.110253,
+          "mean_confidence": 0.381448
+        }
+      },
+      "cold_candidates": {
+        "family": {
+          "rows": 1506,
+          "status": "ready",
+          "log_loss": 0.924962,
+          "brier": 0.540696,
+          "top1_accuracy": 0.575697,
+          "top2_accuracy": 0.887118,
+          "macro_recall": 0.341269,
+          "ece_10": 0.023373,
+          "mean_confidence": 0.598629
+        },
+        "exact": {
+          "rows": 1506,
+          "status": "ready",
+          "log_loss": 1.792837,
+          "brier": 0.77804,
+          "top1_accuracy": 0.339309,
+          "top2_accuracy": 0.552457,
+          "macro_recall": 0.119972,
+          "ece_10": 0.06089,
+          "mean_confidence": 0.365533
+        }
+      },
+      "actual_outside_candidates": {
+        "family": {
+          "rows": 4083,
+          "status": "ready",
+          "log_loss": 1.223839,
+          "brier": 0.697389,
+          "top1_accuracy": 0.432525,
+          "top2_accuracy": 0.783737,
+          "macro_recall": 0.322814,
+          "ece_10": 0.168476,
+          "mean_confidence": 0.599419
+        },
+        "exact": {
+          "rows": 4083,
+          "status": "ready",
+          "log_loss": 2.505977,
+          "brier": 0.965008,
+          "top1_accuracy": 0.156013,
+          "top2_accuracy": 0.31325,
+          "macro_recall": 0.086454,
+          "ece_10": 0.237179,
+          "mean_confidence": 0.392894
+        }
+      },
+      "overall": {
+        "family": {
+          "rows": 340212,
+          "status": "ready",
+          "log_loss": 0.830126,
+          "brier": 0.515158,
+          "top1_accuracy": 0.584809,
+          "top2_accuracy": 0.908586,
+          "macro_recall": 0.45661,
+          "ece_10": 0.016256,
+          "mean_confidence": 0.601065
+        },
+        "exact": {
+          "rows": 340212,
+          "status": "ready",
+          "log_loss": 1.286284,
+          "brier": 0.66368,
+          "top1_accuracy": 0.44957,
+          "top2_accuracy": 0.730512,
+          "macro_recall": 0.312772,
+          "ece_10": 0.018444,
+          "mean_confidence": 0.46801
+        },
+        "conditional_exact_log_loss": 0.4561583995819092
+      }
+    },
+    "pitcher_context+catcher+tags": {
+      "SP": {
+        "family": {
+          "rows": 196199,
+          "status": "ready",
+          "log_loss": 0.872956,
+          "brier": 0.535022,
+          "top1_accuracy": 0.568734,
+          "top2_accuracy": 0.888292,
+          "macro_recall": 0.40873,
+          "ece_10": 0.018841,
+          "mean_confidence": 0.587575
+        },
+        "exact": {
+          "rows": 196199,
+          "status": "ready",
+          "log_loss": 1.383923,
+          "brier": 0.69728,
+          "top1_accuracy": 0.419533,
+          "top2_accuracy": 0.686099,
+          "macro_recall": 0.269969,
+          "ece_10": 0.029199,
+          "mean_confidence": 0.448728
+        }
+      },
+      "RP": {
+        "family": {
+          "rows": 144013,
+          "status": "ready",
+          "log_loss": 0.773551,
+          "brier": 0.488893,
+          "top1_accuracy": 0.606286,
+          "top2_accuracy": 0.93586,
+          "macro_recall": 0.485621,
+          "ece_10": 0.015692,
+          "mean_confidence": 0.621837
+        },
+        "exact": {
+          "rows": 144013,
+          "status": "ready",
+          "log_loss": 1.159384,
+          "brier": 0.619647,
+          "top1_accuracy": 0.488942,
+          "top2_accuracy": 0.788922,
+          "macro_recall": 0.321009,
+          "ece_10": 0.007296,
+          "mean_confidence": 0.495999
+        }
+      },
+      "cold_pitcher": {
+        "family": {
+          "rows": 167,
+          "status": "ready",
+          "log_loss": 0.933227,
+          "brier": 0.402664,
+          "top1_accuracy": 0.784431,
+          "top2_accuracy": 0.922156,
+          "macro_recall": 0.25,
+          "ece_10": 0.133287,
+          "mean_confidence": 0.651144
+        },
+        "exact": {
+          "rows": 167,
+          "status": "ready",
+          "log_loss": 1.916959,
+          "brier": 0.724642,
+          "top1_accuracy": 0.479042,
+          "top2_accuracy": 0.700599,
+          "macro_recall": 0.1,
+          "ece_10": 0.098344,
+          "mean_confidence": 0.382691
+        }
+      },
+      "cold_candidates": {
+        "family": {
+          "rows": 1506,
+          "status": "ready",
+          "log_loss": 0.927804,
+          "brier": 0.542137,
+          "top1_accuracy": 0.575697,
+          "top2_accuracy": 0.88579,
+          "macro_recall": 0.339819,
+          "ece_10": 0.025661,
+          "mean_confidence": 0.600793
+        },
+        "exact": {
+          "rows": 1506,
+          "status": "ready",
+          "log_loss": 1.817001,
+          "brier": 0.783834,
+          "top1_accuracy": 0.333333,
+          "top2_accuracy": 0.546481,
+          "macro_recall": 0.116244,
+          "ece_10": 0.056839,
+          "mean_confidence": 0.366936
+        }
+      },
+      "actual_outside_candidates": {
+        "family": {
+          "rows": 4083,
+          "status": "ready",
+          "log_loss": 1.225065,
+          "brier": 0.698003,
+          "top1_accuracy": 0.43326,
+          "top2_accuracy": 0.782268,
+          "macro_recall": 0.322889,
+          "ece_10": 0.169518,
+          "mean_confidence": 0.600225
+        },
+        "exact": {
+          "rows": 4083,
+          "status": "ready",
+          "log_loss": 2.517367,
+          "brier": 0.967579,
+          "top1_accuracy": 0.154298,
+          "top2_accuracy": 0.309086,
+          "macro_recall": 0.085546,
+          "ece_10": 0.239032,
+          "mean_confidence": 0.393032
+        }
+      },
+      "overall": {
+        "family": {
+          "rows": 340212,
+          "status": "ready",
+          "log_loss": 0.830878,
+          "brier": 0.515495,
+          "top1_accuracy": 0.58463,
+          "top2_accuracy": 0.908428,
+          "macro_recall": 0.459829,
+          "ece_10": 0.017449,
+          "mean_confidence": 0.602078
+        },
+        "exact": {
+          "rows": 340212,
+          "status": "ready",
+          "log_loss": 1.288874,
+          "brier": 0.664417,
+          "top1_accuracy": 0.448914,
+          "top2_accuracy": 0.729624,
+          "macro_recall": 0.31391,
+          "ece_10": 0.019861,
+          "mean_confidence": 0.468738
+        },
+        "conditional_exact_log_loss": 0.4579966068267822
+      }
+    },
+    "pitcher_context+pair+h2h": {
+      "SP": {
+        "family": {
+          "rows": 196199,
+          "status": "ready",
+          "log_loss": 0.871796,
+          "brier": 0.53429,
+          "top1_accuracy": 0.568759,
+          "top2_accuracy": 0.888491,
+          "macro_recall": 0.409855,
+          "ece_10": 0.012379,
+          "mean_confidence": 0.581139
+        },
+        "exact": {
+          "rows": 196199,
+          "status": "ready",
+          "log_loss": 1.375026,
+          "brier": 0.695431,
+          "top1_accuracy": 0.420593,
+          "top2_accuracy": 0.687649,
+          "macro_recall": 0.274379,
+          "ece_10": 0.023901,
+          "mean_confidence": 0.444495
+        }
+      },
+      "RP": {
+        "family": {
+          "rows": 144013,
+          "status": "ready",
+          "log_loss": 0.771669,
+          "brier": 0.48838,
+          "top1_accuracy": 0.606598,
+          "top2_accuracy": 0.935672,
+          "macro_recall": 0.485948,
+          "ece_10": 0.011094,
+          "mean_confidence": 0.617601
+        },
+        "exact": {
+          "rows": 144013,
+          "status": "ready",
+          "log_loss": 1.148245,
+          "brier": 0.618178,
+          "top1_accuracy": 0.489845,
+          "top2_accuracy": 0.790206,
+          "macro_recall": 0.327559,
+          "ece_10": 0.005675,
+          "mean_confidence": 0.494589
+        }
+      },
+      "cold_pitcher": {
+        "family": {
+          "rows": 167,
+          "status": "ready",
+          "log_loss": 0.941291,
+          "brier": 0.416723,
+          "top1_accuracy": 0.784431,
+          "top2_accuracy": 0.922156,
+          "macro_recall": 0.25,
+          "ece_10": 0.163435,
+          "mean_confidence": 0.626238
+        },
+        "exact": {
+          "rows": 167,
+          "status": "ready",
+          "log_loss": 1.892398,
+          "brier": 0.727702,
+          "top1_accuracy": 0.48503,
+          "top2_accuracy": 0.700599,
+          "macro_recall": 0.102703,
+          "ece_10": 0.135463,
+          "mean_confidence": 0.359403
+        }
+      },
+      "cold_candidates": {
+        "family": {
+          "rows": 1506,
+          "status": "ready",
+          "log_loss": 0.923244,
+          "brier": 0.540598,
+          "top1_accuracy": 0.579017,
+          "top2_accuracy": 0.88579,
+          "macro_recall": 0.351648,
+          "ece_10": 0.031886,
+          "mean_confidence": 0.588305
+        },
+        "exact": {
+          "rows": 1506,
+          "status": "ready",
+          "log_loss": 1.79151,
+          "brier": 0.7783,
+          "top1_accuracy": 0.338645,
+          "top2_accuracy": 0.555113,
+          "macro_recall": 0.121039,
+          "ece_10": 0.049547,
+          "mean_confidence": 0.351949
+        }
+      },
+      "actual_outside_candidates": {
+        "family": {
+          "rows": 4083,
+          "status": "ready",
+          "log_loss": 1.226616,
+          "brier": 0.6947,
+          "top1_accuracy": 0.43228,
+          "top2_accuracy": 0.783248,
+          "macro_recall": 0.323069,
+          "ece_10": 0.158412,
+          "mean_confidence": 0.590374
+        },
+        "exact": {
+          "rows": 4083,
+          "status": "ready",
+          "log_loss": 2.557431,
+          "brier": 0.961621,
+          "top1_accuracy": 0.154788,
+          "top2_accuracy": 0.31227,
+          "macro_recall": 0.086004,
+          "ece_10": 0.227125,
+          "mean_confidence": 0.381706
+        }
+      },
+      "overall": {
+        "family": {
+          "rows": 340212,
+          "status": "ready",
+          "log_loss": 0.829412,
+          "brier": 0.514856,
+          "top1_accuracy": 0.584777,
+          "top2_accuracy": 0.908463,
+          "macro_recall": 0.459148,
+          "ece_10": 0.011797,
+          "mean_confidence": 0.596573
+        },
+        "exact": {
+          "rows": 340212,
+          "status": "ready",
+          "log_loss": 1.279029,
+          "brier": 0.66273,
+          "top1_accuracy": 0.449908,
+          "top2_accuracy": 0.731062,
+          "macro_recall": 0.319403,
+          "ece_10": 0.015808,
+          "mean_confidence": 0.4657
+        },
+        "conditional_exact_log_loss": 0.449616938829422
+      }
+    },
+    "pitcher_context+pair+tags": {
+      "SP": {
+        "family": {
+          "rows": 196199,
+          "status": "ready",
+          "log_loss": 0.872702,
+          "brier": 0.534761,
+          "top1_accuracy": 0.568515,
+          "top2_accuracy": 0.888027,
+          "macro_recall": 0.412613,
+          "ece_10": 0.013918,
+          "mean_confidence": 0.582306
+        },
+        "exact": {
+          "rows": 196199,
+          "status": "ready",
+          "log_loss": 1.377115,
+          "brier": 0.696349,
+          "top1_accuracy": 0.419752,
+          "top2_accuracy": 0.686206,
+          "macro_recall": 0.276545,
+          "ece_10": 0.026319,
+          "mean_confidence": 0.446052
+        }
+      },
+      "RP": {
+        "family": {
+          "rows": 144013,
+          "status": "ready",
+          "log_loss": 0.77225,
+          "brier": 0.488617,
+          "top1_accuracy": 0.606272,
+          "top2_accuracy": 0.935846,
+          "macro_recall": 0.486396,
+          "ece_10": 0.012075,
+          "mean_confidence": 0.61825
+        },
+        "exact": {
+          "rows": 144013,
+          "status": "ready",
+          "log_loss": 1.150427,
+          "brier": 0.618734,
+          "top1_accuracy": 0.489261,
+          "top2_accuracy": 0.789873,
+          "macro_recall": 0.329174,
+          "ece_10": 0.007342,
+          "mean_confidence": 0.495021
+        }
+      },
+      "cold_pitcher": {
+        "family": {
+          "rows": 167,
+          "status": "ready",
+          "log_loss": 0.939103,
+          "brier": 0.416114,
+          "top1_accuracy": 0.784431,
+          "top2_accuracy": 0.922156,
+          "macro_recall": 0.25,
+          "ece_10": 0.159655,
+          "mean_confidence": 0.628525
+        },
+        "exact": {
+          "rows": 167,
+          "status": "ready",
+          "log_loss": 1.924567,
+          "brier": 0.736433,
+          "top1_accuracy": 0.479042,
+          "top2_accuracy": 0.700599,
+          "macro_recall": 0.1,
+          "ece_10": 0.119517,
+          "mean_confidence": 0.359525
+        }
+      },
+      "cold_candidates": {
+        "family": {
+          "rows": 1506,
+          "status": "ready",
+          "log_loss": 0.92593,
+          "brier": 0.54197,
+          "top1_accuracy": 0.577689,
+          "top2_accuracy": 0.885126,
+          "macro_recall": 0.349348,
+          "ece_10": 0.034244,
+          "mean_confidence": 0.589953
+        },
+        "exact": {
+          "rows": 1506,
+          "status": "ready",
+          "log_loss": 1.816068,
+          "brier": 0.783803,
+          "top1_accuracy": 0.330677,
+          "top2_accuracy": 0.545817,
+          "macro_recall": 0.116052,
+          "ece_10": 0.057845,
+          "mean_confidence": 0.352585
+        }
+      },
+      "actual_outside_candidates": {
+        "family": {
+          "rows": 4083,
+          "status": "ready",
+          "log_loss": 1.227596,
+          "brier": 0.695242,
+          "top1_accuracy": 0.43277,
+          "top2_accuracy": 0.781778,
+          "macro_recall": 0.323178,
+          "ece_10": 0.159326,
+          "mean_confidence": 0.590789
+        },
+        "exact": {
+          "rows": 4083,
+          "status": "ready",
+          "log_loss": 2.569667,
+          "brier": 0.96397,
+          "top1_accuracy": 0.152094,
+          "top2_accuracy": 0.307372,
+          "macro_recall": 0.084635,
+          "ece_10": 0.229458,
+          "mean_confidence": 0.381251
+        }
+      },
+      "overall": {
+        "family": {
+          "rows": 340212,
+          "status": "ready",
+          "log_loss": 0.83018,
+          "brier": 0.515228,
+          "top1_accuracy": 0.584497,
+          "top2_accuracy": 0.908269,
+          "macro_recall": 0.460938,
+          "ece_10": 0.013024,
+          "mean_confidence": 0.597521
+        },
+        "exact": {
+          "rows": 340212,
+          "status": "ready",
+          "log_loss": 1.281157,
+          "brier": 0.663494,
+          "top1_accuracy": 0.449176,
+          "top2_accuracy": 0.730089,
+          "macro_recall": 0.32115,
+          "ece_10": 0.017627,
+          "mean_confidence": 0.466781
+        },
+        "conditional_exact_log_loss": 0.45097649097442627
+      }
+    },
+    "pitcher_context+h2h+tags": {
+      "SP": {
+        "family": {
+          "rows": 196199,
+          "status": "ready",
+          "log_loss": 0.872879,
+          "brier": 0.535004,
+          "top1_accuracy": 0.568632,
+          "top2_accuracy": 0.888496,
+          "macro_recall": 0.408645,
+          "ece_10": 0.011838,
+          "mean_confidence": 0.580144
+        },
+        "exact": {
+          "rows": 196199,
+          "status": "ready",
+          "log_loss": 1.376437,
+          "brier": 0.696284,
+          "top1_accuracy": 0.419793,
+          "top2_accuracy": 0.686976,
+          "macro_recall": 0.272506,
+          "ece_10": 0.023666,
+          "mean_confidence": 0.443457
+        }
+      },
+      "RP": {
+        "family": {
+          "rows": 144013,
+          "status": "ready",
+          "log_loss": 0.772307,
+          "brier": 0.488815,
+          "top1_accuracy": 0.605799,
+          "top2_accuracy": 0.935645,
+          "macro_recall": 0.485769,
+          "ece_10": 0.01211,
+          "mean_confidence": 0.617909
+        },
+        "exact": {
+          "rows": 144013,
+          "status": "ready",
+          "log_loss": 1.149125,
+          "brier": 0.618654,
+          "top1_accuracy": 0.489664,
+          "top2_accuracy": 0.789748,
+          "macro_recall": 0.328112,
+          "ece_10": 0.006433,
+          "mean_confidence": 0.494967
+        }
+      },
+      "cold_pitcher": {
+        "family": {
+          "rows": 167,
+          "status": "ready",
+          "log_loss": 0.9377,
+          "brier": 0.413422,
+          "top1_accuracy": 0.784431,
+          "top2_accuracy": 0.922156,
+          "macro_recall": 0.25,
+          "ece_10": 0.174449,
+          "mean_confidence": 0.628954
+        },
+        "exact": {
+          "rows": 167,
+          "status": "ready",
+          "log_loss": 1.890613,
+          "brier": 0.726039,
+          "top1_accuracy": 0.48503,
+          "top2_accuracy": 0.700599,
+          "macro_recall": 0.102703,
+          "ece_10": 0.125602,
+          "mean_confidence": 0.360437
+        }
+      },
+      "cold_candidates": {
+        "family": {
+          "rows": 1506,
+          "status": "ready",
+          "log_loss": 0.922496,
+          "brier": 0.540081,
+          "top1_accuracy": 0.580345,
+          "top2_accuracy": 0.885126,
+          "macro_recall": 0.353433,
+          "ece_10": 0.031098,
+          "mean_confidence": 0.589768
+        },
+        "exact": {
+          "rows": 1506,
+          "status": "ready",
+          "log_loss": 1.789224,
+          "brier": 0.777418,
+          "top1_accuracy": 0.337981,
+          "top2_accuracy": 0.554449,
+          "macro_recall": 0.120278,
+          "ece_10": 0.049948,
+          "mean_confidence": 0.353005
+        }
+      },
+      "actual_outside_candidates": {
+        "family": {
+          "rows": 4083,
+          "status": "ready",
+          "log_loss": 1.226935,
+          "brier": 0.695196,
+          "top1_accuracy": 0.43179,
+          "top2_accuracy": 0.782268,
+          "macro_recall": 0.322931,
+          "ece_10": 0.160765,
+          "mean_confidence": 0.591532
+        },
+        "exact": {
+          "rows": 4083,
+          "status": "ready",
+          "log_loss": 2.557483,
+          "brier": 0.961894,
+          "top1_accuracy": 0.155033,
+          "top2_accuracy": 0.312025,
+          "macro_recall": 0.086086,
+          "ece_10": 0.228012,
+          "mean_confidence": 0.382839
+        }
+      },
+      "overall": {
+        "family": {
+          "rows": 340212,
+          "status": "ready",
+          "log_loss": 0.830307,
+          "brier": 0.515452,
+          "top1_accuracy": 0.584365,
+          "top2_accuracy": 0.908454,
+          "macro_recall": 0.458811,
+          "ece_10": 0.011765,
+          "mean_confidence": 0.59613
+        },
+        "exact": {
+          "rows": 340212,
+          "status": "ready",
+          "log_loss": 1.280215,
+          "brier": 0.663423,
+          "top1_accuracy": 0.44937,
+          "top2_accuracy": 0.73048,
+          "macro_recall": 0.318833,
+          "ece_10": 0.015912,
+          "mean_confidence": 0.465262
+        },
+        "conditional_exact_log_loss": 0.4499083459377289
+      }
+    },
+    "pitcher_context+catcher+pair+h2h": {
+      "SP": {
+        "family": {
+          "rows": 196199,
+          "status": "ready",
+          "log_loss": 0.871252,
+          "brier": 0.534094,
+          "top1_accuracy": 0.569157,
+          "top2_accuracy": 0.888572,
+          "macro_recall": 0.408545,
+          "ece_10": 0.01761,
+          "mean_confidence": 0.586767
+        },
+        "exact": {
+          "rows": 196199,
+          "status": "ready",
+          "log_loss": 1.378757,
+          "brier": 0.695634,
+          "top1_accuracy": 0.420848,
+          "top2_accuracy": 0.688062,
+          "macro_recall": 0.270816,
+          "ece_10": 0.028213,
+          "mean_confidence": 0.449061
+        }
+      },
+      "RP": {
+        "family": {
+          "rows": 144013,
+          "status": "ready",
+          "log_loss": 0.772202,
+          "brier": 0.488195,
+          "top1_accuracy": 0.60639,
+          "top2_accuracy": 0.935777,
+          "macro_recall": 0.483309,
+          "ece_10": 0.014297,
+          "mean_confidence": 0.62052
+        },
+        "exact": {
+          "rows": 144013,
+          "status": "ready",
+          "log_loss": 1.155343,
+          "brier": 0.618447,
+          "top1_accuracy": 0.489914,
+          "top2_accuracy": 0.789811,
+          "macro_recall": 0.320696,
+          "ece_10": 0.005496,
+          "mean_confidence": 0.495146
+        }
+      },
+      "cold_pitcher": {
+        "family": {
+          "rows": 167,
+          "status": "ready",
+          "log_loss": 0.934739,
+          "brier": 0.404728,
+          "top1_accuracy": 0.784431,
+          "top2_accuracy": 0.922156,
+          "macro_recall": 0.25,
+          "ece_10": 0.144939,
+          "mean_confidence": 0.645477
+        },
+        "exact": {
+          "rows": 167,
+          "status": "ready",
+          "log_loss": 1.884004,
+          "brier": 0.716468,
+          "top1_accuracy": 0.48503,
+          "top2_accuracy": 0.694611,
+          "macro_recall": 0.102703,
+          "ece_10": 0.113216,
+          "mean_confidence": 0.378453
+        }
+      },
+      "cold_candidates": {
+        "family": {
+          "rows": 1506,
+          "status": "ready",
+          "log_loss": 0.924632,
+          "brier": 0.54063,
+          "top1_accuracy": 0.575033,
+          "top2_accuracy": 0.887118,
+          "macro_recall": 0.34123,
+          "ece_10": 0.022079,
+          "mean_confidence": 0.596572
+        },
+        "exact": {
+          "rows": 1506,
+          "status": "ready",
+          "log_loss": 1.792576,
+          "brier": 0.778027,
+          "top1_accuracy": 0.339309,
+          "top2_accuracy": 0.552457,
+          "macro_recall": 0.119972,
+          "ece_10": 0.061272,
+          "mean_confidence": 0.362816
+        }
+      },
+      "actual_outside_candidates": {
+        "family": {
+          "rows": 4083,
+          "status": "ready",
+          "log_loss": 1.22121,
+          "brier": 0.696152,
+          "top1_accuracy": 0.432525,
+          "top2_accuracy": 0.784472,
+          "macro_recall": 0.322871,
+          "ece_10": 0.165857,
+          "mean_confidence": 0.597494
+        },
+        "exact": {
+          "rows": 4083,
+          "status": "ready",
+          "log_loss": 2.502752,
+          "brier": 0.963508,
+          "top1_accuracy": 0.156013,
+          "top2_accuracy": 0.31325,
+          "macro_recall": 0.086454,
+          "ece_10": 0.23461,
+          "mean_confidence": 0.390324
+        }
+      },
+      "overall": {
+        "family": {
+          "rows": 340212,
+          "status": "ready",
+          "log_loss": 0.829324,
+          "brier": 0.514665,
+          "top1_accuracy": 0.584918,
+          "top2_accuracy": 0.908554,
+          "macro_recall": 0.457227,
+          "ece_10": 0.016137,
+          "mean_confidence": 0.601055
+        },
+        "exact": {
+          "rows": 340212,
+          "status": "ready",
+          "log_loss": 1.284185,
+          "brier": 0.662961,
+          "top1_accuracy": 0.450084,
+          "top2_accuracy": 0.731132,
+          "macro_recall": 0.314211,
+          "ece_10": 0.018508,
+          "mean_confidence": 0.468569
+        },
+        "conditional_exact_log_loss": 0.45486122369766235
+      }
+    },
+    "pitcher_context+catcher+pair+tags": {
+      "SP": {
+        "family": {
+          "rows": 196199,
+          "status": "ready",
+          "log_loss": 0.872221,
+          "brier": 0.534585,
+          "top1_accuracy": 0.568754,
+          "top2_accuracy": 0.888098,
+          "macro_recall": 0.411075,
+          "ece_10": 0.01936,
+          "mean_confidence": 0.588115
+        },
+        "exact": {
+          "rows": 196199,
+          "status": "ready",
+          "log_loss": 1.381376,
+          "brier": 0.696564,
+          "top1_accuracy": 0.419987,
+          "top2_accuracy": 0.686706,
+          "macro_recall": 0.272635,
+          "ece_10": 0.030469,
+          "mean_confidence": 0.450456
+        }
+      },
+      "RP": {
+        "family": {
+          "rows": 144013,
+          "status": "ready",
+          "log_loss": 0.772851,
+          "brier": 0.488443,
+          "top1_accuracy": 0.606348,
+          "top2_accuracy": 0.935992,
+          "macro_recall": 0.485059,
+          "ece_10": 0.015098,
+          "mean_confidence": 0.621223
+        },
+        "exact": {
+          "rows": 144013,
+          "status": "ready",
+          "log_loss": 1.157949,
+          "brier": 0.61903,
+          "top1_accuracy": 0.48915,
+          "top2_accuracy": 0.789457,
+          "macro_recall": 0.321702,
+          "ece_10": 0.006669,
+          "mean_confidence": 0.495439
+        }
+      },
+      "cold_pitcher": {
+        "family": {
+          "rows": 167,
+          "status": "ready",
+          "log_loss": 0.932558,
+          "brier": 0.404073,
+          "top1_accuracy": 0.784431,
+          "top2_accuracy": 0.922156,
+          "macro_recall": 0.25,
+          "ece_10": 0.145587,
+          "mean_confidence": 0.648359
+        },
+        "exact": {
+          "rows": 167,
+          "status": "ready",
+          "log_loss": 1.915337,
+          "brier": 0.725488,
+          "top1_accuracy": 0.479042,
+          "top2_accuracy": 0.700599,
+          "macro_recall": 0.1,
+          "ece_10": 0.105078,
+          "mean_confidence": 0.379458
+        }
+      },
+      "cold_candidates": {
+        "family": {
+          "rows": 1506,
+          "status": "ready",
+          "log_loss": 0.927411,
+          "brier": 0.542044,
+          "top1_accuracy": 0.573705,
+          "top2_accuracy": 0.88579,
+          "macro_recall": 0.339188,
+          "ece_10": 0.025739,
+          "mean_confidence": 0.598556
+        },
+        "exact": {
+          "rows": 1506,
+          "status": "ready",
+          "log_loss": 1.816514,
+          "brier": 0.783762,
+          "top1_accuracy": 0.333333,
+          "top2_accuracy": 0.546481,
+          "macro_recall": 0.116244,
+          "ece_10": 0.057982,
+          "mean_confidence": 0.363998
+        }
+      },
+      "actual_outside_candidates": {
+        "family": {
+          "rows": 4083,
+          "status": "ready",
+          "log_loss": 1.222259,
+          "brier": 0.696699,
+          "top1_accuracy": 0.43228,
+          "top2_accuracy": 0.783248,
+          "macro_recall": 0.322374,
+          "ece_10": 0.167547,
+          "mean_confidence": 0.59816
+        },
+        "exact": {
+          "rows": 4083,
+          "status": "ready",
+          "log_loss": 2.513568,
+          "brier": 0.965971,
+          "top1_accuracy": 0.154298,
+          "top2_accuracy": 0.309086,
+          "macro_recall": 0.085546,
+          "ece_10": 0.236253,
+          "mean_confidence": 0.390253
+        }
+      },
+      "overall": {
+        "family": {
+          "rows": 340212,
+          "status": "ready",
+          "log_loss": 0.830157,
+          "brier": 0.515053,
+          "top1_accuracy": 0.584668,
+          "top2_accuracy": 0.908372,
+          "macro_recall": 0.460051,
+          "ece_10": 0.017462,
+          "mean_confidence": 0.602129
+        },
+        "exact": {
+          "rows": 340212,
+          "status": "ready",
+          "log_loss": 1.286798,
+          "brier": 0.663743,
+          "top1_accuracy": 0.449264,
+          "top2_accuracy": 0.730201,
+          "macro_recall": 0.315415,
+          "ece_10": 0.020277,
+          "mean_confidence": 0.469498
+        },
+        "conditional_exact_log_loss": 0.4566411077976227
+      }
+    },
+    "pitcher_context+catcher+h2h+tags": {
+      "SP": {
+        "family": {
+          "rows": 196199,
+          "status": "ready",
+          "log_loss": 0.872102,
+          "brier": 0.534604,
+          "top1_accuracy": 0.569045,
+          "top2_accuracy": 0.888725,
+          "macro_recall": 0.406524,
+          "ece_10": 0.017375,
+          "mean_confidence": 0.586365
+        },
+        "exact": {
+          "rows": 196199,
+          "status": "ready",
+          "log_loss": 1.381249,
+          "brier": 0.69641,
+          "top1_accuracy": 0.420313,
+          "top2_accuracy": 0.687379,
+          "macro_recall": 0.268441,
+          "ece_10": 0.027413,
+          "mean_confidence": 0.447716
+        }
+      },
+      "RP": {
+        "family": {
+          "rows": 144013,
+          "status": "ready",
+          "log_loss": 0.77288,
+          "brier": 0.48862,
+          "top1_accuracy": 0.606341,
+          "top2_accuracy": 0.935631,
+          "macro_recall": 0.485455,
+          "ece_10": 0.014841,
+          "mean_confidence": 0.621106
+        },
+        "exact": {
+          "rows": 144013,
+          "status": "ready",
+          "log_loss": 1.156694,
+          "brier": 0.618989,
+          "top1_accuracy": 0.489532,
+          "top2_accuracy": 0.789394,
+          "macro_recall": 0.319774,
+          "ece_10": 0.006177,
+          "mean_confidence": 0.495625
+        }
+      },
+      "cold_pitcher": {
+        "family": {
+          "rows": 167,
+          "status": "ready",
+          "log_loss": 0.931527,
+          "brier": 0.401278,
+          "top1_accuracy": 0.784431,
+          "top2_accuracy": 0.922156,
+          "macro_recall": 0.25,
+          "ece_10": 0.147578,
+          "mean_confidence": 0.649047
+        },
+        "exact": {
+          "rows": 167,
+          "status": "ready",
+          "log_loss": 1.882568,
+          "brier": 0.714575,
+          "top1_accuracy": 0.48503,
+          "top2_accuracy": 0.700599,
+          "macro_recall": 0.102703,
+          "ece_10": 0.113082,
+          "mean_confidence": 0.380604
+        }
+      },
+      "cold_candidates": {
+        "family": {
+          "rows": 1506,
+          "status": "ready",
+          "log_loss": 0.924085,
+          "brier": 0.540212,
+          "top1_accuracy": 0.576361,
+          "top2_accuracy": 0.887782,
+          "macro_recall": 0.341565,
+          "ece_10": 0.022625,
+          "mean_confidence": 0.598723
+        },
+        "exact": {
+          "rows": 1506,
+          "status": "ready",
+          "log_loss": 1.790615,
+          "brier": 0.777203,
+          "top1_accuracy": 0.339309,
+          "top2_accuracy": 0.554449,
+          "macro_recall": 0.119769,
+          "ece_10": 0.059725,
+          "mean_confidence": 0.364786
+        }
+      },
+      "actual_outside_candidates": {
+        "family": {
+          "rows": 4083,
+          "status": "ready",
+          "log_loss": 1.222432,
+          "brier": 0.69701,
+          "top1_accuracy": 0.432525,
+          "top2_accuracy": 0.783737,
+          "macro_recall": 0.322786,
+          "ece_10": 0.168167,
+          "mean_confidence": 0.599304
+        },
+        "exact": {
+          "rows": 4083,
+          "status": "ready",
+          "log_loss": 2.50375,
+          "brier": 0.964253,
+          "top1_accuracy": 0.156503,
+          "top2_accuracy": 0.31374,
+          "macro_recall": 0.086657,
+          "ece_10": 0.236107,
+          "mean_confidence": 0.392312
+        }
+      },
+      "overall": {
+        "family": {
+          "rows": 340212,
+          "status": "ready",
+          "log_loss": 0.830101,
+          "brier": 0.515139,
+          "top1_accuracy": 0.584832,
+          "top2_accuracy": 0.908581,
+          "macro_recall": 0.458723,
+          "ece_10": 0.016239,
+          "mean_confidence": 0.601071
+        },
+        "exact": {
+          "rows": 340212,
+          "status": "ready",
+          "log_loss": 1.286194,
+          "brier": 0.663637,
+          "top1_accuracy": 0.449614,
+          "top2_accuracy": 0.730562,
+          "macro_recall": 0.312737,
+          "ece_10": 0.018393,
+          "mean_confidence": 0.467996
+        },
+        "conditional_exact_log_loss": 0.4560931921005249
+      }
+    },
+    "pitcher_context+pair+h2h+tags": {
+      "SP": {
+        "family": {
+          "rows": 196199,
+          "status": "ready",
+          "log_loss": 0.871775,
+          "brier": 0.534274,
+          "top1_accuracy": 0.568775,
+          "top2_accuracy": 0.888506,
+          "macro_recall": 0.409858,
+          "ece_10": 0.012337,
+          "mean_confidence": 0.581111
+        },
+        "exact": {
+          "rows": 196199,
+          "status": "ready",
+          "log_loss": 1.374941,
+          "brier": 0.695409,
+          "top1_accuracy": 0.420619,
+          "top2_accuracy": 0.687654,
+          "macro_recall": 0.274399,
+          "ece_10": 0.023829,
+          "mean_confidence": 0.444448
+        }
+      },
+      "RP": {
+        "family": {
+          "rows": 144013,
+          "status": "ready",
+          "log_loss": 0.771638,
+          "brier": 0.488354,
+          "top1_accuracy": 0.60664,
+          "top2_accuracy": 0.935721,
+          "macro_recall": 0.486494,
+          "ece_10": 0.011039,
+          "mean_confidence": 0.617596
+        },
+        "exact": {
+          "rows": 144013,
+          "status": "ready",
+          "log_loss": 1.148188,
+          "brier": 0.618114,
+          "top1_accuracy": 0.48997,
+          "top2_accuracy": 0.790255,
+          "macro_recall": 0.327688,
+          "ece_10": 0.005826,
+          "mean_confidence": 0.494531
+        }
+      },
+      "cold_pitcher": {
+        "family": {
+          "rows": 167,
+          "status": "ready",
+          "log_loss": 0.937361,
+          "brier": 0.414422,
+          "top1_accuracy": 0.784431,
+          "top2_accuracy": 0.922156,
+          "macro_recall": 0.25,
+          "ece_10": 0.166389,
+          "mean_confidence": 0.627208
+        },
+        "exact": {
+          "rows": 167,
+          "status": "ready",
+          "log_loss": 1.889996,
+          "brier": 0.726695,
+          "top1_accuracy": 0.48503,
+          "top2_accuracy": 0.700599,
+          "macro_recall": 0.102703,
+          "ece_10": 0.127462,
+          "mean_confidence": 0.358434
+        }
+      },
+      "cold_candidates": {
+        "family": {
+          "rows": 1506,
+          "status": "ready",
+          "log_loss": 0.922349,
+          "brier": 0.540084,
+          "top1_accuracy": 0.579681,
+          "top2_accuracy": 0.88579,
+          "macro_recall": 0.351945,
+          "ece_10": 0.031704,
+          "mean_confidence": 0.588335
+        },
+        "exact": {
+          "rows": 1506,
+          "status": "ready",
+          "log_loss": 1.789265,
+          "brier": 0.777475,
+          "top1_accuracy": 0.337981,
+          "top2_accuracy": 0.554449,
+          "macro_recall": 0.120278,
+          "ece_10": 0.047395,
+          "mean_confidence": 0.351135
+        }
+      },
+      "actual_outside_candidates": {
+        "family": {
+          "rows": 4083,
+          "status": "ready",
+          "log_loss": 1.225142,
+          "brier": 0.694271,
+          "top1_accuracy": 0.432035,
+          "top2_accuracy": 0.782513,
+          "macro_recall": 0.322897,
+          "ece_10": 0.158302,
+          "mean_confidence": 0.590213
+        },
+        "exact": {
+          "rows": 4083,
+          "status": "ready",
+          "log_loss": 2.555872,
+          "brier": 0.960848,
+          "top1_accuracy": 0.155033,
+          "top2_accuracy": 0.312025,
+          "macro_recall": 0.086086,
+          "ece_10": 0.226237,
+          "mean_confidence": 0.381063
+        }
+      },
+      "overall": {
+        "family": {
+          "rows": 340212,
+          "status": "ready",
+          "log_loss": 0.829387,
+          "brier": 0.514836,
+          "top1_accuracy": 0.584803,
+          "top2_accuracy": 0.908492,
+          "macro_recall": 0.459682,
+          "ece_10": 0.011752,
+          "mean_confidence": 0.596555
+        },
+        "exact": {
+          "rows": 340212,
+          "status": "ready",
+          "log_loss": 1.278955,
+          "brier": 0.66269,
+          "top1_accuracy": 0.449975,
+          "top2_accuracy": 0.731085,
+          "macro_recall": 0.319551,
+          "ece_10": 0.015689,
+          "mean_confidence": 0.465648
+        },
+        "conditional_exact_log_loss": 0.4495687186717987
+      }
+    },
+    "pitcher_context+catcher+pair+h2h+tags": {
+      "SP": {
+        "family": {
+          "rows": 196199,
+          "status": "ready",
+          "log_loss": 0.871234,
+          "brier": 0.534079,
+          "top1_accuracy": 0.569182,
+          "top2_accuracy": 0.888562,
+          "macro_recall": 0.40857,
+          "ece_10": 0.017579,
+          "mean_confidence": 0.586761
+        },
+        "exact": {
+          "rows": 196199,
+          "status": "ready",
+          "log_loss": 1.378674,
+          "brier": 0.695613,
+          "top1_accuracy": 0.420858,
+          "top2_accuracy": 0.688036,
+          "macro_recall": 0.270829,
+          "ece_10": 0.028191,
+          "mean_confidence": 0.449049
+        }
+      },
+      "RP": {
+        "family": {
+          "rows": 144013,
+          "status": "ready",
+          "log_loss": 0.772168,
+          "brier": 0.48817,
+          "top1_accuracy": 0.606494,
+          "top2_accuracy": 0.935832,
+          "macro_recall": 0.484943,
+          "ece_10": 0.014209,
+          "mean_confidence": 0.620538
+        },
+        "exact": {
+          "rows": 144013,
+          "status": "ready",
+          "log_loss": 1.155247,
+          "brier": 0.618378,
+          "top1_accuracy": 0.490032,
+          "top2_accuracy": 0.789963,
+          "macro_recall": 0.320805,
+          "ece_10": 0.005408,
+          "mean_confidence": 0.495122
+        }
+      },
+      "cold_pitcher": {
+        "family": {
+          "rows": 167,
+          "status": "ready",
+          "log_loss": 0.930908,
+          "brier": 0.402609,
+          "top1_accuracy": 0.784431,
+          "top2_accuracy": 0.922156,
+          "macro_recall": 0.25,
+          "ece_10": 0.158393,
+          "mean_confidence": 0.646468
+        },
+        "exact": {
+          "rows": 167,
+          "status": "ready",
+          "log_loss": 1.881376,
+          "brier": 0.715476,
+          "top1_accuracy": 0.48503,
+          "top2_accuracy": 0.700599,
+          "macro_recall": 0.102703,
+          "ece_10": 0.119548,
+          "mean_confidence": 0.377612
+        }
+      },
+      "cold_candidates": {
+        "family": {
+          "rows": 1506,
+          "status": "ready",
+          "log_loss": 0.92377,
+          "brier": 0.540149,
+          "top1_accuracy": 0.575033,
+          "top2_accuracy": 0.887782,
+          "macro_recall": 0.34123,
+          "ece_10": 0.025301,
+          "mean_confidence": 0.596653
+        },
+        "exact": {
+          "rows": 1506,
+          "status": "ready",
+          "log_loss": 1.790402,
+          "brier": 0.777205,
+          "top1_accuracy": 0.339309,
+          "top2_accuracy": 0.554449,
+          "macro_recall": 0.119769,
+          "ece_10": 0.059354,
+          "mean_confidence": 0.362069
+        }
+      },
+      "actual_outside_candidates": {
+        "family": {
+          "rows": 4083,
+          "status": "ready",
+          "log_loss": 1.219814,
+          "brier": 0.69577,
+          "top1_accuracy": 0.43228,
+          "top2_accuracy": 0.784472,
+          "macro_recall": 0.322699,
+          "ece_10": 0.165786,
+          "mean_confidence": 0.597372
+        },
+        "exact": {
+          "rows": 4083,
+          "status": "ready",
+          "log_loss": 2.500557,
+          "brier": 0.962761,
+          "top1_accuracy": 0.156503,
+          "top2_accuracy": 0.31374,
+          "macro_recall": 0.086657,
+          "ece_10": 0.233537,
+          "mean_confidence": 0.389741
+        }
+      },
+      "overall": {
+        "family": {
+          "rows": 340212,
+          "status": "ready",
+          "log_loss": 0.829299,
+          "brier": 0.514646,
+          "top1_accuracy": 0.584976,
+          "top2_accuracy": 0.908572,
+          "macro_recall": 0.458835,
+          "ece_10": 0.016083,
+          "mean_confidence": 0.601059
+        },
+        "exact": {
+          "rows": 340212,
+          "status": "ready",
+          "log_loss": 1.284096,
+          "brier": 0.662919,
+          "top1_accuracy": 0.45014,
+          "top2_accuracy": 0.731182,
+          "macro_recall": 0.31424,
+          "ece_10": 0.018435,
+          "mean_confidence": 0.468552
+        },
+        "conditional_exact_log_loss": 0.4547971785068512
+      }
+    }
+  },
+  "validation_ablations": [
+    {
+      "model": "pitcher_context",
+      "compared_with": "pitcher_only",
+      "family": {
+        "delta": -0.05389539148359747,
+        "interval90": [
+          -0.05665753278022185,
+          -0.05095391702589907
+        ]
+      },
+      "exact": {
+        "delta": -0.10481945489735195,
+        "interval90": [
+          -0.10996552535238148,
+          -0.09931038124913541
+        ]
+      }
+    },
+    {
+      "model": "pitcher_context+catcher",
+      "compared_with": "pitcher_context",
+      "family": {
+        "delta": -0.0001758378001758931,
+        "interval90": [
+          -0.0004160971023048495,
+          6.69917191460389e-05
+        ]
+      },
+      "exact": {
+        "delta": 0.006556657387508867,
+        "interval90": [
+          0.005750416326818221,
+          0.00730617137252557
+        ]
+      }
+    },
+    {
+      "model": "pitcher_context+pair",
+      "compared_with": "pitcher_context",
+      "family": {
+        "delta": -0.0008724422768587573,
+        "interval90": [
+          -0.0010197916616369461,
+          -0.0007183051282590522
+        ]
+      },
+      "exact": {
+        "delta": -0.0011786012403654184,
+        "interval90": [
+          -0.0014407444967834886,
+          -0.0008933983081348316
+        ]
+      }
+    },
+    {
+      "model": "pitcher_context+h2h",
+      "compared_with": "pitcher_context",
+      "family": {
+        "delta": -0.0007480032374775852,
+        "interval90": [
+          -0.0010554764518571453,
+          -0.00045196429478845494
+        ]
+      },
+      "exact": {
+        "delta": -0.0021193481216092895,
+        "interval90": [
+          -0.002756849588090977,
+          -0.0014392345329783509
+        ]
+      }
+    },
+    {
+      "model": "pitcher_context+tags",
+      "compared_with": "pitcher_context",
+      "family": {
+        "delta": -2.784076075783606e-05,
+        "interval90": [
+          -4.423331660523578e-05,
+          -1.1230451292077143e-05
+        ]
+      },
+      "exact": {
+        "delta": -7.360236102967925e-05,
+        "interval90": [
+          -0.00017073277244736743,
+          6.673430887606999e-06
+        ]
+      }
+    },
+    {
+      "model": "pitcher_context+catcher+pair+h2h+tags",
+      "compared_with": "pitcher_context+pair+h2h+tags",
+      "family": {
+        "delta": -8.774406571157493e-05,
+        "interval90": [
+          -0.0003034674562700266,
+          0.00011851722746322961
+        ]
+      },
+      "exact": {
+        "delta": 0.005140731111563058,
+        "interval90": [
+          0.004485773028031653,
+          0.005784802811680954
+        ]
+      }
+    },
+    {
+      "model": "pitcher_context+catcher+pair+h2h+tags",
+      "compared_with": "pitcher_context+catcher+h2h+tags",
+      "family": {
+        "delta": -0.0008017391792521677,
+        "interval90": [
+          -0.0009425148643490319,
+          -0.0006657511007532303
+        ]
+      },
+      "exact": {
+        "delta": -0.0020977252437134864,
+        "interval90": [
+          -0.002381911721054281,
+          -0.0018083518435750047
+        ]
+      }
+    },
+    {
+      "model": "pitcher_context+catcher+pair+h2h+tags",
+      "compared_with": "pitcher_context+catcher+pair+tags",
+      "family": {
+        "delta": -0.0008583045153559691,
+        "interval90": [
+          -0.0011736051175698758,
+          -0.0005586831645814809
+        ]
+      },
+      "exact": {
+        "delta": -0.002702222914677696,
+        "interval90": [
+          -0.003368699504775785,
+          -0.0020125955705485757
+        ]
+      }
+    },
+    {
+      "model": "pitcher_context+catcher+pair+h2h+tags",
+      "compared_with": "pitcher_context+catcher+pair+h2h",
+      "family": {
+        "delta": -2.4512628288111453e-05,
+        "interval90": [
+          -4.07949973268938e-05,
+          -8.649029275752424e-06
+        ]
+      },
+      "exact": {
+        "delta": -8.85182353747904e-05,
+        "interval90": [
+          -0.00017376099164268395,
+          -1.9292305280374257e-05
+        ]
+      }
+    },
+    {
+      "model": "pitcher_context+pair+h2h",
+      "compared_with": "pitcher_only",
+      "family": {
+        "delta": -0.055563772799442294,
+        "interval90": [
+          -0.05832089725088088,
+          -0.052717138014845094
+        ]
+      },
+      "exact": {
+        "delta": -0.10819905646652084,
+        "interval90": [
+          -0.11334685701285115,
+          -0.10264745640016353
+        ]
+      }
+    }
+  ],
+  "retrospective_2026": {
+    "frequency": {
+      "SP": {
+        "family": {
+          "rows": 403698,
+          "status": "ready",
+          "log_loss": 0.987241,
+          "brier": 0.589448,
+          "top1_accuracy": 0.549445,
+          "top2_accuracy": 0.839937,
+          "macro_recall": 0.25,
+          "ece_10": 0.006864,
+          "mean_confidence": 0.542582
+        },
+        "exact": {
+          "rows": 403698,
+          "status": "ready",
+          "log_loss": 2.000798,
+          "brier": 0.832229,
+          "top1_accuracy": 0.312491,
+          "top2_accuracy": 0.429135,
+          "macro_recall": 0.066667,
+          "ece_10": 0.007368,
+          "mean_confidence": 0.305123
+        }
+      },
+      "RP": {
+        "family": {
+          "rows": 309798,
+          "status": "ready",
+          "log_loss": 0.9668,
+          "brier": 0.573973,
+          "top1_accuracy": 0.560236,
+          "top2_accuracy": 0.871545,
+          "macro_recall": 0.25,
+          "ece_10": 0.017654,
+          "mean_confidence": 0.542582
+        },
+        "exact": {
+          "rows": 309798,
+          "status": "ready",
+          "log_loss": 1.981795,
+          "brier": 0.828977,
+          "top1_accuracy": 0.300673,
+          "top2_accuracy": 0.454725,
+          "macro_recall": 0.066667,
+          "ece_10": 0.00445,
+          "mean_confidence": 0.305123
+        }
+      },
+      "cold_pitcher": {
+        "family": {
+          "rows": 420,
+          "status": "ready",
+          "log_loss": 0.887883,
+          "brier": 0.46349,
+          "top1_accuracy": 0.759524,
+          "top2_accuracy": 0.945238,
+          "macro_recall": 0.25,
+          "ece_10": 0.216942,
+          "mean_confidence": 0.542582
+        },
+        "exact": {
+          "rows": 420,
+          "status": "ready",
+          "log_loss": 1.856918,
+          "brier": 0.752582,
+          "top1_accuracy": 0.5,
+          "top2_accuracy": 0.604762,
+          "macro_recall": 0.083333,
+          "ece_10": 0.194876,
+          "mean_confidence": 0.305124
+        }
+      },
+      "cold_candidates": {
+        "family": {
+          "rows": 3977,
+          "status": "ready",
+          "log_loss": 0.993878,
+          "brier": 0.564887,
+          "top1_accuracy": 0.582349,
+          "top2_accuracy": 0.876792,
+          "macro_recall": 0.25,
+          "ece_10": 0.039767,
+          "mean_confidence": 0.542582
+        },
+        "exact": {
+          "rows": 3977,
+          "status": "ready",
+          "log_loss": 2.021771,
+          "brier": 0.821273,
+          "top1_accuracy": 0.33392,
+          "top2_accuracy": 0.47473,
+          "macro_recall": 0.066667,
+          "ece_10": 0.028797,
+          "mean_confidence": 0.305123
+        }
+      },
+      "actual_outside_candidates": {
+        "family": {
+          "rows": 10785,
+          "status": "ready",
+          "log_loss": 1.107236,
+          "brier": 0.650111,
+          "top1_accuracy": 0.440334,
+          "top2_accuracy": 0.814928,
+          "macro_recall": 0.25,
+          "ece_10": 0.102248,
+          "mean_confidence": 0.542582
+        },
+        "exact": {
+          "rows": 10785,
+          "status": "ready",
+          "log_loss": 2.241815,
+          "brier": 0.890372,
+          "top1_accuracy": 0.177561,
+          "top2_accuracy": 0.329346,
+          "macro_recall": 0.066667,
+          "ece_10": 0.127562,
+          "mean_confidence": 0.305123
+        }
+      },
+      "overall": {
+        "family": {
+          "rows": 713496,
+          "status": "ready",
+          "log_loss": 0.978365,
+          "brier": 0.582729,
+          "top1_accuracy": 0.554131,
+          "top2_accuracy": 0.853661,
+          "macro_recall": 0.25,
+          "ece_10": 0.011549,
+          "mean_confidence": 0.542582
+        },
+        "exact": {
+          "rows": 713496,
+          "status": "ready",
+          "log_loss": 1.992547,
+          "brier": 0.830817,
+          "top1_accuracy": 0.30736,
+          "top2_accuracy": 0.440246,
+          "macro_recall": 0.066667,
+          "ece_10": 0.002236,
+          "mean_confidence": 0.305124
+        },
+        "conditional_exact_log_loss": 1.0141812562942505
+      }
+    },
+    "context": {
+      "SP": {
+        "family": {
+          "rows": 403698,
+          "status": "ready",
+          "log_loss": 0.954614,
+          "brier": 0.570804,
+          "top1_accuracy": 0.550689,
+          "top2_accuracy": 0.848008,
+          "macro_recall": 0.257234,
+          "ece_10": 0.01416,
+          "mean_confidence": 0.542769
+        },
+        "exact": {
+          "rows": 403698,
+          "status": "ready",
+          "log_loss": 1.954666,
+          "brier": 0.821597,
+          "top1_accuracy": 0.31238,
+          "top2_accuracy": 0.491001,
+          "macro_recall": 0.067009,
+          "ece_10": 0.000801,
+          "mean_confidence": 0.311977
+        }
+      },
+      "RP": {
+        "family": {
+          "rows": 309798,
+          "status": "ready",
+          "log_loss": 0.912697,
+          "brier": 0.546904,
+          "top1_accuracy": 0.568632,
+          "top2_accuracy": 0.888937,
+          "macro_recall": 0.313686,
+          "ece_10": 0.009719,
+          "mean_confidence": 0.561233
+        },
+        "exact": {
+          "rows": 309798,
+          "status": "ready",
+          "log_loss": 1.900961,
+          "brier": 0.813266,
+          "top1_accuracy": 0.302526,
+          "top2_accuracy": 0.511746,
+          "macro_recall": 0.095262,
+          "ece_10": 0.01102,
+          "mean_confidence": 0.313546
+        }
+      },
+      "cold_pitcher": {
+        "family": {
+          "rows": 420,
+          "status": "ready",
+          "log_loss": 0.827661,
+          "brier": 0.440824,
+          "top1_accuracy": 0.759524,
+          "top2_accuracy": 0.945238,
+          "macro_recall": 0.25,
+          "ece_10": 0.174188,
+          "mean_confidence": 0.585336
+        },
+        "exact": {
+          "rows": 420,
+          "status": "ready",
+          "log_loss": 1.783911,
+          "brier": 0.741083,
+          "top1_accuracy": 0.5,
+          "top2_accuracy": 0.669048,
+          "macro_recall": 0.083333,
+          "ece_10": 0.185308,
+          "mean_confidence": 0.314692
+        }
+      },
+      "cold_candidates": {
+        "family": {
+          "rows": 3977,
+          "status": "ready",
+          "log_loss": 0.91801,
+          "brier": 0.533526,
+          "top1_accuracy": 0.589138,
+          "top2_accuracy": 0.888358,
+          "macro_recall": 0.304333,
+          "ece_10": 0.044866,
+          "mean_confidence": 0.562454
+        },
+        "exact": {
+          "rows": 3977,
+          "status": "ready",
+          "log_loss": 1.925532,
+          "brier": 0.805987,
+          "top1_accuracy": 0.335429,
+          "top2_accuracy": 0.526276,
+          "macro_recall": 0.090866,
+          "ece_10": 0.024108,
+          "mean_confidence": 0.313721
+        }
+      },
+      "actual_outside_candidates": {
+        "family": {
+          "rows": 10785,
+          "status": "ready",
+          "log_loss": 1.057828,
+          "brier": 0.626105,
+          "top1_accuracy": 0.459342,
+          "top2_accuracy": 0.818544,
+          "macro_recall": 0.303306,
+          "ece_10": 0.092783,
+          "mean_confidence": 0.551948
+        },
+        "exact": {
+          "rows": 10785,
+          "status": "ready",
+          "log_loss": 2.175949,
+          "brier": 0.878803,
+          "top1_accuracy": 0.182939,
+          "top2_accuracy": 0.36764,
+          "macro_recall": 0.086577,
+          "ece_10": 0.126125,
+          "mean_confidence": 0.309064
+        }
+      },
+      "overall": {
+        "family": {
+          "rows": 713496,
+          "status": "ready",
+          "log_loss": 0.936414,
+          "brier": 0.560427,
+          "top1_accuracy": 0.55848,
+          "top2_accuracy": 0.865779,
+          "macro_recall": 0.296496,
+          "ece_10": 0.012232,
+          "mean_confidence": 0.550786
+        },
+        "exact": {
+          "rows": 713496,
+          "status": "ready",
+          "log_loss": 1.931347,
+          "brier": 0.81798,
+          "top1_accuracy": 0.308101,
+          "top2_accuracy": 0.500008,
+          "macro_recall": 0.092218,
+          "ece_10": 0.004763,
+          "mean_confidence": 0.312658
+        },
+        "conditional_exact_log_loss": 0.9949330687522888
+      }
+    },
+    "pitcher_only": {
+      "SP": {
+        "family": {
+          "rows": 403698,
+          "status": "ready",
+          "log_loss": 0.929793,
+          "brier": 0.562819,
+          "top1_accuracy": 0.551764,
+          "top2_accuracy": 0.862563,
+          "macro_recall": 0.265784,
+          "ece_10": 0.026223,
+          "mean_confidence": 0.577987
+        },
+        "exact": {
+          "rows": 403698,
+          "status": "ready",
+          "log_loss": 1.532426,
+          "brier": 0.748354,
+          "top1_accuracy": 0.359117,
+          "top2_accuracy": 0.605195,
+          "macro_recall": 0.176487,
+          "ece_10": 0.04082,
+          "mean_confidence": 0.399938
+        }
+      },
+      "RP": {
+        "family": {
+          "rows": 309798,
+          "status": "ready",
+          "log_loss": 0.839341,
+          "brier": 0.519069,
+          "top1_accuracy": 0.58675,
+          "top2_accuracy": 0.906236,
+          "macro_recall": 0.358027,
+          "ece_10": 0.019804,
+          "mean_confidence": 0.605633
+        },
+        "exact": {
+          "rows": 309798,
+          "status": "ready",
+          "log_loss": 1.316285,
+          "brier": 0.67672,
+          "top1_accuracy": 0.431155,
+          "top2_accuracy": 0.714443,
+          "macro_recall": 0.235072,
+          "ece_10": 0.017954,
+          "mean_confidence": 0.449104
+        }
+      },
+      "cold_pitcher": {
+        "family": {
+          "rows": 420,
+          "status": "ready",
+          "log_loss": 0.872081,
+          "brier": 0.426512,
+          "top1_accuracy": 0.759524,
+          "top2_accuracy": 0.945238,
+          "macro_recall": 0.25,
+          "ece_10": 0.152734,
+          "mean_confidence": 0.60679
+        },
+        "exact": {
+          "rows": 420,
+          "status": "ready",
+          "log_loss": 1.840719,
+          "brier": 0.725224,
+          "top1_accuracy": 0.5,
+          "top2_accuracy": 0.604762,
+          "macro_recall": 0.083333,
+          "ece_10": 0.116689,
+          "mean_confidence": 0.383311
+        }
+      },
+      "cold_candidates": {
+        "family": {
+          "rows": 3977,
+          "status": "ready",
+          "log_loss": 0.942655,
+          "brier": 0.550912,
+          "top1_accuracy": 0.582349,
+          "top2_accuracy": 0.876792,
+          "macro_recall": 0.25,
+          "ece_10": 0.049666,
+          "mean_confidence": 0.608729
+        },
+        "exact": {
+          "rows": 3977,
+          "status": "ready",
+          "log_loss": 1.840093,
+          "brier": 0.794029,
+          "top1_accuracy": 0.33392,
+          "top2_accuracy": 0.545135,
+          "macro_recall": 0.066667,
+          "ece_10": 0.070736,
+          "mean_confidence": 0.380602
+        }
+      },
+      "actual_outside_candidates": {
+        "family": {
+          "rows": 10785,
+          "status": "ready",
+          "log_loss": 1.224073,
+          "brier": 0.709852,
+          "top1_accuracy": 0.433287,
+          "top2_accuracy": 0.783681,
+          "macro_recall": 0.246655,
+          "ece_10": 0.17536,
+          "mean_confidence": 0.608647
+        },
+        "exact": {
+          "rows": 10785,
+          "status": "ready",
+          "log_loss": 2.534153,
+          "brier": 0.978822,
+          "top1_accuracy": 0.157255,
+          "top2_accuracy": 0.291887,
+          "macro_recall": 0.059043,
+          "ece_10": 0.239305,
+          "mean_confidence": 0.39656
+        }
+      },
+      "overall": {
+        "family": {
+          "rows": 713496,
+          "status": "ready",
+          "log_loss": 0.890519,
+          "brier": 0.543823,
+          "top1_accuracy": 0.566955,
+          "top2_accuracy": 0.881526,
+          "macro_recall": 0.332942,
+          "ece_10": 0.023036,
+          "mean_confidence": 0.589991
+        },
+        "exact": {
+          "rows": 713496,
+          "status": "ready",
+          "log_loss": 1.438579,
+          "brier": 0.71725,
+          "top1_accuracy": 0.390396,
+          "top2_accuracy": 0.65263,
+          "macro_recall": 0.22442,
+          "ece_10": 0.030889,
+          "mean_confidence": 0.421285
+        },
+        "conditional_exact_log_loss": 0.5480594038963318
+      }
+    },
+    "pitcher_context": {
+      "SP": {
+        "family": {
+          "rows": 403698,
+          "status": "ready",
+          "log_loss": 0.884414,
+          "brier": 0.539645,
+          "top1_accuracy": 0.563998,
+          "top2_accuracy": 0.879155,
+          "macro_recall": 0.316371,
+          "ece_10": 0.012827,
+          "mean_confidence": 0.576826
+        },
+        "exact": {
+          "rows": 403698,
+          "status": "ready",
+          "log_loss": 1.43907,
+          "brier": 0.717706,
+          "top1_accuracy": 0.39047,
+          "top2_accuracy": 0.654645,
+          "macro_recall": 0.248174,
+          "ece_10": 0.027227,
+          "mean_confidence": 0.417697
+        }
+      },
+      "RP": {
+        "family": {
+          "rows": 309798,
+          "status": "ready",
+          "log_loss": 0.787961,
+          "brier": 0.492646,
+          "top1_accuracy": 0.604242,
+          "top2_accuracy": 0.924122,
+          "macro_recall": 0.463082,
+          "ece_10": 0.01059,
+          "mean_confidence": 0.611968
+        },
+        "exact": {
+          "rows": 309798,
+          "status": "ready",
+          "log_loss": 1.22238,
+          "brier": 0.642405,
+          "top1_accuracy": 0.468111,
+          "top2_accuracy": 0.758623,
+          "macro_recall": 0.331597,
+          "ece_10": 0.003457,
+          "mean_confidence": 0.471016
+        }
+      },
+      "cold_pitcher": {
+        "family": {
+          "rows": 420,
+          "status": "ready",
+          "log_loss": 0.813025,
+          "brier": 0.417807,
+          "top1_accuracy": 0.759524,
+          "top2_accuracy": 0.945238,
+          "macro_recall": 0.25,
+          "ece_10": 0.12918,
+          "mean_confidence": 0.630344
+        },
+        "exact": {
+          "rows": 420,
+          "status": "ready",
+          "log_loss": 1.765692,
+          "brier": 0.722545,
+          "top1_accuracy": 0.5,
+          "top2_accuracy": 0.669048,
+          "macro_recall": 0.083333,
+          "ece_10": 0.135134,
+          "mean_confidence": 0.364866
+        }
+      },
+      "cold_candidates": {
+        "family": {
+          "rows": 3977,
+          "status": "ready",
+          "log_loss": 0.887477,
+          "brier": 0.523431,
+          "top1_accuracy": 0.597435,
+          "top2_accuracy": 0.889364,
+          "macro_recall": 0.341378,
+          "ece_10": 0.040564,
+          "mean_confidence": 0.601875
+        },
+        "exact": {
+          "rows": 3977,
+          "status": "ready",
+          "log_loss": 1.77846,
+          "brier": 0.780042,
+          "top1_accuracy": 0.346744,
+          "top2_accuracy": 0.557958,
+          "macro_recall": 0.099674,
+          "ece_10": 0.030713,
+          "mean_confidence": 0.359821
+        }
+      },
+      "actual_outside_candidates": {
+        "family": {
+          "rows": 10785,
+          "status": "ready",
+          "log_loss": 1.178251,
+          "brier": 0.682001,
+          "top1_accuracy": 0.43783,
+          "top2_accuracy": 0.793417,
+          "macro_recall": 0.295082,
+          "ece_10": 0.159284,
+          "mean_confidence": 0.597093
+        },
+        "exact": {
+          "rows": 10785,
+          "status": "ready",
+          "log_loss": 2.499787,
+          "brier": 0.960578,
+          "top1_accuracy": 0.159852,
+          "top2_accuracy": 0.30765,
+          "macro_recall": 0.074474,
+          "ece_10": 0.220664,
+          "mean_confidence": 0.380478
+        }
+      },
+      "overall": {
+        "family": {
+          "rows": 713496,
+          "status": "ready",
+          "log_loss": 0.842535,
+          "brier": 0.519238,
+          "top1_accuracy": 0.581472,
+          "top2_accuracy": 0.898679,
+          "macro_recall": 0.429208,
+          "ece_10": 0.010974,
+          "mean_confidence": 0.592084
+        },
+        "exact": {
+          "rows": 713496,
+          "status": "ready",
+          "log_loss": 1.344984,
+          "brier": 0.685011,
+          "top1_accuracy": 0.424182,
+          "top2_accuracy": 0.699792,
+          "macro_recall": 0.314193,
+          "ece_10": 0.016703,
+          "mean_confidence": 0.440848
+        },
+        "conditional_exact_log_loss": 0.502449095249176
+      }
+    },
+    "pitcher_context+catcher": {
+      "SP": {
+        "family": {
+          "rows": 403698,
+          "status": "ready",
+          "log_loss": 0.884163,
+          "brier": 0.539505,
+          "top1_accuracy": 0.564598,
+          "top2_accuracy": 0.879417,
+          "macro_recall": 0.3239,
+          "ece_10": 0.018466,
+          "mean_confidence": 0.583064
+        },
+        "exact": {
+          "rows": 403698,
+          "status": "ready",
+          "log_loss": 1.441424,
+          "brier": 0.717991,
+          "top1_accuracy": 0.391055,
+          "top2_accuracy": 0.655262,
+          "macro_recall": 0.245256,
+          "ece_10": 0.033071,
+          "mean_confidence": 0.424126
+        }
+      },
+      "RP": {
+        "family": {
+          "rows": 309798,
+          "status": "ready",
+          "log_loss": 0.787809,
+          "brier": 0.492454,
+          "top1_accuracy": 0.604374,
+          "top2_accuracy": 0.924264,
+          "macro_recall": 0.463702,
+          "ece_10": 0.013519,
+          "mean_confidence": 0.616796
+        },
+        "exact": {
+          "rows": 309798,
+          "status": "ready",
+          "log_loss": 1.225029,
+          "brier": 0.642527,
+          "top1_accuracy": 0.468315,
+          "top2_accuracy": 0.758685,
+          "macro_recall": 0.325297,
+          "ece_10": 0.007701,
+          "mean_confidence": 0.47595
+        }
+      },
+      "cold_pitcher": {
+        "family": {
+          "rows": 420,
+          "status": "ready",
+          "log_loss": 0.806021,
+          "brier": 0.40877,
+          "top1_accuracy": 0.759524,
+          "top2_accuracy": 0.945238,
+          "macro_recall": 0.25,
+          "ece_10": 0.111617,
+          "mean_confidence": 0.647907
+        },
+        "exact": {
+          "rows": 420,
+          "status": "ready",
+          "log_loss": 1.759923,
+          "brier": 0.716045,
+          "top1_accuracy": 0.502381,
+          "top2_accuracy": 0.664286,
+          "macro_recall": 0.084507,
+          "ece_10": 0.120435,
+          "mean_confidence": 0.381946
+        }
+      },
+      "cold_candidates": {
+        "family": {
+          "rows": 3977,
+          "status": "ready",
+          "log_loss": 0.887626,
+          "brier": 0.522962,
+          "top1_accuracy": 0.598441,
+          "top2_accuracy": 0.889112,
+          "macro_recall": 0.340462,
+          "ece_10": 0.031447,
+          "mean_confidence": 0.61124
+        },
+        "exact": {
+          "rows": 3977,
+          "status": "ready",
+          "log_loss": 1.779674,
+          "brier": 0.780298,
+          "top1_accuracy": 0.345487,
+          "top2_accuracy": 0.552929,
+          "macro_recall": 0.098742,
+          "ece_10": 0.042007,
+          "mean_confidence": 0.371838
+        }
+      },
+      "actual_outside_candidates": {
+        "family": {
+          "rows": 10785,
+          "status": "ready",
+          "log_loss": 1.182281,
+          "brier": 0.685181,
+          "top1_accuracy": 0.438758,
+          "top2_accuracy": 0.79351,
+          "macro_recall": 0.295338,
+          "ece_10": 0.166699,
+          "mean_confidence": 0.605457
+        },
+        "exact": {
+          "rows": 10785,
+          "status": "ready",
+          "log_loss": 2.48616,
+          "brier": 0.96498,
+          "top1_accuracy": 0.160315,
+          "top2_accuracy": 0.307371,
+          "macro_recall": 0.074606,
+          "ece_10": 0.230598,
+          "mean_confidence": 0.390914
+        }
+      },
+      "overall": {
+        "family": {
+          "rows": 713496,
+          "status": "ready",
+          "log_loss": 0.842326,
+          "brier": 0.519076,
+          "top1_accuracy": 0.581869,
+          "top2_accuracy": 0.898889,
+          "macro_recall": 0.430541,
+          "ece_10": 0.016014,
+          "mean_confidence": 0.59771
+        },
+        "exact": {
+          "rows": 713496,
+          "status": "ready",
+          "log_loss": 1.347466,
+          "brier": 0.685225,
+          "top1_accuracy": 0.424601,
+          "top2_accuracy": 0.700168,
+          "macro_recall": 0.309192,
+          "ece_10": 0.022056,
+          "mean_confidence": 0.446628
+        },
+        "conditional_exact_log_loss": 0.5051400661468506
+      }
+    },
+    "pitcher_context+pair": {
+      "SP": {
+        "family": {
+          "rows": 403698,
+          "status": "ready",
+          "log_loss": 0.88343,
+          "brier": 0.538991,
+          "top1_accuracy": 0.564566,
+          "top2_accuracy": 0.879113,
+          "macro_recall": 0.320458,
+          "ece_10": 0.012935,
+          "mean_confidence": 0.5775
+        },
+        "exact": {
+          "rows": 403698,
+          "status": "ready",
+          "log_loss": 1.437901,
+          "brier": 0.716992,
+          "top1_accuracy": 0.391092,
+          "top2_accuracy": 0.655584,
+          "macro_recall": 0.250051,
+          "ece_10": 0.027333,
+          "mean_confidence": 0.418425
+        }
+      },
+      "RP": {
+        "family": {
+          "rows": 309798,
+          "status": "ready",
+          "log_loss": 0.78748,
+          "brier": 0.492286,
+          "top1_accuracy": 0.604549,
+          "top2_accuracy": 0.92416,
+          "macro_recall": 0.463332,
+          "ece_10": 0.010315,
+          "mean_confidence": 0.611423
+        },
+        "exact": {
+          "rows": 309798,
+          "status": "ready",
+          "log_loss": 1.221852,
+          "brier": 0.641979,
+          "top1_accuracy": 0.468366,
+          "top2_accuracy": 0.759133,
+          "macro_recall": 0.332208,
+          "ece_10": 0.002927,
+          "mean_confidence": 0.470197
+        }
+      },
+      "cold_pitcher": {
+        "family": {
+          "rows": 420,
+          "status": "ready",
+          "log_loss": 0.813436,
+          "brier": 0.418663,
+          "top1_accuracy": 0.759524,
+          "top2_accuracy": 0.945238,
+          "macro_recall": 0.25,
+          "ece_10": 0.131078,
+          "mean_confidence": 0.628445
+        },
+        "exact": {
+          "rows": 420,
+          "status": "ready",
+          "log_loss": 1.765995,
+          "brier": 0.723244,
+          "top1_accuracy": 0.5,
+          "top2_accuracy": 0.669048,
+          "macro_recall": 0.083333,
+          "ece_10": 0.13734,
+          "mean_confidence": 0.36266
+        }
+      },
+      "cold_candidates": {
+        "family": {
+          "rows": 3977,
+          "status": "ready",
+          "log_loss": 0.887363,
+          "brier": 0.523429,
+          "top1_accuracy": 0.597687,
+          "top2_accuracy": 0.889364,
+          "macro_recall": 0.341591,
+          "ece_10": 0.042153,
+          "mean_confidence": 0.600307
+        },
+        "exact": {
+          "rows": 3977,
+          "status": "ready",
+          "log_loss": 1.778453,
+          "brier": 0.780019,
+          "top1_accuracy": 0.346744,
+          "top2_accuracy": 0.557958,
+          "macro_recall": 0.099674,
+          "ece_10": 0.028784,
+          "mean_confidence": 0.357776
+        }
+      },
+      "actual_outside_candidates": {
+        "family": {
+          "rows": 10785,
+          "status": "ready",
+          "log_loss": 1.175979,
+          "brier": 0.681071,
+          "top1_accuracy": 0.43783,
+          "top2_accuracy": 0.79388,
+          "macro_recall": 0.2951,
+          "ece_10": 0.158449,
+          "mean_confidence": 0.595659
+        },
+        "exact": {
+          "rows": 10785,
+          "status": "ready",
+          "log_loss": 2.495591,
+          "brier": 0.959403,
+          "top1_accuracy": 0.159852,
+          "top2_accuracy": 0.307835,
+          "macro_recall": 0.074474,
+          "ece_10": 0.218776,
+          "mean_confidence": 0.378589
+        }
+      },
+      "overall": {
+        "family": {
+          "rows": 713496,
+          "status": "ready",
+          "log_loss": 0.841769,
+          "brier": 0.518712,
+          "top1_accuracy": 0.581926,
+          "top2_accuracy": 0.898672,
+          "macro_recall": 0.430271,
+          "ece_10": 0.010713,
+          "mean_confidence": 0.592229
+        },
+        "exact": {
+          "rows": 713496,
+          "status": "ready",
+          "log_loss": 1.344093,
+          "brier": 0.684422,
+          "top1_accuracy": 0.424644,
+          "top2_accuracy": 0.700545,
+          "macro_recall": 0.315475,
+          "ece_10": 0.016294,
+          "mean_confidence": 0.440904
+        },
+        "conditional_exact_log_loss": 0.5023245811462402
+      }
+    },
+    "pitcher_context+h2h": {
+      "SP": {
+        "family": {
+          "rows": 403698,
+          "status": "ready",
+          "log_loss": 0.88418,
+          "brier": 0.539505,
+          "top1_accuracy": 0.564375,
+          "top2_accuracy": 0.879108,
+          "macro_recall": 0.315523,
+          "ece_10": 0.011637,
+          "mean_confidence": 0.576012
+        },
+        "exact": {
+          "rows": 403698,
+          "status": "ready",
+          "log_loss": 1.438717,
+          "brier": 0.717378,
+          "top1_accuracy": 0.391268,
+          "top2_accuracy": 0.655438,
+          "macro_recall": 0.248776,
+          "ece_10": 0.025584,
+          "mean_confidence": 0.416852
+        }
+      },
+      "RP": {
+        "family": {
+          "rows": 309798,
+          "status": "ready",
+          "log_loss": 0.787281,
+          "brier": 0.492386,
+          "top1_accuracy": 0.604174,
+          "top2_accuracy": 0.924286,
+          "macro_recall": 0.462715,
+          "ece_10": 0.01056,
+          "mean_confidence": 0.611675
+        },
+        "exact": {
+          "rows": 309798,
+          "status": "ready",
+          "log_loss": 1.220224,
+          "brier": 0.641764,
+          "top1_accuracy": 0.468818,
+          "top2_accuracy": 0.759266,
+          "macro_recall": 0.331828,
+          "ece_10": 0.003463,
+          "mean_confidence": 0.470956
+        }
+      },
+      "cold_pitcher": {
+        "family": {
+          "rows": 420,
+          "status": "ready",
+          "log_loss": 0.813826,
+          "brier": 0.41784,
+          "top1_accuracy": 0.759524,
+          "top2_accuracy": 0.942857,
+          "macro_recall": 0.25,
+          "ece_10": 0.129608,
+          "mean_confidence": 0.629916
+        },
+        "exact": {
+          "rows": 420,
+          "status": "ready",
+          "log_loss": 1.759416,
+          "brier": 0.720359,
+          "top1_accuracy": 0.5,
+          "top2_accuracy": 0.669048,
+          "macro_recall": 0.083333,
+          "ece_10": 0.136904,
+          "mean_confidence": 0.364305
+        }
+      },
+      "cold_candidates": {
+        "family": {
+          "rows": 3977,
+          "status": "ready",
+          "log_loss": 0.886758,
+          "brier": 0.523051,
+          "top1_accuracy": 0.597938,
+          "top2_accuracy": 0.889364,
+          "macro_recall": 0.34191,
+          "ece_10": 0.038142,
+          "mean_confidence": 0.601702
+        },
+        "exact": {
+          "rows": 3977,
+          "status": "ready",
+          "log_loss": 1.771538,
+          "brier": 0.778269,
+          "top1_accuracy": 0.350767,
+          "top2_accuracy": 0.560473,
+          "macro_recall": 0.10142,
+          "ece_10": 0.028751,
+          "mean_confidence": 0.35942
+        }
+      },
+      "actual_outside_candidates": {
+        "family": {
+          "rows": 10785,
+          "status": "ready",
+          "log_loss": 1.177856,
+          "brier": 0.681801,
+          "top1_accuracy": 0.437367,
+          "top2_accuracy": 0.793695,
+          "macro_recall": 0.294908,
+          "ece_10": 0.159656,
+          "mean_confidence": 0.597023
+        },
+        "exact": {
+          "rows": 10785,
+          "status": "ready",
+          "log_loss": 2.495785,
+          "brier": 0.959356,
+          "top1_accuracy": 0.161521,
+          "top2_accuracy": 0.310246,
+          "macro_recall": 0.075226,
+          "ece_10": 0.218861,
+          "mean_confidence": 0.380343
+        }
+      },
+      "overall": {
+        "family": {
+          "rows": 713496,
+          "status": "ready",
+          "log_loss": 0.842107,
+          "brier": 0.519046,
+          "top1_accuracy": 0.581656,
+          "top2_accuracy": 0.898724,
+          "macro_recall": 0.428519,
+          "ece_10": 0.010292,
+          "mean_confidence": 0.591497
+        },
+        "exact": {
+          "rows": 713496,
+          "status": "ready",
+          "log_loss": 1.343848,
+          "brier": 0.684546,
+          "top1_accuracy": 0.42494,
+          "top2_accuracy": 0.70052,
+          "macro_recall": 0.314777,
+          "ece_10": 0.015436,
+          "mean_confidence": 0.440344
+        },
+        "conditional_exact_log_loss": 0.5017414093017578
+      }
+    },
+    "pitcher_context+tags": {
+      "SP": {
+        "family": {
+          "rows": 403698,
+          "status": "ready",
+          "log_loss": 0.884389,
+          "brier": 0.539627,
+          "top1_accuracy": 0.564003,
+          "top2_accuracy": 0.879219,
+          "macro_recall": 0.316384,
+          "ece_10": 0.012828,
+          "mean_confidence": 0.576832
+        },
+        "exact": {
+          "rows": 403698,
+          "status": "ready",
+          "log_loss": 1.43901,
+          "brier": 0.717691,
+          "top1_accuracy": 0.390497,
+          "top2_accuracy": 0.654596,
+          "macro_recall": 0.248908,
+          "ece_10": 0.027148,
+          "mean_confidence": 0.417646
+        }
+      },
+      "RP": {
+        "family": {
+          "rows": 309798,
+          "status": "ready",
+          "log_loss": 0.787903,
+          "brier": 0.492601,
+          "top1_accuracy": 0.604281,
+          "top2_accuracy": 0.92417,
+          "macro_recall": 0.463973,
+          "ece_10": 0.010616,
+          "mean_confidence": 0.611967
+        },
+        "exact": {
+          "rows": 309798,
+          "status": "ready",
+          "log_loss": 1.222179,
+          "brier": 0.642326,
+          "top1_accuracy": 0.468208,
+          "top2_accuracy": 0.75862,
+          "macro_recall": 0.332324,
+          "ece_10": 0.003604,
+          "mean_confidence": 0.471015
+        }
+      },
+      "cold_pitcher": {
+        "family": {
+          "rows": 420,
+          "status": "ready",
+          "log_loss": 0.809784,
+          "brier": 0.41755,
+          "top1_accuracy": 0.759524,
+          "top2_accuracy": 0.945238,
+          "macro_recall": 0.25,
+          "ece_10": 0.128151,
+          "mean_confidence": 0.631372
+        },
+        "exact": {
+          "rows": 420,
+          "status": "ready",
+          "log_loss": 1.764252,
+          "brier": 0.722445,
+          "top1_accuracy": 0.5,
+          "top2_accuracy": 0.669048,
+          "macro_recall": 0.083333,
+          "ece_10": 0.136446,
+          "mean_confidence": 0.363554
+        }
+      },
+      "cold_candidates": {
+        "family": {
+          "rows": 3977,
+          "status": "ready",
+          "log_loss": 0.886192,
+          "brier": 0.522778,
+          "top1_accuracy": 0.597184,
+          "top2_accuracy": 0.889364,
+          "macro_recall": 0.340953,
+          "ece_10": 0.042376,
+          "mean_confidence": 0.601337
+        },
+        "exact": {
+          "rows": 3977,
+          "status": "ready",
+          "log_loss": 1.775954,
+          "brier": 0.779364,
+          "top1_accuracy": 0.349258,
+          "top2_accuracy": 0.556701,
+          "macro_recall": 0.100426,
+          "ece_10": 0.026493,
+          "mean_confidence": 0.358318
+        }
+      },
+      "actual_outside_candidates": {
+        "family": {
+          "rows": 10785,
+          "status": "ready",
+          "log_loss": 1.176912,
+          "brier": 0.681606,
+          "top1_accuracy": 0.437923,
+          "top2_accuracy": 0.793602,
+          "macro_recall": 0.295205,
+          "ece_10": 0.159075,
+          "mean_confidence": 0.596715
+        },
+        "exact": {
+          "rows": 10785,
+          "status": "ready",
+          "log_loss": 2.498159,
+          "brier": 0.959958,
+          "top1_accuracy": 0.160964,
+          "top2_accuracy": 0.306815,
+          "macro_recall": 0.074908,
+          "ece_10": 0.218493,
+          "mean_confidence": 0.379419
+        }
+      },
+      "overall": {
+        "family": {
+          "rows": 713496,
+          "status": "ready",
+          "log_loss": 0.842495,
+          "brier": 0.519209,
+          "top1_accuracy": 0.581492,
+          "top2_accuracy": 0.898737,
+          "macro_recall": 0.429982,
+          "ece_10": 0.010957,
+          "mean_confidence": 0.592088
+        },
+        "exact": {
+          "rows": 713496,
+          "status": "ready",
+          "log_loss": 1.344863,
+          "brier": 0.684968,
+          "top1_accuracy": 0.424239,
+          "top2_accuracy": 0.699763,
+          "macro_recall": 0.315126,
+          "ece_10": 0.016612,
+          "mean_confidence": 0.440818
+        },
+        "conditional_exact_log_loss": 0.5023677349090576
+      }
+    },
+    "pitcher_context+pair+h2h": {
+      "SP": {
+        "family": {
+          "rows": 403698,
+          "status": "ready",
+          "log_loss": 0.88318,
+          "brier": 0.538839,
+          "top1_accuracy": 0.564947,
+          "top2_accuracy": 0.879142,
+          "macro_recall": 0.319376,
+          "ece_10": 0.011646,
+          "mean_confidence": 0.576593
+        },
+        "exact": {
+          "rows": 403698,
+          "status": "ready",
+          "log_loss": 1.437466,
+          "brier": 0.716639,
+          "top1_accuracy": 0.392103,
+          "top2_accuracy": 0.656379,
+          "macro_recall": 0.250439,
+          "ece_10": 0.025343,
+          "mean_confidence": 0.417445
+        }
+      },
+      "RP": {
+        "family": {
+          "rows": 309798,
+          "status": "ready",
+          "log_loss": 0.786803,
+          "brier": 0.492031,
+          "top1_accuracy": 0.604523,
+          "top2_accuracy": 0.924393,
+          "macro_recall": 0.462963,
+          "ece_10": 0.010244,
+          "mean_confidence": 0.611179
+        },
+        "exact": {
+          "rows": 309798,
+          "status": "ready",
+          "log_loss": 1.21967,
+          "brier": 0.641342,
+          "top1_accuracy": 0.469086,
+          "top2_accuracy": 0.759856,
+          "macro_recall": 0.333092,
+          "ece_10": 0.003018,
+          "mean_confidence": 0.470216
+        }
+      },
+      "cold_pitcher": {
+        "family": {
+          "rows": 420,
+          "status": "ready",
+          "log_loss": 0.814199,
+          "brier": 0.418639,
+          "top1_accuracy": 0.759524,
+          "top2_accuracy": 0.942857,
+          "macro_recall": 0.25,
+          "ece_10": 0.131372,
+          "mean_confidence": 0.628152
+        },
+        "exact": {
+          "rows": 420,
+          "status": "ready",
+          "log_loss": 1.759734,
+          "brier": 0.721031,
+          "top1_accuracy": 0.5,
+          "top2_accuracy": 0.669048,
+          "macro_recall": 0.083333,
+          "ece_10": 0.138947,
+          "mean_confidence": 0.362257
+        }
+      },
+      "cold_candidates": {
+        "family": {
+          "rows": 3977,
+          "status": "ready",
+          "log_loss": 0.886658,
+          "brier": 0.523052,
+          "top1_accuracy": 0.59819,
+          "top2_accuracy": 0.889364,
+          "macro_recall": 0.342124,
+          "ece_10": 0.039921,
+          "mean_confidence": 0.600246
+        },
+        "exact": {
+          "rows": 3977,
+          "status": "ready",
+          "log_loss": 1.771569,
+          "brier": 0.778259,
+          "top1_accuracy": 0.350767,
+          "top2_accuracy": 0.560473,
+          "macro_recall": 0.10142,
+          "ece_10": 0.026901,
+          "mean_confidence": 0.35752
+        }
+      },
+      "actual_outside_candidates": {
+        "family": {
+          "rows": 10785,
+          "status": "ready",
+          "log_loss": 1.175727,
+          "brier": 0.680928,
+          "top1_accuracy": 0.437367,
+          "top2_accuracy": 0.793973,
+          "macro_recall": 0.294926,
+          "ece_10": 0.158649,
+          "mean_confidence": 0.595686
+        },
+        "exact": {
+          "rows": 10785,
+          "status": "ready",
+          "log_loss": 2.491982,
+          "brier": 0.958264,
+          "top1_accuracy": 0.161521,
+          "top2_accuracy": 0.310431,
+          "macro_recall": 0.075226,
+          "ece_10": 0.217115,
+          "mean_confidence": 0.378597
+        }
+      },
+      "overall": {
+        "family": {
+          "rows": 713496,
+          "status": "ready",
+          "log_loss": 0.841334,
+          "brier": 0.518515,
+          "top1_accuracy": 0.582131,
+          "top2_accuracy": 0.89879,
+          "macro_recall": 0.429443,
+          "ece_10": 0.010225,
+          "mean_confidence": 0.59161
+        },
+        "exact": {
+          "rows": 713496,
+          "status": "ready",
+          "log_loss": 1.342899,
+          "brier": 0.683945,
+          "top1_accuracy": 0.425529,
+          "top2_accuracy": 0.701309,
+          "macro_recall": 0.316102,
+          "ece_10": 0.014859,
+          "mean_confidence": 0.440358
+        },
+        "conditional_exact_log_loss": 0.5015655159950256
+      }
+    }
+  },
+  "retrospective_ablations": [
+    {
+      "model": "pitcher_context",
+      "compared_with": "pitcher_only",
+      "family": {
+        "delta": -0.047984565515987926,
+        "interval90": [
+          -0.05004624953626297,
+          -0.04584268450343161
+        ]
+      },
+      "exact": {
+        "delta": -0.0935949205842793,
+        "interval90": [
+          -0.0980735371914217,
+          -0.08942484609098555
+        ]
+      }
+    },
+    {
+      "model": "pitcher_context+catcher",
+      "compared_with": "pitcher_context",
+      "family": {
+        "delta": -0.00020853074438724722,
+        "interval90": [
+          -0.00033632485512337536,
+          -9.407679998820148e-05
+        ]
+      },
+      "exact": {
+        "delta": 0.0024824430267200753,
+        "interval90": [
+          0.0021063839546263795,
+          0.0028478844543888696
+        ]
+      }
+    },
+    {
+      "model": "pitcher_context+pair",
+      "compared_with": "pitcher_context",
+      "family": {
+        "delta": -0.0007659114647679428,
+        "interval90": [
+          -0.0008591245824936504,
+          -0.0006744751778419763
+        ]
+      },
+      "exact": {
+        "delta": -0.0008904498582869278,
+        "interval90": [
+          -0.0010395094341221322,
+          -0.0007477823475605646
+        ]
+      }
+    },
+    {
+      "model": "pitcher_context+h2h",
+      "compared_with": "pitcher_context",
+      "family": {
+        "delta": -0.00042778096487093516,
+        "interval90": [
+          -0.0005901637971378491,
+          -0.0002740201769356118
+        ]
+      },
+      "exact": {
+        "delta": -0.0011354211777036514,
+        "interval90": [
+          -0.0014872077831922872,
+          -0.0008349668656860256
+        ]
+      }
+    },
+    {
+      "model": "pitcher_context+tags",
+      "compared_with": "pitcher_context",
+      "family": {
+        "delta": -3.940300439703738e-05,
+        "interval90": [
+          -5.572784982100699e-05,
+          -2.3992048999607604e-05
+        ]
+      },
+      "exact": {
+        "delta": -0.00012069359736702883,
+        "interval90": [
+          -0.00019566566765867276,
+          -5.3318300140244655e-05
+        ]
+      }
+    },
+    {
+      "model": "pitcher_context+pair+h2h",
+      "compared_with": "pitcher_only",
+      "family": {
+        "delta": -0.04918540594016049,
+        "interval90": [
+          -0.051291713334569576,
+          -0.047033729590355886
+        ]
+      },
+      "exact": {
+        "delta": -0.09567933534496943,
+        "interval90": [
+          -0.10022045334997261,
+          -0.09141765293599115
+        ]
+      }
+    }
+  ],
+  "predictions_2026": {
+    "path": "predictions_2026.parquet",
+    "rows": 713496,
+    "sha256": "6588f6faa30a71e6e3598ccfe754fb1b1376660980ce517f9f629a767109d4d2",
+    "max_probability_sum_error": 2.980232238769531e-07
+  },
+  "evidence_sha256": "295a06863d69ea2866886dffd66a32bbef8a124efba9c98fbe02d8f623095a2b"
+}

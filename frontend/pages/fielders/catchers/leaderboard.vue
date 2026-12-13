@@ -4,23 +4,33 @@ import type {
   CatcherDescriptivePairedDuoResponse,
   CatcherDescriptivePairedDuoRow,
   CatcherDescriptiveRow,
+  CatcherPitchChoiceResponse,
+  CatcherPitchChoiceRow,
   TablePayload
 } from '~/types/api'
 import { performanceColorStyle } from '~/utils/performanceColor'
 
-type LeaderboardView = 'catchers' | 'pairs'
+type LeaderboardView = 'catchers' | 'pairs' | 'calling'
 type MetricRow = CatcherDescriptiveRow | CatcherDescriptivePairedDuoRow
 
 const api = useApi()
 const route = useRoute()
-const activeView = ref<LeaderboardView>(route.query.view === 'pairs' ? 'pairs' : 'catchers')
+const activeView = ref<LeaderboardView>(route.query.view === 'calling' ? 'calling' : route.query.view === 'pairs' ? 'pairs' : 'catchers')
+const leaderboardDescription = computed(() => activeView.value === 'calling'
+  ? '比較捕手在場球次的球種可預測性，以及投捕搭配歷史帶來的額外預測增益。'
+  : "Raw catcher results and full-season pitcher-mix baselines. Positive cSaveRun means fewer observed runs than the catcher's weighted pitcher mix allowed; it remains an association, not causal catcher value.")
 const requestedYear = Number(route.query.year)
-const year = ref([2021, 2022, 2023, 2024, 2025, 2026].includes(requestedYear) ? requestedYear : 2021)
+const year = ref([2021, 2022, 2023, 2024, 2025, 2026].includes(requestedYear) ? requestedYear : activeView.value === 'calling' ? 2026 : 2021)
 const minimumCatcherIp = ref(300)
 const minimumPairIp = ref(40)
 const team = ref('All')
 const search = ref('')
 const onlyRankingEligible = ref(true)
+const onlyCallingQualified = ref(true)
+const callingData = shallowRef<CatcherPitchChoiceResponse | null>(null)
+const callingLoading = ref(false)
+const callingError = ref('')
+let callingRequest: AbortController | undefined
 const displayMode = ref<'actual' | 'percentile'>('actual')
 const heatmapEnabled = ref(true)
 const pairData = ref<CatcherDescriptivePairedDuoResponse | null>(null)
@@ -63,11 +73,35 @@ async function loadPairData() {
 
 if (activeView.value === 'pairs') await loadPairData()
 
+async function loadCallingData() {
+  callingRequest?.abort()
+  callingRequest = new AbortController()
+  const { signal } = callingRequest
+  const requestedYear = year.value
+  callingData.value = null
+  callingError.value = ''
+  callingLoading.value = true
+  try {
+    const result = await api.catcherPitchChoiceLeaderboard(requestedYear, signal)
+    if (!signal.aborted && requestedYear === year.value) callingData.value = result
+  } catch {
+    if (!signal.aborted) callingError.value = '配球回測摘要暫時無法讀取。'
+  } finally {
+    if (!signal.aborted) callingLoading.value = false
+  }
+}
+if (activeView.value === 'calling') await loadCallingData()
+onBeforeUnmount(() => callingRequest?.abort())
+
 function selectView(view: LeaderboardView) {
   activeView.value = view
   team.value = 'All'
   search.value = ''
   if (view === 'pairs' && pairDataYear.value !== year.value) void loadPairData()
+  if (view === 'calling') {
+    if (year.value !== 2026) year.value = 2026
+    else if (callingData.value?.year !== year.value) void loadCallingData()
+  }
 }
 
 const pairQualifiedRows = computed(() => {
@@ -77,10 +111,12 @@ const pairQualifiedRows = computed(() => {
     .map((row, index) => ({ ...row, rank: index + 1 }))
 })
 const teams = computed(() => {
-  const rows = activeView.value === 'catchers' ? (data.value?.rows || []) : pairQualifiedRows.value
+  const rows = activeView.value === 'calling' ? callingData.value?.rows || [] :
+    activeView.value === 'catchers' ? data.value?.rows || [] : pairQualifiedRows.value
   return ['All', ...Array.from(new Set(rows.flatMap(row => row.teams))).sort()]
 })
 const loadErrorMessage = computed(() => {
+  if (activeView.value === 'calling') return callingError.value
   if (activeView.value === 'pairs' && pairError.value) return 'The Paired Duo metrics could not be loaded. Reload the page; if this persists, check the Petehub backend service.'
   const failure = error.value
   if (!failure || typeof failure !== 'object') return ''
@@ -113,8 +149,14 @@ const filteredPairRows = computed(() => {
   )
 })
 const activeRows = computed<MetricRow[]>(() => activeView.value === 'catchers' ? filteredCatcherRows.value : filteredPairRows.value)
-const activePending = computed(() => activeView.value === 'catchers' ? pending.value : pairLoading.value)
-const activeError = computed(() => activeView.value === 'catchers' ? Boolean(error.value) : Boolean(pairError.value))
+const activePending = computed(() => activeView.value === 'calling' ? callingLoading.value : activeView.value === 'catchers' ? pending.value : pairLoading.value)
+const activeError = computed(() => activeView.value === 'calling' ? Boolean(callingError.value) : activeView.value === 'catchers' ? Boolean(error.value) : Boolean(pairError.value))
+const filteredCallingRows = computed(() => {
+  const query = search.value.trim().toLowerCase()
+  return (callingData.value?.rows || []).filter(row => (!onlyCallingQualified.value || row.qualified)
+    && (team.value === 'All' || row.teams.includes(team.value))
+    && (!query || `${row.catcher_name} ${row.teams.join(' ')}`.toLowerCase().includes(query)))
+})
 
 type PercentileDirection = 'higher' | 'lower'
 type PercentileMetric = { field: string; direction: PercentileDirection }
@@ -212,6 +254,7 @@ function displayedMetric(percentiles: Record<string, number>, label: string, val
   return number(value, digits)
 }
 function leaderboardCellStyle(row: Record<string, unknown>, column: { key: string; label: string }) {
+  if (activeView.value === 'calling') return {}
   if (!heatmapEnabled.value) return undefined
   const percentiles = row.__percentiles as Record<string, number> | undefined
   const percentile = percentiles?.[column.key]
@@ -263,6 +306,7 @@ watch(year, () => {
   for (const key of Object.keys(expandedLoading)) delete expandedLoading[Number(key)]
   for (const key of Object.keys(expandedErrors)) delete expandedErrors[Number(key)]
   if (activeView.value === 'pairs') void loadPairData()
+  if (activeView.value === 'calling') void loadCallingData()
 })
 function displayCatcherRow(row: CatcherDescriptiveRow): Record<string, unknown> {
   const percentiles = catcherPercentiles.value.get(String(row.catcher_id)) || {}
@@ -304,7 +348,30 @@ function displayPairRow(row: CatcherDescriptivePairedDuoRow): Record<string, unk
 }
 const catcherColumns = ['#', 'Catcher', 'Team', 'C G', 'IP', 'cERA', 'cRA9', 'cFIP', 'tERA', 'tRA9', 'tFIP', 'cxERA', 'txERA', 'xR vs Mix', 'cSaveRun', 'cSaveRun/IP', 'FRV', 'Throwing', 'Blocking', 'Framing', 'FRV Status', 'No Dom IP', 'Dom Δ/IP', 'Dom Test', 'LCO Cov', 'Pitchers', 'Max Pair', 'LCO Status']
 const pairColumns = ['#', 'Catcher', 'Pitcher', 'Team', 'P-C G', 'IP', 'cERA', 'cRA9', 'cFIP', 'tERA', 'tRA9', 'tFIP', 'xERA', 'Pitcher xERA', 'xR vs Mix', 'cSaveRun', 'cSaveRun/IP', 'LCO IP', 'LCO ERA', 'LCO RA9', 'LCO FIP', 'LCO Status']
-const table = computed<TablePayload>(() => activeView.value === 'catchers'
+const callingColumns = [
+  { key: 'Catcher', label: '捕手' }, { key: 'Team', label: '球隊' }, { key: 'Pitches', label: '球數' },
+  { key: 'Games', label: '場次' }, { key: 'Pitchers', label: '投手數' },
+  { key: 'ExactLL', label: '球種 Log Loss ↓' }, { key: 'Top1', label: '球種命中率 ↑' },
+  { key: 'PairGain', label: '搭配增益 ↑' }, { key: 'PairInterval', label: '90% 區間' },
+  { key: 'PairSupport', label: '搭配支持球數' }, { key: 'Support', label: '樣本' }
+]
+function displayCallingRow(row: CatcherPitchChoiceRow): Record<string, unknown> {
+  return {
+    Catcher: row.catcher_name, Team: row.teams.join(', '), Pitches: row.pitches, Games: row.games, Pitchers: row.pitchers,
+    ExactLL: number(row.exact_log_loss, 4), Top1: `${number(row.exact_top1_pct, 2)}%`,
+    PairGain: number(row.pair_gain_per_1000, 2), PairInterval: row.pair_interval90?.map(value => number(value, 2)).join(' ～ ') || '—',
+    PairSupport: row.pair_supported_n, Support: row.qualified ? (row.pair_qualified ? '達門檻' : '搭配樣本不足') : '樣本偏少',
+    player_id: row.catcher_id, calling: row
+  }
+}
+function callingDetail(row: Record<string, unknown>) {
+  return row.calling as CatcherPitchChoiceRow
+}
+const callingEmptyText = computed(() => callingLoading.value ? '讀取配球回測…' : callingError.value ||
+  (callingData.value?.status === 'unavailable' ? '目前配球回測提供 2026 年。' : '目前篩選沒有符合的捕手。'))
+const table = computed<TablePayload>(() => activeView.value === 'calling'
+  ? { columns: callingColumns, rows: filteredCallingRows.value.map(displayCallingRow) }
+  : activeView.value === 'catchers'
   ? { columns: catcherColumns.map(key => ({ key, label: key })), rows: filteredCatcherRows.value.map(displayCatcherRow) }
   : { columns: pairColumns.map(key => ({ key, label: key })), rows: filteredPairRows.value.map(displayPairRow) })
 </script>
@@ -312,9 +379,9 @@ const table = computed<TablePayload>(() => activeView.value === 'catchers'
 <template>
   <main class="catcher-board-page">
     <ComparisonPageHeader
-      eyebrow="Catcher Station · Descriptive metrics"
+      :eyebrow="activeView === 'calling' ? 'Catcher Station · 配球研究' : 'Catcher Station · Descriptive metrics'"
       title="Catcher Leaderboard"
-      description="Raw catcher results and full-season pitcher-mix baselines. Positive cSaveRun means fewer observed runs than the catcher's weighted pitcher mix allowed; it remains an association, not causal catcher value."
+      :description="leaderboardDescription"
       back-to="/fielders/catchers"
       back-label="Catcher Station"
     />
@@ -322,13 +389,14 @@ const table = computed<TablePayload>(() => activeView.value === 'catchers'
     <section class="filters" aria-label="Leaderboard filters">
       <label>Season<select v-model.number="year"><option v-for="option in yearOptions" :key="option" :value="option">{{ option }}</option></select></label>
       <label v-if="activeView === 'catchers'">Minimum IP<select v-model.number="minimumCatcherIp"><option v-for="option in catcherIpOptions" :key="option" :value="option">{{ option === 0 ? 'All' : option }}</option></select></label>
-      <label v-else>Minimum Pair IP<select v-model.number="minimumPairIp"><option v-for="option in pairIpOptions" :key="option" :value="option">{{ option === 0 ? 'All' : option }}</option></select></label>
+      <label v-else-if="activeView === 'pairs'">Minimum Pair IP<select v-model.number="minimumPairIp"><option v-for="option in pairIpOptions" :key="option" :value="option">{{ option === 0 ? 'All' : option }}</option></select></label>
       <label>Team<select v-model="team"><option v-for="option in teams" :key="option" :value="option">{{ option }}</option></select></label>
-      <label class="search">Search<input v-model.trim="search" type="search" :placeholder="activeView === 'catchers' ? 'Catcher or team' : 'Catcher, pitcher, or team'"></label>
+      <label class="search">Search<input v-model.trim="search" type="search" :placeholder="activeView === 'pairs' ? 'Catcher, pitcher, or team' : 'Catcher or team'"></label>
       <label v-if="activeView === 'catchers'" class="check"><input v-model="onlyRankingEligible" type="checkbox">Ranking eligible only</label>
+      <label v-if="activeView === 'calling'" class="check"><input v-model="onlyCallingQualified" type="checkbox">只顯示達樣本門檻者</label>
     </section>
 
-    <section v-if="!activePending && !activeError && activeRows.length" class="average-panel" aria-label="Filtered leaderboard averages">
+    <section v-if="activeView !== 'calling' && !activePending && !activeError && activeRows.length" class="average-panel" aria-label="Filtered leaderboard averages">
       <header><strong>Filtered averages</strong><span>{{ activeRows.length }} {{ activeView === 'catchers' ? 'catchers' : 'pairs' }} · rate metrics are weighted by outs</span></header>
       <div><article v-for="card in averageCards" :key="card.label"><span>{{ card.label }}</span><strong>{{ card.value }}</strong></article></div>
     </section>
@@ -337,10 +405,10 @@ const table = computed<TablePayload>(() => activeView.value === 'catchers'
       :key="`${year}-${activeView}`"
       class="catcher-table"
       :class="{ 'has-error': activeError }"
-      :title="`${year} ${activeView === 'catchers' ? 'Catcher Descriptive Leaderboard' : 'Paired Duo'}`"
+      :title="`${year} ${activeView === 'calling' ? '配球可預測性' : activeView === 'catchers' ? 'Catcher Descriptive Leaderboard' : 'Paired Duo'}`"
       :table="table"
       :max-rows="500"
-      :empty-text="activePending ? `Loading ${activeView === 'catchers' ? 'catcher' : 'Paired Duo'} metrics…` : activeError ? loadErrorMessage : 'No rows available for the current filters.'"
+      :empty-text="activeView === 'calling' ? callingEmptyText : activePending ? `Loading ${activeView === 'catchers' ? 'catcher' : 'Paired Duo'} metrics…` : activeError ? loadErrorMessage : 'No rows available for the current filters.'"
       link-column="Catcher"
       headshot-column="Catcher"
       :headshot-size="44"
@@ -351,7 +419,7 @@ const table = computed<TablePayload>(() => activeView.value === 'catchers'
       :secondary-link-to="pitcherLink"
       :cell-style-for="leaderboardCellStyle"
       expandable
-      :row-key="activeView === 'catchers' ? 'player_id' : 'pair_key'"
+      :row-key="activeView === 'pairs' ? 'pair_key' : 'player_id'"
       @row-toggle="loadExpandedDetail"
     >
       <template #title-extra>
@@ -371,15 +439,18 @@ const table = computed<TablePayload>(() => activeView.value === 'catchers'
               :class="{ active: activeView === 'pairs' }"
               @click="selectView('pairs')"
             >Paired Duo</button>
+            <button type="button" role="tab" :aria-selected="activeView === 'calling'" :class="{ active: activeView === 'calling' }"
+              @click="selectView('calling')">配球</button>
           </div>
-          <div class="display-control">
+          <button v-if="activeView === 'calling' && callingError" type="button" class="site-action-link" @click="loadCallingData">重試</button>
+          <div v-if="activeView !== 'calling'" class="display-control">
             <span>Display</span>
             <div class="mode-toggle" role="group" aria-label="Metric display">
               <button type="button" :class="{ active: displayMode === 'actual' }" :aria-pressed="displayMode === 'actual'" @click="displayMode = 'actual'">實際數據</button>
               <button type="button" :class="{ active: displayMode === 'percentile' }" :aria-pressed="displayMode === 'percentile'" @click="displayMode = 'percentile'">PR值</button>
             </div>
           </div>
-          <div class="display-control">
+          <div v-if="activeView !== 'calling'" class="display-control">
             <span>Heat map</span>
             <div class="mode-toggle heat-toggle" role="group" aria-label="Heat map">
               <button type="button" :class="{ active: !heatmapEnabled }" :aria-pressed="!heatmapEnabled" @click="heatmapEnabled = false">Off</button>
@@ -389,7 +460,11 @@ const table = computed<TablePayload>(() => activeView.value === 'catchers'
         </div>
       </template>
       <template #expanded="{ row }">
-        <div v-if="activeView === 'catchers'" class="pair-preview">
+        <div v-if="activeView === 'calling'" class="pair-preview">
+          <p>同一批 {{ callingDetail(row).pitches.toLocaleString() }} 球：移除搭配資訊 {{ number(callingDetail(row).baseline_log_loss, 4) }}，保留搭配資訊 {{ number(callingDetail(row).exact_log_loss, 4) }}。</p>
+          <p>搭配歷史覆蓋 {{ number(100 * callingDetail(row).pair_supported_n / callingDetail(row).pitches, 1) }}%，涉及 {{ callingDetail(row).pair_supported_pitchers }} 位投手。</p>
+        </div>
+        <div v-else-if="activeView === 'catchers'" class="pair-preview">
           <p v-if="expandedLoading[Number(row.player_id)]">Loading pitcher pair results…</p>
           <p v-else-if="expandedErrors[Number(row.player_id)]" class="error">{{ expandedErrors[Number(row.player_id)] }}</p>
           <template v-else-if="expandedDetail(row)">
@@ -434,7 +509,16 @@ const table = computed<TablePayload>(() => activeView.value === 'catchers'
       </template>
     </DataTable>
 
-    <details class="definitions">
+    <details v-if="activeView === 'calling'" class="definitions">
+      <summary>配球指標與樣本門檻</summary>
+      <div>
+        <p>截至 {{ callingData?.through || '—' }}。球種 Log Loss 越低、第一名命中率越高，表示模型在該捕手在場的球次較容易猜中。數字也受搭配投手與比賽情境影響。</p>
+        <p>搭配增益是同一顆球在相同模型與校準下，移除投捕搭配資訊前後的誤差差，每千球計。正值代表搭配歷史讓預測更準。90% 區間按投手重抽樣。</p>
+        <p v-if="callingData?.thresholds">達門檻須至少 {{ callingData.thresholds.pitches.toLocaleString() }} 球、{{ callingData.thresholds.games }} 場、{{ callingData.thresholds.pitchers }} 名投手。搭配增益另須至少 {{ callingData.thresholds.pair_pitches }} 球可用搭配歷史，且來自至少 {{ callingData.thresholds.pair_pitchers }} 名投手。</p>
+        <p>2026 為回顧樣本。捕手欄記錄場上接捕者，模型比較的是球種選擇。</p>
+      </div>
+    </details>
+    <details v-else class="definitions">
       <summary>Definitions, denominators, and limits</summary>
       <div>
         <p><b>cERA / cRA9:</b> 27 × responsible ER or R ÷ catcher outs. <b>cFIP:</b> standard HR, BB, HBP and K component plus the displayed season constant.</p>

@@ -162,6 +162,33 @@ export interface CatcherDescriptiveRow {
   ranking_eligible: boolean
 }
 
+export interface CatcherPitchChoiceRow {
+  catcher_id: number
+  catcher_name: string
+  teams: string[]
+  pitches: number
+  games: number
+  pitchers: number
+  pair_supported_n: number
+  pair_supported_pitchers: number
+  qualified: boolean
+  pair_qualified: boolean
+  exact_log_loss: number
+  baseline_log_loss: number
+  exact_top1_pct: number
+  pair_gain_per_1000: number | null
+  pair_interval90: [number, number] | null
+}
+
+export interface CatcherPitchChoiceResponse {
+  year: number
+  available_years: number[]
+  status: 'ready' | 'unavailable'
+  through?: string
+  rows: CatcherPitchChoiceRow[]
+  thresholds?: { pitches: number; games: number; pitchers: number; pair_pitches: number; pair_pitchers: number }
+}
+
 export interface CatcherDescriptiveLeaderboardResponse {
   contract_version: string
   source_contract_version: string

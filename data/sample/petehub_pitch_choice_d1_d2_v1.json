@@ -1,0 +1,1116 @@
+{
+  "version": "pitch-choice-v2-d1-d2-v1",
+  "protocol": {
+    "target": "One physically classified regular-season pitch, family followed by exact recorded pitch code.",
+    "time_unit": "Official game date between games; same-PA adjacent event and earlier event sequence within the same game.",
+    "game_split": {
+      "2021–2024": "development",
+      "2025-01-01..2025-06-30": "calibration",
+      "2025-07-01..2025-12-31": "validation",
+      "2026": "exposed_retrospective"
+    },
+    "future_evaluation": "Freeze an independently unexposed future window before model selection or inspection.",
+    "candidate_min_history": 5,
+    "candidate_sources": [
+      "previous season same role",
+      "current season same role before date",
+      "earlier pitches in this game"
+    ],
+    "candidate_scoring": "Candidate support is separate from target eligibility. Keep unseen labels in full-vocabulary evaluation.",
+    "schedule_gate": "Exclude missing/non-final schedules, date mismatches, resumed and venue-conflict games from inputs and labels.",
+    "history_scope": "Catcher, pair, batter and pitcher history uses dates strictly before this date. Earlier same-game information is separate.",
+    "prior_tag_scope": "Transparent prior-season raw-data rules. Frozen all-season learned tags are not admitted as features.",
+    "availability": {
+      "event_ids": "Join and audit only; player/catcher IDs also key historical actor profiles.",
+      "current_context": "Retrospectively recorded pre-pitch count, bases, outs, batter side, score and role.",
+      "prior_events": "Earlier game date or a verified earlier in-game event under the stated scopes.",
+      "labels": "Available after the pitch. Persisted separately from inputs.",
+      "data_revisions": "Local final archive can include later corrections. Live publication timestamps are unavailable."
+    },
+    "role": "First recorded pitching actor per game/fielding half is SP; other pitchers are RP.",
+    "model_status": "D1/D2 only. No scores, counterfactuals or individual strategy outputs."
+  },
+  "families": {
+    "Fastball": [
+      "FF",
+      "FA",
+      "FT",
+      "SI",
+      "FC"
+    ],
+    "Breaking": [
+      "SL",
+      "ST",
+      "SV",
+      "CU",
+      "KC",
+      "CS"
+    ],
+    "Offspeed": [
+      "CH",
+      "FS",
+      "FO",
+      "SC"
+    ],
+    "Other": [
+      "EP",
+      "KN"
+    ]
+  },
+  "frozen_studies": {
+    "slice4": {
+      "version": "player_archetype_slice4_decision_states_v1",
+      "sha256": "f58d53af86e10dd79a593447045df9f58afe0ed2f6c3567c51999abd31191681",
+      "scope": {
+        "years": [
+          2021,
+          2022,
+          2023,
+          2024,
+          2025,
+          2026
+        ],
+        "grain": "one_row_per_observed_pitch_decision"
+      }
+    },
+    "slice5": {
+      "version": "player_archetype_slice5_belief_update_v1",
+      "sha256": "ef6d64cfa0f6a66704cb4dda4606f731ca2177b3001b02e34228ea9c239802fe",
+      "scope": {
+        "target": "next pitch family with secondary conditional exact pitch type",
+        "train_years": [
+          2021,
+          2022,
+          2023,
+          2024
+        ],
+        "calibration_year": 2025,
+        "test_year": 2026,
+        "test_used_for_selection": false,
+        "train_sample_pct": 25
+      }
+    },
+    "slice5a_location": {
+      "version": "player_archetype_slice5a_observed_location_v1",
+      "sha256": "da870b438be7901c626a4505a77b5a252a8cdbc6a16573dea359ee5f77e8e673",
+      "scope": {
+        "year": 2026,
+        "grain": "one_row_per_slice5_pitch_decision",
+        "purpose": "Observed post-pitch location explanation for the frozen Slice 5 strategy probabilities."
+      }
+    },
+    "slice6ab": {
+      "version": "player_archetype_slice6ab_weapon_threat_v1",
+      "sha256": "4c0f542898e38bd6598b39abf017a266b83884d23a1eb5049b3fde541285f650",
+      "scope": {
+        "test_year": 2026,
+        "weapon_history_years": [
+          2025,
+          2026
+        ],
+        "threat_history_years": [
+          2021,
+          2022,
+          2023,
+          2024,
+          2025
+        ],
+        "slice5_retrained": false,
+        "purpose": "Strictly prior pitcher weapon readiness and historical batter threat inputs for Slice 6 strategy research."
+      }
+    },
+    "slice6c": {
+      "version": "player_archetype_slice6c_supported_value_v1",
+      "sha256": "4177713f68a3ab388b8658775d1e3d0a84cc246d4176de00dfc9288c33f19e5d",
+      "scope": {
+        "development": "2025 first half",
+        "validation": "2025 second half",
+        "test": "2026, evaluation only and not used for model selection",
+        "outcome": "Observed batter delta_run_exp per pitch; lower is better for the pitcher.",
+        "slice5_retrained": false
+      }
+    },
+    "slice6d": {
+      "version": "player_archetype_slice6d_game_theory_diagnostics_v1",
+      "sha256": "123c94cb76552243fe979e4a0a2faaaea606521e6c0325edd6dc01e426efeb8d",
+      "scope": {
+        "year": 2026,
+        "input": "Frozen Slice 6C supported candidate predictions.",
+        "model_refit": false,
+        "post_pitch_features_allowed": false,
+        "strategy_belief": "Frozen Slice 5 exact-pitch propensities renormalized within each supported set."
+      }
+    }
+  },
+  "code_sha256": {
+    "scripts/build_pitch_choice_v2.py": "7e85aae1e34d7a25506e59dea20f387cb7a4316f80a4fd4306fcc3612b14a4d7",
+    "app/services/pitch_choice_v2_service.py": "a26a4d78a78590b4cdd6ce1dee78723e5d439803b9bfd9fd98ef13a157741bb8"
+  },
+  "schedule_manifest_sha256": "e69390c60d3502559820c8261eac8f4815a195af6d8581b98970ef0ec850658b",
+  "years": [
+    {
+      "year": 2021,
+      "schedule_sha256": "2dbe4e8ff62db1d75d23f3a7138e798a16253688cf217d8061de38358cc90e53",
+      "prior_schedule_sha256": null,
+      "files": {
+        "features": {
+          "name": "features_2021.parquet",
+          "sha256": "0c351cad97c88984112b4b56cf90a46c8fdc061b2725e0a2d2a386fa8e8ce7c5"
+        },
+        "labels": {
+          "name": "labels_2021.parquet",
+          "sha256": "e64c930c7654ea38e55759145b5d011c9738fc81b350e4f9313a5e69f2c7e383"
+        }
+      },
+      "source_events": 712320,
+      "audit": {
+        "decisions": 706375,
+        "duplicate_keys": 0,
+        "previous_mismatches": 0,
+        "previous_unclassified": 49,
+        "future_history": 0,
+        "missing_catcher": 0,
+        "pitcher_tags": 0,
+        "batter_tags": 0,
+        "cold_candidates": 9460,
+        "target_outside_candidates": 22224,
+        "missing_labels": 0
+      },
+      "excluded": [
+        {
+          "reason": "resumed_or_conflicting_game",
+          "events": 3097,
+          "games": 10
+        },
+        {
+          "reason": "unclassified_or_nontarget",
+          "events": 2848,
+          "games": 562
+        }
+      ],
+      "splits": [
+        {
+          "split": "development",
+          "decisions": 706375,
+          "games": 2418,
+          "first_date": "2021-04-01",
+          "last_date": "2021-10-03"
+        }
+      ],
+      "columns": {
+        "features": [
+          "decision_id",
+          "game_date",
+          "game_pk",
+          "at_bat_number",
+          "pitch_number",
+          "pitcher_id",
+          "batter_id",
+          "catcher_id",
+          "pitcher_name",
+          "role",
+          "pitcher_hand",
+          "batter_side",
+          "balls",
+          "strikes",
+          "outs",
+          "base_state",
+          "inning",
+          "inning_half",
+          "score_margin",
+          "split",
+          "prior_pitch_number",
+          "prior_pitch_type",
+          "prior_pitch_family",
+          "prior_pitch_result",
+          "prior_pitcher_id",
+          "prior_batter_id",
+          "prior_game_events",
+          "prior_game_mix",
+          "prior_pitcher_pitches",
+          "prior_pitcher_last_date",
+          "prior_pitcher_mix",
+          "prior_fastball_velo_n",
+          "prior_fastball_velo",
+          "prior_pitcher_swing_n",
+          "prior_pitcher_whiffs",
+          "prior_batter_last_date",
+          "prior_batter_pitches",
+          "prior_batter_swing_n",
+          "prior_batter_whiffs",
+          "prior_batter_outside_n",
+          "prior_batter_chases",
+          "prior_batter_exit_velo_n",
+          "prior_batter_exit_velo",
+          "prior_pitcher_context_mix",
+          "prior_catcher_context_mix",
+          "prior_pair_context_mix",
+          "prior_h2h_mix",
+          "old_mix",
+          "old_pitcher_n",
+          "old_pitcher_whiff_rate",
+          "old_batter_outside_n",
+          "old_batter_chase_rate",
+          "candidate_pitch_types",
+          "pitcher_prior_tag",
+          "batter_prior_tag"
+        ],
+        "labels": [
+          "decision_id",
+          "target_pitch_type",
+          "target_pitch_family",
+          "observed_result",
+          "observed_velocity",
+          "observed_plate_x",
+          "observed_plate_z",
+          "observed_run_value"
+        ]
+      },
+      "examples": {},
+      "sources": {
+        "2021": {
+          "file": "mlb_2021.duckdb",
+          "sha256": "b16d62b4b9e6b010d7698dc48668c4938cb87b2bff6320a2bc0f6aaa2ab2430a"
+        }
+      },
+      "snapshot": "395f0ba576b47bb83612827dc29255a482f9c304e20acfd207f0faaf1cd4668f"
+    },
+    {
+      "year": 2022,
+      "schedule_sha256": "7e699aea797d27541b47b541959d2629b1da393e2d6143bc96b52b4fe4efd4ff",
+      "prior_schedule_sha256": "2dbe4e8ff62db1d75d23f3a7138e798a16253688cf217d8061de38358cc90e53",
+      "files": {
+        "features": {
+          "name": "features_2022.parquet",
+          "sha256": "c11193e1bb36fe89b443791af2650d2191075a224796c9ea8e6308001803926c"
+        },
+        "labels": {
+          "name": "labels_2022.parquet",
+          "sha256": "69d9290eca2cc78a9d493b10c5983314869fef90c95884e073b31156b9b0761a"
+        }
+      },
+      "source_events": 710210,
+      "audit": {
+        "decisions": 707780,
+        "duplicate_keys": 0,
+        "previous_mismatches": 0,
+        "previous_unclassified": 66,
+        "future_history": 0,
+        "missing_catcher": 0,
+        "pitcher_tags": 106802,
+        "batter_tags": 194111,
+        "cold_candidates": 3242,
+        "target_outside_candidates": 8398,
+        "missing_labels": 0
+      },
+      "excluded": [
+        {
+          "reason": "resumed_or_conflicting_game",
+          "events": 336,
+          "games": 1
+        },
+        {
+          "reason": "unclassified_or_nontarget",
+          "events": 2094,
+          "games": 427
+        }
+      ],
+      "splits": [
+        {
+          "split": "development",
+          "decisions": 707780,
+          "games": 2428,
+          "first_date": "2022-04-07",
+          "last_date": "2022-10-05"
+        }
+      ],
+      "columns": {
+        "features": [
+          "decision_id",
+          "game_date",
+          "game_pk",
+          "at_bat_number",
+          "pitch_number",
+          "pitcher_id",
+          "batter_id",
+          "catcher_id",
+          "pitcher_name",
+          "role",
+          "pitcher_hand",
+          "batter_side",
+          "balls",
+          "strikes",
+          "outs",
+          "base_state",
+          "inning",
+          "inning_half",
+          "score_margin",
+          "split",
+          "prior_pitch_number",
+          "prior_pitch_type",
+          "prior_pitch_family",
+          "prior_pitch_result",
+          "prior_pitcher_id",
+          "prior_batter_id",
+          "prior_game_events",
+          "prior_game_mix",
+          "prior_pitcher_pitches",
+          "prior_pitcher_last_date",
+          "prior_pitcher_mix",
+          "prior_fastball_velo_n",
+          "prior_fastball_velo",
+          "prior_pitcher_swing_n",
+          "prior_pitcher_whiffs",
+          "prior_batter_last_date",
+          "prior_batter_pitches",
+          "prior_batter_swing_n",
+          "prior_batter_whiffs",
+          "prior_batter_outside_n",
+          "prior_batter_chases",
+          "prior_batter_exit_velo_n",
+          "prior_batter_exit_velo",
+          "prior_pitcher_context_mix",
+          "prior_catcher_context_mix",
+          "prior_pair_context_mix",
+          "prior_h2h_mix",
+          "old_mix",
+          "old_pitcher_n",
+          "old_pitcher_whiff_rate",
+          "old_batter_outside_n",
+          "old_batter_chase_rate",
+          "candidate_pitch_types",
+          "pitcher_prior_tag",
+          "batter_prior_tag"
+        ],
+        "labels": [
+          "decision_id",
+          "target_pitch_type",
+          "target_pitch_family",
+          "observed_result",
+          "observed_velocity",
+          "observed_plate_x",
+          "observed_plate_z",
+          "observed_run_value"
+        ]
+      },
+      "examples": {},
+      "sources": {
+        "2021": {
+          "file": "mlb_2021.duckdb",
+          "sha256": "b16d62b4b9e6b010d7698dc48668c4938cb87b2bff6320a2bc0f6aaa2ab2430a"
+        },
+        "2022": {
+          "file": "mlb_2022.duckdb",
+          "sha256": "03389bb928b4bdf9d98933cfa87c208992b0ee4c896d3324d2fe8d66cf32e8d6"
+        }
+      },
+      "snapshot": "0580bf84a38459797f23330d06c59b5342f1c6b11071d3906f403ce9d50619eb"
+    },
+    {
+      "year": 2023,
+      "schedule_sha256": "8f8b448f943381a45941e41411fcb67d936769c01844bdf933647d47b46e5255",
+      "prior_schedule_sha256": "7e699aea797d27541b47b541959d2629b1da393e2d6143bc96b52b4fe4efd4ff",
+      "files": {
+        "features": {
+          "name": "features_2023.parquet",
+          "sha256": "5a1a059dc46f35020eb96c8748f8590046ee4a7009c56fb58a7dd99327a63ff9"
+        },
+        "labels": {
+          "name": "labels_2023.parquet",
+          "sha256": "2d3a5958b7e5f2670c4b1ce1cb0ebbf28b6eca436453048eee42583f02044084"
+        }
+      },
+      "source_events": 720684,
+      "audit": {
+        "decisions": 715651,
+        "duplicate_keys": 0,
+        "previous_mismatches": 0,
+        "previous_unclassified": 996,
+        "future_history": 0,
+        "missing_catcher": 0,
+        "pitcher_tags": 112643,
+        "batter_tags": 162864,
+        "cold_candidates": 3591,
+        "target_outside_candidates": 9879,
+        "missing_labels": 0
+      },
+      "excluded": [
+        {
+          "reason": "resumed_or_conflicting_game",
+          "events": 1977,
+          "games": 7
+        },
+        {
+          "reason": "unclassified_or_nontarget",
+          "events": 3056,
+          "games": 1070
+        }
+      ],
+      "splits": [
+        {
+          "split": "development",
+          "decisions": 715651,
+          "games": 2423,
+          "first_date": "2023-03-30",
+          "last_date": "2023-10-01"
+        }
+      ],
+      "columns": {
+        "features": [
+          "decision_id",
+          "game_date",
+          "game_pk",
+          "at_bat_number",
+          "pitch_number",
+          "pitcher_id",
+          "batter_id",
+          "catcher_id",
+          "pitcher_name",
+          "role",
+          "pitcher_hand",
+          "batter_side",
+          "balls",
+          "strikes",
+          "outs",
+          "base_state",
+          "inning",
+          "inning_half",
+          "score_margin",
+          "split",
+          "prior_pitch_number",
+          "prior_pitch_type",
+          "prior_pitch_family",
+          "prior_pitch_result",
+          "prior_pitcher_id",
+          "prior_batter_id",
+          "prior_game_events",
+          "prior_game_mix",
+          "prior_pitcher_pitches",
+          "prior_pitcher_last_date",
+          "prior_pitcher_mix",
+          "prior_fastball_velo_n",
+          "prior_fastball_velo",
+          "prior_pitcher_swing_n",
+          "prior_pitcher_whiffs",
+          "prior_batter_last_date",
+          "prior_batter_pitches",
+          "prior_batter_swing_n",
+          "prior_batter_whiffs",
+          "prior_batter_outside_n",
+          "prior_batter_chases",
+          "prior_batter_exit_velo_n",
+          "prior_batter_exit_velo",
+          "prior_pitcher_context_mix",
+          "prior_catcher_context_mix",
+          "prior_pair_context_mix",
+          "prior_h2h_mix",
+          "old_mix",
+          "old_pitcher_n",
+          "old_pitcher_whiff_rate",
+          "old_batter_outside_n",
+          "old_batter_chase_rate",
+          "candidate_pitch_types",
+          "pitcher_prior_tag",
+          "batter_prior_tag"
+        ],
+        "labels": [
+          "decision_id",
+          "target_pitch_type",
+          "target_pitch_family",
+          "observed_result",
+          "observed_velocity",
+          "observed_plate_x",
+          "observed_plate_z",
+          "observed_run_value"
+        ]
+      },
+      "examples": {},
+      "sources": {
+        "2022": {
+          "file": "mlb_2022.duckdb",
+          "sha256": "03389bb928b4bdf9d98933cfa87c208992b0ee4c896d3324d2fe8d66cf32e8d6"
+        },
+        "2023": {
+          "file": "mlb_2023.duckdb",
+          "sha256": "7b5331343475ff192249ec7380be64aea148658071726b33bd255d1d2558cfe2"
+        }
+      },
+      "snapshot": "09618d5bd3b1ad2174aaa57227964c9eb94ef86aa6f5fa27379bab960cc245c2"
+    },
+    {
+      "year": 2024,
+      "schedule_sha256": "6b54c5589b918f04b82e40cb7420d46423d6b0cbf1f11842a7a98d228cd36985",
+      "prior_schedule_sha256": "8f8b448f943381a45941e41411fcb67d936769c01844bdf933647d47b46e5255",
+      "files": {
+        "features": {
+          "name": "features_2024.parquet",
+          "sha256": "2dbaa5b90861bee904d7b25035b4e634542d8e49ec46b8e53ccdddd8259e1fed"
+        },
+        "labels": {
+          "name": "labels_2024.parquet",
+          "sha256": "8aec2b67602bd8d912533f1420c57eba2abcb85f2b6977f397c0b5a9b7d28904"
+        }
+      },
+      "source_events": 711899,
+      "audit": {
+        "decisions": 708362,
+        "duplicate_keys": 0,
+        "previous_mismatches": 0,
+        "previous_unclassified": 591,
+        "future_history": 0,
+        "missing_catcher": 0,
+        "pitcher_tags": 90256,
+        "batter_tags": 174038,
+        "cold_candidates": 3099,
+        "target_outside_candidates": 8721,
+        "missing_labels": 0
+      },
+      "excluded": [
+        {
+          "reason": "resumed_or_conflicting_game",
+          "events": 810,
+          "games": 3
+        },
+        {
+          "reason": "unclassified_or_nontarget",
+          "events": 2727,
+          "games": 877
+        }
+      ],
+      "splits": [
+        {
+          "split": "development",
+          "decisions": 708362,
+          "games": 2426,
+          "first_date": "2024-03-20",
+          "last_date": "2024-09-30"
+        }
+      ],
+      "columns": {
+        "features": [
+          "decision_id",
+          "game_date",
+          "game_pk",
+          "at_bat_number",
+          "pitch_number",
+          "pitcher_id",
+          "batter_id",
+          "catcher_id",
+          "pitcher_name",
+          "role",
+          "pitcher_hand",
+          "batter_side",
+          "balls",
+          "strikes",
+          "outs",
+          "base_state",
+          "inning",
+          "inning_half",
+          "score_margin",
+          "split",
+          "prior_pitch_number",
+          "prior_pitch_type",
+          "prior_pitch_family",
+          "prior_pitch_result",
+          "prior_pitcher_id",
+          "prior_batter_id",
+          "prior_game_events",
+          "prior_game_mix",
+          "prior_pitcher_pitches",
+          "prior_pitcher_last_date",
+          "prior_pitcher_mix",
+          "prior_fastball_velo_n",
+          "prior_fastball_velo",
+          "prior_pitcher_swing_n",
+          "prior_pitcher_whiffs",
+          "prior_batter_last_date",
+          "prior_batter_pitches",
+          "prior_batter_swing_n",
+          "prior_batter_whiffs",
+          "prior_batter_outside_n",
+          "prior_batter_chases",
+          "prior_batter_exit_velo_n",
+          "prior_batter_exit_velo",
+          "prior_pitcher_context_mix",
+          "prior_catcher_context_mix",
+          "prior_pair_context_mix",
+          "prior_h2h_mix",
+          "old_mix",
+          "old_pitcher_n",
+          "old_pitcher_whiff_rate",
+          "old_batter_outside_n",
+          "old_batter_chase_rate",
+          "candidate_pitch_types",
+          "pitcher_prior_tag",
+          "batter_prior_tag"
+        ],
+        "labels": [
+          "decision_id",
+          "target_pitch_type",
+          "target_pitch_family",
+          "observed_result",
+          "observed_velocity",
+          "observed_plate_x",
+          "observed_plate_z",
+          "observed_run_value"
+        ]
+      },
+      "examples": {},
+      "sources": {
+        "2023": {
+          "file": "mlb_2023.duckdb",
+          "sha256": "7b5331343475ff192249ec7380be64aea148658071726b33bd255d1d2558cfe2"
+        },
+        "2024": {
+          "file": "mlb_2024.duckdb",
+          "sha256": "afdf2a425c1ff04d13b13dfef31d81ce8885dcd3fff6ad4b9dd1e99e579144a2"
+        }
+      },
+      "snapshot": "f79db27e121f40208b3108192323a6fa567687882570dd6366bf91dc33316dc2"
+    },
+    {
+      "year": 2025,
+      "schedule_sha256": "2a25db81c56962f0d52eb0af280b491c2150f22e3056d2bb7cd75a02cb84acff",
+      "prior_schedule_sha256": "6b54c5589b918f04b82e40cb7420d46423d6b0cbf1f11842a7a98d228cd36985",
+      "files": {
+        "features": {
+          "name": "features_2025.parquet",
+          "sha256": "28f2bf30069a1710332226dd7065dd994a08041195ae3c7f827f789677c27cc9"
+        },
+        "labels": {
+          "name": "labels_2025.parquet",
+          "sha256": "0fbf713f379b21a94a5373d7e1fbc17237a7dd0f7c7a3cc6ff106364e495e5b4"
+        }
+      },
+      "source_events": 712528,
+      "audit": {
+        "decisions": 708712,
+        "duplicate_keys": 0,
+        "previous_mismatches": 0,
+        "previous_unclassified": 498,
+        "future_history": 0,
+        "missing_catcher": 0,
+        "pitcher_tags": 110348,
+        "batter_tags": 150954,
+        "cold_candidates": 3713,
+        "target_outside_candidates": 9984,
+        "missing_labels": 0
+      },
+      "excluded": [
+        {
+          "reason": "resumed_or_conflicting_game",
+          "events": 1184,
+          "games": 4
+        },
+        {
+          "reason": "unclassified_or_nontarget",
+          "events": 2632,
+          "games": 810
+        }
+      ],
+      "splits": [
+        {
+          "split": "calibration",
+          "decisions": 368500,
+          "games": 1264,
+          "first_date": "2025-03-18",
+          "last_date": "2025-06-30"
+        },
+        {
+          "split": "validation",
+          "decisions": 340212,
+          "games": 1162,
+          "first_date": "2025-07-01",
+          "last_date": "2025-09-28"
+        }
+      ],
+      "columns": {
+        "features": [
+          "decision_id",
+          "game_date",
+          "game_pk",
+          "at_bat_number",
+          "pitch_number",
+          "pitcher_id",
+          "batter_id",
+          "catcher_id",
+          "pitcher_name",
+          "role",
+          "pitcher_hand",
+          "batter_side",
+          "balls",
+          "strikes",
+          "outs",
+          "base_state",
+          "inning",
+          "inning_half",
+          "score_margin",
+          "split",
+          "prior_pitch_number",
+          "prior_pitch_type",
+          "prior_pitch_family",
+          "prior_pitch_result",
+          "prior_pitcher_id",
+          "prior_batter_id",
+          "prior_game_events",
+          "prior_game_mix",
+          "prior_pitcher_pitches",
+          "prior_pitcher_last_date",
+          "prior_pitcher_mix",
+          "prior_fastball_velo_n",
+          "prior_fastball_velo",
+          "prior_pitcher_swing_n",
+          "prior_pitcher_whiffs",
+          "prior_batter_last_date",
+          "prior_batter_pitches",
+          "prior_batter_swing_n",
+          "prior_batter_whiffs",
+          "prior_batter_outside_n",
+          "prior_batter_chases",
+          "prior_batter_exit_velo_n",
+          "prior_batter_exit_velo",
+          "prior_pitcher_context_mix",
+          "prior_catcher_context_mix",
+          "prior_pair_context_mix",
+          "prior_h2h_mix",
+          "old_mix",
+          "old_pitcher_n",
+          "old_pitcher_whiff_rate",
+          "old_batter_outside_n",
+          "old_batter_chase_rate",
+          "candidate_pitch_types",
+          "pitcher_prior_tag",
+          "batter_prior_tag"
+        ],
+        "labels": [
+          "decision_id",
+          "target_pitch_type",
+          "target_pitch_family",
+          "observed_result",
+          "observed_velocity",
+          "observed_plate_x",
+          "observed_plate_z",
+          "observed_run_value"
+        ]
+      },
+      "examples": {},
+      "sources": {
+        "2024": {
+          "file": "mlb_2024.duckdb",
+          "sha256": "afdf2a425c1ff04d13b13dfef31d81ce8885dcd3fff6ad4b9dd1e99e579144a2"
+        },
+        "2025": {
+          "file": "mlb_2025.duckdb",
+          "sha256": "c6c5f216a50680c4d5bfef2f280c967ed00f9b82dd6e787a17723f8c01a9cd5c"
+        }
+      },
+      "snapshot": "54a06cdccfb107b1a93289f0b8e5168d7abc47215af2fb5b295999e626c5ed08"
+    },
+    {
+      "year": 2026,
+      "schedule_sha256": "55294e2dc84d42c330d715a12bdedebfdf82fd74a350f17ecb77c0581e0b9d98",
+      "prior_schedule_sha256": "2a25db81c56962f0d52eb0af280b491c2150f22e3056d2bb7cd75a02cb84acff",
+      "files": {
+        "features": {
+          "name": "features_2026.parquet",
+          "sha256": "e19389a283ff62ac1f4d63e0510672bbb51586020520051e69699a7e030d6123"
+        },
+        "labels": {
+          "name": "labels_2026.parquet",
+          "sha256": "7365bbf8ad025d365434121a6ad2d99d74bb283597fbfe457a56380475a4a060"
+        }
+      },
+      "source_events": 716544,
+      "audit": {
+        "decisions": 713496,
+        "duplicate_keys": 0,
+        "previous_mismatches": 0,
+        "previous_unclassified": 397,
+        "future_history": 0,
+        "missing_catcher": 0,
+        "pitcher_tags": 85624,
+        "batter_tags": 185059,
+        "cold_candidates": 3977,
+        "target_outside_candidates": 10785,
+        "missing_labels": 0
+      },
+      "excluded": [
+        {
+          "reason": "resumed_or_conflicting_game",
+          "events": 310,
+          "games": 1
+        },
+        {
+          "reason": "unclassified_or_nontarget",
+          "events": 2738,
+          "games": 769
+        }
+      ],
+      "splits": [
+        {
+          "split": "exposed_retrospective",
+          "decisions": 713496,
+          "games": 2428,
+          "first_date": "2026-03-25",
+          "last_date": "2026-09-27"
+        }
+      ],
+      "columns": {
+        "features": [
+          "decision_id",
+          "game_date",
+          "game_pk",
+          "at_bat_number",
+          "pitch_number",
+          "pitcher_id",
+          "batter_id",
+          "catcher_id",
+          "pitcher_name",
+          "role",
+          "pitcher_hand",
+          "batter_side",
+          "balls",
+          "strikes",
+          "outs",
+          "base_state",
+          "inning",
+          "inning_half",
+          "score_margin",
+          "split",
+          "prior_pitch_number",
+          "prior_pitch_type",
+          "prior_pitch_family",
+          "prior_pitch_result",
+          "prior_pitcher_id",
+          "prior_batter_id",
+          "prior_game_events",
+          "prior_game_mix",
+          "prior_pitcher_pitches",
+          "prior_pitcher_last_date",
+          "prior_pitcher_mix",
+          "prior_fastball_velo_n",
+          "prior_fastball_velo",
+          "prior_pitcher_swing_n",
+          "prior_pitcher_whiffs",
+          "prior_batter_last_date",
+          "prior_batter_pitches",
+          "prior_batter_swing_n",
+          "prior_batter_whiffs",
+          "prior_batter_outside_n",
+          "prior_batter_chases",
+          "prior_batter_exit_velo_n",
+          "prior_batter_exit_velo",
+          "prior_pitcher_context_mix",
+          "prior_catcher_context_mix",
+          "prior_pair_context_mix",
+          "prior_h2h_mix",
+          "old_mix",
+          "old_pitcher_n",
+          "old_pitcher_whiff_rate",
+          "old_batter_outside_n",
+          "old_batter_chase_rate",
+          "candidate_pitch_types",
+          "pitcher_prior_tag",
+          "batter_prior_tag"
+        ],
+        "labels": [
+          "decision_id",
+          "target_pitch_type",
+          "target_pitch_family",
+          "observed_result",
+          "observed_velocity",
+          "observed_plate_x",
+          "observed_plate_z",
+          "observed_run_value"
+        ]
+      },
+      "examples": {
+        "garcia_first_pitch": [
+          {
+            "decision_id": "2026:823246:45:1:805299",
+            "game_date": "2026-09-27",
+            "game_pk": 823246,
+            "at_bat_number": 45,
+            "pitch_number": 1,
+            "pitcher_id": 805299,
+            "pitcher_name": "Garcia, Brandyn",
+            "role": "RP",
+            "batter_id": 630105,
+            "balls": 0,
+            "strikes": 0,
+            "outs": 0,
+            "base_state": "100",
+            "prior_pitch_number": null,
+            "prior_pitch_type": null,
+            "prior_pitch_result": null,
+            "prior_pitcher_pitches": 687,
+            "prior_pitcher_last_date": "2026-09-23",
+            "prior_batter_last_date": "2026-09-23",
+            "old_pitcher_n": 277,
+            "pitcher_prior_tag": null,
+            "batter_prior_tag": "prior_low_chase",
+            "candidate_pitch_types": [
+              "CH",
+              "FC",
+              "SI",
+              "SL",
+              "ST"
+            ],
+            "target_pitch_type": "SI",
+            "target_pitch_family": "Fastball"
+          }
+        ],
+        "garcia_adjacent_pitch": [
+          {
+            "decision_id": "2026:823246:45:2:805299",
+            "game_date": "2026-09-27",
+            "game_pk": 823246,
+            "at_bat_number": 45,
+            "pitch_number": 2,
+            "pitcher_id": 805299,
+            "pitcher_name": "Garcia, Brandyn",
+            "role": "RP",
+            "batter_id": 630105,
+            "balls": 0,
+            "strikes": 1,
+            "outs": 0,
+            "base_state": "100",
+            "prior_pitch_number": 1,
+            "prior_pitch_type": "SI",
+            "prior_pitch_result": "called_strike",
+            "prior_pitcher_pitches": 687,
+            "prior_pitcher_last_date": "2026-09-23",
+            "prior_batter_last_date": "2026-09-23",
+            "old_pitcher_n": 277,
+            "pitcher_prior_tag": null,
+            "batter_prior_tag": "prior_low_chase",
+            "candidate_pitch_types": [
+              "CH",
+              "FC",
+              "SI",
+              "SL",
+              "ST"
+            ],
+            "target_pitch_type": "ST",
+            "target_pitch_family": "Breaking"
+          }
+        ],
+        "senzatela_adjacent_pitch": [
+          {
+            "decision_id": "2026:823733:52:2:622608",
+            "game_date": "2026-09-26",
+            "game_pk": 823733,
+            "at_bat_number": 52,
+            "pitch_number": 2,
+            "pitcher_id": 622608,
+            "pitcher_name": "Senzatela, Antonio",
+            "role": "RP",
+            "batter_id": 695336,
+            "balls": 0,
+            "strikes": 1,
+            "outs": 2,
+            "base_state": "000",
+            "prior_pitch_number": 1,
+            "prior_pitch_type": "SI",
+            "prior_pitch_result": "foul_bunt",
+            "prior_pitcher_pitches": 1160,
+            "prior_pitcher_last_date": "2026-09-24",
+            "prior_batter_last_date": "2026-09-25",
+            "old_pitcher_n": 395,
+            "pitcher_prior_tag": null,
+            "batter_prior_tag": null,
+            "candidate_pitch_types": [
+              "CH",
+              "CU",
+              "FC",
+              "FF",
+              "SI",
+              "SL"
+            ],
+            "target_pitch_type": "FC",
+            "target_pitch_family": "Fastball"
+          }
+        ],
+        "unclassified_previous_event": [
+          {
+            "decision_id": "2026:823408:58:4:686934",
+            "game_date": "2026-09-27",
+            "game_pk": 823408,
+            "at_bat_number": 58,
+            "pitch_number": 4,
+            "pitcher_id": 686934,
+            "pitcher_name": "McFarlane, Alex",
+            "role": "RP",
+            "batter_id": 683748,
+            "balls": 1,
+            "strikes": 2,
+            "outs": 2,
+            "base_state": "010",
+            "prior_pitch_number": 3,
+            "prior_pitch_type": null,
+            "prior_pitch_result": "automatic_ball",
+            "prior_pitcher_pitches": 290,
+            "prior_pitcher_last_date": "2026-09-24",
+            "prior_batter_last_date": "2026-09-26",
+            "old_pitcher_n": 0,
+            "pitcher_prior_tag": null,
+            "batter_prior_tag": "prior_high_chase",
+            "candidate_pitch_types": [
+              "FF",
+              "SI",
+              "SL",
+              "ST"
+            ],
+            "target_pitch_type": "SL",
+            "target_pitch_family": "Breaking"
+          }
+        ],
+        "unseen_target": [
+          {
+            "decision_id": "2026:822679:2:2:687792",
+            "game_date": "2026-09-27",
+            "game_pk": 822679,
+            "at_bat_number": 2,
+            "pitch_number": 2,
+            "pitcher_id": 687792,
+            "pitcher_name": "Herz, DJ",
+            "role": "SP",
+            "batter_id": 665742,
+            "balls": 0,
+            "strikes": 1,
+            "outs": 0,
+            "base_state": "100",
+            "prior_pitch_number": 1,
+            "prior_pitch_type": "FF",
+            "prior_pitch_result": "swinging_strike",
+            "prior_pitcher_pitches": 63,
+            "prior_pitcher_last_date": "2026-09-21",
+            "prior_batter_last_date": "2026-09-26",
+            "old_pitcher_n": 0,
+            "pitcher_prior_tag": null,
+            "batter_prior_tag": "prior_low_chase",
+            "candidate_pitch_types": [
+              "CH",
+              "FF",
+              "SL"
+            ],
+            "target_pitch_type": "KC",
+            "target_pitch_family": "Breaking"
+          }
+        ]
+      },
+      "sources": {
+        "2025": {
+          "file": "mlb_2025.duckdb",
+          "sha256": "c6c5f216a50680c4d5bfef2f280c967ed00f9b82dd6e787a17723f8c01a9cd5c"
+        },
+        "2026": {
+          "file": "mlb_2026.duckdb",
+          "sha256": "65a152e06f09af0fa241c38ada1e62af07ce7a366e1c58279504b8641d1e0e81"
+        }
+      },
+      "snapshot": "bd8dff3b8d79099e17fd155974743519ee574a53f1c1e3603bcfca0f3f84df73"
+    }
+  ],
+  "evidence_sha256": "6d299366c3b20c8789607e139de1a09c50f1c134028fcf6701a75d10b6f33086"
+}

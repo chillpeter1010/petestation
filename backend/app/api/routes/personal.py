@@ -1,4 +1,7 @@
-from fastapi import APIRouter
+from datetime import date
+from typing import Literal
+
+from fastapi import APIRouter, HTTPException, Query
 from app.api.routes.motion_review import router as motion_review_router
 
 from app.api.schemas.common import AnalysisResponse
@@ -33,6 +36,23 @@ def read_personal_outings(year: int, pitcher_id: int) -> AnalysisResponse:
 @router.get("/outing-report", response_model=AnalysisResponse)
 def read_personal_outing_report(year: int, pitcher_id: int, game_pk: int) -> AnalysisResponse:
     return get_personal_outing_report(year=year, pitcher_id=pitcher_id, game_pk=game_pk)
+
+
+@router.get('/pitcher-scout')
+def read_pitcher_scout(year: int = Query(2026, ge=2021, le=2026), pitcher_id: int = Query(..., gt=0),
+                       role: Literal['SP', 'RP'] | None = None, period: Literal['recent', 'week', 'month'] = 'recent',
+                       anchor: date | None = None):
+    import duckdb
+    from app.services.pitcher_scout_service import get_pitcher_scout
+
+    if anchor is not None and anchor.year != year:
+        raise HTTPException(status_code=422, detail='截止日須在所選球季內。')
+    try:
+        return get_pitcher_scout(year, pitcher_id, role, period, anchor)
+    except FileNotFoundError as error:
+        raise HTTPException(status_code=404, detail='此日期與角色沒有投手逐球資料。') from error
+    except (OSError, duckdb.Error, RuntimeError) as error:
+        raise HTTPException(status_code=503, detail='投手情蒐資料暫時無法讀取，請重試。') from error
 
 
 @router.get("/pitches", response_model=AnalysisResponse)

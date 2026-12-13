@@ -1,0 +1,2418 @@
+{
+  "version": "catcher-pitch-choice-v1",
+  "year": 2026,
+  "status": "ready",
+  "available_years": [
+    2026
+  ],
+  "source": {
+    "d3_run_id": "7e71ebdf4b1d7d476ed3d23b009630fe9efab3257c3376b319fb273c9b725242",
+    "d3_evidence_sha256": "295a06863d69ea2866886dffd66a32bbef8a124efba9c98fbe02d8f623095a2b",
+    "predictions_sha256": "6588f6faa30a71e6e3598ccfe754fb1b1376660980ce517f9f629a767109d4d2",
+    "catcher_identity_sha256": "3dcd6e09da6107a19442a6ca65237bf008f296c356c8b53d30c6851159c8db9c"
+  },
+  "scope": "exposed_retrospective_observed_catcher",
+  "thresholds": {
+    "pitches": 1000,
+    "games": 20,
+    "pitchers": 5,
+    "pair_pitches": 200,
+    "pair_pitchers": 3
+  },
+  "pitches": 713496,
+  "unmatched_catcher_pitches": 0,
+  "through": "2026-09-27",
+  "rows": [
+    {
+      "catcher_id": 663886,
+      "catcher_name": "Tyler Stephenson",
+      "teams": [
+        "CIN"
+      ],
+      "pitches": 15937,
+      "games": 116,
+      "pitchers": 31,
+      "pair_supported_n": 9707,
+      "pair_supported_pitchers": 26,
+      "qualified": true,
+      "pair_qualified": true,
+      "exact_log_loss": 1.13399,
+      "baseline_log_loss": 1.135082,
+      "exact_top1_pct": 49.4949,
+      "pair_gain_per_1000": 1.092477,
+      "pair_interval90": [
+        0.249255,
+        1.960797
+      ]
+    },
+    {
+      "catcher_id": 624431,
+      "catcher_name": "Jose Trevino",
+      "teams": [
+        "CIN"
+      ],
+      "pitches": 6346,
+      "games": 46,
+      "pitchers": 25,
+      "pair_supported_n": 2980,
+      "pair_supported_pitchers": 19,
+      "qualified": true,
+      "pair_qualified": true,
+      "exact_log_loss": 1.16305,
+      "baseline_log_loss": 1.164355,
+      "exact_top1_pct": 47.1321,
+      "pair_gain_per_1000": 1.305053,
+      "pair_interval90": [
+        0.552522,
+        2.023798
+      ]
+    },
+    {
+      "catcher_id": 623168,
+      "catcher_name": "Tyler Heineman",
+      "teams": [
+        "LAA",
+        "TOR"
+      ],
+      "pitches": 8715,
+      "games": 73,
+      "pitchers": 48,
+      "pair_supported_n": 3292,
+      "pair_supported_pitchers": 37,
+      "qualified": true,
+      "pair_qualified": true,
+      "exact_log_loss": 1.19629,
+      "baseline_log_loss": 1.197464,
+      "exact_top1_pct": 49.1222,
+      "pair_gain_per_1000": 1.173713,
+      "pair_interval90": [
+        0.477492,
+        1.771717
+      ]
+    },
+    {
+      "catcher_id": 644433,
+      "catcher_name": "Chadwick Tromp",
+      "teams": [
+        "ATL",
+        "BAL"
+      ],
+      "pitches": 2051,
+      "games": 20,
+      "pitchers": 26,
+      "pair_supported_n": 334,
+      "pair_supported_pitchers": 18,
+      "qualified": true,
+      "pair_qualified": true,
+      "exact_log_loss": 1.210646,
+      "baseline_log_loss": 1.210728,
+      "exact_top1_pct": 45.0512,
+      "pair_gain_per_1000": 0.081853,
+      "pair_interval90": [
+        -0.708283,
+        0.651726
+      ]
+    },
+    {
+      "catcher_id": 678218,
+      "catcher_name": "Brandon Valenzuela",
+      "teams": [
+        "TOR"
+      ],
+      "pitches": 10319,
+      "games": 84,
+      "pitchers": 36,
+      "pair_supported_n": 5298,
+      "pair_supported_pitchers": 30,
+      "qualified": true,
+      "pair_qualified": true,
+      "exact_log_loss": 1.21889,
+      "baseline_log_loss": 1.219543,
+      "exact_top1_pct": 44.9947,
+      "pair_gain_per_1000": 0.653156,
+      "pair_interval90": [
+        -0.047813,
+        1.258753
+      ]
+    },
+    {
+      "catcher_id": 686948,
+      "catcher_name": "Drake Baldwin",
+      "teams": [
+        "ATL"
+      ],
+      "pitches": 10840,
+      "games": 88,
+      "pitchers": 30,
+      "pair_supported_n": 6118,
+      "pair_supported_pitchers": 24,
+      "qualified": true,
+      "pair_qualified": true,
+      "exact_log_loss": 1.225619,
+      "baseline_log_loss": 1.227844,
+      "exact_top1_pct": 46.6421,
+      "pair_gain_per_1000": 2.2248,
+      "pair_interval90": [
+        1.169024,
+        3.354006
+      ]
+    },
+    {
+      "catcher_id": 650968,
+      "catcher_name": "Yohel Pozo",
+      "teams": [
+        "BAL",
+        "STL"
+      ],
+      "pitches": 1720,
+      "games": 25,
+      "pitchers": 26,
+      "pair_supported_n": 235,
+      "pair_supported_pitchers": 15,
+      "qualified": true,
+      "pair_qualified": true,
+      "exact_log_loss": 1.229833,
+      "baseline_log_loss": 1.230644,
+      "exact_top1_pct": 43.3721,
+      "pair_gain_per_1000": 0.810845,
+      "pair_interval90": [
+        0.116029,
+        1.32589
+      ]
+    },
+    {
+      "catcher_id": 669257,
+      "catcher_name": "Will Smith",
+      "teams": [
+        "LAD"
+      ],
+      "pitches": 8420,
+      "games": 67,
+      "pitchers": 30,
+      "pair_supported_n": 4390,
+      "pair_supported_pitchers": 27,
+      "qualified": true,
+      "pair_qualified": true,
+      "exact_log_loss": 1.239814,
+      "baseline_log_loss": 1.240522,
+      "exact_top1_pct": 46.639,
+      "pair_gain_per_1000": 0.707497,
+      "pair_interval90": [
+        -0.480289,
+        1.938741
+      ]
+    },
+    {
+      "catcher_id": 672386,
+      "catcher_name": "Alejandro Kirk",
+      "teams": [
+        "TOR"
+      ],
+      "pitches": 10059,
+      "games": 72,
+      "pitchers": 34,
+      "pair_supported_n": 5015,
+      "pair_supported_pitchers": 30,
+      "qualified": true,
+      "pair_qualified": true,
+      "exact_log_loss": 1.255688,
+      "baseline_log_loss": 1.256699,
+      "exact_top1_pct": 44.1197,
+      "pair_gain_per_1000": 1.011045,
+      "pair_interval90": [
+        -0.110774,
+        1.933951
+      ]
+    },
+    {
+      "catcher_id": 506702,
+      "catcher_name": "Sandy León",
+      "teams": [
+        "ATL"
+      ],
+      "pitches": 2117,
+      "games": 21,
+      "pitchers": 17,
+      "pair_supported_n": 698,
+      "pair_supported_pitchers": 12,
+      "qualified": true,
+      "pair_qualified": true,
+      "exact_log_loss": 1.260025,
+      "baseline_log_loss": 1.261653,
+      "exact_top1_pct": 42.5602,
+      "pair_gain_per_1000": 1.62819,
+      "pair_interval90": [
+        0.654841,
+        2.179961
+      ]
+    },
+    {
+      "catcher_id": 661388,
+      "catcher_name": "William Contreras",
+      "teams": [
+        "MIL"
+      ],
+      "pitches": 17569,
+      "games": 128,
+      "pitchers": 32,
+      "pair_supported_n": 11190,
+      "pair_supported_pitchers": 28,
+      "qualified": true,
+      "pair_qualified": true,
+      "exact_log_loss": 1.262826,
+      "baseline_log_loss": 1.264625,
+      "exact_top1_pct": 45.6201,
+      "pair_gain_per_1000": 1.798876,
+      "pair_interval90": [
+        1.13517,
+        2.589613
+      ]
+    },
+    {
+      "catcher_id": 669221,
+      "catcher_name": "Sean Murphy",
+      "teams": [
+        "ATL"
+      ],
+      "pitches": 4465,
+      "games": 32,
+      "pitchers": 24,
+      "pair_supported_n": 1706,
+      "pair_supported_pitchers": 17,
+      "qualified": true,
+      "pair_qualified": true,
+      "exact_log_loss": 1.265642,
+      "baseline_log_loss": 1.266483,
+      "exact_top1_pct": 45.2632,
+      "pair_gain_per_1000": 0.840503,
+      "pair_interval90": [
+        0.254669,
+        1.307002
+      ]
+    },
+    {
+      "catcher_id": 592663,
+      "catcher_name": "J.T. Realmuto",
+      "teams": [
+        "PHI"
+      ],
+      "pitches": 17433,
+      "games": 123,
+      "pitchers": 28,
+      "pair_supported_n": 12159,
+      "pair_supported_pitchers": 23,
+      "qualified": true,
+      "pair_qualified": true,
+      "exact_log_loss": 1.267632,
+      "baseline_log_loss": 1.269184,
+      "exact_top1_pct": 44.6337,
+      "pair_gain_per_1000": 1.551851,
+      "pair_interval90": [
+        0.347026,
+        2.441119
+      ]
+    },
+    {
+      "catcher_id": 518595,
+      "catcher_name": "Travis d'Arnaud",
+      "teams": [
+        "LAA"
+      ],
+      "pitches": 3628,
+      "games": 28,
+      "pitchers": 32,
+      "pair_supported_n": 1083,
+      "pair_supported_pitchers": 22,
+      "qualified": true,
+      "pair_qualified": true,
+      "exact_log_loss": 1.270022,
+      "baseline_log_loss": 1.272123,
+      "exact_top1_pct": 44.0739,
+      "pair_gain_per_1000": 2.101134,
+      "pair_interval90": [
+        0.754937,
+        2.987945
+      ]
+    },
+    {
+      "catcher_id": 641598,
+      "catcher_name": "Mitch Garver",
+      "teams": [
+        "SEA"
+      ],
+      "pitches": 4635,
+      "games": 36,
+      "pitchers": 20,
+      "pair_supported_n": 2024,
+      "pair_supported_pitchers": 17,
+      "qualified": true,
+      "pair_qualified": true,
+      "exact_log_loss": 1.271382,
+      "baseline_log_loss": 1.273181,
+      "exact_top1_pct": 46.9256,
+      "pair_gain_per_1000": 1.798857,
+      "pair_interval90": [
+        0.161468,
+        3.571576
+      ]
+    },
+    {
+      "catcher_id": 645305,
+      "catcher_name": "Ali Sánchez",
+      "teams": [
+        "NYY"
+      ],
+      "pitches": 4389,
+      "games": 51,
+      "pitchers": 25,
+      "pair_supported_n": 1771,
+      "pair_supported_pitchers": 18,
+      "qualified": true,
+      "pair_qualified": true,
+      "exact_log_loss": 1.274108,
+      "baseline_log_loss": 1.27624,
+      "exact_top1_pct": 45.5229,
+      "pair_gain_per_1000": 2.132288,
+      "pair_interval90": [
+        0.844016,
+        3.446272
+      ]
+    },
+    {
+      "catcher_id": 643376,
+      "catcher_name": "Danny Jansen",
+      "teams": [
+        "TEX"
+      ],
+      "pitches": 8449,
+      "games": 60,
+      "pitchers": 24,
+      "pair_supported_n": 4345,
+      "pair_supported_pitchers": 22,
+      "qualified": true,
+      "pair_qualified": true,
+      "exact_log_loss": 1.280136,
+      "baseline_log_loss": 1.281358,
+      "exact_top1_pct": 44.2538,
+      "pair_gain_per_1000": 1.221738,
+      "pair_interval90": [
+        0.607951,
+        1.773158
+      ]
+    },
+    {
+      "catcher_id": 665861,
+      "catcher_name": "Sebastián Rivero",
+      "teams": [
+        "LAA"
+      ],
+      "pitches": 2571,
+      "games": 24,
+      "pitchers": 20,
+      "pair_supported_n": 685,
+      "pair_supported_pitchers": 13,
+      "qualified": true,
+      "pair_qualified": true,
+      "exact_log_loss": 1.280584,
+      "baseline_log_loss": 1.281344,
+      "exact_top1_pct": 44.3407,
+      "pair_gain_per_1000": 0.760254,
+      "pair_interval90": [
+        0.223735,
+        1.254648
+      ]
+    },
+    {
+      "catcher_id": 681351,
+      "catcher_name": "Logan O'Hoppe",
+      "teams": [
+        "LAA",
+        "TEX"
+      ],
+      "pitches": 10257,
+      "games": 75,
+      "pitchers": 27,
+      "pair_supported_n": 5650,
+      "pair_supported_pitchers": 23,
+      "qualified": true,
+      "pair_qualified": true,
+      "exact_log_loss": 1.28221,
+      "baseline_log_loss": 1.282472,
+      "exact_top1_pct": 42.0786,
+      "pair_gain_per_1000": 0.261749,
+      "pair_interval90": [
+        -0.46677,
+        1.247082
+      ]
+    },
+    {
+      "catcher_id": 640902,
+      "catcher_name": "Jhonny Pereda",
+      "teams": [
+        "SEA"
+      ],
+      "pitches": 4085,
+      "games": 31,
+      "pitchers": 26,
+      "pair_supported_n": 1534,
+      "pair_supported_pitchers": 19,
+      "qualified": true,
+      "pair_qualified": true,
+      "exact_log_loss": 1.285738,
+      "baseline_log_loss": 1.287893,
+      "exact_top1_pct": 48.8862,
+      "pair_gain_per_1000": 2.155013,
+      "pair_interval90": [
+        0.835336,
+        3.704566
+      ]
+    },
+    {
+      "catcher_id": 693307,
+      "catcher_name": "Dillon Dingler",
+      "teams": [
+        "DET"
+      ],
+      "pitches": 16124,
+      "games": 116,
+      "pitchers": 30,
+      "pair_supported_n": 10138,
+      "pair_supported_pitchers": 27,
+      "qualified": true,
+      "pair_qualified": true,
+      "exact_log_loss": 1.288841,
+      "baseline_log_loss": 1.288638,
+      "exact_top1_pct": 44.8028,
+      "pair_gain_per_1000": -0.203459,
+      "pair_interval90": [
+        -1.355212,
+        1.121652
+      ]
+    },
+    {
+      "catcher_id": 694208,
+      "catcher_name": "Moisés Ballesteros",
+      "teams": [
+        "CHC",
+        "LAA"
+      ],
+      "pitches": 3370,
+      "games": 29,
+      "pitchers": 30,
+      "pair_supported_n": 906,
+      "pair_supported_pitchers": 18,
+      "qualified": true,
+      "pair_qualified": true,
+      "exact_log_loss": 1.291731,
+      "baseline_log_loss": 1.292987,
+      "exact_top1_pct": 42.73,
+      "pair_gain_per_1000": 1.255599,
+      "pair_interval90": [
+        0.2633,
+        2.110558
+      ]
+    },
+    {
+      "catcher_id": 596142,
+      "catcher_name": "Gary Sánchez",
+      "teams": [
+        "MIL"
+      ],
+      "pitches": 5567,
+      "games": 43,
+      "pitchers": 27,
+      "pair_supported_n": 2261,
+      "pair_supported_pitchers": 19,
+      "qualified": true,
+      "pair_qualified": true,
+      "exact_log_loss": 1.297666,
+      "baseline_log_loss": 1.298283,
+      "exact_top1_pct": 44.8895,
+      "pair_gain_per_1000": 0.617608,
+      "pair_interval90": [
+        -0.210615,
+        1.361417
+      ]
+    },
+    {
+      "catcher_id": 641555,
+      "catcher_name": "J.C. Escarra",
+      "teams": [
+        "NYY"
+      ],
+      "pitches": 3546,
+      "games": 31,
+      "pitchers": 21,
+      "pair_supported_n": 1281,
+      "pair_supported_pitchers": 15,
+      "qualified": true,
+      "pair_qualified": true,
+      "exact_log_loss": 1.298461,
+      "baseline_log_loss": 1.299738,
+      "exact_top1_pct": 43.5138,
+      "pair_gain_per_1000": 1.277219,
+      "pair_interval90": [
+        0.340979,
+        2.345792
+      ]
+    },
+    {
+      "catcher_id": 543877,
+      "catcher_name": "Christian Vázquez",
+      "teams": [
+        "HOU"
+      ],
+      "pitches": 11141,
+      "games": 80,
+      "pitchers": 31,
+      "pair_supported_n": 6132,
+      "pair_supported_pitchers": 22,
+      "qualified": true,
+      "pair_qualified": true,
+      "exact_log_loss": 1.299124,
+      "baseline_log_loss": 1.298835,
+      "exact_top1_pct": 44.4574,
+      "pair_gain_per_1000": -0.289047,
+      "pair_interval90": [
+        -1.035049,
+        0.672199
+      ]
+    },
+    {
+      "catcher_id": 694212,
+      "catcher_name": "Samuel Basallo",
+      "teams": [
+        "BAL"
+      ],
+      "pitches": 8418,
+      "games": 63,
+      "pitchers": 25,
+      "pair_supported_n": 4507,
+      "pair_supported_pitchers": 22,
+      "qualified": true,
+      "pair_qualified": true,
+      "exact_log_loss": 1.30161,
+      "baseline_log_loss": 1.302307,
+      "exact_top1_pct": 44.8681,
+      "pair_gain_per_1000": 0.69712,
+      "pair_interval90": [
+        0.169893,
+        1.258506
+      ]
+    },
+    {
+      "catcher_id": 687221,
+      "catcher_name": "Dalton Rushing",
+      "teams": [
+        "LAD"
+      ],
+      "pitches": 7604,
+      "games": 59,
+      "pitchers": 26,
+      "pair_supported_n": 4222,
+      "pair_supported_pitchers": 18,
+      "qualified": true,
+      "pair_qualified": true,
+      "exact_log_loss": 1.301996,
+      "baseline_log_loss": 1.302244,
+      "exact_top1_pct": 42.3067,
+      "pair_gain_per_1000": 0.247391,
+      "pair_interval90": [
+        -0.308598,
+        1.036604
+      ]
+    },
+    {
+      "catcher_id": 669224,
+      "catcher_name": "Austin Wells",
+      "teams": [
+        "NYY"
+      ],
+      "pitches": 15344,
+      "games": 121,
+      "pitchers": 26,
+      "pair_supported_n": 10190,
+      "pair_supported_pitchers": 22,
+      "qualified": true,
+      "pair_qualified": true,
+      "exact_log_loss": 1.306439,
+      "baseline_log_loss": 1.306176,
+      "exact_top1_pct": 44.9426,
+      "pair_gain_per_1000": -0.262769,
+      "pair_interval90": [
+        -0.908649,
+        0.493778
+      ]
+    },
+    {
+      "catcher_id": 642851,
+      "catcher_name": "Austin Wynns",
+      "teams": [
+        "ATH",
+        "ATL",
+        "TEX"
+      ],
+      "pitches": 3514,
+      "games": 31,
+      "pitchers": 45,
+      "pair_supported_n": 642,
+      "pair_supported_pitchers": 23,
+      "qualified": true,
+      "pair_qualified": true,
+      "exact_log_loss": 1.309151,
+      "baseline_log_loss": 1.309603,
+      "exact_top1_pct": 42.6579,
+      "pair_gain_per_1000": 0.451314,
+      "pair_interval90": [
+        -0.157334,
+        1.130762
+      ]
+    },
+    {
+      "catcher_id": 701852,
+      "catcher_name": "Drew Cavanaugh",
+      "teams": [
+        "SF"
+      ],
+      "pitches": 6161,
+      "games": 52,
+      "pitchers": 32,
+      "pair_supported_n": 2161,
+      "pair_supported_pitchers": 23,
+      "qualified": true,
+      "pair_qualified": true,
+      "exact_log_loss": 1.310739,
+      "baseline_log_loss": 1.310693,
+      "exact_top1_pct": 44.7005,
+      "pair_gain_per_1000": -0.045825,
+      "pair_interval90": [
+        -0.87567,
+        0.86546
+      ]
+    },
+    {
+      "catcher_id": 608348,
+      "catcher_name": "Carson Kelly",
+      "teams": [
+        "CHC"
+      ],
+      "pitches": 13849,
+      "games": 105,
+      "pitchers": 35,
+      "pair_supported_n": 8018,
+      "pair_supported_pitchers": 30,
+      "qualified": true,
+      "pair_qualified": true,
+      "exact_log_loss": 1.31264,
+      "baseline_log_loss": 1.313998,
+      "exact_top1_pct": 45.0863,
+      "pair_gain_per_1000": 1.358566,
+      "pair_interval90": [
+        0.480268,
+        2.22153
+      ]
+    },
+    {
+      "catcher_id": 676439,
+      "catcher_name": "Hunter Feduccia",
+      "teams": [
+        "LAD",
+        "TB"
+      ],
+      "pitches": 9984,
+      "games": 90,
+      "pitchers": 47,
+      "pair_supported_n": 3980,
+      "pair_supported_pitchers": 38,
+      "qualified": true,
+      "pair_qualified": true,
+      "exact_log_loss": 1.317442,
+      "baseline_log_loss": 1.318206,
+      "exact_top1_pct": 43.0789,
+      "pair_gain_per_1000": 0.764437,
+      "pair_interval90": [
+        -0.065626,
+        1.547079
+      ]
+    },
+    {
+      "catcher_id": 605170,
+      "catcher_name": "Victor Caratini",
+      "teams": [
+        "MIN"
+      ],
+      "pitches": 10532,
+      "games": 72,
+      "pitchers": 32,
+      "pair_supported_n": 5474,
+      "pair_supported_pitchers": 27,
+      "qualified": true,
+      "pair_qualified": true,
+      "exact_log_loss": 1.31788,
+      "baseline_log_loss": 1.319187,
+      "exact_top1_pct": 43.7524,
+      "pair_gain_per_1000": 1.306557,
+      "pair_interval90": [
+        0.380354,
+        2.312308
+      ]
+    },
+    {
+      "catcher_id": 661531,
+      "catcher_name": "Brian Serven",
+      "teams": [
+        "ATH"
+      ],
+      "pitches": 3307,
+      "games": 26,
+      "pitchers": 22,
+      "pair_supported_n": 966,
+      "pair_supported_pitchers": 16,
+      "qualified": true,
+      "pair_qualified": true,
+      "exact_log_loss": 1.3219,
+      "baseline_log_loss": 1.323793,
+      "exact_top1_pct": 43.6952,
+      "pair_gain_per_1000": 1.89294,
+      "pair_interval90": [
+        0.958214,
+        2.762477
+      ]
+    },
+    {
+      "catcher_id": 672515,
+      "catcher_name": "Gabriel Moreno",
+      "teams": [
+        "AZ"
+      ],
+      "pitches": 13881,
+      "games": 104,
+      "pitchers": 32,
+      "pair_supported_n": 8402,
+      "pair_supported_pitchers": 28,
+      "qualified": true,
+      "pair_qualified": true,
+      "exact_log_loss": 1.321974,
+      "baseline_log_loss": 1.32409,
+      "exact_top1_pct": 43.736,
+      "pair_gain_per_1000": 2.115589,
+      "pair_interval90": [
+        1.134519,
+        2.907733
+      ]
+    },
+    {
+      "catcher_id": 595978,
+      "catcher_name": "Austin Hedges",
+      "teams": [
+        "CLE"
+      ],
+      "pitches": 10007,
+      "games": 77,
+      "pitchers": 22,
+      "pair_supported_n": 6013,
+      "pair_supported_pitchers": 20,
+      "qualified": true,
+      "pair_qualified": true,
+      "exact_log_loss": 1.322158,
+      "baseline_log_loss": 1.32306,
+      "exact_top1_pct": 42.4703,
+      "pair_gain_per_1000": 0.901431,
+      "pair_interval90": [
+        -0.066487,
+        2.215286
+      ]
+    },
+    {
+      "catcher_id": 699024,
+      "catcher_name": "Leo Bernal",
+      "teams": [
+        "STL"
+      ],
+      "pitches": 2453,
+      "games": 20,
+      "pitchers": 16,
+      "pair_supported_n": 743,
+      "pair_supported_pitchers": 14,
+      "qualified": true,
+      "pair_qualified": true,
+      "exact_log_loss": 1.324564,
+      "baseline_log_loss": 1.325684,
+      "exact_top1_pct": 40.3587,
+      "pair_gain_per_1000": 1.120507,
+      "pair_interval90": [
+        -0.011682,
+        2.275298
+      ]
+    },
+    {
+      "catcher_id": 641680,
+      "catcher_name": "Jonah Heim",
+      "teams": [
+        "ATH",
+        "ATL"
+      ],
+      "pitches": 10636,
+      "games": 72,
+      "pitchers": 49,
+      "pair_supported_n": 4393,
+      "pair_supported_pitchers": 35,
+      "qualified": true,
+      "pair_qualified": true,
+      "exact_log_loss": 1.326002,
+      "baseline_log_loss": 1.327673,
+      "exact_top1_pct": 43.8981,
+      "pair_gain_per_1000": 1.670903,
+      "pair_interval90": [
+        0.805896,
+        2.556928
+      ]
+    },
+    {
+      "catcher_id": 606992,
+      "catcher_name": "Eric Haase",
+      "teams": [
+        "SF"
+      ],
+      "pitches": 3414,
+      "games": 24,
+      "pitchers": 24,
+      "pair_supported_n": 1162,
+      "pair_supported_pitchers": 18,
+      "qualified": true,
+      "pair_qualified": true,
+      "exact_log_loss": 1.326919,
+      "baseline_log_loss": 1.328315,
+      "exact_top1_pct": 44.6397,
+      "pair_gain_per_1000": 1.396396,
+      "pair_interval90": [
+        -0.391101,
+        3.374935
+      ]
+    },
+    {
+      "catcher_id": 663698,
+      "catcher_name": "Joey Bart",
+      "teams": [
+        "ATL",
+        "CWS",
+        "PIT"
+      ],
+      "pitches": 4880,
+      "games": 41,
+      "pitchers": 43,
+      "pair_supported_n": 1239,
+      "pair_supported_pitchers": 29,
+      "qualified": true,
+      "pair_qualified": true,
+      "exact_log_loss": 1.331811,
+      "baseline_log_loss": 1.332485,
+      "exact_top1_pct": 45.0,
+      "pair_gain_per_1000": 0.673788,
+      "pair_interval90": [
+        -0.047849,
+        1.389428
+      ]
+    },
+    {
+      "catcher_id": 663743,
+      "catcher_name": "Nick Fortes",
+      "teams": [
+        "TB"
+      ],
+      "pitches": 11577,
+      "games": 106,
+      "pitchers": 29,
+      "pair_supported_n": 6607,
+      "pair_supported_pitchers": 25,
+      "qualified": true,
+      "pair_qualified": true,
+      "exact_log_loss": 1.332778,
+      "baseline_log_loss": 1.33391,
+      "exact_top1_pct": 41.7984,
+      "pair_gain_per_1000": 1.131793,
+      "pair_interval90": [
+        0.325041,
+        2.26432
+      ]
+    },
+    {
+      "catcher_id": 668939,
+      "catcher_name": "Adley Rutschman",
+      "teams": [
+        "BAL",
+        "BOS"
+      ],
+      "pitches": 11061,
+      "games": 81,
+      "pitchers": 46,
+      "pair_supported_n": 5059,
+      "pair_supported_pitchers": 36,
+      "qualified": true,
+      "pair_qualified": true,
+      "exact_log_loss": 1.336015,
+      "baseline_log_loss": 1.337559,
+      "exact_top1_pct": 42.0848,
+      "pair_gain_per_1000": 1.543333,
+      "pair_interval90": [
+        0.823963,
+        2.294914
+      ]
+    },
+    {
+      "catcher_id": 668800,
+      "catcher_name": "Andrew Knizner",
+      "teams": [
+        "SF"
+      ],
+      "pitches": 3143,
+      "games": 27,
+      "pitchers": 23,
+      "pair_supported_n": 851,
+      "pair_supported_pitchers": 17,
+      "qualified": true,
+      "pair_qualified": true,
+      "exact_log_loss": 1.336193,
+      "baseline_log_loss": 1.336304,
+      "exact_top1_pct": 44.798,
+      "pair_gain_per_1000": 0.111175,
+      "pair_interval90": [
+        -0.339906,
+        0.653328
+      ]
+    },
+    {
+      "catcher_id": 668670,
+      "catcher_name": "Jake Rogers",
+      "teams": [
+        "BAL",
+        "BOS",
+        "CWS",
+        "DET"
+      ],
+      "pitches": 6924,
+      "games": 57,
+      "pitchers": 57,
+      "pair_supported_n": 2089,
+      "pair_supported_pitchers": 31,
+      "qualified": true,
+      "pair_qualified": true,
+      "exact_log_loss": 1.337438,
+      "baseline_log_loss": 1.338588,
+      "exact_top1_pct": 41.8255,
+      "pair_gain_per_1000": 1.150406,
+      "pair_interval90": [
+        0.273844,
+        1.942755
+      ]
+    },
+    {
+      "catcher_id": 672275,
+      "catcher_name": "Patrick Bailey",
+      "teams": [
+        "CLE",
+        "SF"
+      ],
+      "pitches": 13567,
+      "games": 107,
+      "pitchers": 38,
+      "pair_supported_n": 7352,
+      "pair_supported_pitchers": 34,
+      "qualified": true,
+      "pair_qualified": true,
+      "exact_log_loss": 1.345704,
+      "baseline_log_loss": 1.347253,
+      "exact_top1_pct": 41.3577,
+      "pair_gain_per_1000": 1.54885,
+      "pair_interval90": [
+        0.644288,
+        2.371005
+      ]
+    },
+    {
+      "catcher_id": 680777,
+      "catcher_name": "Ryan Jeffers",
+      "teams": [
+        "MIN"
+      ],
+      "pitches": 11180,
+      "games": 80,
+      "pitchers": 27,
+      "pair_supported_n": 6165,
+      "pair_supported_pitchers": 25,
+      "qualified": true,
+      "pair_qualified": true,
+      "exact_log_loss": 1.347552,
+      "baseline_log_loss": 1.347986,
+      "exact_top1_pct": 42.4866,
+      "pair_gain_per_1000": 0.433438,
+      "pair_interval90": [
+        -0.117082,
+        1.09722
+      ]
+    },
+    {
+      "catcher_id": 673237,
+      "catcher_name": "Yainer Diaz",
+      "teams": [
+        "HOU"
+      ],
+      "pitches": 11861,
+      "games": 88,
+      "pitchers": 31,
+      "pair_supported_n": 6268,
+      "pair_supported_pitchers": 27,
+      "qualified": true,
+      "pair_qualified": true,
+      "exact_log_loss": 1.351108,
+      "baseline_log_loss": 1.35099,
+      "exact_top1_pct": 42.2561,
+      "pair_gain_per_1000": -0.117542,
+      "pair_interval90": [
+        -1.765022,
+        1.617646
+      ]
+    },
+    {
+      "catcher_id": 665804,
+      "catcher_name": "Miguel Amaya",
+      "teams": [
+        "CHC"
+      ],
+      "pitches": 8954,
+      "games": 70,
+      "pitchers": 34,
+      "pair_supported_n": 4352,
+      "pair_supported_pitchers": 24,
+      "qualified": true,
+      "pair_qualified": true,
+      "exact_log_loss": 1.351341,
+      "baseline_log_loss": 1.353577,
+      "exact_top1_pct": 41.7467,
+      "pair_gain_per_1000": 2.236103,
+      "pair_interval90": [
+        1.420937,
+        2.938522
+      ]
+    },
+    {
+      "catcher_id": 553869,
+      "catcher_name": "Elias Díaz",
+      "teams": [
+        "KC",
+        "TEX"
+      ],
+      "pitches": 8749,
+      "games": 75,
+      "pitchers": 45,
+      "pair_supported_n": 3969,
+      "pair_supported_pitchers": 29,
+      "qualified": true,
+      "pair_qualified": true,
+      "exact_log_loss": 1.354349,
+      "baseline_log_loss": 1.357198,
+      "exact_top1_pct": 41.6619,
+      "pair_gain_per_1000": 2.849887,
+      "pair_interval90": [
+        1.37953,
+        4.131717
+      ]
+    },
+    {
+      "catcher_id": 669127,
+      "catcher_name": "Shea Langeliers",
+      "teams": [
+        "ATH"
+      ],
+      "pitches": 10878,
+      "games": 74,
+      "pitchers": 26,
+      "pair_supported_n": 5976,
+      "pair_supported_pitchers": 22,
+      "qualified": true,
+      "pair_qualified": true,
+      "exact_log_loss": 1.356592,
+      "baseline_log_loss": 1.359352,
+      "exact_top1_pct": 41.7816,
+      "pair_gain_per_1000": 2.760529,
+      "pair_interval90": [
+        1.308442,
+        4.092372
+      ]
+    },
+    {
+      "catcher_id": 700337,
+      "catcher_name": "Edgar Quero",
+      "teams": [
+        "CWS"
+      ],
+      "pitches": 7416,
+      "games": 55,
+      "pitchers": 31,
+      "pair_supported_n": 3187,
+      "pair_supported_pitchers": 19,
+      "qualified": true,
+      "pair_qualified": true,
+      "exact_log_loss": 1.357149,
+      "baseline_log_loss": 1.358116,
+      "exact_top1_pct": 42.3948,
+      "pair_gain_per_1000": 0.966383,
+      "pair_interval90": [
+        0.278955,
+        1.780381
+      ]
+    },
+    {
+      "catcher_id": 671056,
+      "catcher_name": "Iván Herrera",
+      "teams": [
+        "STL"
+      ],
+      "pitches": 7534,
+      "games": 52,
+      "pitchers": 23,
+      "pair_supported_n": 4431,
+      "pair_supported_pitchers": 15,
+      "qualified": true,
+      "pair_qualified": true,
+      "exact_log_loss": 1.358191,
+      "baseline_log_loss": 1.361157,
+      "exact_top1_pct": 41.0937,
+      "pair_gain_per_1000": 2.966221,
+      "pair_interval90": [
+        0.718453,
+        5.186664
+      ]
+    },
+    {
+      "catcher_id": 682626,
+      "catcher_name": "Francisco Alvarez",
+      "teams": [
+        "NYM"
+      ],
+      "pitches": 12041,
+      "games": 88,
+      "pitchers": 36,
+      "pair_supported_n": 6205,
+      "pair_supported_pitchers": 33,
+      "qualified": true,
+      "pair_qualified": true,
+      "exact_log_loss": 1.359097,
+      "baseline_log_loss": 1.360561,
+      "exact_top1_pct": 45.5776,
+      "pair_gain_per_1000": 1.464432,
+      "pair_interval90": [
+        0.470086,
+        2.471406
+      ]
+    },
+    {
+      "catcher_id": 663728,
+      "catcher_name": "Cal Raleigh",
+      "teams": [
+        "SEA"
+      ],
+      "pitches": 14473,
+      "games": 104,
+      "pitchers": 25,
+      "pair_supported_n": 9578,
+      "pair_supported_pitchers": 22,
+      "qualified": true,
+      "pair_qualified": true,
+      "exact_log_loss": 1.359324,
+      "baseline_log_loss": 1.359525,
+      "exact_top1_pct": 44.393,
+      "pair_gain_per_1000": 0.201642,
+      "pair_interval90": [
+        -0.732014,
+        1.380503
+      ]
+    },
+    {
+      "catcher_id": 657136,
+      "catcher_name": "Connor Wong",
+      "teams": [
+        "BOS"
+      ],
+      "pitches": 8862,
+      "games": 73,
+      "pitchers": 25,
+      "pair_supported_n": 4562,
+      "pair_supported_pitchers": 23,
+      "qualified": true,
+      "pair_qualified": true,
+      "exact_log_loss": 1.359443,
+      "baseline_log_loss": 1.361425,
+      "exact_top1_pct": 42.8233,
+      "pair_gain_per_1000": 1.982841,
+      "pair_interval90": [
+        1.118216,
+        2.878872
+      ]
+    },
+    {
+      "catcher_id": 680728,
+      "catcher_name": "Adrian Del Castillo",
+      "teams": [
+        "AZ"
+      ],
+      "pitches": 2311,
+      "games": 21,
+      "pitchers": 20,
+      "pair_supported_n": 657,
+      "pair_supported_pitchers": 14,
+      "qualified": true,
+      "pair_qualified": true,
+      "exact_log_loss": 1.359545,
+      "baseline_log_loss": 1.359903,
+      "exact_top1_pct": 42.9684,
+      "pair_gain_per_1000": 0.357414,
+      "pair_interval90": [
+        -0.141835,
+        0.765359
+      ]
+    },
+    {
+      "catcher_id": 691019,
+      "catcher_name": "Kyle Teel",
+      "teams": [
+        "CWS"
+      ],
+      "pitches": 4839,
+      "games": 38,
+      "pitchers": 21,
+      "pair_supported_n": 1669,
+      "pair_supported_pitchers": 19,
+      "qualified": true,
+      "pair_qualified": true,
+      "exact_log_loss": 1.365013,
+      "baseline_log_loss": 1.365565,
+      "exact_top1_pct": 40.0289,
+      "pair_gain_per_1000": 0.552026,
+      "pair_interval90": [
+        -0.08151,
+        1.17989
+      ]
+    },
+    {
+      "catcher_id": 666023,
+      "catcher_name": "Freddy Fermin",
+      "teams": [
+        "SD"
+      ],
+      "pitches": 10901,
+      "games": 95,
+      "pitchers": 22,
+      "pair_supported_n": 5997,
+      "pair_supported_pitchers": 21,
+      "qualified": true,
+      "pair_qualified": true,
+      "exact_log_loss": 1.366356,
+      "baseline_log_loss": 1.36707,
+      "exact_top1_pct": 40.7761,
+      "pair_gain_per_1000": 0.713912,
+      "pair_interval90": [
+        0.050142,
+        1.485842
+      ]
+    },
+    {
+      "catcher_id": 691011,
+      "catcher_name": "Drew Romo",
+      "teams": [
+        "CWS"
+      ],
+      "pitches": 8402,
+      "games": 60,
+      "pitchers": 26,
+      "pair_supported_n": 4016,
+      "pair_supported_pitchers": 22,
+      "qualified": true,
+      "pair_qualified": true,
+      "exact_log_loss": 1.366971,
+      "baseline_log_loss": 1.368693,
+      "exact_top1_pct": 39.6215,
+      "pair_gain_per_1000": 1.721941,
+      "pair_interval90": [
+        0.802043,
+        2.516063
+      ]
+    },
+    {
+      "catcher_id": 665966,
+      "catcher_name": "Carlos Narváez",
+      "teams": [
+        "BAL",
+        "BOS"
+      ],
+      "pitches": 11984,
+      "games": 93,
+      "pitchers": 42,
+      "pair_supported_n": 5696,
+      "pair_supported_pitchers": 37,
+      "qualified": true,
+      "pair_qualified": true,
+      "exact_log_loss": 1.377875,
+      "baseline_log_loss": 1.379262,
+      "exact_top1_pct": 40.8211,
+      "pair_gain_per_1000": 1.386817,
+      "pair_interval90": [
+        0.862094,
+        1.930667
+      ]
+    },
+    {
+      "catcher_id": 665561,
+      "catcher_name": "Rafael Marchán",
+      "teams": [
+        "PHI"
+      ],
+      "pitches": 3974,
+      "games": 34,
+      "pitchers": 24,
+      "pair_supported_n": 1181,
+      "pair_supported_pitchers": 19,
+      "qualified": true,
+      "pair_qualified": true,
+      "exact_log_loss": 1.377909,
+      "baseline_log_loss": 1.378859,
+      "exact_top1_pct": 40.8908,
+      "pair_gain_per_1000": 0.949839,
+      "pair_interval90": [
+        0.354809,
+        1.511492
+      ]
+    },
+    {
+      "catcher_id": 596117,
+      "catcher_name": "Garrett Stubbs",
+      "teams": [
+        "PHI"
+      ],
+      "pitches": 2600,
+      "games": 22,
+      "pitchers": 20,
+      "pair_supported_n": 1100,
+      "pair_supported_pitchers": 13,
+      "qualified": true,
+      "pair_qualified": true,
+      "exact_log_loss": 1.378407,
+      "baseline_log_loss": 1.379359,
+      "exact_top1_pct": 40.2692,
+      "pair_gain_per_1000": 0.952596,
+      "pair_interval90": [
+        0.068468,
+        1.345794
+      ]
+    },
+    {
+      "catcher_id": 691740,
+      "catcher_name": "Daniel Susac",
+      "teams": [
+        "SF"
+      ],
+      "pitches": 5642,
+      "games": 46,
+      "pitchers": 24,
+      "pair_supported_n": 2542,
+      "pair_supported_pitchers": 20,
+      "qualified": true,
+      "pair_qualified": true,
+      "exact_log_loss": 1.379862,
+      "baseline_log_loss": 1.382325,
+      "exact_top1_pct": 41.067,
+      "pair_gain_per_1000": 2.462258,
+      "pair_interval90": [
+        0.419066,
+        4.626431
+      ]
+    },
+    {
+      "catcher_id": 620443,
+      "catcher_name": "Luis Torrens",
+      "teams": [
+        "NYM"
+      ],
+      "pitches": 11107,
+      "games": 86,
+      "pitchers": 34,
+      "pair_supported_n": 5592,
+      "pair_supported_pitchers": 28,
+      "qualified": true,
+      "pair_qualified": true,
+      "exact_log_loss": 1.379958,
+      "baseline_log_loss": 1.380277,
+      "exact_top1_pct": 43.6211,
+      "pair_gain_per_1000": 0.318636,
+      "pair_interval90": [
+        -0.68511,
+        1.491264
+      ]
+    },
+    {
+      "catcher_id": 543510,
+      "catcher_name": "James McCann",
+      "teams": [
+        "AZ"
+      ],
+      "pitches": 6054,
+      "games": 45,
+      "pitchers": 24,
+      "pair_supported_n": 2628,
+      "pair_supported_pitchers": 22,
+      "qualified": true,
+      "pair_qualified": true,
+      "exact_log_loss": 1.382181,
+      "baseline_log_loss": 1.383296,
+      "exact_top1_pct": 41.0472,
+      "pair_gain_per_1000": 1.114778,
+      "pair_interval90": [
+        -0.36614,
+        2.544511
+      ]
+    },
+    {
+      "catcher_id": 666310,
+      "catcher_name": "Bo Naylor",
+      "teams": [
+        "CLE",
+        "MIL"
+      ],
+      "pitches": 3727,
+      "games": 29,
+      "pitchers": 23,
+      "pair_supported_n": 1487,
+      "pair_supported_pitchers": 16,
+      "qualified": true,
+      "pair_qualified": true,
+      "exact_log_loss": 1.383478,
+      "baseline_log_loss": 1.384012,
+      "exact_top1_pct": 40.9445,
+      "pair_gain_per_1000": 0.533974,
+      "pair_interval90": [
+        -0.61938,
+        1.553888
+      ]
+    },
+    {
+      "catcher_id": 686780,
+      "catcher_name": "Pedro Pagés",
+      "teams": [
+        "STL"
+      ],
+      "pitches": 8914,
+      "games": 79,
+      "pitchers": 24,
+      "pair_supported_n": 4969,
+      "pair_supported_pitchers": 21,
+      "qualified": true,
+      "pair_qualified": true,
+      "exact_log_loss": 1.388965,
+      "baseline_log_loss": 1.390929,
+      "exact_top1_pct": 40.7898,
+      "pair_gain_per_1000": 1.963616,
+      "pair_interval90": [
+        0.76608,
+        3.287156
+      ]
+    },
+    {
+      "catcher_id": 660688,
+      "catcher_name": "Keibert Ruiz",
+      "teams": [
+        "WSH"
+      ],
+      "pitches": 13654,
+      "games": 102,
+      "pitchers": 43,
+      "pair_supported_n": 7014,
+      "pair_supported_pitchers": 36,
+      "qualified": true,
+      "pair_qualified": true,
+      "exact_log_loss": 1.396241,
+      "baseline_log_loss": 1.397248,
+      "exact_top1_pct": 38.8677,
+      "pair_gain_per_1000": 1.006754,
+      "pair_interval90": [
+        0.264029,
+        1.694428
+      ]
+    },
+    {
+      "catcher_id": 804668,
+      "catcher_name": "Rafael Flores Jr.",
+      "teams": [
+        "PIT"
+      ],
+      "pitches": 4413,
+      "games": 37,
+      "pitchers": 23,
+      "pair_supported_n": 1687,
+      "pair_supported_pitchers": 19,
+      "qualified": true,
+      "pair_qualified": true,
+      "exact_log_loss": 1.396486,
+      "baseline_log_loss": 1.398044,
+      "exact_top1_pct": 41.763,
+      "pair_gain_per_1000": 1.557978,
+      "pair_interval90": [
+        0.60006,
+        2.601759
+      ]
+    },
+    {
+      "catcher_id": 680779,
+      "catcher_name": "Henry Davis",
+      "teams": [
+        "PIT"
+      ],
+      "pitches": 12520,
+      "games": 94,
+      "pitchers": 30,
+      "pair_supported_n": 7336,
+      "pair_supported_pitchers": 27,
+      "qualified": true,
+      "pair_qualified": true,
+      "exact_log_loss": 1.397975,
+      "baseline_log_loss": 1.397786,
+      "exact_top1_pct": 43.0671,
+      "pair_gain_per_1000": -0.188087,
+      "pair_interval90": [
+        -0.96304,
+        0.883691
+      ]
+    },
+    {
+      "catcher_id": 695670,
+      "catcher_name": "Harry Ford",
+      "teams": [
+        "WSH"
+      ],
+      "pitches": 4497,
+      "games": 36,
+      "pitchers": 32,
+      "pair_supported_n": 1315,
+      "pair_supported_pitchers": 23,
+      "qualified": true,
+      "pair_qualified": true,
+      "exact_log_loss": 1.398118,
+      "baseline_log_loss": 1.398817,
+      "exact_top1_pct": 40.4492,
+      "pair_gain_per_1000": 0.698691,
+      "pair_interval90": [
+        0.182583,
+        1.17504
+      ]
+    },
+    {
+      "catcher_id": 686452,
+      "catcher_name": "Drew Millas",
+      "teams": [
+        "WSH"
+      ],
+      "pitches": 6346,
+      "games": 50,
+      "pitchers": 27,
+      "pair_supported_n": 2550,
+      "pair_supported_pitchers": 22,
+      "qualified": true,
+      "pair_qualified": true,
+      "exact_log_loss": 1.404865,
+      "baseline_log_loss": 1.404685,
+      "exact_top1_pct": 38.6543,
+      "pair_gain_per_1000": -0.180475,
+      "pair_interval90": [
+        -0.899399,
+        0.621195
+      ]
+    },
+    {
+      "catcher_id": 660710,
+      "catcher_name": "Rodolfo Durán",
+      "teams": [
+        "SD"
+      ],
+      "pitches": 4008,
+      "games": 37,
+      "pitchers": 19,
+      "pair_supported_n": 1672,
+      "pair_supported_pitchers": 15,
+      "qualified": true,
+      "pair_qualified": true,
+      "exact_log_loss": 1.413192,
+      "baseline_log_loss": 1.413999,
+      "exact_top1_pct": 38.4731,
+      "pair_gain_per_1000": 0.807231,
+      "pair_interval90": [
+        0.53821,
+        1.17075
+      ]
+    },
+    {
+      "catcher_id": 543309,
+      "catcher_name": "Kyle Higashioka",
+      "teams": [
+        "TEX"
+      ],
+      "pitches": 6224,
+      "games": 48,
+      "pitchers": 21,
+      "pair_supported_n": 3464,
+      "pair_supported_pitchers": 17,
+      "qualified": true,
+      "pair_qualified": true,
+      "exact_log_loss": 1.428509,
+      "baseline_log_loss": 1.428601,
+      "exact_top1_pct": 38.6407,
+      "pair_gain_per_1000": 0.091622,
+      "pair_interval90": [
+        -1.175274,
+        1.970572
+      ]
+    },
+    {
+      "catcher_id": 699625,
+      "catcher_name": "Jimmy Crooks",
+      "teams": [
+        "STL"
+      ],
+      "pitches": 5120,
+      "games": 46,
+      "pitchers": 25,
+      "pair_supported_n": 2026,
+      "pair_supported_pitchers": 19,
+      "qualified": true,
+      "pair_qualified": true,
+      "exact_log_loss": 1.447879,
+      "baseline_log_loss": 1.449382,
+      "exact_top1_pct": 37.7148,
+      "pair_gain_per_1000": 1.503283,
+      "pair_interval90": [
+        0.118563,
+        2.884085
+      ]
+    },
+    {
+      "catcher_id": 669134,
+      "catcher_name": "Luis Campusano",
+      "teams": [
+        "SD"
+      ],
+      "pitches": 7562,
+      "games": 56,
+      "pitchers": 21,
+      "pair_supported_n": 4067,
+      "pair_supported_pitchers": 19,
+      "qualified": true,
+      "pair_qualified": true,
+      "exact_log_loss": 1.451595,
+      "baseline_log_loss": 1.452172,
+      "exact_top1_pct": 37.9794,
+      "pair_gain_per_1000": 0.576605,
+      "pair_interval90": [
+        -0.955509,
+        1.889644
+      ]
+    },
+    {
+      "catcher_id": 656577,
+      "catcher_name": "Alex Jackson",
+      "teams": [
+        "MIN"
+      ],
+      "pitches": 2565,
+      "games": 23,
+      "pitchers": 21,
+      "pair_supported_n": 884,
+      "pair_supported_pitchers": 13,
+      "qualified": true,
+      "pair_qualified": true,
+      "exact_log_loss": 1.455731,
+      "baseline_log_loss": 1.455766,
+      "exact_top1_pct": 38.1287,
+      "pair_gain_per_1000": 0.034754,
+      "pair_interval90": [
+        -0.603329,
+        0.760303
+      ]
+    },
+    {
+      "catcher_id": 689414,
+      "catcher_name": "Liam Hicks",
+      "teams": [
+        "MIA",
+        "TB"
+      ],
+      "pitches": 8652,
+      "games": 75,
+      "pitchers": 44,
+      "pair_supported_n": 3449,
+      "pair_supported_pitchers": 35,
+      "qualified": true,
+      "pair_qualified": true,
+      "exact_log_loss": 1.46303,
+      "baseline_log_loss": 1.462614,
+      "exact_top1_pct": 39.5631,
+      "pair_gain_per_1000": -0.415777,
+      "pair_interval90": [
+        -1.909954,
+        1.030161
+      ]
+    },
+    {
+      "catcher_id": 690924,
+      "catcher_name": "Braxton Fulford",
+      "teams": [
+        "COL"
+      ],
+      "pitches": 1699,
+      "games": 20,
+      "pitchers": 22,
+      "pair_supported_n": 345,
+      "pair_supported_pitchers": 11,
+      "qualified": true,
+      "pair_qualified": true,
+      "exact_log_loss": 1.475556,
+      "baseline_log_loss": 1.475692,
+      "exact_top1_pct": 38.3167,
+      "pair_gain_per_1000": 0.136285,
+      "pair_interval90": [
+        -0.486012,
+        0.943166
+      ]
+    },
+    {
+      "catcher_id": 521692,
+      "catcher_name": "Salvador Perez",
+      "teams": [
+        "KC"
+      ],
+      "pitches": 6313,
+      "games": 44,
+      "pitchers": 23,
+      "pair_supported_n": 2782,
+      "pair_supported_pitchers": 20,
+      "qualified": true,
+      "pair_qualified": true,
+      "exact_log_loss": 1.485902,
+      "baseline_log_loss": 1.486785,
+      "exact_top1_pct": 37.0188,
+      "pair_gain_per_1000": 0.883013,
+      "pair_interval90": [
+        0.152815,
+        1.617923
+      ]
+    },
+    {
+      "catcher_id": 695600,
+      "catcher_name": "Carter Jensen",
+      "teams": [
+        "KC"
+      ],
+      "pitches": 14273,
+      "games": 106,
+      "pitchers": 35,
+      "pair_supported_n": 8418,
+      "pair_supported_pitchers": 29,
+      "qualified": true,
+      "pair_qualified": true,
+      "exact_log_loss": 1.498386,
+      "baseline_log_loss": 1.499612,
+      "exact_top1_pct": 37.077,
+      "pair_gain_per_1000": 1.226247,
+      "pair_interval90": [
+        0.90813,
+        1.707471
+      ]
+    },
+    {
+      "catcher_id": 682848,
+      "catcher_name": "Endy Rodríguez",
+      "teams": [
+        "PIT"
+      ],
+      "pitches": 4766,
+      "games": 38,
+      "pitchers": 24,
+      "pair_supported_n": 1815,
+      "pair_supported_pitchers": 17,
+      "qualified": true,
+      "pair_qualified": true,
+      "exact_log_loss": 1.501738,
+      "baseline_log_loss": 1.502461,
+      "exact_top1_pct": 38.4809,
+      "pair_gain_per_1000": 0.722992,
+      "pair_interval90": [
+        -0.773348,
+        2.122064
+      ]
+    },
+    {
+      "catcher_id": 664954,
+      "catcher_name": "Brett Sullivan",
+      "teams": [
+        "COL"
+      ],
+      "pitches": 8772,
+      "games": 67,
+      "pitchers": 30,
+      "pair_supported_n": 4039,
+      "pair_supported_pitchers": 22,
+      "qualified": true,
+      "pair_qualified": true,
+      "exact_log_loss": 1.508246,
+      "baseline_log_loss": 1.508246,
+      "exact_top1_pct": 36.3771,
+      "pair_gain_per_1000": -0.000235,
+      "pair_interval90": [
+        -0.416017,
+        0.428681
+      ]
+    },
+    {
+      "catcher_id": 696100,
+      "catcher_name": "Hunter Goodman",
+      "teams": [
+        "COL"
+      ],
+      "pitches": 13702,
+      "games": 99,
+      "pitchers": 32,
+      "pair_supported_n": 7668,
+      "pair_supported_pitchers": 26,
+      "qualified": true,
+      "pair_qualified": true,
+      "exact_log_loss": 1.521356,
+      "baseline_log_loss": 1.521241,
+      "exact_top1_pct": 36.6662,
+      "pair_gain_per_1000": -0.11536,
+      "pair_interval90": [
+        -1.097179,
+        0.881719
+      ]
+    },
+    {
+      "catcher_id": 640459,
+      "catcher_name": "Brian Navarreto",
+      "teams": [
+        "MIA"
+      ],
+      "pitches": 2734,
+      "games": 32,
+      "pitchers": 22,
+      "pair_supported_n": 750,
+      "pair_supported_pitchers": 15,
+      "qualified": true,
+      "pair_qualified": true,
+      "exact_log_loss": 1.545592,
+      "baseline_log_loss": 1.545636,
+      "exact_top1_pct": 36.1375,
+      "pair_gain_per_1000": 0.04362,
+      "pair_interval90": [
+        -0.575519,
+        0.856255
+      ]
+    },
+    {
+      "catcher_id": 682663,
+      "catcher_name": "Agustín Ramírez",
+      "teams": [
+        "MIA"
+      ],
+      "pitches": 3300,
+      "games": 28,
+      "pitchers": 22,
+      "pair_supported_n": 1124,
+      "pair_supported_pitchers": 17,
+      "qualified": true,
+      "pair_qualified": true,
+      "exact_log_loss": 1.555515,
+      "baseline_log_loss": 1.55468,
+      "exact_top1_pct": 35.9091,
+      "pair_gain_per_1000": -0.834842,
+      "pair_interval90": [
+        -1.234917,
+        -0.251628
+      ]
+    },
+    {
+      "catcher_id": 691788,
+      "catcher_name": "Joe Mack",
+      "teams": [
+        "MIA"
+      ],
+      "pitches": 12818,
+      "games": 104,
+      "pitchers": 26,
+      "pair_supported_n": 7929,
+      "pair_supported_pitchers": 22,
+      "qualified": true,
+      "pair_qualified": true,
+      "exact_log_loss": 1.571254,
+      "baseline_log_loss": 1.57135,
+      "exact_top1_pct": 34.9274,
+      "pair_gain_per_1000": 0.096784,
+      "pair_interval90": [
+        -1.483842,
+        1.241834
+      ]
+    },
+    {
+      "catcher_id": 664731,
+      "catcher_name": "P.J. Higgins",
+      "teams": [
+        "CIN"
+      ],
+      "pitches": 1452,
+      "games": 13,
+      "pitchers": 19,
+      "pair_supported_n": 153,
+      "pair_supported_pitchers": 9,
+      "qualified": false,
+      "pair_qualified": false,
+      "exact_log_loss": 1.137893,
+      "baseline_log_loss": 1.137965,
+      "exact_top1_pct": 48.3471,
+      "pair_gain_per_1000": null,
+      "pair_interval90": null
+    },
+    {
+      "catcher_id": 683679,
+      "catcher_name": "Jesus Rodriguez",
+      "teams": [
+        "SF"
+      ],
+      "pitches": 1507,
+      "games": 12,
+      "pitchers": 15,
+      "pair_supported_n": 392,
+      "pair_supported_pitchers": 9,
+      "qualified": false,
+      "pair_qualified": false,
+      "exact_log_loss": 1.171864,
+      "baseline_log_loss": 1.173672,
+      "exact_top1_pct": 50.2322,
+      "pair_gain_per_1000": null,
+      "pair_interval90": null
+    },
+    {
+      "catcher_id": 682515,
+      "catcher_name": "Logan Porter",
+      "teams": [
+        "LAA"
+      ],
+      "pitches": 284,
+      "games": 2,
+      "pitchers": 8,
+      "pair_supported_n": 0,
+      "pair_supported_pitchers": 0,
+      "qualified": false,
+      "pair_qualified": false,
+      "exact_log_loss": 1.192547,
+      "baseline_log_loss": 1.192547,
+      "exact_top1_pct": 49.2958,
+      "pair_gain_per_1000": null,
+      "pair_interval90": null
+    },
+    {
+      "catcher_id": 700652,
+      "catcher_name": "Kenny Piper",
+      "teams": [
+        "TB"
+      ],
+      "pitches": 576,
+      "games": 13,
+      "pitchers": 13,
+      "pair_supported_n": 31,
+      "pair_supported_pitchers": 5,
+      "qualified": false,
+      "pair_qualified": false,
+      "exact_log_loss": 1.200056,
+      "baseline_log_loss": 1.200415,
+      "exact_top1_pct": 44.0972,
+      "pair_gain_per_1000": null,
+      "pair_interval90": null
+    },
+    {
+      "catcher_id": 666163,
+      "catcher_name": "Ben Rortvedt",
+      "teams": [
+        "LAD"
+      ],
+      "pitches": 1380,
+      "games": 15,
+      "pitchers": 15,
+      "pair_supported_n": 263,
+      "pair_supported_pitchers": 9,
+      "qualified": false,
+      "pair_qualified": false,
+      "exact_log_loss": 1.211671,
+      "baseline_log_loss": 1.213163,
+      "exact_top1_pct": 46.3043,
+      "pair_gain_per_1000": null,
+      "pair_interval90": null
+    },
+    {
+      "catcher_id": 805672,
+      "catcher_name": "Collin Price",
+      "teams": [
+        "HOU"
+      ],
+      "pitches": 455,
+      "games": 5,
+      "pitchers": 8,
+      "pair_supported_n": 50,
+      "pair_supported_pitchers": 4,
+      "qualified": false,
+      "pair_qualified": false,
+      "exact_log_loss": 1.266361,
+      "baseline_log_loss": 1.267265,
+      "exact_top1_pct": 40.4396,
+      "pair_gain_per_1000": null,
+      "pair_interval90": null
+    },
+    {
+      "catcher_id": 677943,
+      "catcher_name": "Will Banfield",
+      "teams": [
+        "CIN"
+      ],
+      "pitches": 979,
+      "games": 11,
+      "pitchers": 15,
+      "pair_supported_n": 142,
+      "pair_supported_pitchers": 7,
+      "qualified": false,
+      "pair_qualified": false,
+      "exact_log_loss": 1.26959,
+      "baseline_log_loss": 1.270237,
+      "exact_top1_pct": 42.5945,
+      "pair_gain_per_1000": null,
+      "pair_interval90": null
+    },
+    {
+      "catcher_id": 669087,
+      "catcher_name": "Sam Huff",
+      "teams": [
+        "BAL"
+      ],
+      "pitches": 1175,
+      "games": 14,
+      "pitchers": 16,
+      "pair_supported_n": 169,
+      "pair_supported_pitchers": 9,
+      "qualified": false,
+      "pair_qualified": false,
+      "exact_log_loss": 1.280021,
+      "baseline_log_loss": 1.280222,
+      "exact_top1_pct": 44.2553,
+      "pair_gain_per_1000": null,
+      "pair_interval90": null
+    },
+    {
+      "catcher_id": 642020,
+      "catcher_name": "Chuckie Robinson",
+      "teams": [
+        "LAD"
+      ],
+      "pitches": 913,
+      "games": 7,
+      "pitchers": 16,
+      "pair_supported_n": 119,
+      "pair_supported_pitchers": 6,
+      "qualified": false,
+      "pair_qualified": false,
+      "exact_log_loss": 1.286944,
+      "baseline_log_loss": 1.287254,
+      "exact_top1_pct": 44.4688,
+      "pair_gain_per_1000": null,
+      "pair_interval90": null
+    },
+    {
+      "catcher_id": 663584,
+      "catcher_name": "Hayden Senger",
+      "teams": [
+        "NYM"
+      ],
+      "pitches": 805,
+      "games": 7,
+      "pitchers": 13,
+      "pair_supported_n": 55,
+      "pair_supported_pitchers": 5,
+      "qualified": false,
+      "pair_qualified": false,
+      "exact_log_loss": 1.288362,
+      "baseline_log_loss": 1.288283,
+      "exact_top1_pct": 49.6894,
+      "pair_gain_per_1000": null,
+      "pair_interval90": null
+    },
+    {
+      "catcher_id": 683079,
+      "catcher_name": "Omar Martinez",
+      "teams": [
+        "LAA"
+      ],
+      "pitches": 168,
+      "games": 4,
+      "pitchers": 5,
+      "pair_supported_n": 4,
+      "pair_supported_pitchers": 1,
+      "qualified": false,
+      "pair_qualified": false,
+      "exact_log_loss": 1.302339,
+      "baseline_log_loss": 1.302329,
+      "exact_top1_pct": 50.5952,
+      "pair_gain_per_1000": null,
+      "pair_interval90": null
+    },
+    {
+      "catcher_id": 672613,
+      "catcher_name": "Eliezer Alfonzo",
+      "teams": [
+        "LAD"
+      ],
+      "pitches": 1325,
+      "games": 12,
+      "pitchers": 15,
+      "pair_supported_n": 268,
+      "pair_supported_pitchers": 9,
+      "qualified": false,
+      "pair_qualified": false,
+      "exact_log_loss": 1.309784,
+      "baseline_log_loss": 1.31126,
+      "exact_top1_pct": 42.4906,
+      "pair_gain_per_1000": null,
+      "pair_interval90": null
+    },
+    {
+      "catcher_id": 806956,
+      "catcher_name": "Ethan Salas",
+      "teams": [
+        "SD"
+      ],
+      "pitches": 1201,
+      "games": 10,
+      "pitchers": 14,
+      "pair_supported_n": 229,
+      "pair_supported_pitchers": 10,
+      "qualified": false,
+      "pair_qualified": false,
+      "exact_log_loss": 1.31054,
+      "baseline_log_loss": 1.31119,
+      "exact_top1_pct": 41.5487,
+      "pair_gain_per_1000": null,
+      "pair_interval90": null
+    },
+    {
+      "catcher_id": 680664,
+      "catcher_name": "Eduardo Valencia",
+      "teams": [
+        "DET"
+      ],
+      "pitches": 2585,
+      "games": 19,
+      "pitchers": 20,
+      "pair_supported_n": 729,
+      "pair_supported_pitchers": 14,
+      "qualified": false,
+      "pair_qualified": false,
+      "exact_log_loss": 1.323106,
+      "baseline_log_loss": 1.323548,
+      "exact_top1_pct": 43.4816,
+      "pair_gain_per_1000": null,
+      "pair_interval90": null
+    },
+    {
+      "catcher_id": 681807,
+      "catcher_name": "David Fry",
+      "teams": [
+        "CLE"
+      ],
+      "pitches": 797,
+      "games": 10,
+      "pitchers": 14,
+      "pair_supported_n": 72,
+      "pair_supported_pitchers": 6,
+      "qualified": false,
+      "pair_qualified": false,
+      "exact_log_loss": 1.329268,
+      "baseline_log_loss": 1.329509,
+      "exact_top1_pct": 41.0289,
+      "pair_gain_per_1000": null,
+      "pair_interval90": null
+    },
+    {
+      "catcher_id": 605244,
+      "catcher_name": "Aramis Garcia",
+      "teams": [
+        "AZ"
+      ],
+      "pitches": 747,
+      "games": 8,
+      "pitchers": 14,
+      "pair_supported_n": 128,
+      "pair_supported_pitchers": 4,
+      "qualified": false,
+      "pair_qualified": false,
+      "exact_log_loss": 1.372991,
+      "baseline_log_loss": 1.373014,
+      "exact_top1_pct": 45.6493,
+      "pair_gain_per_1000": null,
+      "pair_interval90": null
+    },
+    {
+      "catcher_id": 676566,
+      "catcher_name": "Shawn Ross",
+      "teams": [
+        "PIT"
+      ],
+      "pitches": 151,
+      "games": 1,
+      "pitchers": 3,
+      "pair_supported_n": 0,
+      "pair_supported_pitchers": 0,
+      "qualified": false,
+      "pair_qualified": false,
+      "exact_log_loss": 1.375026,
+      "baseline_log_loss": 1.375026,
+      "exact_top1_pct": 40.3974,
+      "pair_gain_per_1000": null,
+      "pair_interval90": null
+    },
+    {
+      "catcher_id": 681508,
+      "catcher_name": "Mickey Gasper",
+      "teams": [
+        "BOS"
+      ],
+      "pitches": 1733,
+      "games": 15,
+      "pitchers": 18,
+      "pair_supported_n": 487,
+      "pair_supported_pitchers": 9,
+      "qualified": false,
+      "pair_qualified": false,
+      "exact_log_loss": 1.403966,
+      "baseline_log_loss": 1.405819,
+      "exact_top1_pct": 39.9885,
+      "pair_gain_per_1000": null,
+      "pair_interval90": null
+    },
+    {
+      "catcher_id": 665856,
+      "catcher_name": "Jair Camargo",
+      "teams": [
+        "ATL"
+      ],
+      "pitches": 33,
+      "games": 1,
+      "pitchers": 1,
+      "pair_supported_n": 0,
+      "pair_supported_pitchers": 0,
+      "qualified": false,
+      "pair_qualified": false,
+      "exact_log_loss": 1.503733,
+      "baseline_log_loss": 1.503733,
+      "exact_top1_pct": 33.3333,
+      "pair_gain_per_1000": null,
+      "pair_interval90": null
+    },
+    {
+      "catcher_id": 624512,
+      "catcher_name": "Reese McGuire",
+      "teams": [
+        "CWS"
+      ],
+      "pitches": 1411,
+      "games": 10,
+      "pitchers": 17,
+      "pair_supported_n": 248,
+      "pair_supported_pitchers": 10,
+      "qualified": false,
+      "pair_qualified": false,
+      "exact_log_loss": 1.529296,
+      "baseline_log_loss": 1.528797,
+      "exact_top1_pct": 35.365,
+      "pair_gain_per_1000": null,
+      "pair_interval90": null
+    },
+    {
+      "catcher_id": 571912,
+      "catcher_name": "Luke Maile",
+      "teams": [
+        "KC"
+      ],
+      "pitches": 2137,
+      "games": 18,
+      "pitchers": 24,
+      "pair_supported_n": 486,
+      "pair_supported_pitchers": 16,
+      "qualified": false,
+      "pair_qualified": false,
+      "exact_log_loss": 1.53263,
+      "baseline_log_loss": 1.533291,
+      "exact_top1_pct": 36.1254,
+      "pair_gain_per_1000": null,
+      "pair_interval90": null
+    },
+    {
+      "catcher_id": 663967,
+      "catcher_name": "César Salazar",
+      "teams": [
+        "HOU"
+      ],
+      "pitches": 1050,
+      "games": 9,
+      "pitchers": 14,
+      "pair_supported_n": 151,
+      "pair_supported_pitchers": 7,
+      "qualified": false,
+      "pair_qualified": false,
+      "exact_log_loss": 1.53968,
+      "baseline_log_loss": 1.539697,
+      "exact_top1_pct": 35.3333,
+      "pair_gain_per_1000": null,
+      "pair_interval90": null
+    },
+    {
+      "catcher_id": 675448,
+      "catcher_name": "Blake Hunt",
+      "teams": [
+        "SD"
+      ],
+      "pitches": 152,
+      "games": 2,
+      "pitchers": 4,
+      "pair_supported_n": 9,
+      "pair_supported_pitchers": 1,
+      "qualified": false,
+      "pair_qualified": false,
+      "exact_log_loss": 1.544439,
+      "baseline_log_loss": 1.544057,
+      "exact_top1_pct": 32.2368,
+      "pair_gain_per_1000": null,
+      "pair_interval90": null
+    },
+    {
+      "catcher_id": 691620,
+      "catcher_name": "Jeferson Quero",
+      "teams": [
+        "MIL"
+      ],
+      "pitches": 130,
+      "games": 1,
+      "pitchers": 3,
+      "pair_supported_n": 0,
+      "pair_supported_pitchers": 0,
+      "qualified": false,
+      "pair_qualified": false,
+      "exact_log_loss": 1.621195,
+      "baseline_log_loss": 1.621195,
+      "exact_top1_pct": 42.3077,
+      "pair_gain_per_1000": null,
+      "pair_interval90": null
+    }
+  ],
+  "evidence_sha256": "3bd8b3f216a0ba9fd3f34d02d764eb0d3f5e44c7f5e28e22fd035641f751749e"
+}

@@ -85,6 +85,13 @@
       @select-pitch="openSelectedPitch"
     />
 
+    <LazyPitcherScoutTab
+      v-else-if="activeTab === 'scouting' && filters.pitcherId"
+      :key="`${filters.year}:${filters.pitcherId}`"
+      :year="Number(filters.year)"
+      :pitcher-id="Number(filters.pitcherId)"
+    />
+
     <LazyPitcherInGameTab
       v-else-if="activeTab === 'in-game'"
       :key="`${filters.year}:${filters.pitcherId}`"
@@ -243,6 +250,7 @@ const tabs = [
   { key: 'overview', label: 'Overview' },
   { key: 'rotation', label: 'Rotation' },
   { key: 'outing', label: 'Outing Report' },
+  { key: 'scouting', label: 'Scout' },
   { key: 'in-game', label: 'In game' },
   { key: 'movement', label: 'Stuff' },
   { key: 'sequence', label: 'Sequence' },
@@ -688,7 +696,7 @@ watch(
 watch(
   () => [activeTab.value, filters.year, filters.pitcherId, dataRefreshToken.value] as const,
   async ([tab, year, pitcherId, refreshToken]) => {
-    if (!pitcherId || tab === 'overview' || tab === 'stamina' || tab === 'in-game') return
+    if (!pitcherId || tab === 'overview' || tab === 'stamina' || tab === 'in-game' || tab === 'scouting') return
     const loadKey = `${year}:${pitcherId}:${refreshToken}`
     if (tabLoadKeys[tab] === loadKey) return
     tabLoadKeys[tab] = loadKey

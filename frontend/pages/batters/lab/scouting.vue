@@ -1,6 +1,6 @@
 <template>
   <main class="scouting-page">
-    <header class="page-heading"><div><p class="eyebrow">Batter Lab · 中文情蒐</p><h1>打者標籤與情蒐報告</h1><p>六個觀察面向，保留每項特徵的原值、聯盟 PR 與支持量。</p></div><NuxtLink to="/batters/lab" class="button">返回打者研究室</NuxtLink></header>
+    <header class="page-heading"><div><p class="eyebrow">Batter Lab</p><h1>Scout</h1><p>六個觀察面向，保留每項特徵的原值、聯盟 PR 與支持量。</p></div><NuxtLink to="/batters/lab" class="button">返回打者研究室</NuxtLink></header>
     <p v-if="initialLoading" role="status">正在讀取情蒐名單…</p>
     <section v-if="indexError" class="panel" role="alert">{{ indexError }} <button @click="loadIndex">重試名單</button></section>
     <template v-if="index">

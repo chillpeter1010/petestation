@@ -25,7 +25,7 @@
       <button v-if="catcherYears.includes(year)" type="button" :class="{ active: activeTab === 'defense' }" @click="activeTab = 'defense'">Catcher Defense</button>
       <button v-if="selectedBatterId" type="button" :class="{active:activeTab==='batted'}" @click="activeTab='batted'">Batted Ball Profile</button>
       <button v-if="selectedBatterId" type="button" :class="{active:activeTab==='period-report'}" @click="activeTab='period-report'">打者週／月報</button>
-      <NuxtLink v-if="selectedBatterId && year===2026" class="scouting-link" :to="{path:'/batters/lab/scouting',query:{batter_id:String(selectedBatterId)}}">中文情蒐 ↗</NuxtLink>
+      <NuxtLink v-if="selectedBatterId && year===2026" class="scouting-link" :to="{path:'/batters/lab/scouting',query:{batter_id:String(selectedBatterId)}}">Scout ↗</NuxtLink>
     </nav>
 
     <BatterPeriodReportTab v-if="activeTab === 'period-report' && selectedBatterId"

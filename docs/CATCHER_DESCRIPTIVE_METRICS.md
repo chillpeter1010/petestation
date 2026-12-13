@@ -234,6 +234,14 @@ Slice 8 已完成`catcher_descriptive_slice8_strategy_bridge_v1`。它不重新�
 - Minimum IP 使用有界下拉選單；捕手主榜為 100 IP 級距，pair view 保留 40 IP 預設。桌面搜尋框限制寬度，避免 filter 重疊。
 - Catcher Lab在2026顯示Slice 8 strategy bridge；其他年度明示unavailable。它沒有PR、Heat map、排名或composite，避免把不穩定entropy與one-sided supported deviation包裝成捕手能力。
 
+### 2026-12-13 捕手榜「配球」分頁
+
+`/fielders/catchers/leaderboard?year=2026&view=calling` 並排兩項 D3 回顧指標。球種 Log Loss 越低表示模型對該捕手在場的球次預測越準，並列第一名命中率。搭配增益為同一批球、同一校準溫度下，僅移除投捕搭配資訊後的個別球種 Log Loss 減去原值，再乘 1,000，正值表示搭配歷史提高預測準確度。區間按投手重抽樣 1,000 次。展開可核對兩個原值及有搭配歷史的分母。
+
+713,496 球依 D2 `decision_id` 精確對上 D3 機率，按場上 `catcher_id` 彙總，111 人中 87 人達 1,000 球、20 場、5 名投手門檻。顯示搭配增益另要求至少 200 球與 3 名投手具同情境搭配支持。Log Loss 排序及搭配排序分開，兩欄描述模型在各捕手樣本的表現，投手組成和比賽情境會影響比較。此分頁使用實值，獨立於舊 Slice 8 支持集合策略診斷與防守指標。其他年度會顯示回顧資料不可用。
+
+離線重跑 `backend/scripts/build_catcher_pitch_choice_leaderboard.py`，輸出 `data/sample/petehub_catcher_pitch_choice_v1.json`，含凍結 D3 機率與身份來源雜湊。介面待使用者驗收。
+
 ## Artifacts 與重建入口
 
 - Slice 0 audit：`data/derived/catcher_descriptive_slice0_audit.json`

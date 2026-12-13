@@ -1,11 +1,13 @@
 import type { ResearchDataset } from '~/types/researchWorkbench'
 import type { BatterReport, BatterReportOptions, BatterReportQuery } from '~/types/batterReport'
+import type { PitcherScoutReport, ScoutPeriod, ScoutRole } from '~/types/pitcherScout'
 import type { PitchDataset } from '~/utils/pitchFilterDataset'
 import type {
   BatterZoneRatesResponse,
   AnalysisResponse,
   CatcherDescriptiveDetailResponse,
   CatcherDescriptiveLeaderboardResponse,
+  CatcherPitchChoiceResponse,
   CatcherDescriptivePairedDuoResponse,
   CatcherStrategyBridgeResponse,
   BatterLeaderboardRow,
@@ -393,6 +395,10 @@ export function useApi() {
         query: { year: params.year, minimum_outs: params.minimumOuts || 0, _ts: Date.now() },
         cache: 'no-store'
       }),
+    catcherPitchChoiceLeaderboard: (year: number, signal: AbortSignal) =>
+      $fetch<CatcherPitchChoiceResponse>(`${apiBase}/catchers/descriptive/pitch-choice/leaderboard`, {
+        query: { year }, signal, cache: 'no-store'
+      }),
     catcherDescriptivePairedDuoLeaderboard: (params: { year: number; minimumOuts?: number }) =>
       $fetch<CatcherDescriptivePairedDuoResponse>(`${apiBase}/catchers/descriptive/pairs/leaderboard`, {
         query: { year: params.year, minimum_outs: params.minimumOuts ?? 120, _ts: Date.now() },
@@ -466,6 +472,8 @@ export function useApi() {
         query: { year: params.year, pitcher_id: params.pitcherId, game_pk: params.gamePk, _ts: Date.now() },
         cache: 'no-store'
       }),
+    pitcherScout: (query: { year: number; pitcher_id: number; role?: ScoutRole; period: ScoutPeriod; anchor?: string }, signal: AbortSignal) =>
+      $fetch<PitcherScoutReport>(`${apiBase}/personal/pitcher-scout`, { query, signal, cache: 'no-store' }),
     personalMovement: (params: { year: number; pitcherId: number; stand?: string; count?: string; pitch?: string; pitchResult?: string; inPlayResult?: string; paResult?: string; catcher?: string; includePitchStuff?: boolean }) =>
       $fetch<AnalysisResponse>(`${apiBase}/personal/movement`, {
         query: {

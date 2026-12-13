@@ -1,5 +1,21 @@
 # Petehub 新對話交接
 
+## 2026-12-13 捕手榜配球回顧分頁
+
+依使用者要求把 D3 可預測性診斷接到 `/fielders/catchers/leaderboard?year=2026&view=calling`。111 位捕手、713,496 球，87 位達門檻。實值排序為球種 Log Loss、命中率和同溫度移除投捕搭配後的誤差差。舊 Slice 8 策略診斷另保留原版本。資料見 `data/sample/petehub_catcher_pitch_choice_v1.json`，畫面待人工確認。
+
+## 2026-12-13 情蒐 D3 完成
+
+使用者授權進 D3。模型選擇使用 2025 下半年，凍結「投手＋情境＋投捕搭配＋投打對戰」，再跑 2026 已曝露回顧的 713,496 球。2026 家族／個別 log loss 0.841334／1.342899。捕手單獨項與上季揮空／追打兩項標籤未達保留門檻。`data/sample/petehub_pitch_choice_d3_v1.json` 保存比較與冷啟動診斷，機率 Parquet 在 `data/derived/pitch-choice-v2-d3-v1/` 的同版本目錄。D4 待授權。
+
+## 2026-12-13 情蒐 D1–D2 交付，待抽驗
+
+D1 凍結開發 2021–2024、2025 前半校準與後半驗證、2026 已曝露回顧。D2 重建投前時序，與投後標籤分檔。從未篩選同打席相鄰事件取前球，排除賽程已知續賽與時鐘不明場次。證據及檔案雜湊見 `data/sample/petehub_pitch_choice_d1_d2_v1.json`，可依主文件抽驗 Garcia、Senzatela、自動壞球與候選外球種。D3 待驗收及授權。
+
+## 2026-12-13 情蒐 C1–C5 完成
+
+C1–C3 投手來源／PR、六面向中文標籤及近期同角色比較已交付。C4 範例為 Brandyn Garcia 805299、Antonio Senzatela 622608 的 2026 RP，另核 Senzatela 2025 SP。入口 `/pitcher-personal?year=2026&role=RP&pitcher_id=805299&tab=scouting`，逐球證據可帶同一場 `game_pk` 開 Outing Report。使用者確認結案，投打入口和頁面標題統一命名為 Scout。C5 勝出方法與區間已輸出，屬回顧研究。D1–D7 規格見 `PLAYER_ARCHETYPES_PITCH_STRATEGY.md`，等待授權開始 D1。
+
 ## 2026-12-13 打者週／月報 B1–B9 驗收完成
 
 使用者確認至 B9 均通過。最終版包含摘要雙點圖、同條件賽季配球比例虛線、左右投逐球 Movement 與進壘圖、選週／選月、逐球影片、同範圍快照與匯出。下方待驗收紀錄為歷程。情蒐 C1–C5 已規劃，等待開始 C1 盤點投手來源、角色與 PR 口徑。
@@ -1349,7 +1365,7 @@ Tracker updated: 2026-12-13
 | Stamina+ Research & Lab | done | 24/24 | Treat Slice 0–19 as complete. Reopen only for a genuinely untouched season validation, or begin the separate Player Health & Availability research with its event-source audit. |
 | Pitcher Metric Explorer | done | 1/3 | Slice 2 can add a separate pitcher-game explorer for Game Score, WPA, pitch count and the aligned Quality／Physical／Command game states; it must not mix game rows into the season-level regression. |
 | Pitcher Performance State, Collapse & Rebound | active | 28/28 | Keep the strict 2026 replay locked and wait for untouched 2027 prospective rows; compare the frozen Primary and shadow candidates append-only before any production integration. Upgrade the Lab player timeline only after a point-in-time v2 artifact is specified. |
-| Player Archetypes & Pitch Strategy | planned | 13/25 | Batter weekly/monthly reports accepted. C1 source/role/context audit is next, followed by C2 Chinese pitcher labels. D1-D4 rebuild point-in-time features and compare choice prediction before D5-D7 strategy diagnostics. Caller identity, true command, intention and rationality remain unobserved; no automatic best-pitch advice. 2026 has prior diagnostic exposure. |
+| Player Archetypes & Pitch Strategy | active | 21/25 | When authorized, D4 uses the frozen D3 probabilities and D2 event identities to explain supported pitch-choice patterns with sample pitches and outcomes. |
 | Pitch Strategy Simulation & Game Theory | planned | 0/8 | Begin Slice 0 by freezing the completed Slice 4–6D inputs, chronology, pre/post-pitch boundary and replay vocabulary before adding any new location, transition or simulation model. |
 | Catcher Descriptive Metrics | done | 9/9 | No required catcher-descriptive Slice remains. Reopen only if the park-factor source URL/methodology and an exposure-weighted adjustment formula are frozen, or if a separately validated batter-response layer changes the strategy release boundary; otherwise preserve the current no-composite, no-causal-value contract. |
 | Game Center Analysis Modules | in_progress | 6/18 | User validates 3I count/previous-pitch/hand context updates, season-PR toggle, empirical Scout target/probabilities, low-history fallback and pause/rapid selection. Keep 3I in_progress; no prediction-validation, visual/device PASS or resumed actor motion is implied. Existing full-season Sequence branch remains descriptive. |
@@ -1358,7 +1374,7 @@ Tracker updated: 2026-12-13
 | Player Salary & Value | idea | 0/0 | Define trusted salary sources, the value model and slices before implementation. |
 | Batter Core GMM Research | in_progress | 5/6 | User review of v3 report, PCA loadings and sensitivity. Preserve continuous facet descriptors and observed low-N data; current multi-component results are preprocessing/population sensitive. Do not auto-publish types or start a new model. A3 website manual acceptance remains pending. |
 | Batter Chinese PR Tags | active | 5/6 | 情蒐 A 區已驗收。後續週／月報進度由 batter-period-reports 管理，下個 Slice 是 B1 資料與口徑盤點。 |
-| Batter Weekly and Monthly Reports | done | 9/9 | Scouting C1 is next under player-archetypes-pitch-strategy. Pitcher source and reference population audit remains planned. |
+| Batter Weekly and Monthly Reports | done | 9/9 | Pitcher scouting follow-up is tracked under player-archetypes-pitch-strategy C1-C5. |
 | Scouting Reports and Dual-Perspective Assistant | planned | 0/5 | Build reliable period reports and pitcher profiles first, then E1-E4. Descriptive chat need not wait for strategy identification; F1 requires separate Ballpark activation and current gates. |
 <!-- PROJECT_PROGRESS:END -->
 

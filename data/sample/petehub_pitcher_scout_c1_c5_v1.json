@@ -1,0 +1,2194 @@
+{
+  "version": "pitcher-scout-c1-c5-v1",
+  "sources": {
+    "2024": {
+      "appearance_pitch_type_rows": 74572,
+      "sha256": "da84f8432779e856ab12fabe6f36781f17cfafa1da62120e4a260d120ab36561"
+    },
+    "2025": {
+      "appearance_pitch_type_rows": 77129,
+      "sha256": "853110eb9feaab23fcb8197c1b6122c94fb0e7b7899f59e77cc331fbb992d542"
+    },
+    "2026": {
+      "appearance_pitch_type_rows": 80219,
+      "sha256": "627627530271f6e53eb56b501e3871eb37a0552b6664d64ef7463557d566e7f1"
+    }
+  },
+  "inventory": [
+    {
+      "year": 2021,
+      "through": "2021-10-03",
+      "pitches": 712320,
+      "supports": {
+        "velo_n": 709486,
+        "hb_n": 709484,
+        "ivb_n": 709485,
+        "extension_n": 708570,
+        "arm_n": 687196,
+        "whiff_n": 336851,
+        "chase_n": 389844,
+        "ground_n": 121703,
+        "hard_n": 121326,
+        "high_n": 709276,
+        "low_n": 709276,
+        "heart_n": 709276,
+        "edge_n": 709276
+      },
+      "intended_target_available": false,
+      "arm_angle_column": true
+    },
+    {
+      "year": 2022,
+      "through": "2022-10-05",
+      "pitches": 710210,
+      "supports": {
+        "velo_n": 708117,
+        "hb_n": 708106,
+        "ivb_n": 708116,
+        "extension_n": 707130,
+        "arm_n": 703945,
+        "whiff_n": 339309,
+        "chase_n": 392336,
+        "ground_n": 124267,
+        "hard_n": 123733,
+        "high_n": 708156,
+        "low_n": 708156,
+        "heart_n": 708156,
+        "edge_n": 708156
+      },
+      "intended_target_available": false,
+      "arm_angle_column": true
+    },
+    {
+      "year": 2023,
+      "through": "2023-10-01",
+      "pitches": 720684,
+      "supports": {
+        "velo_n": 717838,
+        "hb_n": 717835,
+        "ivb_n": 717835,
+        "extension_n": 716775,
+        "arm_n": 711134,
+        "whiff_n": 341264,
+        "chase_n": 395318,
+        "ground_n": 124234,
+        "hard_n": 123888,
+        "high_n": 717673,
+        "low_n": 717673,
+        "heart_n": 717673,
+        "edge_n": 717673
+      },
+      "intended_target_available": false,
+      "arm_angle_column": true
+    },
+    {
+      "year": 2024,
+      "through": "2024-09-30",
+      "pitches": 711899,
+      "supports": {
+        "velo_n": 709321,
+        "hb_n": 709318,
+        "ivb_n": 709318,
+        "extension_n": 708317,
+        "arm_n": 706209,
+        "whiff_n": 340421,
+        "chase_n": 386233,
+        "ground_n": 124202,
+        "hard_n": 123830,
+        "high_n": 709225,
+        "low_n": 709225,
+        "heart_n": 709225,
+        "edge_n": 709225
+      },
+      "intended_target_available": false,
+      "arm_angle_column": true
+    },
+    {
+      "year": 2025,
+      "through": "2025-09-28",
+      "pitches": 712528,
+      "supports": {
+        "velo_n": 709968,
+        "hb_n": 709831,
+        "ivb_n": 709964,
+        "extension_n": 709872,
+        "arm_n": 708797,
+        "whiff_n": 339177,
+        "chase_n": 378588,
+        "ground_n": 124891,
+        "hard_n": 124452,
+        "high_n": 709909,
+        "low_n": 709909,
+        "heart_n": 709909,
+        "edge_n": 709909
+      },
+      "intended_target_available": false,
+      "arm_angle_column": true
+    },
+    {
+      "year": 2026,
+      "through": "2026-09-27",
+      "pitches": 716544,
+      "supports": {
+        "velo_n": 713876,
+        "hb_n": 713877,
+        "ivb_n": 713877,
+        "extension_n": 713203,
+        "arm_n": 711723,
+        "whiff_n": 340625,
+        "chase_n": 407356,
+        "ground_n": 124564,
+        "hard_n": 124013,
+        "high_n": 713853,
+        "low_n": 713853,
+        "heart_n": 713853,
+        "edge_n": 713853
+      },
+      "intended_target_available": false,
+      "arm_angle_column": true
+    }
+  ],
+  "cases": [
+    {
+      "name": "Brandyn Garcia",
+      "year": 2026,
+      "pitcher_id": 805299,
+      "role": "RP",
+      "hand": "L",
+      "through": "2026-09-27",
+      "pitches": 710,
+      "games": 57,
+      "tags": [
+        {
+          "group": "出手與球路",
+          "label": "低出手角",
+          "value": 17.21,
+          "unit": "°",
+          "n": 705,
+          "pr": 11.25,
+          "reference_n": 161,
+          "reference": null,
+          "baseline_n": null
+        },
+        {
+          "group": "進壘分布",
+          "label": "左右邊緣偏多",
+          "value": 22.128,
+          "unit": "%",
+          "n": 705,
+          "pr": 86.875,
+          "reference_n": 161,
+          "reference": null,
+          "baseline_n": null
+        },
+        {
+          "group": "壓制效果",
+          "label": "滾地球多",
+          "value": 58.772,
+          "unit": "%",
+          "n": 114,
+          "pr": 95.58823529411765,
+          "reference_n": 137,
+          "reference": null,
+          "baseline_n": null
+        },
+        {
+          "group": "情境用球",
+          "label": "兩好球後增加變化球系",
+          "value": 60.513,
+          "unit": "%",
+          "n": 195,
+          "pr": null,
+          "reference_n": null,
+          "reference": 25.63,
+          "baseline_n": 515,
+          "evidence": [
+            {
+              "day": "2026-09-27",
+              "game_pk": 823246,
+              "pitcher": 805299,
+              "at_bat_number": 49,
+              "pitch_number": 3,
+              "stand": "L",
+              "balls": 0,
+              "strikes": 2,
+              "pitch_type": "ST",
+              "release_speed": 87.5,
+              "hb": 11.879999999999999,
+              "ivb": 3.24,
+              "description": "hit_into_play",
+              "previous": "SI",
+              "pitch_label": "橫掃球"
+            },
+            {
+              "day": "2026-09-27",
+              "game_pk": 823246,
+              "pitcher": 805299,
+              "at_bat_number": 47,
+              "pitch_number": 5,
+              "stand": "L",
+              "balls": 2,
+              "strikes": 2,
+              "pitch_type": "ST",
+              "release_speed": 88.6,
+              "hb": 7.4399999999999995,
+              "ivb": 6.36,
+              "description": "swinging_strike",
+              "previous": "FC",
+              "pitch_label": "橫掃球"
+            },
+            {
+              "day": "2026-09-27",
+              "game_pk": 823246,
+              "pitcher": 805299,
+              "at_bat_number": 45,
+              "pitch_number": 8,
+              "stand": "L",
+              "balls": 3,
+              "strikes": 2,
+              "pitch_type": "ST",
+              "release_speed": 87.3,
+              "hb": 10.68,
+              "ivb": 5.88,
+              "description": "hit_by_pitch",
+              "previous": "ST",
+              "pitch_label": "橫掃球"
+            }
+          ]
+        },
+        {
+          "group": "近期狀態",
+          "label": "紅中比例下降",
+          "value": 5.556,
+          "unit": "%",
+          "n": 90,
+          "pr": null,
+          "reference_n": null,
+          "reference": 9.593,
+          "baseline_n": 615
+        }
+      ],
+      "repertoire": [
+        {
+          "pitch_type": "SI",
+          "label": "伸卡",
+          "n": 346,
+          "usage": 48.732394366197184,
+          "velo": {
+            "value": 97.23034682080925,
+            "n": 346
+          },
+          "hb": {
+            "value": -16.236416184971098,
+            "n": 346
+          },
+          "ivb": {
+            "value": 2.3552601156069364,
+            "n": 346
+          },
+          "whiff": {
+            "value": 13.66906474820144,
+            "n": 139
+          },
+          "shape_pr": {
+            "velo": {
+              "value": 97.23034682080925,
+              "n": 346,
+              "pr": 93.20388349514563,
+              "reference_n": 104
+            },
+            "hb": {
+              "value": -16.236416184971098,
+              "n": 346,
+              "pr": 67.96116504854369,
+              "reference_n": 104
+            },
+            "ivb": {
+              "value": 2.3552601156069364,
+              "n": 346,
+              "pr": 12.62135922330097,
+              "reference_n": 104
+            }
+          }
+        },
+        {
+          "pitch_type": "ST",
+          "label": "橫掃球",
+          "n": 210,
+          "usage": 29.577464788732396,
+          "velo": {
+            "value": 87.62333333333333,
+            "n": 210
+          },
+          "hb": {
+            "value": 11.860571428571427,
+            "n": 210
+          },
+          "ivb": {
+            "value": 4.196571428571429,
+            "n": 210
+          },
+          "whiff": {
+            "value": 50.51546391752577,
+            "n": 97
+          },
+          "shape_pr": {
+            "velo": {
+              "value": 87.62333333333333,
+              "n": 210,
+              "pr": 100.0,
+              "reference_n": 58
+            },
+            "hb": {
+              "value": 11.860571428571427,
+              "n": 210,
+              "pr": 17.543859649122805,
+              "reference_n": 58
+            },
+            "ivb": {
+              "value": 4.196571428571429,
+              "n": 210,
+              "pr": 82.45614035087719,
+              "reference_n": 58
+            }
+          }
+        },
+        {
+          "pitch_type": "FC",
+          "label": "卡特",
+          "n": 109,
+          "usage": 15.352112676056338,
+          "velo": {
+            "value": 94.42844036697248,
+            "n": 109
+          },
+          "hb": {
+            "value": -1.2616513761467891,
+            "n": 109
+          },
+          "ivb": {
+            "value": 7.868256880733945,
+            "n": 109
+          },
+          "whiff": {
+            "value": 16.666666666666668,
+            "n": 54
+          },
+          "shape_pr": {
+            "velo": {
+              "value": 94.42844036697248,
+              "n": 109,
+              "pr": 100.0,
+              "reference_n": 33
+            },
+            "hb": {
+              "value": -1.2616513761467891,
+              "n": 109,
+              "pr": 21.875,
+              "reference_n": 33
+            },
+            "ivb": {
+              "value": 7.868256880733945,
+              "n": 109,
+              "pr": 62.5,
+              "reference_n": 33
+            }
+          }
+        },
+        {
+          "pitch_type": "SL",
+          "label": "滑球",
+          "n": 40,
+          "usage": 5.633802816901408,
+          "velo": {
+            "value": 93.3925,
+            "n": 40
+          },
+          "hb": {
+            "value": 0.8550000000000001,
+            "n": 40
+          },
+          "ivb": {
+            "value": 7.0680000000000005,
+            "n": 40
+          },
+          "whiff": {
+            "value": 31.57894736842105,
+            "n": 19
+          },
+          "shape_pr": {
+            "velo": {
+              "value": 93.3925,
+              "n": 40,
+              "pr": 100.0,
+              "reference_n": 91
+            },
+            "hb": {
+              "value": 0.8550000000000001,
+              "n": 40,
+              "pr": 6.666666666666667,
+              "reference_n": 91
+            },
+            "ivb": {
+              "value": 7.0680000000000005,
+              "n": 40,
+              "pr": 92.22222222222223,
+              "reference_n": 91
+            }
+          }
+        },
+        {
+          "pitch_type": "UN",
+          "label": "未分類",
+          "n": 5,
+          "usage": 0.704225352112676,
+          "velo": {
+            "value": null,
+            "n": 0
+          },
+          "hb": {
+            "value": null,
+            "n": 0
+          },
+          "ivb": {
+            "value": null,
+            "n": 0
+          },
+          "whiff": {
+            "value": null,
+            "n": 0
+          },
+          "shape_pr": {}
+        }
+      ],
+      "contexts": [
+        {
+          "group": "情境用球",
+          "label": "兩好球後增加變化球系",
+          "value": 60.513,
+          "unit": "%",
+          "n": 195,
+          "pr": null,
+          "reference_n": null,
+          "reference": 25.63,
+          "baseline_n": 515,
+          "evidence": [
+            {
+              "day": "2026-09-27",
+              "game_pk": 823246,
+              "pitcher": 805299,
+              "at_bat_number": 49,
+              "pitch_number": 3,
+              "stand": "L",
+              "balls": 0,
+              "strikes": 2,
+              "pitch_type": "ST",
+              "release_speed": 87.5,
+              "hb": 11.879999999999999,
+              "ivb": 3.24,
+              "description": "hit_into_play",
+              "previous": "SI",
+              "pitch_label": "橫掃球"
+            },
+            {
+              "day": "2026-09-27",
+              "game_pk": 823246,
+              "pitcher": 805299,
+              "at_bat_number": 47,
+              "pitch_number": 5,
+              "stand": "L",
+              "balls": 2,
+              "strikes": 2,
+              "pitch_type": "ST",
+              "release_speed": 88.6,
+              "hb": 7.4399999999999995,
+              "ivb": 6.36,
+              "description": "swinging_strike",
+              "previous": "FC",
+              "pitch_label": "橫掃球"
+            },
+            {
+              "day": "2026-09-27",
+              "game_pk": 823246,
+              "pitcher": 805299,
+              "at_bat_number": 45,
+              "pitch_number": 8,
+              "stand": "L",
+              "balls": 3,
+              "strikes": 2,
+              "pitch_type": "ST",
+              "release_speed": 87.3,
+              "hb": 10.68,
+              "ivb": 5.88,
+              "description": "hit_by_pitch",
+              "previous": "ST",
+              "pitch_label": "橫掃球"
+            }
+          ]
+        },
+        {
+          "group": "情境用球",
+          "label": "首球增加速球系",
+          "value": 79.793,
+          "unit": "%",
+          "n": 193,
+          "pr": null,
+          "reference_n": null,
+          "reference": 58.22,
+          "baseline_n": 517,
+          "evidence": [
+            {
+              "day": "2026-09-27",
+              "game_pk": 823246,
+              "pitcher": 805299,
+              "at_bat_number": 48,
+              "pitch_number": 1,
+              "stand": "R",
+              "balls": 0,
+              "strikes": 0,
+              "pitch_type": "SI",
+              "release_speed": 99.1,
+              "hb": -17.64,
+              "ivb": 4.08,
+              "description": "hit_into_play",
+              "previous": null,
+              "pitch_label": "伸卡"
+            },
+            {
+              "day": "2026-09-27",
+              "game_pk": 823246,
+              "pitcher": 805299,
+              "at_bat_number": 47,
+              "pitch_number": 1,
+              "stand": "L",
+              "balls": 0,
+              "strikes": 0,
+              "pitch_type": "SI",
+              "release_speed": 97.6,
+              "hb": -18.36,
+              "ivb": 2.04,
+              "description": "called_strike",
+              "previous": null,
+              "pitch_label": "伸卡"
+            },
+            {
+              "day": "2026-09-27",
+              "game_pk": 823246,
+              "pitcher": 805299,
+              "at_bat_number": 46,
+              "pitch_number": 1,
+              "stand": "R",
+              "balls": 0,
+              "strikes": 0,
+              "pitch_type": "FC",
+              "release_speed": 94.4,
+              "hb": -3.24,
+              "ivb": 10.8,
+              "description": "hit_into_play",
+              "previous": null,
+              "pitch_label": "卡特"
+            }
+          ]
+        },
+        {
+          "group": "情境用球",
+          "label": "投手落後時增加速球系",
+          "value": 77.228,
+          "unit": "%",
+          "n": 202,
+          "pr": null,
+          "reference_n": null,
+          "reference": 58.86,
+          "baseline_n": 508,
+          "evidence": [
+            {
+              "day": "2026-09-27",
+              "game_pk": 823246,
+              "pitcher": 805299,
+              "at_bat_number": 47,
+              "pitch_number": 4,
+              "stand": "L",
+              "balls": 2,
+              "strikes": 1,
+              "pitch_type": "FC",
+              "release_speed": 95.1,
+              "hb": -3.96,
+              "ivb": 7.4399999999999995,
+              "description": "foul",
+              "previous": "SI",
+              "pitch_label": "卡特"
+            },
+            {
+              "day": "2026-09-27",
+              "game_pk": 823246,
+              "pitcher": 805299,
+              "at_bat_number": 45,
+              "pitch_number": 6,
+              "stand": "L",
+              "balls": 3,
+              "strikes": 2,
+              "pitch_type": "FC",
+              "release_speed": 95.8,
+              "hb": -5.76,
+              "ivb": 9.36,
+              "description": "foul",
+              "previous": "SI",
+              "pitch_label": "卡特"
+            },
+            {
+              "day": "2026-09-27",
+              "game_pk": 823246,
+              "pitcher": 805299,
+              "at_bat_number": 45,
+              "pitch_number": 4,
+              "stand": "L",
+              "balls": 2,
+              "strikes": 1,
+              "pitch_type": "SI",
+              "release_speed": 97.2,
+              "hb": -14.64,
+              "ivb": 6.0,
+              "description": "foul",
+              "previous": "ST",
+              "pitch_label": "伸卡"
+            }
+          ]
+        },
+        {
+          "group": "情境用球",
+          "label": "前一球為速球系時增加速球系",
+          "value": 63.798,
+          "unit": "%",
+          "n": 337,
+          "pr": null,
+          "reference_n": null,
+          "reference": 47.78,
+          "baseline_n": 180,
+          "evidence": [
+            {
+              "day": "2026-09-27",
+              "game_pk": 823246,
+              "pitcher": 805299,
+              "at_bat_number": 47,
+              "pitch_number": 4,
+              "stand": "L",
+              "balls": 2,
+              "strikes": 1,
+              "pitch_type": "FC",
+              "release_speed": 95.1,
+              "hb": -3.96,
+              "ivb": 7.4399999999999995,
+              "description": "foul",
+              "previous": "SI",
+              "pitch_label": "卡特"
+            },
+            {
+              "day": "2026-09-27",
+              "game_pk": 823246,
+              "pitcher": 805299,
+              "at_bat_number": 47,
+              "pitch_number": 3,
+              "stand": "L",
+              "balls": 1,
+              "strikes": 1,
+              "pitch_type": "SI",
+              "release_speed": 97.6,
+              "hb": -18.72,
+              "ivb": -0.96,
+              "description": "ball",
+              "previous": "SI",
+              "pitch_label": "伸卡"
+            },
+            {
+              "day": "2026-09-27",
+              "game_pk": 823246,
+              "pitcher": 805299,
+              "at_bat_number": 47,
+              "pitch_number": 2,
+              "stand": "L",
+              "balls": 0,
+              "strikes": 1,
+              "pitch_type": "SI",
+              "release_speed": 97.7,
+              "hb": -18.48,
+              "ivb": 1.7999999999999998,
+              "description": "ball",
+              "previous": "SI",
+              "pitch_label": "伸卡"
+            }
+          ]
+        }
+      ],
+      "recent": {
+        "pitches": 91,
+        "baseline_pitches": 619,
+        "games": 5,
+        "start": "2026-09-15",
+        "through": "2026-09-27",
+        "changes": [
+          {
+            "group": "近期狀態",
+            "label": "紅中比例下降",
+            "value": 5.556,
+            "unit": "%",
+            "n": 90,
+            "pr": null,
+            "reference_n": null,
+            "reference": 9.593,
+            "baseline_n": 615
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "day": "2026-09-27",
+          "game_pk": 823246,
+          "pitcher": 805299,
+          "at_bat_number": 49,
+          "pitch_number": 3,
+          "stand": "L",
+          "balls": 0,
+          "strikes": 2,
+          "pitch_type": "ST",
+          "release_speed": 87.5,
+          "hb": 11.879999999999999,
+          "ivb": 3.24,
+          "description": "hit_into_play",
+          "pitch_label": "橫掃球"
+        },
+        {
+          "day": "2026-09-27",
+          "game_pk": 823246,
+          "pitcher": 805299,
+          "at_bat_number": 49,
+          "pitch_number": 2,
+          "stand": "L",
+          "balls": 0,
+          "strikes": 1,
+          "pitch_type": "SI",
+          "release_speed": 97.4,
+          "hb": -17.4,
+          "ivb": 0.96,
+          "description": "called_strike",
+          "pitch_label": "伸卡"
+        },
+        {
+          "day": "2026-09-27",
+          "game_pk": 823246,
+          "pitcher": 805299,
+          "at_bat_number": 49,
+          "pitch_number": 1,
+          "stand": "L",
+          "balls": 0,
+          "strikes": 0,
+          "pitch_type": "ST",
+          "release_speed": 87.8,
+          "hb": 9.959999999999999,
+          "ivb": 4.4399999999999995,
+          "description": "called_strike",
+          "pitch_label": "橫掃球"
+        },
+        {
+          "day": "2026-09-27",
+          "game_pk": 823246,
+          "pitcher": 805299,
+          "at_bat_number": 48,
+          "pitch_number": 1,
+          "stand": "R",
+          "balls": 0,
+          "strikes": 0,
+          "pitch_type": "SI",
+          "release_speed": 99.1,
+          "hb": -17.64,
+          "ivb": 4.08,
+          "description": "hit_into_play",
+          "pitch_label": "伸卡"
+        },
+        {
+          "day": "2026-09-27",
+          "game_pk": 823246,
+          "pitcher": 805299,
+          "at_bat_number": 47,
+          "pitch_number": 5,
+          "stand": "L",
+          "balls": 2,
+          "strikes": 2,
+          "pitch_type": "ST",
+          "release_speed": 88.6,
+          "hb": 7.4399999999999995,
+          "ivb": 6.36,
+          "description": "swinging_strike",
+          "pitch_label": "橫掃球"
+        },
+        {
+          "day": "2026-09-27",
+          "game_pk": 823246,
+          "pitcher": 805299,
+          "at_bat_number": 47,
+          "pitch_number": 4,
+          "stand": "L",
+          "balls": 2,
+          "strikes": 1,
+          "pitch_type": "FC",
+          "release_speed": 95.1,
+          "hb": -3.96,
+          "ivb": 7.4399999999999995,
+          "description": "foul",
+          "pitch_label": "卡特"
+        },
+        {
+          "day": "2026-09-27",
+          "game_pk": 823246,
+          "pitcher": 805299,
+          "at_bat_number": 47,
+          "pitch_number": 3,
+          "stand": "L",
+          "balls": 1,
+          "strikes": 1,
+          "pitch_type": "SI",
+          "release_speed": 97.6,
+          "hb": -18.72,
+          "ivb": -0.96,
+          "description": "ball",
+          "pitch_label": "伸卡"
+        },
+        {
+          "day": "2026-09-27",
+          "game_pk": 823246,
+          "pitcher": 805299,
+          "at_bat_number": 47,
+          "pitch_number": 2,
+          "stand": "L",
+          "balls": 0,
+          "strikes": 1,
+          "pitch_type": "SI",
+          "release_speed": 97.7,
+          "hb": -18.48,
+          "ivb": 1.7999999999999998,
+          "description": "ball",
+          "pitch_label": "伸卡"
+        }
+      ]
+    },
+    {
+      "name": "Antonio Senzatela",
+      "year": 2026,
+      "pitcher_id": 622608,
+      "role": "RP",
+      "hand": "R",
+      "through": "2026-09-27",
+      "pitches": 1173,
+      "games": 57,
+      "tags": [
+        {
+          "group": "出手與球路",
+          "label": "卡特球速快",
+          "value": 92.256,
+          "unit": "mph",
+          "n": 391,
+          "pr": 81.6,
+          "reference_n": 126,
+          "reference": null,
+          "baseline_n": null
+        },
+        {
+          "group": "壓制效果",
+          "label": "滾地球多",
+          "value": 48.879,
+          "unit": "%",
+          "n": 223,
+          "pr": 80.48048048048048,
+          "reference_n": 334,
+          "reference": null,
+          "baseline_n": null
+        },
+        {
+          "group": "近期狀態",
+          "label": "出手角下降",
+          "value": 36.692,
+          "unit": "°",
+          "n": 73,
+          "pr": null,
+          "reference_n": null,
+          "reference": 39.725,
+          "baseline_n": 1092
+        }
+      ],
+      "repertoire": [
+        {
+          "pitch_type": "FC",
+          "label": "卡特",
+          "n": 391,
+          "usage": 33.333333333333336,
+          "velo": {
+            "value": 92.25626598465472,
+            "n": 391
+          },
+          "hb": {
+            "value": -2.697391304347826,
+            "n": 391
+          },
+          "ivb": {
+            "value": 7.030895140664962,
+            "n": 391
+          },
+          "whiff": {
+            "value": 25.824175824175825,
+            "n": 182
+          },
+          "shape_pr": {
+            "velo": {
+              "value": 92.25626598465472,
+              "n": 391,
+              "pr": 81.6,
+              "reference_n": 126
+            },
+            "hb": {
+              "value": -2.697391304347826,
+              "n": 391,
+              "pr": 55.2,
+              "reference_n": 126
+            },
+            "ivb": {
+              "value": 7.030895140664962,
+              "n": 391,
+              "pr": 37.6,
+              "reference_n": 126
+            }
+          }
+        },
+        {
+          "pitch_type": "FF",
+          "label": "四縫線",
+          "n": 357,
+          "usage": 30.434782608695652,
+          "velo": {
+            "value": 97.33221288515406,
+            "n": 357
+          },
+          "hb": {
+            "value": 5.6215126050420166,
+            "n": 357
+          },
+          "ivb": {
+            "value": 13.32436974789916,
+            "n": 357
+          },
+          "whiff": {
+            "value": 28.640776699029125,
+            "n": 206
+          },
+          "shape_pr": {
+            "velo": {
+              "value": 97.33221288515406,
+              "n": 357,
+              "pr": 86.45533141210375,
+              "reference_n": 348
+            },
+            "hb": {
+              "value": 5.6215126050420166,
+              "n": 357,
+              "pr": 27.37752161383285,
+              "reference_n": 348
+            },
+            "ivb": {
+              "value": 13.32436974789916,
+              "n": 357,
+              "pr": 19.020172910662826,
+              "reference_n": 348
+            }
+          }
+        },
+        {
+          "pitch_type": "SI",
+          "label": "伸卡",
+          "n": 242,
+          "usage": 20.6308610400682,
+          "velo": {
+            "value": 96.79421487603307,
+            "n": 242
+          },
+          "hb": {
+            "value": 13.986446280991736,
+            "n": 242
+          },
+          "ivb": {
+            "value": 6.652561983471075,
+            "n": 242
+          },
+          "whiff": {
+            "value": 13.385826771653543,
+            "n": 127
+          },
+          "shape_pr": {
+            "velo": {
+              "value": 96.79421487603307,
+              "n": 242,
+              "pr": 81.31313131313132,
+              "reference_n": 199
+            },
+            "hb": {
+              "value": 13.986446280991736,
+              "n": 242,
+              "pr": 23.232323232323232,
+              "reference_n": 199
+            },
+            "ivb": {
+              "value": 6.652561983471075,
+              "n": 242,
+              "pr": 35.35353535353536,
+              "reference_n": 199
+            }
+          }
+        },
+        {
+          "pitch_type": "CU",
+          "label": "曲球",
+          "n": 99,
+          "usage": 8.439897698209718,
+          "velo": {
+            "value": 83.53434343434343,
+            "n": 99
+          },
+          "hb": {
+            "value": -5.21939393939394,
+            "n": 99
+          },
+          "ivb": {
+            "value": -4.601212121212121,
+            "n": 99
+          },
+          "whiff": {
+            "value": 29.41176470588235,
+            "n": 34
+          },
+          "shape_pr": {
+            "velo": {
+              "value": 83.53434343434343,
+              "n": 99,
+              "pr": 75.67567567567568,
+              "reference_n": 75
+            },
+            "hb": {
+              "value": -5.21939393939394,
+              "n": 99,
+              "pr": 17.56756756756757,
+              "reference_n": 75
+            },
+            "ivb": {
+              "value": -4.601212121212121,
+              "n": 99,
+              "pr": 95.94594594594594,
+              "reference_n": 75
+            }
+          }
+        },
+        {
+          "pitch_type": "CH",
+          "label": "變速球",
+          "n": 55,
+          "usage": 4.6888320545609545,
+          "velo": {
+            "value": 90.86727272727272,
+            "n": 55
+          },
+          "hb": {
+            "value": 11.648727272727275,
+            "n": 55
+          },
+          "ivb": {
+            "value": 6.816,
+            "n": 55
+          },
+          "whiff": {
+            "value": 9.523809523809524,
+            "n": 21
+          },
+          "shape_pr": {
+            "velo": {
+              "value": 90.86727272727272,
+              "n": 55,
+              "pr": 91.97080291970804,
+              "reference_n": 138
+            },
+            "hb": {
+              "value": 11.648727272727275,
+              "n": 55,
+              "pr": 18.248175182481752,
+              "reference_n": 138
+            },
+            "ivb": {
+              "value": 6.816,
+              "n": 55,
+              "pr": 76.64233576642336,
+              "reference_n": 138
+            }
+          }
+        },
+        {
+          "pitch_type": "SL",
+          "label": "滑球",
+          "n": 21,
+          "usage": 1.7902813299232736,
+          "velo": {
+            "value": 86.31428571428572,
+            "n": 21
+          },
+          "hb": {
+            "value": -6.64,
+            "n": 21
+          },
+          "ivb": {
+            "value": 4.6971428571428575,
+            "n": 21
+          },
+          "whiff": {
+            "value": 0.0,
+            "n": 5
+          },
+          "shape_pr": {}
+        },
+        {
+          "pitch_type": "UN",
+          "label": "未分類",
+          "n": 8,
+          "usage": 0.6820119352088662,
+          "velo": {
+            "value": null,
+            "n": 0
+          },
+          "hb": {
+            "value": null,
+            "n": 0
+          },
+          "ivb": {
+            "value": null,
+            "n": 0
+          },
+          "whiff": {
+            "value": null,
+            "n": 0
+          },
+          "shape_pr": {}
+        }
+      ],
+      "contexts": [],
+      "recent": {
+        "pitches": 73,
+        "baseline_pitches": 1100,
+        "games": 5,
+        "start": "2026-09-16",
+        "through": "2026-09-27",
+        "changes": [
+          {
+            "group": "近期狀態",
+            "label": "出手角下降",
+            "value": 36.692,
+            "unit": "°",
+            "n": 73,
+            "pr": null,
+            "reference_n": null,
+            "reference": 39.725,
+            "baseline_n": 1092
+          },
+          {
+            "group": "近期狀態",
+            "label": "四縫線使用率下降",
+            "value": 19.178,
+            "unit": "%",
+            "n": 73,
+            "pr": null,
+            "reference_n": null,
+            "reference": 31.18,
+            "baseline_n": 1100
+          },
+          {
+            "group": "近期狀態",
+            "label": "伸卡使用率上升",
+            "value": 39.726,
+            "unit": "%",
+            "n": 73,
+            "pr": null,
+            "reference_n": null,
+            "reference": 19.36,
+            "baseline_n": 1100
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "day": "2026-09-26",
+          "game_pk": 823733,
+          "pitcher": 622608,
+          "at_bat_number": 52,
+          "pitch_number": 5,
+          "stand": "R",
+          "balls": 1,
+          "strikes": 2,
+          "pitch_type": "SI",
+          "release_speed": 96.0,
+          "hb": 14.879999999999999,
+          "ivb": 6.959999999999999,
+          "description": "called_strike",
+          "pitch_label": "伸卡"
+        },
+        {
+          "day": "2026-09-26",
+          "game_pk": 823733,
+          "pitcher": 622608,
+          "at_bat_number": 52,
+          "pitch_number": 4,
+          "stand": "R",
+          "balls": 0,
+          "strikes": 2,
+          "pitch_type": "CU",
+          "release_speed": 82.4,
+          "hb": -6.24,
+          "ivb": -4.800000000000001,
+          "description": "ball",
+          "pitch_label": "曲球"
+        },
+        {
+          "day": "2026-09-26",
+          "game_pk": 823733,
+          "pitcher": 622608,
+          "at_bat_number": 52,
+          "pitch_number": 3,
+          "stand": "R",
+          "balls": 0,
+          "strikes": 2,
+          "pitch_type": "FF",
+          "release_speed": 96.1,
+          "hb": 6.24,
+          "ivb": 12.120000000000001,
+          "description": "foul",
+          "pitch_label": "四縫線"
+        },
+        {
+          "day": "2026-09-26",
+          "game_pk": 823733,
+          "pitcher": 622608,
+          "at_bat_number": 52,
+          "pitch_number": 2,
+          "stand": "R",
+          "balls": 0,
+          "strikes": 1,
+          "pitch_type": "FC",
+          "release_speed": 89.9,
+          "hb": -3.0,
+          "ivb": 4.4399999999999995,
+          "description": "swinging_strike",
+          "pitch_label": "卡特"
+        },
+        {
+          "day": "2026-09-26",
+          "game_pk": 823733,
+          "pitcher": 622608,
+          "at_bat_number": 52,
+          "pitch_number": 1,
+          "stand": "R",
+          "balls": 0,
+          "strikes": 0,
+          "pitch_type": "SI",
+          "release_speed": 94.6,
+          "hb": 16.080000000000002,
+          "ivb": 5.5200000000000005,
+          "description": "foul_bunt",
+          "pitch_label": "伸卡"
+        },
+        {
+          "day": "2026-09-24",
+          "game_pk": 823411,
+          "pitcher": 622608,
+          "at_bat_number": 78,
+          "pitch_number": 1,
+          "stand": "L",
+          "balls": 0,
+          "strikes": 0,
+          "pitch_type": "FF",
+          "release_speed": 97.1,
+          "hb": 6.24,
+          "ivb": 12.96,
+          "description": "hit_into_play",
+          "pitch_label": "四縫線"
+        },
+        {
+          "day": "2026-09-24",
+          "game_pk": 823411,
+          "pitcher": 622608,
+          "at_bat_number": 77,
+          "pitch_number": 2,
+          "stand": "R",
+          "balls": 1,
+          "strikes": 0,
+          "pitch_type": "FC",
+          "release_speed": 92.1,
+          "hb": -3.84,
+          "ivb": 7.32,
+          "description": "hit_into_play",
+          "pitch_label": "卡特"
+        },
+        {
+          "day": "2026-09-24",
+          "game_pk": 823411,
+          "pitcher": 622608,
+          "at_bat_number": 77,
+          "pitch_number": 1,
+          "stand": "R",
+          "balls": 0,
+          "strikes": 0,
+          "pitch_type": "SI",
+          "release_speed": 96.8,
+          "hb": 13.440000000000001,
+          "ivb": 6.36,
+          "description": "ball",
+          "pitch_label": "伸卡"
+        }
+      ]
+    },
+    {
+      "name": "Antonio Senzatela",
+      "year": 2025,
+      "pitcher_id": 622608,
+      "role": "SP",
+      "hand": "R",
+      "through": "2025-09-28",
+      "pitches": 1893,
+      "games": 23,
+      "tags": [
+        {
+          "group": "球種組合",
+          "label": "四縫線主導",
+          "value": 55.89,
+          "unit": "%",
+          "n": 1893,
+          "pr": null,
+          "reference_n": null,
+          "reference": null,
+          "baseline_n": null
+        },
+        {
+          "group": "出手與球路",
+          "label": "延伸短",
+          "value": 6.044,
+          "unit": "ft",
+          "n": 1889,
+          "pr": 13.80952380952387,
+          "reference_n": 211,
+          "reference": null,
+          "baseline_n": null
+        },
+        {
+          "group": "進壘分布",
+          "label": "左右邊緣偏多",
+          "value": 22.975,
+          "unit": "%",
+          "n": 1889,
+          "pr": 81.9047619047619,
+          "reference_n": 211,
+          "reference": null,
+          "baseline_n": null
+        },
+        {
+          "group": "壓制效果",
+          "label": "揮空少",
+          "value": 17.471,
+          "unit": "%",
+          "n": 870,
+          "pr": 6.190476190476191,
+          "reference_n": 211,
+          "reference": null,
+          "baseline_n": null
+        },
+        {
+          "group": "情境用球",
+          "label": "面對右打增加變化球系",
+          "value": 41.705,
+          "unit": "%",
+          "n": 880,
+          "pr": null,
+          "reference_n": null,
+          "reference": 24.88,
+          "baseline_n": 1013,
+          "evidence": [
+            {
+              "day": "2025-08-22",
+              "game_pk": 776637,
+              "pitcher": 622608,
+              "at_bat_number": 33,
+              "pitch_number": 1,
+              "stand": "R",
+              "balls": 0,
+              "strikes": 0,
+              "pitch_type": "CU",
+              "release_speed": 78.8,
+              "hb": -6.0,
+              "ivb": -5.16,
+              "description": "hit_into_play",
+              "previous": null,
+              "pitch_label": "曲球"
+            },
+            {
+              "day": "2025-08-22",
+              "game_pk": 776637,
+              "pitcher": 622608,
+              "at_bat_number": 28,
+              "pitch_number": 2,
+              "stand": "R",
+              "balls": 1,
+              "strikes": 0,
+              "pitch_type": "SL",
+              "release_speed": 87.3,
+              "hb": -7.08,
+              "ivb": 8.399999999999999,
+              "description": "hit_into_play",
+              "previous": "FF",
+              "pitch_label": "滑球"
+            },
+            {
+              "day": "2025-08-22",
+              "game_pk": 776637,
+              "pitcher": 622608,
+              "at_bat_number": 20,
+              "pitch_number": 2,
+              "stand": "R",
+              "balls": 1,
+              "strikes": 0,
+              "pitch_type": "CU",
+              "release_speed": 77.5,
+              "hb": -7.32,
+              "ivb": -7.4399999999999995,
+              "description": "blocked_ball",
+              "previous": "FC",
+              "pitch_label": "曲球"
+            }
+          ]
+        },
+        {
+          "group": "近期狀態",
+          "label": "滑球使用率下降",
+          "value": 11.607,
+          "unit": "%",
+          "n": 336,
+          "pr": null,
+          "reference_n": null,
+          "reference": 20.49,
+          "baseline_n": 1557
+        }
+      ],
+      "repertoire": [
+        {
+          "pitch_type": "FF",
+          "label": "四縫線",
+          "n": 1058,
+          "usage": 55.89012150026413,
+          "velo": {
+            "value": 94.95954631379963,
+            "n": 1058
+          },
+          "hb": {
+            "value": 4.8476370510396976,
+            "n": 1058
+          },
+          "ivb": {
+            "value": 11.759206049149338,
+            "n": 1058
+          },
+          "whiff": {
+            "value": 11.928429423459244,
+            "n": 503
+          },
+          "shape_pr": {
+            "velo": {
+              "value": 94.95954631379963,
+              "n": 1058,
+              "pr": 62.121212121212125,
+              "reference_n": 199
+            },
+            "hb": {
+              "value": 4.8476370510396976,
+              "n": 1058,
+              "pr": 15.656565656565657,
+              "reference_n": 199
+            },
+            "ivb": {
+              "value": 11.759206049149338,
+              "n": 1058,
+              "pr": 8.080808080808081,
+              "reference_n": 199
+            }
+          }
+        },
+        {
+          "pitch_type": "SL",
+          "label": "滑球",
+          "n": 358,
+          "usage": 18.91178024300053,
+          "velo": {
+            "value": 86.82150837988827,
+            "n": 358
+          },
+          "hb": {
+            "value": -4.773519553072626,
+            "n": 358
+          },
+          "ivb": {
+            "value": 3.338212290502793,
+            "n": 358
+          },
+          "whiff": {
+            "value": 26.035502958579883,
+            "n": 169
+          },
+          "shape_pr": {
+            "velo": {
+              "value": 86.82150837988827,
+              "n": 358,
+              "pr": 53.956834532374096,
+              "reference_n": 140
+            },
+            "hb": {
+              "value": -4.773519553072626,
+              "n": 358,
+              "pr": 65.46762589928058,
+              "reference_n": 140
+            },
+            "ivb": {
+              "value": 3.338212290502793,
+              "n": 358,
+              "pr": 62.589928057553955,
+              "reference_n": 140
+            }
+          }
+        },
+        {
+          "pitch_type": "CU",
+          "label": "曲球",
+          "n": 261,
+          "usage": 13.787638668779715,
+          "velo": {
+            "value": 80.46781609195403,
+            "n": 261
+          },
+          "hb": {
+            "value": -5.345747126436781,
+            "n": 261
+          },
+          "ivb": {
+            "value": -5.46528735632184,
+            "n": 261
+          },
+          "whiff": {
+            "value": 26.605504587155963,
+            "n": 109
+          },
+          "shape_pr": {
+            "velo": {
+              "value": 80.46781609195403,
+              "n": 261,
+              "pr": 61.46788990825688,
+              "reference_n": 110
+            },
+            "hb": {
+              "value": -5.345747126436781,
+              "n": 261,
+              "pr": 15.59633027522936,
+              "reference_n": 110
+            },
+            "ivb": {
+              "value": -5.46528735632184,
+              "n": 261,
+              "pr": 92.66055045871559,
+              "reference_n": 110
+            }
+          }
+        },
+        {
+          "pitch_type": "CH",
+          "label": "變速球",
+          "n": 160,
+          "usage": 8.452192287374539,
+          "velo": {
+            "value": 87.409375,
+            "n": 160
+          },
+          "hb": {
+            "value": 9.4245,
+            "n": 160
+          },
+          "ivb": {
+            "value": 6.8145,
+            "n": 160
+          },
+          "whiff": {
+            "value": 23.80952380952381,
+            "n": 63
+          },
+          "shape_pr": {
+            "velo": {
+              "value": 87.409375,
+              "n": 160,
+              "pr": 57.14285714285714,
+              "reference_n": 134
+            },
+            "hb": {
+              "value": 9.4245,
+              "n": 160,
+              "pr": 4.511278195488721,
+              "reference_n": 134
+            },
+            "ivb": {
+              "value": 6.8145,
+              "n": 160,
+              "pr": 69.92481203007519,
+              "reference_n": 134
+            }
+          }
+        },
+        {
+          "pitch_type": "FC",
+          "label": "卡特",
+          "n": 40,
+          "usage": 2.1130480718436346,
+          "velo": {
+            "value": 91.205,
+            "n": 40
+          },
+          "hb": {
+            "value": -2.421,
+            "n": 40
+          },
+          "ivb": {
+            "value": 7.305,
+            "n": 40
+          },
+          "whiff": {
+            "value": 15.789473684210526,
+            "n": 19
+          },
+          "shape_pr": {
+            "velo": {
+              "value": 91.205,
+              "n": 40,
+              "pr": 79.34782608695652,
+              "reference_n": 93
+            },
+            "hb": {
+              "value": -2.421,
+              "n": 40,
+              "pr": 64.13043478260869,
+              "reference_n": 93
+            },
+            "ivb": {
+              "value": 7.305,
+              "n": 40,
+              "pr": 31.521739130434785,
+              "reference_n": 93
+            }
+          }
+        },
+        {
+          "pitch_type": "SI",
+          "label": "伸卡",
+          "n": 12,
+          "usage": 0.6339144215530903,
+          "velo": {
+            "value": 92.20833333333333,
+            "n": 12
+          },
+          "hb": {
+            "value": 9.58,
+            "n": 12
+          },
+          "ivb": {
+            "value": 11.950000000000003,
+            "n": 12
+          },
+          "whiff": {
+            "value": 14.285714285714286,
+            "n": 7
+          },
+          "shape_pr": {}
+        },
+        {
+          "pitch_type": "UN",
+          "label": "未分類",
+          "n": 4,
+          "usage": 0.21130480718436345,
+          "velo": {
+            "value": null,
+            "n": 0
+          },
+          "hb": {
+            "value": null,
+            "n": 0
+          },
+          "ivb": {
+            "value": null,
+            "n": 0
+          },
+          "whiff": {
+            "value": null,
+            "n": 0
+          },
+          "shape_pr": {}
+        }
+      ],
+      "contexts": [
+        {
+          "group": "情境用球",
+          "label": "面對右打增加變化球系",
+          "value": 41.705,
+          "unit": "%",
+          "n": 880,
+          "pr": null,
+          "reference_n": null,
+          "reference": 24.88,
+          "baseline_n": 1013,
+          "evidence": [
+            {
+              "day": "2025-08-22",
+              "game_pk": 776637,
+              "pitcher": 622608,
+              "at_bat_number": 33,
+              "pitch_number": 1,
+              "stand": "R",
+              "balls": 0,
+              "strikes": 0,
+              "pitch_type": "CU",
+              "release_speed": 78.8,
+              "hb": -6.0,
+              "ivb": -5.16,
+              "description": "hit_into_play",
+              "previous": null,
+              "pitch_label": "曲球"
+            },
+            {
+              "day": "2025-08-22",
+              "game_pk": 776637,
+              "pitcher": 622608,
+              "at_bat_number": 28,
+              "pitch_number": 2,
+              "stand": "R",
+              "balls": 1,
+              "strikes": 0,
+              "pitch_type": "SL",
+              "release_speed": 87.3,
+              "hb": -7.08,
+              "ivb": 8.399999999999999,
+              "description": "hit_into_play",
+              "previous": "FF",
+              "pitch_label": "滑球"
+            },
+            {
+              "day": "2025-08-22",
+              "game_pk": 776637,
+              "pitcher": 622608,
+              "at_bat_number": 20,
+              "pitch_number": 2,
+              "stand": "R",
+              "balls": 1,
+              "strikes": 0,
+              "pitch_type": "CU",
+              "release_speed": 77.5,
+              "hb": -7.32,
+              "ivb": -7.4399999999999995,
+              "description": "blocked_ball",
+              "previous": "FC",
+              "pitch_label": "曲球"
+            }
+          ]
+        },
+        {
+          "group": "情境用球",
+          "label": "投手落後時增加速球系",
+          "value": 70.187,
+          "unit": "%",
+          "n": 587,
+          "pr": null,
+          "reference_n": null,
+          "reference": 53.45,
+          "baseline_n": 1306,
+          "evidence": [
+            {
+              "day": "2025-08-22",
+              "game_pk": 776637,
+              "pitcher": 622608,
+              "at_bat_number": 36,
+              "pitch_number": 3,
+              "stand": "R",
+              "balls": 2,
+              "strikes": 0,
+              "pitch_type": "FF",
+              "release_speed": 96.0,
+              "hb": 8.52,
+              "ivb": 14.16,
+              "description": "ball",
+              "previous": "CH",
+              "pitch_label": "四縫線"
+            },
+            {
+              "day": "2025-08-22",
+              "game_pk": 776637,
+              "pitcher": 622608,
+              "at_bat_number": 34,
+              "pitch_number": 8,
+              "stand": "L",
+              "balls": 3,
+              "strikes": 2,
+              "pitch_type": "FC",
+              "release_speed": 93.4,
+              "hb": 0.6000000000000001,
+              "ivb": 13.440000000000001,
+              "description": "hit_into_play",
+              "previous": "SL",
+              "pitch_label": "卡特"
+            },
+            {
+              "day": "2025-08-22",
+              "game_pk": 776637,
+              "pitcher": 622608,
+              "at_bat_number": 34,
+              "pitch_number": 6,
+              "stand": "L",
+              "balls": 3,
+              "strikes": 2,
+              "pitch_type": "FF",
+              "release_speed": 94.6,
+              "hb": 8.16,
+              "ivb": 11.76,
+              "description": "foul",
+              "previous": "CH",
+              "pitch_label": "四縫線"
+            }
+          ]
+        }
+      ],
+      "recent": {
+        "pitches": 336,
+        "baseline_pitches": 1557,
+        "games": 5,
+        "start": "2025-07-19",
+        "through": "2025-09-28",
+        "changes": [
+          {
+            "group": "近期狀態",
+            "label": "滑球使用率下降",
+            "value": 11.607,
+            "unit": "%",
+            "n": 336,
+            "pr": null,
+            "reference_n": null,
+            "reference": 20.49,
+            "baseline_n": 1557
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "day": "2025-08-22",
+          "game_pk": 776637,
+          "pitcher": 622608,
+          "at_bat_number": 37,
+          "pitch_number": 2,
+          "stand": "L",
+          "balls": 0,
+          "strikes": 1,
+          "pitch_type": "FF",
+          "release_speed": 94.9,
+          "hb": 8.76,
+          "ivb": 13.799999999999999,
+          "description": "ball",
+          "pitch_label": "四縫線"
+        },
+        {
+          "day": "2025-08-22",
+          "game_pk": 776637,
+          "pitcher": 622608,
+          "at_bat_number": 37,
+          "pitch_number": 1,
+          "stand": "L",
+          "balls": 0,
+          "strikes": 0,
+          "pitch_type": "FF",
+          "release_speed": 96.0,
+          "hb": 7.08,
+          "ivb": 14.04,
+          "description": "called_strike",
+          "pitch_label": "四縫線"
+        },
+        {
+          "day": "2025-08-22",
+          "game_pk": 776637,
+          "pitcher": 622608,
+          "at_bat_number": 36,
+          "pitch_number": 4,
+          "stand": "R",
+          "balls": 3,
+          "strikes": 0,
+          "pitch_type": "UN",
+          "release_speed": null,
+          "hb": null,
+          "ivb": null,
+          "description": "automatic_ball",
+          "pitch_label": "未分類"
+        },
+        {
+          "day": "2025-08-22",
+          "game_pk": 776637,
+          "pitcher": 622608,
+          "at_bat_number": 36,
+          "pitch_number": 3,
+          "stand": "R",
+          "balls": 2,
+          "strikes": 0,
+          "pitch_type": "FF",
+          "release_speed": 96.0,
+          "hb": 8.52,
+          "ivb": 14.16,
+          "description": "ball",
+          "pitch_label": "四縫線"
+        },
+        {
+          "day": "2025-08-22",
+          "game_pk": 776637,
+          "pitcher": 622608,
+          "at_bat_number": 36,
+          "pitch_number": 2,
+          "stand": "R",
+          "balls": 1,
+          "strikes": 0,
+          "pitch_type": "CH",
+          "release_speed": 87.7,
+          "hb": 13.68,
+          "ivb": 5.76,
+          "description": "ball",
+          "pitch_label": "變速球"
+        },
+        {
+          "day": "2025-08-22",
+          "game_pk": 776637,
+          "pitcher": 622608,
+          "at_bat_number": 36,
+          "pitch_number": 1,
+          "stand": "R",
+          "balls": 0,
+          "strikes": 0,
+          "pitch_type": "CH",
+          "release_speed": 90.1,
+          "hb": 16.080000000000002,
+          "ivb": 8.28,
+          "description": "ball",
+          "pitch_label": "變速球"
+        },
+        {
+          "day": "2025-08-22",
+          "game_pk": 776637,
+          "pitcher": 622608,
+          "at_bat_number": 35,
+          "pitch_number": 1,
+          "stand": "R",
+          "balls": 0,
+          "strikes": 0,
+          "pitch_type": "FC",
+          "release_speed": 90.8,
+          "hb": -4.92,
+          "ivb": 4.800000000000001,
+          "description": "hit_into_play",
+          "pitch_label": "卡特"
+        },
+        {
+          "day": "2025-08-22",
+          "game_pk": 776637,
+          "pitcher": 622608,
+          "at_bat_number": 34,
+          "pitch_number": 8,
+          "stand": "L",
+          "balls": 3,
+          "strikes": 2,
+          "pitch_type": "FC",
+          "release_speed": 93.4,
+          "hb": 0.6000000000000001,
+          "ivb": 13.440000000000001,
+          "description": "hit_into_play",
+          "pitch_label": "卡特"
+        }
+      ]
+    }
+  ],
+  "code_sha256": {
+    "scripts/evaluate_pitcher_scout.py": "6405138244e17e2c4d226e1af52a6fc70b8eab6ab612ff2dffd709adfdf9caf9",
+    "app/services/pitcher_scout_source.py": "f608ad99ad29845564ef00f4ce775ce713c99ab197baa864390cb790ccec02fc",
+    "app/services/pitcher_scout_service.py": "930a5093f7cd251cde5f70aa27defdecc5f223ecc8674104e895aedd3f6ec36a"
+  },
+  "forecast": {
+    "status": "research_only",
+    "scheme": "2024 selection / 2025 interval calibration / 2026 retrospective diagnostics",
+    "protocol": "Actual role is a condition. Histories reset by calendar year and role; only earlier game dates, at least two prior outings and up to five, no opponent context. Usage targets include all observed pitch codes and unseen codes score as zero predicted. Velocity cases require at least 3 tracked pitches in target and last outing and 10 in rolling history. Intervals are marginal empirical absolute residual bands. 2026 data has prior diagnostic exposure.",
+    "comparison": {
+      "SP": {
+        "metrics": {
+          "velocity": {
+            "selected_on_2024": "equal_blend",
+            "error_unit": "mph",
+            "2024": {
+              "last": 0.708749,
+              "rolling5": 0.62921,
+              "equal_blend": 0.625205
+            },
+            "2025": {
+              "last": 0.716378,
+              "rolling5": 0.635267,
+              "equal_blend": 0.630974
+            },
+            "2026": {
+              "last": 0.710324,
+              "rolling5": 0.632727,
+              "equal_blend": 0.627975
+            },
+            "interval": {
+              "nominal": 0.8,
+              "half_width": 1.0028,
+              "calibration_n": 18330,
+              "diagnostic_n": 18958,
+              "diagnostic_coverage": 0.80736
+            },
+            "interval_unit": "mph"
+          },
+          "mix": {
+            "selected_on_2024": "rolling5",
+            "error_unit": "total variation",
+            "2024": {
+              "last": 0.164082,
+              "rolling5": 0.139938,
+              "equal_blend": 0.142964
+            },
+            "2025": {
+              "last": 0.164764,
+              "rolling5": 0.14131,
+              "equal_blend": 0.14391
+            },
+            "2026": {
+              "last": 0.167489,
+              "rolling5": 0.144747,
+              "equal_blend": 0.146348
+            },
+            "interval": {
+              "nominal": 0.8,
+              "half_width": 8.2747,
+              "calibration_n": 23648,
+              "diagnostic_n": 23805,
+              "diagnostic_coverage": 0.80307
+            },
+            "interval_unit": "percentage points per pitch type"
+          }
+        },
+        "support": {
+          "2024": {
+            "outings": 4858,
+            "outings_excluded_history": 687,
+            "usage_cases": 4171,
+            "velocity_cases": 17489,
+            "observed_velocity_targets": 21536
+          },
+          "2025": {
+            "outings": 4860,
+            "outings_excluded_history": 677,
+            "usage_cases": 4183,
+            "velocity_cases": 18330,
+            "observed_velocity_targets": 22465
+          },
+          "2026": {
+            "outings": 4857,
+            "outings_excluded_history": 687,
+            "usage_cases": 4170,
+            "velocity_cases": 18958,
+            "observed_velocity_targets": 23186
+          }
+        }
+      },
+      "RP": {
+        "metrics": {
+          "velocity": {
+            "selected_on_2024": "rolling5",
+            "error_unit": "mph",
+            "2024": {
+              "last": 0.751027,
+              "rolling5": 0.64989,
+              "equal_blend": 0.65427
+            },
+            "2025": {
+              "last": 0.762458,
+              "rolling5": 0.651604,
+              "equal_blend": 0.663193
+            },
+            "2026": {
+              "last": 0.760292,
+              "rolling5": 0.657476,
+              "equal_blend": 0.662824
+            },
+            "interval": {
+              "nominal": 0.8,
+              "half_width": 1.0382,
+              "calibration_n": 25298,
+              "diagnostic_n": 25869,
+              "diagnostic_coverage": 0.79999
+            },
+            "interval_unit": "mph"
+          },
+          "mix": {
+            "selected_on_2024": "rolling5",
+            "error_unit": "total variation",
+            "2024": {
+              "last": 0.246961,
+              "rolling5": 0.201656,
+              "equal_blend": 0.211632
+            },
+            "2025": {
+              "last": 0.252628,
+              "rolling5": 0.205103,
+              "equal_blend": 0.215786
+            },
+            "2026": {
+              "last": 0.259046,
+              "rolling5": 0.211223,
+              "equal_blend": 0.221993
+            },
+            "interval": {
+              "nominal": 0.8,
+              "half_width": 16.086,
+              "calibration_n": 59866,
+              "diagnostic_n": 62086,
+              "diagnostic_coverage": 0.80604
+            },
+            "interval_unit": "percentage points per pitch type"
+          }
+        },
+        "support": {
+          "2024": {
+            "outings": 15835,
+            "outings_excluded_history": 1241,
+            "usage_cases": 14594,
+            "velocity_cases": 25313,
+            "observed_velocity_targets": 36590
+          },
+          "2025": {
+            "outings": 16008,
+            "outings_excluded_history": 1321,
+            "usage_cases": 14687,
+            "velocity_cases": 25298,
+            "observed_velocity_targets": 37611
+          },
+          "2026": {
+            "outings": 15936,
+            "outings_excluded_history": 1387,
+            "usage_cases": 14549,
+            "velocity_cases": 25869,
+            "observed_velocity_targets": 39068
+          }
+        }
+      }
+    }
+  },
+  "evidence_sha256": "3e8b83816f71b2ba619bbf5209f1f0b4a27c9dd8137b6d4e37847f8d85d42bbc"
+}

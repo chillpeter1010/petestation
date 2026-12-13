@@ -8,8 +8,17 @@ from app.services.catcher_descriptive_metrics_service import (
     get_catcher_descriptive_paired_duo_leaderboard,
 )
 from app.services.catcher_descriptive_strategy_service import get_catcher_descriptive_strategy_bridge
+from app.services.catcher_pitch_choice_leaderboard_service import get_catcher_pitch_choice_leaderboard
 
 router = APIRouter()
+
+
+@router.get('/descriptive/pitch-choice/leaderboard')
+def read_catcher_pitch_choice_leaderboard(year: int = Query(default=2026, ge=2021, le=2026)) -> dict:
+    try:
+        return get_catcher_pitch_choice_leaderboard(year)
+    except (OSError, ValueError) as exc:
+        raise HTTPException(status_code=503, detail='配球回測摘要暫時無法讀取。') from exc
 
 
 @router.get("/descriptive/leaderboard")

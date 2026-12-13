@@ -1196,6 +1196,12 @@ The response includes player/year/context, observed cutoff, period and reference
 
 `batter-period-report-v4` adds `season_pitch_mix` with the same `all`, `L`, and `R` shape as `pitch_mix`. The season comparison uses the report filters from season start through the report's observed end. Changing the metric baseline does not change these pitch percentages.
 
+## Pitcher Personal scouting
+
+`GET /api/personal/pitcher-scout` accepts `year=2021..2026`, `pitcher_id`, optional `role=SP|RP`, `period=recent|week|month` and optional ISO `anchor` in the selected season. The default is the largest role by observed pitches and the latest available regular-season cutoff. The response includes the source version, role grain, raw metric supports, eligible reference counts, observed pitch usage and shapes, contextual comparisons, recent changes, and evidence keyed by `game_pk`, `pitcher`, `at_bat_number`, and `pitch_number`. Times use MLB game dates. The recent baseline ends before the selected window. The evidence links use the existing Outing Report API. Forecast evaluation is an offline artifact.
+
+`GET /api/catchers/descriptive/pitch-choice/leaderboard?year=2026` reads the frozen D3 catcher diagnostic. Rows include matched pitches, games, pitchers, exact-code log loss and top-choice hit rate, and paired gain per 1,000 pitches with a pitcher-cluster interval where supported. The ablation removes only pair history at the same calibration temperature. Other seasons return `status=unavailable` and an empty row list.
+
 Requests read local sources with the existing site authentication. Cache keys include the query scope and DB/WAL/direction-file version. Empty data for a valid player/window returns `200/no_pitches`. Missing season or player returns 404, an outdated source version returns 409, and invalid query values return 422. A temporary read failure returns 503. The client methods in `useApi.ts` accept an AbortSignal. Page interaction and matching video playback are B6–B7 deliverables.
 
 # Ballpark D4 avatar profile (draft, not D5-released)
