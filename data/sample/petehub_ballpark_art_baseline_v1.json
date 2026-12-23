@@ -1,0 +1,683 @@
+{
+  "version": 1,
+  "year": 2026,
+  "source": "MLB2026 pitches_enriched / build_game_pitch_replay_response",
+  "game823246": {
+    "pitches": 300,
+    "plateAppearances": 77,
+    "pitcherTransitions": 19
+  },
+  "samples": [
+    {
+      "game_pk": 823246,
+      "pitcher": 681190,
+      "at_bat_number": 1,
+      "pitch_number": 4,
+      "play_id": "13b1ceb5-dd71-31c7-9463-da24e465f5e0",
+      "batter": 663457,
+      "p_throws": "R",
+      "stand": "L",
+      "pitch_type": "CH",
+      "release_speed": 86.9,
+      "description": "swinging_strike",
+      "events": "strikeout",
+      "bb_type": null,
+      "trajectory_status": "supported",
+      "flight_time_seconds": 0.4372,
+      "spray_state": null,
+      "spray_x_ft": null,
+      "spray_y_ft": null,
+      "path_sha256": "2a9ddaddd5e73646c304ff30fd5e1e6164114abb5839b32748aabef0f66fdbb4",
+      "hitState": null,
+      "secondsFromRelease": {
+        "plate": 0.4372,
+        "捕手接球": [
+          0.4772
+        ],
+        "endReplay": 2.0672
+      }
+    },
+    {
+      "game_pk": 823246,
+      "pitcher": 647336,
+      "at_bat_number": 7,
+      "pitch_number": 1,
+      "play_id": "84623ec9-0b5b-31e6-a8c2-84754345cd45",
+      "batter": 664034,
+      "p_throws": "R",
+      "stand": "R",
+      "pitch_type": "FF",
+      "release_speed": 93.6,
+      "description": "swinging_strike",
+      "events": null,
+      "bb_type": null,
+      "trajectory_status": "supported",
+      "flight_time_seconds": 0.39907,
+      "spray_state": null,
+      "spray_x_ft": null,
+      "spray_y_ft": null,
+      "path_sha256": "b7d70edc822aa45d9d23e0d375d79005fad72cf098cb0422217a1c868aa6a62e",
+      "hitState": null,
+      "secondsFromRelease": {
+        "plate": 0.39907,
+        "捕手接球": [
+          0.43907
+        ],
+        "endReplay": 1.20907
+      }
+    },
+    {
+      "game_pk": 823246,
+      "pitcher": 647336,
+      "at_bat_number": 7,
+      "pitch_number": 7,
+      "play_id": "4845efc8-7fd6-328b-ac11-6654011aa5f6",
+      "batter": 664034,
+      "p_throws": "R",
+      "stand": "R",
+      "pitch_type": "SV",
+      "release_speed": 81.3,
+      "description": "hit_into_play",
+      "events": "field_out",
+      "bb_type": "popup",
+      "trajectory_status": "supported",
+      "flight_time_seconds": 0.46564,
+      "spray_state": "official_feet",
+      "spray_x_ft": 33.0,
+      "spray_y_ft": 199.1,
+      "path_sha256": "33bc54840204586b9e4af263df1b58d6e00ff9a4b36229dabd7743cbfd5d4f8d",
+      "hitState": "flight",
+      "secondsFromRelease": {
+        "plate": 0.46564,
+        "catch": 4.41506,
+        "endReplay": 6.41506
+      }
+    },
+    {
+      "game_pk": 823246,
+      "pitcher": 681190,
+      "at_bat_number": 8,
+      "pitch_number": 1,
+      "play_id": "2717d6c2-4d4b-3f54-ad14-7c6f413f506e",
+      "batter": 682998,
+      "p_throws": "R",
+      "stand": "L",
+      "pitch_type": "FF",
+      "release_speed": 94.8,
+      "description": "ball",
+      "events": null,
+      "bb_type": null,
+      "trajectory_status": "supported",
+      "flight_time_seconds": 0.40326,
+      "spray_state": null,
+      "spray_x_ft": null,
+      "spray_y_ft": null,
+      "path_sha256": "542d1681813b925d01300ad9f26c2da381f4011125cf978fc638aff4a89907a9",
+      "hitState": null,
+      "secondsFromRelease": {
+        "plate": 0.40326,
+        "捕手接球": [
+          0.44326
+        ],
+        "endReplay": 1.21326
+      }
+    },
+    {
+      "game_pk": 823246,
+      "pitcher": 647336,
+      "at_bat_number": 19,
+      "pitch_number": 2,
+      "play_id": "ee1d5046-4dfb-3754-89a7-2a271f3ce332",
+      "batter": 687749,
+      "p_throws": "R",
+      "stand": "R",
+      "pitch_type": "SI",
+      "release_speed": 91.8,
+      "description": "foul_bunt",
+      "events": null,
+      "bb_type": null,
+      "trajectory_status": "supported",
+      "flight_time_seconds": 0.41017,
+      "spray_state": null,
+      "spray_x_ft": null,
+      "spray_y_ft": null,
+      "path_sha256": "23d79a4feb8acd2d07e4c11c0a7f9cd31b53ab832c1dc4cb605badc0159a882d",
+      "hitState": "foul",
+      "secondsFromRelease": {
+        "plate": 0.41017,
+        "endReplay": 1.34017
+      }
+    },
+    {
+      "game_pk": 823246,
+      "pitcher": 647336,
+      "at_bat_number": 19,
+      "pitch_number": 3,
+      "play_id": "b17f5405-b887-35b9-af79-8992da25c8bd",
+      "batter": 687749,
+      "p_throws": "R",
+      "stand": "R",
+      "pitch_type": "SV",
+      "release_speed": 81.5,
+      "description": "hit_into_play",
+      "events": "sac_bunt",
+      "bb_type": "ground_ball",
+      "trajectory_status": "supported",
+      "flight_time_seconds": 0.46278,
+      "spray_state": "official_feet",
+      "spray_x_ft": 2.4,
+      "spray_y_ft": 59.6,
+      "path_sha256": "761114424088a9e88d9a6a88a7d89ab12893340d3433c16e7e0de2b72cacb20a",
+      "hitState": "flight",
+      "secondsFromRelease": {
+        "plate": 0.46278,
+        "ground": 0.51158,
+        "接球": [
+          2.57825
+        ],
+        "傳球": [
+          3.17825
+        ],
+        "封殺": [
+          3.84033
+        ],
+        "endReplay": 5.63278
+      }
+    },
+    {
+      "game_pk": 823246,
+      "pitcher": 647336,
+      "at_bat_number": 26,
+      "pitch_number": 5,
+      "play_id": "c562431f-6e09-3cc6-a864-4a47811d4f46",
+      "batter": 657757,
+      "p_throws": "R",
+      "stand": "L",
+      "pitch_type": "FF",
+      "release_speed": 92.2,
+      "description": "hit_into_play",
+      "events": "home_run",
+      "bb_type": "fly_ball",
+      "trajectory_status": "supported",
+      "flight_time_seconds": 0.40733,
+      "spray_state": "official_feet",
+      "spray_x_ft": 72.7,
+      "spray_y_ft": 416.5,
+      "path_sha256": "bb5a2678bb229f5d18944a7537d8c9839c3365c8b925664a384db19634bbcd22",
+      "hitState": "flight",
+      "secondsFromRelease": {
+        "plate": 0.40733,
+        "range": 4.88815,
+        "endReplay": 21.42733
+      }
+    },
+    {
+      "game_pk": 823246,
+      "pitcher": 805299,
+      "at_bat_number": 45,
+      "pitch_number": 1,
+      "play_id": "c2fc404f-421d-3e7e-9add-bcfada785cd4",
+      "batter": 630105,
+      "p_throws": "L",
+      "stand": "L",
+      "pitch_type": "SI",
+      "release_speed": 96.5,
+      "description": "called_strike",
+      "events": null,
+      "bb_type": null,
+      "trajectory_status": "supported",
+      "flight_time_seconds": 0.39744,
+      "spray_state": null,
+      "spray_x_ft": null,
+      "spray_y_ft": null,
+      "path_sha256": "4ecf430fbf8485842c362b345af69581114f7a461afc5bb12deffdacd7767354",
+      "hitState": null,
+      "secondsFromRelease": {
+        "plate": 0.39744,
+        "捕手接球": [
+          0.43744
+        ],
+        "endReplay": 1.32744
+      }
+    },
+    {
+      "game_pk": 823246,
+      "pitcher": 805299,
+      "at_bat_number": 45,
+      "pitch_number": 8,
+      "play_id": "2c81cff1-6310-36a8-941b-443d44a0c4ae",
+      "batter": 630105,
+      "p_throws": "L",
+      "stand": "L",
+      "pitch_type": "ST",
+      "release_speed": 87.3,
+      "description": "hit_by_pitch",
+      "events": "hit_by_pitch",
+      "bb_type": null,
+      "trajectory_status": "supported",
+      "flight_time_seconds": 0.4391,
+      "spray_state": null,
+      "spray_x_ft": null,
+      "spray_y_ft": null,
+      "path_sha256": "70139e48079ad50c944b61d1573eadf5b9f4baa4a365250c0a73068f8508e06e",
+      "hitState": null,
+      "secondsFromRelease": {
+        "plate": 0.4391,
+        "endReplay": 7.1591
+      }
+    },
+    {
+      "game_pk": 823246,
+      "pitcher": 805299,
+      "at_bat_number": 46,
+      "pitch_number": 1,
+      "play_id": "50263579-514c-3c24-8d9d-86a7c030638e",
+      "batter": 666023,
+      "p_throws": "L",
+      "stand": "R",
+      "pitch_type": "FC",
+      "release_speed": 94.4,
+      "description": "hit_into_play",
+      "events": "double",
+      "bb_type": "line_drive",
+      "trajectory_status": "supported",
+      "flight_time_seconds": 0.40316,
+      "spray_state": "official_feet",
+      "spray_x_ft": -78.4,
+      "spray_y_ft": 84.3,
+      "path_sha256": "45efbd0a911aa33e60c7355ff0af0effd2c85c847e1a60265cfad7bc67973d7e",
+      "hitState": "flight",
+      "secondsFromRelease": {
+        "plate": 0.40316,
+        "landing": 1.32182,
+        "接球": [
+          4.50515
+        ],
+        "endReplay": 9.72316
+      }
+    },
+    {
+      "game_pk": 823246,
+      "pitcher": 805299,
+      "at_bat_number": 48,
+      "pitch_number": 1,
+      "play_id": "680647b2-52c0-358d-a8fe-89d7bbe93e6b",
+      "batter": 687749,
+      "p_throws": "L",
+      "stand": "R",
+      "pitch_type": "SI",
+      "release_speed": 99.1,
+      "description": "hit_into_play",
+      "events": "field_out",
+      "bb_type": "line_drive",
+      "trajectory_status": "supported",
+      "flight_time_seconds": 0.38634,
+      "spray_state": "official_feet",
+      "spray_x_ft": 28.2,
+      "spray_y_ft": 101.3,
+      "path_sha256": "930ef069c30c88e89c0af24f0b248b98eca6c236923ce0f332a194d2a0306983",
+      "hitState": "flight",
+      "secondsFromRelease": {
+        "plate": 0.38634,
+        "catch": 1.42564,
+        "endReplay": 4.07564
+      }
+    },
+    {
+      "game_pk": 823246,
+      "pitcher": 805299,
+      "at_bat_number": 49,
+      "pitch_number": 3,
+      "play_id": "825b52ed-40ca-3400-b385-7d1e29f81252",
+      "batter": 687957,
+      "p_throws": "L",
+      "stand": "L",
+      "pitch_type": "ST",
+      "release_speed": 87.5,
+      "description": "hit_into_play",
+      "events": "field_out",
+      "bb_type": "fly_ball",
+      "trajectory_status": "supported",
+      "flight_time_seconds": 0.43858,
+      "spray_state": "official_feet",
+      "spray_x_ft": 118.6,
+      "spray_y_ft": 276.9,
+      "path_sha256": "4ace916faefef0241ea24ffb832b4c2e21dc7fb93b9127b4e76167980b15e00d",
+      "hitState": "flight",
+      "secondsFromRelease": {
+        "plate": 0.43858,
+        "catch": 4.48127,
+        "endReplay": 7.13127
+      }
+    },
+    {
+      "game_pk": 823246,
+      "pitcher": 656288,
+      "at_bat_number": 55,
+      "pitch_number": 5,
+      "play_id": "68b0255c-4f31-38ec-be29-f345536cdf8e",
+      "batter": 691783,
+      "p_throws": "R",
+      "stand": "R",
+      "pitch_type": "CH",
+      "release_speed": 90.0,
+      "description": "hit_into_play",
+      "events": "force_out",
+      "bb_type": "ground_ball",
+      "trajectory_status": "supported",
+      "flight_time_seconds": 0.42336,
+      "spray_state": "official_feet",
+      "spray_x_ft": -72.5,
+      "spray_y_ft": 93.9,
+      "path_sha256": "fff050177b6b89e11f9fe288a568e768d514ae5eff4baba95bb3ba03645d5425",
+      "hitState": "flight",
+      "secondsFromRelease": {
+        "plate": 0.42336,
+        "ground": 1.27973,
+        "接球": [
+          1.46306
+        ],
+        "傳球": [
+          2.06306
+        ],
+        "封殺": [
+          2.84782
+        ],
+        "endReplay": 5.79336
+      }
+    },
+    {
+      "game_pk": 823246,
+      "pitcher": 656288,
+      "at_bat_number": 67,
+      "pitch_number": 5,
+      "play_id": "0b6b5d25-7693-301a-ae8d-4c324bfd06d9",
+      "batter": 680728,
+      "p_throws": "R",
+      "stand": "L",
+      "pitch_type": "SL",
+      "release_speed": 89.7,
+      "description": "hit_into_play",
+      "events": "grounded_into_double_play",
+      "bb_type": "ground_ball",
+      "trajectory_status": "supported",
+      "flight_time_seconds": 0.42231,
+      "spray_state": "official_feet",
+      "spray_x_ft": 3.3,
+      "spray_y_ft": 150.2,
+      "path_sha256": "a70160c974837ac93c18916d5e84a84639251a2cc12b15a299193c2a1df3528f",
+      "hitState": "flight",
+      "secondsFromRelease": {
+        "plate": 0.42231,
+        "ground": 0.90119,
+        "接球": [
+          2.24285
+        ],
+        "封殺": [
+          3.7698,
+          5.0947
+        ],
+        "傳球": [
+          4.2098
+        ],
+        "endReplay": 6.3447
+      }
+    },
+    {
+      "game_pk": 824948,
+      "pitcher": 814490,
+      "at_bat_number": 27,
+      "pitch_number": 1,
+      "play_id": "90feb701-c0aa-31fe-876a-fba7961e9a32",
+      "batter": 703607,
+      "p_throws": "R",
+      "stand": "R",
+      "pitch_type": "ST",
+      "release_speed": 83.6,
+      "description": "hit_into_play",
+      "events": "field_out",
+      "bb_type": "line_drive",
+      "trajectory_status": "supported",
+      "flight_time_seconds": 0.45117,
+      "spray_state": "official_feet",
+      "spray_x_ft": -75.9,
+      "spray_y_ft": 336.1,
+      "path_sha256": "b0c65bcd475d06899a2d91660a551f47f55a0d9425d53960ba4689f9c7eccbcb",
+      "hitState": "flight",
+      "secondsFromRelease": {
+        "plate": 0.45117,
+        "catch": 4.33203,
+        "endReplay": 6.33203
+      }
+    },
+    {
+      "game_pk": 824948,
+      "pitcher": 814490,
+      "at_bat_number": 28,
+      "pitch_number": 6,
+      "play_id": "7dd6ba94-de0b-30c1-8091-74423ed711b8",
+      "batter": 671732,
+      "p_throws": "R",
+      "stand": "L",
+      "pitch_type": "FF",
+      "release_speed": 93.7,
+      "description": "foul",
+      "events": null,
+      "bb_type": null,
+      "trajectory_status": "supported",
+      "flight_time_seconds": 0.40049,
+      "spray_state": null,
+      "spray_x_ft": null,
+      "spray_y_ft": null,
+      "path_sha256": "a3c2f5662a994ca9ef768347f2056f9a6ec03171a624d9140028ac473e9f66a0",
+      "hitState": "foul",
+      "secondsFromRelease": {
+        "plate": 0.40049,
+        "endReplay": 1.20049
+      }
+    },
+    {
+      "game_pk": 824948,
+      "pitcher": 814490,
+      "at_bat_number": 28,
+      "pitch_number": 7,
+      "play_id": "34e31de6-218e-3dcb-9fa5-7f0962999d18",
+      "batter": 671732,
+      "p_throws": "R",
+      "stand": "L",
+      "pitch_type": "FC",
+      "release_speed": 91.1,
+      "description": "hit_into_play",
+      "events": "single",
+      "bb_type": "ground_ball",
+      "trajectory_status": "supported",
+      "flight_time_seconds": 0.41301,
+      "spray_state": "official_feet",
+      "spray_x_ft": -76.7,
+      "spray_y_ft": 97.6,
+      "path_sha256": "3ecd96714ce7e3e89ca27c667e06af2ade427799cf0255b92e7c576f856f6dcd",
+      "hitState": "flight",
+      "secondsFromRelease": {
+        "plate": 0.41301,
+        "ground": 0.45084,
+        "endReplay": 5.78301
+      }
+    },
+    {
+      "game_pk": 824948,
+      "pitcher": 814490,
+      "at_bat_number": 39,
+      "pitch_number": 3,
+      "play_id": "e24af7f7-05c5-3a5b-bacd-49df27adffcb",
+      "batter": 811965,
+      "p_throws": "R",
+      "stand": "R",
+      "pitch_type": "ST",
+      "release_speed": 82.5,
+      "description": "hit_into_play",
+      "events": "field_out",
+      "bb_type": "fly_ball",
+      "trajectory_status": "supported",
+      "flight_time_seconds": 0.4562,
+      "spray_state": "official_feet",
+      "spray_x_ft": 67.6,
+      "spray_y_ft": 225.0,
+      "path_sha256": "2e3f82b04691398fe2f6178b5cbd215d97426f962a57d1250c42629143d7a6ff",
+      "hitState": "flight",
+      "secondsFromRelease": {
+        "plate": 0.4562,
+        "catch": 4.48977,
+        "endReplay": 6.48977
+      }
+    }
+  ],
+  "baseline": {
+    "date": "2026-12-18",
+    "head": "af1742bdb889499951fcf6573ba6cc1b5dfda40f",
+    "dirty": true,
+    "node": "20.20.2",
+    "nuxt": "3.21.8",
+    "python": "3.14.3",
+    "os": "Windows",
+    "cpu": "Intel64 Family 6 Model 189 Stepping 1, GenuineIntel",
+    "replayQuality": {
+      "antialias": true,
+      "maxDpr": 1.5,
+      "powerPreference": "low-power"
+    },
+    "files": {
+      "frontend/assets/ballpark/characters3d/park-person-v1.glb": {
+        "bytes": 4108404,
+        "sha256": "1bdc774511884bbe53046b4c0e4ff295fadcb5410f5a093afd1179d607174d21"
+      },
+      "frontend/components/charts/ReplayObservation.vue": {
+        "bytes": 7385,
+        "sha256": "780f9679945e5983878233fca44495bb6f40a7c5350147416fc71429913d74f9"
+      },
+      "frontend/components/charts/PitchReplayChart.vue": {
+        "bytes": 98156,
+        "sha256": "e2662c476ed173e373120ec34dcfded1f103e0fff0d64757f07e189ef1941650"
+      },
+      "frontend/components/charts/replay3d/createReplayScene.ts": {
+        "bytes": 14625,
+        "sha256": "ab342685b1eeec5c4f8a88d1b36b733ad443dd5de9ccf0e155118d85f0d35546"
+      },
+      "frontend/components/charts/replay3d/replayContract.ts": {
+        "bytes": 11540,
+        "sha256": "eb951ce3363ed31e18aa5f7a1c62ad71ee6737dead8977539624a80b89a5ff9b"
+      },
+      "frontend/components/charts/replay3d/diamond.ts": {
+        "bytes": 13311,
+        "sha256": "fa510694f7f261b54128645c9020a83fcfcef052d45e422b2b6dbc2bd6b8565e"
+      },
+      "frontend/components/charts/replay3d/battedFlight.ts": {
+        "bytes": 7890,
+        "sha256": "b999c04b0428d041667dd1c9caa4ca5e11cfd9a4791fa50b0b9a2db64d88be3d"
+      },
+      "frontend/components/charts/replay3d/defense.ts": {
+        "bytes": 3325,
+        "sha256": "13cfdfb39ad1aa9d25dd3df99a9ee1eb58ffc60025bd7242ce0a556bf221babb"
+      },
+      "backend/app/services/game_pitcher_analysis_service.py": {
+        "bytes": 30348,
+        "sha256": "8f39598edfda40b0f42eea1c6e9e87894480f901080755bbc5ed3b3a2d8cb296"
+      }
+    },
+    "offline": {
+      "scope": "build_game_pitch_replay_response on 300 rows in memory, per pitcher after warm-up. No HTTP, bio, season scoring, browser or GPU.",
+      "runs": [
+        {
+          "pitcher": 647336,
+          "run": 1,
+          "rowCount": 77,
+          "ms": 39.93
+        },
+        {
+          "pitcher": 647336,
+          "run": 2,
+          "rowCount": 77,
+          "ms": 36.15
+        },
+        {
+          "pitcher": 647336,
+          "run": 3,
+          "rowCount": 77,
+          "ms": 38.16
+        },
+        {
+          "pitcher": 681190,
+          "run": 1,
+          "rowCount": 68,
+          "ms": 36.29
+        },
+        {
+          "pitcher": 681190,
+          "run": 2,
+          "rowCount": 68,
+          "ms": 34.51
+        },
+        {
+          "pitcher": 681190,
+          "run": 3,
+          "rowCount": 68,
+          "ms": 34.76
+        }
+      ]
+    },
+    "browserRuns": [],
+    "browserStatus": "pending_user_measurement",
+    "budget": null,
+    "browserPlan": {
+      "route": "/ballpark/play-3d",
+      "repetitionsPerCondition": 3,
+      "frameCase": "823246 PA 26 P5, single pitch, complete replay",
+      "handoffCase": "823246 PA 7 P7 to PA 8 P1, continuous game, exclude scheduled 900 ms",
+      "mobile": "unavailable",
+      "cache": "separate initial / repeat visits",
+      "build": "separate development / production"
+    }
+  },
+  "timeBasis": "secondsFromRelease uses the current replay clock. Fielding marks are phase starts, not measured times.",
+  "comparison": {
+    "rate": 1,
+    "windup": "follow",
+    "actors": true,
+    "defense": true,
+    "followHit": true,
+    "heatmap": false,
+    "filters": [],
+    "views": [
+      "catcher",
+      "delivery-front",
+      "delivery-side",
+      "batter-side",
+      "spray"
+    ],
+    "pitcherSeconds": [
+      -1.2,
+      -0.78,
+      -0.48,
+      -0.228,
+      0,
+      0.24,
+      0.76
+    ],
+    "batterSecondsRelativeToPlate": {
+      "bunt": [
+        -0.55,
+        -0.29,
+        0,
+        0.15
+      ],
+      "swing": [
+        -0.32,
+        -0.15,
+        -0.115,
+        -0.074,
+        0,
+        0.04,
+        0.32
+      ]
+    }
+  }
+}

@@ -311,6 +311,54 @@ def _trajectory_pitch(**overrides):
     return row
 
 
+def test_replay_result_requires_matching_terminal_event_and_team(tmp_path):
+    import gzip
+
+    from app.services.catcher_descriptive_ledger_service import snapshot_path
+    from app.services.replay_context import attach_replay_context
+
+    play = {
+        "playEvents": [{"playId": "play-replay-1", "index": 3}],
+        "runners": [
+            {"details": {"playIndex": 1}, "movement": {"start": "1B", "end": "2B"}},
+            {"details": {"playIndex": 3}, "movement": {"end": "2B"},
+             "credits": [{"position": {"code": "7"}, "credit": "f_fielded_ball"}]},
+            {"details": {"playIndex": 3}, "movement": {"start": "2B", "end": "score"}},
+        ],
+        "about": {"isComplete": True, "atBatIndex": 79, "inning": 6, "halfInning": "bottom"},
+        "result": {"awayScore": 1, "homeScore": 4, "eventType": "double"},
+        "count": {"outs": 0},
+        "matchup": {"batter": {"id": 695720}, "pitcher": {"id": 837227},
+                    "postOnSecond": {"id": 695720}, "postOnThird": {"id": 88}},
+    }
+    feed = {"gamePk": 824948, "gameData": {"teams": {"away": {"id": 109}, "home": {"id": 135}}},
+            "liveData": {"plays": {"allPlays": [play]}}}
+    path = snapshot_path(2026, 824948, tmp_path)
+    path.parent.mkdir(parents=True)
+    path.write_bytes(gzip.compress(json.dumps(feed).encode()))
+    file = tmp_path / "fielding/positioning/savant_2026.json"
+    file.parent.mkdir(parents=True)
+    data = [dict(season=2026, fld_team_id=team, fielder_id=123, pos_id=4, n=10,
+                 avg_norm_start_pos_x=x, avg_norm_start_pos_y=140) for team, x in [(109, 30), (135, 20)]]
+    file.write_text(json.dumps({"players": {"payload": {"positionData": data}}}), encoding="utf-8")
+    row = _trajectory_pitch(inning=6, inning_topbot="Bot", events="double", on_1b=4, on_2b=88,
+                            on_3b=None, fielder_4=123, post_home_score=4, post_away_score=1)
+    rows = [row, dict(row, play_id="other"), dict(row, events=None), dict(row, batter=1)]
+    attach_replay_context(rows, 2026, 824948, tmp_path)
+    assert row["bases_before"] == [True, True, False]
+    assert row["play_result"]["bases"] == [False, True, True]
+    assert row["play_result"]["outs"] == 0
+    assert row["play_result"]["movements"] == [
+        dict(start=0, end=2, out=False, order=None, credits=[dict(position=7, type="f_fielded_ball")]),
+        dict(start=2, end=4, out=False, order=None, credits=[]),
+    ]
+    assert row["defense_ft"] == {"4": [30, 140]}
+    assert "play_result" not in rows[2]
+    for i in (1, 3):
+        assert rows[i]["play_result"]["home"] == 4
+        assert rows[i]["play_result"]["bases"] is None
+
+
 def test_pitch_trajectory_back_projects_release_to_fifty_foot_state():
     trajectory = build_pitch_trajectory(pd.Series(_trajectory_pitch()))
 
@@ -355,10 +403,48 @@ def test_pitch_trajectory_accepts_slow_pitch_positive_root():
     assert trajectory["trajectory_points"][-1]["y_ft"] == round(17 / 12, 4)
 
 
+def test_replay_pairs_only_verified_in_play_spray_points(monkeypatch):
+    from app.services import ballpark_refresh_service
+
+    official = dict(year=2026, play_id="play-replay-1", game_date="2026-09-27",
+                    events="single", hc_x=101, hc_y=86, pre_ball_count=0,
+                    pre_strike_count=0, hc_x_ft=0, hc_y_ft=205.3)
+    source = {"player_id": 695720, "rows": [official]}
+    monkeypatch.setattr(ballpark_refresh_service, "read_player_source", lambda batter: source)
+    monkeypatch.setattr(game_pitcher_analysis_service, "catcher_lookup_rows", lambda data, year=None: [])
+    pitch = _trajectory_pitch(description="hit_into_play", events="single", hc_x=101, hc_y=86,
+                              des="Batter singles on a ground ball.",
+                              launch_speed=90, launch_angle=0, hit_distance_sc=177)
+
+    def replay(**updates):
+        data = pd.DataFrame([{**pitch, **updates}])
+        payload = build_game_pitch_replay_response(data, year=2026, game_pk=824948, pitcher_id=837227)
+        return payload.charts["pitch_replay"][0]
+
+    row = replay()
+    assert row["des"] == pitch["des"]
+    assert (row["launch_speed"], row["launch_angle"], row["hit_distance_sc"]) == (90, 0, 177)
+    assert (row["spray_state"], row["spray_x_ft"], row["spray_y_ft"]) == ("official_feet", 0, 205.3)
+    assert replay(balls=1)["spray_state"] == "official_count_mismatch"
+    assert replay(hc_x=122)["spray_state"] == "official_raw_coordinate_mismatch"
+    assert replay(play_id="other")["spray_state"] == "official_point_missing"
+    for description in ("foul", "swinging_strike"):
+        assert "spray_x_ft" not in replay(description=description)
+    source["rows"].append(official)
+    assert "spray_x_ft" not in replay()
+    source["player_id"] = 1
+    assert replay()["spray_state"] == "snapshot_unavailable"
+
+
 def test_game_pitch_replay_scopes_rows_and_preserves_unavailable_and_limited(monkeypatch):
     pitches = pd.DataFrame(
         [
-            _trajectory_pitch(pitch_stuff_plus=103.6, location_plus_pitch=82.7, stamina_plus_trait=102.7, stamina_expected_retention_delta=0.0, stamina_expected_stuff_plus=106.0),
+            _trajectory_pitch(
+                pitch_stuff_plus=103.6, location_plus_pitch=82.7, stamina_plus_trait=102.7,
+                stamina_expected_retention_delta=0.0, stamina_expected_stuff_plus=106.0,
+                attack_angle=0.0, attack_direction=-7.5, swing_path_tilt=31.2,
+                home_score=0, away_score=2, post_home_score=3, inning=8, inning_topbot="Bot", outs_when_up=1,
+            ),
             _trajectory_pitch(pitch_number=2, pitch_uid="824948-80-2", release_pos_y=None),
             _trajectory_pitch(pitch_number=3, pitch_uid="824948-80-3", plate_x=10.0),
             _trajectory_pitch(game_pk=999999, pitch_uid="other-game"),
@@ -377,9 +463,16 @@ def test_game_pitch_replay_scopes_rows_and_preserves_unavailable_and_limited(mon
     rows = payload.charts["pitch_replay"]
 
     assert len(rows) == 3
+    assert rows[0]["attack_angle"] == 0.0
+    assert rows[0]["attack_direction"] == -7.5
+    assert rows[0]["swing_path_tilt"] == 31.2
+    assert rows[1]["attack_angle"] is None
     assert [row["trajectory_status"] for row in rows] == ["supported", "unavailable", "limited_trajectory"]
     assert rows[0]["catcher_name"] == "Test Catcher"
     assert rows[0]["video_url"] == "https://example.test/replay-1"
+    assert [rows[0][key] for key in ("home_score", "away_score", "inning", "inning_topbot", "outs_when_up")] == [0, 2, 8, "Bot", 1]
+    assert "post_home_score" not in rows[0]
+    assert rows[1]["home_score"] is None
     assert {key: rows[0][key] for key in ("pitch_stuff_plus", "location_plus_pitch", "stamina_plus_trait", "stamina_expected_retention_delta", "stamina_expected_stuff_plus")} == {
         "pitch_stuff_plus": 103.6, "location_plus_pitch": 82.7, "stamina_plus_trait": 102.7, "stamina_expected_retention_delta": 0.0, "stamina_expected_stuff_plus": 106.0,
     }

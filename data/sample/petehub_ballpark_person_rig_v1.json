@@ -1,0 +1,303 @@
+{
+  "id": "park-person-rig-v1",
+  "generated_at": "2026-12-16T08:07:36.768Z",
+  "tools": {
+    "node": "v20.20.2",
+    "three": "187"
+  },
+  "asset_manifest": "data/sample/petehub_ballpark_person_v1.json",
+  "asset_revision": 2,
+  "glb_sha256": "1bdc774511884bbe53046b4c0e4ff295fadcb5410f5a093afd1179d607174d21",
+  "recipe": "frontend/components/ballpark/runtime/plaza/personRig.ts",
+  "recipe_sha256_lf": "3b20ab211c33cf978cc6b99d8f2b76d6f2f8e68f597268c58220d433aebcc36d",
+  "source": "https://quaternius.itch.io/universal-base-characters",
+  "author": "Quaternius / Petehub",
+  "license": "CC0-1.0",
+  "skeleton": [
+    [
+      "root",
+      "Armature"
+    ],
+    [
+      "pelvis",
+      "root"
+    ],
+    [
+      "spine_01",
+      "pelvis"
+    ],
+    [
+      "spine_02",
+      "spine_01"
+    ],
+    [
+      "spine_03",
+      "spine_02"
+    ],
+    [
+      "neck_01",
+      "spine_03"
+    ],
+    [
+      "Head",
+      "neck_01"
+    ],
+    [
+      "clavicle_l",
+      "spine_03"
+    ],
+    [
+      "upperarm_l",
+      "clavicle_l"
+    ],
+    [
+      "lowerarm_l",
+      "upperarm_l"
+    ],
+    [
+      "hand_l",
+      "lowerarm_l"
+    ],
+    [
+      "index_01_l",
+      "hand_l"
+    ],
+    [
+      "index_02_l",
+      "index_01_l"
+    ],
+    [
+      "index_03_l",
+      "index_02_l"
+    ],
+    [
+      "index_04_leaf_l",
+      "index_03_l"
+    ],
+    [
+      "middle_01_l",
+      "hand_l"
+    ],
+    [
+      "middle_02_l",
+      "middle_01_l"
+    ],
+    [
+      "middle_03_l",
+      "middle_02_l"
+    ],
+    [
+      "middle_04_leaf_l",
+      "middle_03_l"
+    ],
+    [
+      "pinky_01_l",
+      "hand_l"
+    ],
+    [
+      "pinky_02_l",
+      "pinky_01_l"
+    ],
+    [
+      "pinky_03_l",
+      "pinky_02_l"
+    ],
+    [
+      "pinky_04_leaf_l",
+      "pinky_03_l"
+    ],
+    [
+      "ring_01_l",
+      "hand_l"
+    ],
+    [
+      "ring_02_l",
+      "ring_01_l"
+    ],
+    [
+      "ring_03_l",
+      "ring_02_l"
+    ],
+    [
+      "ring_04_leaf_l",
+      "ring_03_l"
+    ],
+    [
+      "thumb_01_l",
+      "hand_l"
+    ],
+    [
+      "thumb_02_l",
+      "thumb_01_l"
+    ],
+    [
+      "thumb_03_l",
+      "thumb_02_l"
+    ],
+    [
+      "thumb_04_leaf_l",
+      "thumb_03_l"
+    ],
+    [
+      "clavicle_r",
+      "spine_03"
+    ],
+    [
+      "upperarm_r",
+      "clavicle_r"
+    ],
+    [
+      "lowerarm_r",
+      "upperarm_r"
+    ],
+    [
+      "hand_r",
+      "lowerarm_r"
+    ],
+    [
+      "index_01_r",
+      "hand_r"
+    ],
+    [
+      "index_02_r",
+      "index_01_r"
+    ],
+    [
+      "index_03_r",
+      "index_02_r"
+    ],
+    [
+      "index_04_leaf_r",
+      "index_03_r"
+    ],
+    [
+      "middle_01_r",
+      "hand_r"
+    ],
+    [
+      "middle_02_r",
+      "middle_01_r"
+    ],
+    [
+      "middle_03_r",
+      "middle_02_r"
+    ],
+    [
+      "middle_04_leaf_r",
+      "middle_03_r"
+    ],
+    [
+      "pinky_01_r",
+      "hand_r"
+    ],
+    [
+      "pinky_02_r",
+      "pinky_01_r"
+    ],
+    [
+      "pinky_03_r",
+      "pinky_02_r"
+    ],
+    [
+      "pinky_04_leaf_r",
+      "pinky_03_r"
+    ],
+    [
+      "ring_01_r",
+      "hand_r"
+    ],
+    [
+      "ring_02_r",
+      "ring_01_r"
+    ],
+    [
+      "ring_03_r",
+      "ring_02_r"
+    ],
+    [
+      "ring_04_leaf_r",
+      "ring_03_r"
+    ],
+    [
+      "thumb_01_r",
+      "hand_r"
+    ],
+    [
+      "thumb_02_r",
+      "thumb_01_r"
+    ],
+    [
+      "thumb_03_r",
+      "thumb_02_r"
+    ],
+    [
+      "thumb_04_leaf_r",
+      "thumb_03_r"
+    ],
+    [
+      "thigh_l",
+      "pelvis"
+    ],
+    [
+      "calf_l",
+      "thigh_l"
+    ],
+    [
+      "foot_l",
+      "calf_l"
+    ],
+    [
+      "ball_l",
+      "foot_l"
+    ],
+    [
+      "ball_leaf_l",
+      "ball_l"
+    ],
+    [
+      "thigh_r",
+      "pelvis"
+    ],
+    [
+      "calf_r",
+      "thigh_r"
+    ],
+    [
+      "foot_r",
+      "calf_r"
+    ],
+    [
+      "ball_r",
+      "foot_r"
+    ],
+    [
+      "ball_leaf_r",
+      "ball_r"
+    ]
+  ],
+  "coordinates": "metres, Y up, local +Z front, origin at ground between feet",
+  "starting_pose": "B1 revision 2 standing, distinct from bind T-pose",
+  "deformation": "Shared skin. Up to four influences. Shoulder neighbourhood, elbow, hip and knee weights adjusted once per instance.",
+  "root_motion": false,
+  "clips": [],
+  "poses": [
+    "stand",
+    "raise",
+    "curl",
+    "bend",
+    "squat"
+  ],
+  "shoe_anchor": "Ankle and ball joints fixed in model space for symmetric bends",
+  "source_check": {
+    "samples": 21,
+    "max_stand_drift_m": 0.0000012630622391847383,
+    "max_foot_joint_drift_m": 2.0363563342354922e-7,
+    "max_edge_ratio_min_length_4mm": {
+      "socks": 1.0069729524323956,
+      "uniform_jersey": 2.5219584351589055,
+      "uniform_pants": 1.4798982367214635,
+      "uniform_cuff": 1.3905888724730981
+    }
+  },
+  "scope": "CPU geometry only. No visual or device acceptance."
+}

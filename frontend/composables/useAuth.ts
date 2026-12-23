@@ -1,3 +1,5 @@
+import type { SavedLook } from '~/components/ballpark/runtime/plaza/look'
+
 export type AuthRole = 'admin' | 'user'
 export type AuthStatus = 'pending' | 'active' | 'disabled'
 
@@ -23,6 +25,8 @@ export type AuthUser = {
   avatar_setup_status: 'pending' | 'default'
   avatar: BallparkAvatarV1
   avatar_recovery_needed: boolean
+  avatar_3d?: SavedLook | null
+  avatar_3d_recovery_needed?: boolean
 }
 
 type AuthResponse = { user: AuthUser }
@@ -127,5 +131,20 @@ export function useAuth() {
     }
   }
 
-  return { user, ready, isBackstageAdmin, fetchMe, login, register, logout, listUsers, setUserStatus, updateProfile, updateAvatar }
+  async function updateLook(look: SavedLook, signal: AbortSignal) {
+    const account = user.value
+    if (!account) throw new Error('登入狀態已變更')
+    const response = await authFetch<AuthResponse>(`${config.public.apiBase}/auth/avatar`, {
+      method: 'PATCH', signal, retry: 0, timeout: 15000,
+      body: { account_id: account.id, avatar_3d: look }
+    })
+    const saved = response.user.avatar_3d
+    if (!saved || signal.aborted || user.value?.id !== account.id || response.user.id !== account.id) {
+      throw new Error('無法確認角色存檔')
+    }
+    user.value.avatar_3d = saved
+    user.value.avatar_3d_recovery_needed = false
+  }
+
+  return { user, ready, isBackstageAdmin, fetchMe, login, register, logout, listUsers, setUserStatus, updateProfile, updateAvatar, updateLook }
 }

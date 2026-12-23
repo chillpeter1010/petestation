@@ -100,7 +100,6 @@
       :pitcher-name="selectedName"
       :initial-game-pk="Number.isFinite(routeGamePk) ? routeGamePk : undefined"
       :refresh-token="dataRefreshToken"
-      @select-pitch="openSelectedPitch"
       @select-game="rememberInGameOuting"
     />
 
@@ -227,7 +226,14 @@ const route = useRoute()
 const router=useRouter()
 const bullpenLane=computed(()=>route.query.bullpen==='west'||route.query.bullpen==='east'?route.query.bullpen:null)
 const bullpenReady=ref(false),bullpenIdentity=ref<{id:number;name:string}|null>(null)
-function rememberInGameOuting(gamePk:number){if(bullpenLane.value && Number(route.query.game_pk)!==gamePk)void router.replace({query:{...route.query,game_pk:gamePk}})}
+function rememberInGameOuting(gamePk:number){
+  const id = filters.pitcherId
+  if(!id || activeTab.value !== 'in-game') return
+  if(Number(route.query.game_pk)===gamePk && Number(route.query.pitcher_id)===Number(id) &&
+     Number(route.query.year)===filters.year && route.query.tab==='in-game') return
+  void router.replace({query:{...route.query,tab:'in-game',year:filters.year,team:filters.team||undefined,
+    pitcher_id:id,game_pk:gamePk,pitcherId:undefined,gamePk:undefined}})
+}
 
 const routeYear = Number(route.query.year)
 const routePitcherId = Number(route.query.pitcher_id || route.query.pitcherId)

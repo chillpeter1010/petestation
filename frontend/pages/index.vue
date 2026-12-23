@@ -4,7 +4,7 @@
       <PetehubLogo size="home" :aria-label="`${brandName} home`" />
       <div class="site-home__actions">
         <nav class="site-home__nav" aria-label="Site sections">
-          <NuxtLink class="site-home__ballpark-entry" to="/ballpark">Ballpark</NuxtLink>
+          <a class="site-home__ballpark-entry" href="/ballpark/play-3d?view=walk&amp;room=campus">Ballpark</a>
           <HomeTeamMenu />
           <NuxtLink to="/pitchers">Pitchers</NuxtLink>
           <NuxtLink to="/batters">Batters</NuxtLink>

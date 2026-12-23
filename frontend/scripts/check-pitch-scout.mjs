@@ -21,8 +21,9 @@ assert.notEqual(scoutKey(expected),scoutKey({...expected,strikes:2}))
 console.log('Pitch scout request contract PASS: exact predecessor, cutoff/count/hand identity, no current outcome/type/location input.')
 const moduleUrl=source=>'data:text/javascript;base64,'+Buffer.from(ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.ES2022,target:ts.ScriptTarget.ES2022}}).outputText).toString('base64')
 const contractUrl=moduleUrl(fs.readFileSync('components/charts/replay3d/replayContract.ts','utf8'))
+const geometryUrl=moduleUrl(fs.readFileSync('components/charts/replay3d/parkGeometry.ts','utf8').replace("'./replayContract'",JSON.stringify(contractUrl)))
 const worldSource=fs.readFileSync('components/charts/replay3d/buildReplayWorld.ts','utf8').replace("'three'",JSON.stringify(import.meta.resolve('three'))).replace("'./replayContract'",JSON.stringify(contractUrl))
-const {buildReplayWorld}=await import(moduleUrl(worldSource))
+const {buildReplayWorld}=await import(moduleUrl(worldSource.replace("'./parkGeometry'",JSON.stringify(geometryUrl))))
 const world=buildReplayWorld(),points=[{progress:0,time_seconds:0,x_ft:-1.5,y_ft:54,z_ft:6},{progress:1,time_seconds:.4,x_ft:.1,y_ft:17/12,z_ft:2.4}]
 const snapshot=JSON.stringify(points)
 const input={selectedKey:'1',points,progress:0,color:'#f80',paths:[],zoneTop:3.5,zoneBottom:1.5,stand:'L',heatmap:[],scoutTarget:{u:.5,v:.5}}

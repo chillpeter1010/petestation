@@ -6,7 +6,7 @@ from app.api.dependencies.auth import require_backstage_admin
 from app.api.routes import admin, auth, batter_comparison, batters, catchers, comparison, derived, discipline, games, home, leverage, location, models, performance_state, personal, pitchers, pitching, rotation, similarity, stamina, stuff, teams
 from app.api.routes.auth import SESSION_COOKIE, get_auth_store
 from app.core.config import settings
-from app.api.routes import research
+from app.api.routes import ballpark, research
 
 app = FastAPI(title=settings.app_name, version="0.1.0")
 
@@ -37,6 +37,7 @@ async def require_private_site_session(request: Request, call_next):
     return response
 
 
+app.include_router(ballpark.router, prefix="/api/ballpark", tags=["ballpark"])
 app.include_router(auth.router, prefix="/api/auth", tags=["auth"])
 
 app.include_router(pitchers.router, prefix="/api/pitchers", tags=["pitchers"])

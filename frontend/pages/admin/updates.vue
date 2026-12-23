@@ -2,6 +2,7 @@
   <main class="operations-page">
     <header class="operations-topbar">
       <NuxtLink class="home-link" to="/"><ArrowLeft :size="17" /> Back home</NuxtLink>
+      <a class="home-link" href="#motion-lab">投球動作學習 · 2026</a>
     </header>
 
     <section class="operations-hero">
@@ -47,6 +48,7 @@
     <p v-if="message" :class="['operations-message', { error: failed }]" role="status">{{ message }}</p>
 
     <AdminVideoBackfill :year="year" :disabled="running" />
+    <AdminPitchMotionLab />
 
     <section class="historical-panel" aria-labelledby="historical-plus-title">
       <div class="historical-copy">
@@ -169,6 +171,7 @@ import AdminDataFreshness from '~/components/admin/AdminDataFreshness.vue'
 import AdminProjectTracker from '~/components/admin/AdminProjectTracker.vue'
 import AdminResearchDisplayStandards from '~/components/admin/AdminResearchDisplayStandards.vue'
 import AdminVideoBackfill from '~/components/admin/AdminVideoBackfill.vue'
+import AdminPitchMotionLab from '~/components/admin/AdminPitchMotionLab.vue'
 
 const api = useApi()
 const { isPetehub, brandName, toggleBrand } = useSiteBrand()

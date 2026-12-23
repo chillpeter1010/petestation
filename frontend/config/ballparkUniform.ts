@@ -2,7 +2,7 @@ import type { BallparkAvatarV1 } from '~/composables/useAuth'
 import kit from '~/assets/ballpark/characters/character-kit-v1.json'
 
 // Team identity colors match backend/app/services/team_dashboard_service.py.
-// These are pixel-uniform colorways, not replicas of official jersey artwork.
+// Shared colour pairs for pixel and 3D uniforms. Artwork belongs to each renderer.
 const TEAM_COLORS: Record<string, [string, string]> = {
   ATH: ['#003831', '#efb21e'], AZ: ['#a71930', '#000000'], ATL: ['#ce1141', '#13274f'],
   BAL: ['#df4601', '#27251f'], BOS: ['#bd3039', '#0c2340'], CHC: ['#0e3386', '#cc3433'],
@@ -16,8 +16,12 @@ const TEAM_COLORS: Record<string, [string, string]> = {
   TEX: ['#003278', '#c0111f'], TOR: ['#134a8e', '#e8291c'], WSH: ['#ab0003', '#14225a']
 }
 
+export function ballparkTeamPalette(code?: string | null) {
+  return code && Object.hasOwn(TEAM_COLORS, code) ? TEAM_COLORS[code] : undefined
+}
+
 export function ballparkCharacterColors(avatar: BallparkAvatarV1, favoriteTeam?: string | null) {
-  const team = TEAM_COLORS[favoriteTeam || '']
+  const team = ballparkTeamPalette(favoriteTeam)
   return {
     skin: kit.palettes.skin[avatar.body_id],
     uniform: team ? avatar.uniform_id === 'neutral_home' ? team[0] : '#c4ced4' : kit.palettes.uniform[avatar.uniform_id],

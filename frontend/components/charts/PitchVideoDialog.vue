@@ -23,7 +23,7 @@
 import { X } from '@lucide/vue'
 import { DialogClose, DialogContent, DialogDescription, DialogOverlay, DialogPortal, DialogRoot, DialogTitle } from 'reka-ui'
 import PitchVideoPlayer from '~/components/charts/PitchVideoPlayer.vue'
-const props=withDefaults(defineProps<{url:string;title:string;description?:string;preserveScroll?:boolean}>(),{description:''})
+const props=withDefaults(defineProps<{url:string;title:string;description?:string;preserveScroll?:boolean;returnFocus?:HTMLElement}>(),{description:''})
 const open=defineModel<boolean>('open',{required:true})
 const sourceTitle=ref('')
 const closeButton = ref<HTMLButtonElement>()
@@ -44,7 +44,9 @@ function focusOnOpen(event: Event) {
 function restoreFocus(event: Event) {
   if (!props.preserveScroll) return
   event.preventDefault()
-  if (opener?.isConnected) opener.focus({ preventScroll: true })
+  const target = opener?.isConnected && opener !== document.body ? opener : props.returnFocus
+  target?.focus({ preventScroll: true })
+  if (document.activeElement !== target) props.returnFocus?.focus({ preventScroll: true })
   opener = null
 }
 watch([()=>props.url,open],()=>{sourceTitle.value=''})

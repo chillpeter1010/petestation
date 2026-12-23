@@ -1,0 +1,1304 @@
+{
+  "protocol": "pitch_lab_v1",
+  "season": 2026,
+  "cutoff": "2026-09-01",
+  "scope": "Exploratory centre-field 2D estimates. September clips previously inspected. No visual acceptance or replay override.",
+  "sources": {
+    "backend/app/services/motion_lab.py": "9b5f589b2ed42432f9662e4534a305d305a191a59a5b63fa85acdf402cc3b26a",
+    "backend/app/services/motion_lab_review.py": "3a93c465c2b1f7a3a79a5ca0d9c38fdea12a63fc0e195931bff5e4d9703845ac",
+    "backend/scripts/run_motion_lab.py": "f2e603644b907c5eab3e104479c0f7e0f01054b902279e116d7720c9ef0569b8",
+    "backend/scripts/motion_lab_pose.py": "497c0ed35083155082f995178f54d2f0774a0216187d33364df12ee70f7e7b9c",
+    "backend/scripts/motion_lab_source.py": "ed56c7e06c10a4f25961a66e8bd5d35ff6ad016ff86fd2df4fbbb5c5f34582fb",
+    "backend/scripts/probe_pitch_arm_consensus.py": "a28b9f2f4ccaae677b81e70b75fe1c9073f2159f138185f30f33dade04c94ef5",
+    "backend/scripts/pitch_motion_tracking.py": "109d0d3779f19359018a765c710a6289042d81b90a06b44160b3362cfc116c20"
+  },
+  "players": [
+    {
+      "name": "Brandyn Garcia",
+      "player": 805299,
+      "version": "baed5e1cc71741d18b97e0d419c47b71",
+      "method": "mound-arm-v2",
+      "count": 25,
+      "fit": 20,
+      "events": 16,
+      "arms": 11,
+      "metrics": {
+        "liftToReturn": {
+          "games": 13,
+          "checks": 2,
+          "value": 0.3348,
+          "mad": 0.0671,
+          "mae": 0.1687,
+          "retained": 11,
+          "stable": false,
+          "limit": 0.12
+        },
+        "ankleRiseTorso": {
+          "games": 13,
+          "checks": 2,
+          "value": 1.317,
+          "mad": 0.05,
+          "mae": 0.0743,
+          "retained": 13,
+          "stable": true,
+          "limit": 0.3
+        },
+        "liftToArm": {
+          "games": 8,
+          "checks": 2,
+          "value": 0.7205,
+          "mad": 0.0249,
+          "mae": 0.039,
+          "retained": 8,
+          "stable": true,
+          "limit": 0.12
+        },
+        "upperArm2D": {
+          "games": 8,
+          "checks": 2,
+          "value": 7.015,
+          "mad": 2.45,
+          "mae": 3.8625,
+          "retained": 8,
+          "stable": true,
+          "limit": 12.0
+        }
+      },
+      "stable": false,
+      "byKind": {
+        "FC": {
+          "liftToReturn": {
+            "games": 1,
+            "checks": 1,
+            "value": 0.2684,
+            "mad": 0.0,
+            "mae": 0.3354,
+            "retained": 1,
+            "stable": false,
+            "limit": 0.12
+          },
+          "ankleRiseTorso": {
+            "games": 1,
+            "checks": 1,
+            "value": 1.289,
+            "mad": 0.0,
+            "mae": 0.035,
+            "retained": 1,
+            "stable": false,
+            "limit": 0.3
+          },
+          "liftToArm": {
+            "games": 1,
+            "checks": 1,
+            "value": 0.7214,
+            "mad": 0.0,
+            "mae": 0.0501,
+            "retained": 1,
+            "stable": false,
+            "limit": 0.12
+          },
+          "upperArm2D": {
+            "games": 1,
+            "checks": 1,
+            "value": 10.13,
+            "mad": 0.0,
+            "mae": 0.17,
+            "retained": 1,
+            "stable": false,
+            "limit": 12.0
+          }
+        },
+        "SI": {
+          "liftToReturn": {
+            "games": 5,
+            "checks": 1,
+            "value": 0.4019,
+            "mad": 0.1337,
+            "mae": 0.2026,
+            "retained": 5,
+            "stable": false,
+            "limit": 0.12
+          },
+          "ankleRiseTorso": {
+            "games": 5,
+            "checks": 1,
+            "value": 1.361,
+            "mad": 0.041,
+            "mae": 0.0,
+            "retained": 5,
+            "stable": false,
+            "limit": 0.3
+          },
+          "liftToArm": {
+            "games": 2,
+            "checks": 1,
+            "value": 0.695,
+            "mad": 0.0086,
+            "mae": 0.0607,
+            "retained": 2,
+            "stable": false,
+            "limit": 0.12
+          },
+          "upperArm2D": {
+            "games": 2,
+            "checks": 1,
+            "value": 5.45,
+            "mad": 1.15,
+            "mae": 3.76,
+            "retained": 2,
+            "stable": false,
+            "limit": 12.0
+          }
+        },
+        "SL": {
+          "liftToReturn": {
+            "games": 2,
+            "checks": 0,
+            "value": 0.3691,
+            "mad": 0.0334,
+            "mae": null,
+            "retained": 2,
+            "stable": false,
+            "limit": 0.12
+          },
+          "ankleRiseTorso": {
+            "games": 2,
+            "checks": 0,
+            "value": 1.391,
+            "mad": 0.032,
+            "mae": null,
+            "retained": 2,
+            "stable": false,
+            "limit": 0.3
+          },
+          "liftToArm": {
+            "games": 2,
+            "checks": 0,
+            "value": 0.7382,
+            "mad": 0.0165,
+            "mae": null,
+            "retained": 2,
+            "stable": false,
+            "limit": 0.12
+          },
+          "upperArm2D": {
+            "games": 2,
+            "checks": 0,
+            "value": 4.885,
+            "mad": 1.945,
+            "mae": null,
+            "retained": 2,
+            "stable": false,
+            "limit": 12.0
+          }
+        },
+        "ST": {
+          "liftToReturn": {
+            "games": 5,
+            "checks": 1,
+            "value": 0.2681,
+            "mad": 0.0006,
+            "mae": 0.1347,
+            "retained": 4,
+            "stable": false,
+            "limit": 0.12
+          },
+          "ankleRiseTorso": {
+            "games": 5,
+            "checks": 1,
+            "value": 1.267,
+            "mad": 0.045,
+            "mae": 0.173,
+            "retained": 5,
+            "stable": false,
+            "limit": 0.3
+          },
+          "liftToArm": {
+            "games": 3,
+            "checks": 1,
+            "value": 0.7195,
+            "mad": 0.032,
+            "mae": 0.0358,
+            "retained": 3,
+            "stable": false,
+            "limit": 0.12
+          },
+          "upperArm2D": {
+            "games": 3,
+            "checks": 1,
+            "value": 9.2,
+            "mad": 0.58,
+            "mae": 2.8,
+            "retained": 3,
+            "stable": false,
+            "limit": 12.0
+          }
+        }
+      },
+      "model": "5134a3aad27a58b93da0088d431f366da362b44e3ccfbe3462b3827a839011b1",
+      "evidence": [
+        {
+          "id": "e65d6664-b820-3be9-a537-f43c88d363b0",
+          "game": 823927,
+          "split": "fit",
+          "sha256": "2b14da01e0773532c435c7e3c2d9deec17edc18a3a87279f0cc15409529ab73b",
+          "reason": "no-continuous-lift"
+        },
+        {
+          "id": "55f45f0e-6149-3466-a51f-28feaf5684f9",
+          "game": 825095,
+          "split": "fit",
+          "sha256": "6c6a3d63d133381d88a81eb0183cd5c8d9d1e8fdfae2da3a09c077721dc4ca95",
+          "reason": "candidate"
+        },
+        {
+          "id": "831c5889-a26a-3626-ba38-8b5e0366e3b1",
+          "game": 823178,
+          "split": "fit",
+          "sha256": "7a1ece1366e52d9115624b6375f933d3772df196466acc54c8509f52c2650f68",
+          "reason": "candidate"
+        },
+        {
+          "id": "90bb2c0f-a2a5-3a27-bd8d-06e5b8867828",
+          "game": 823135,
+          "split": "fit",
+          "sha256": "5b90e1eab0c3d34c7c7e6fc567ff0fab6228f112eae7db85985cfe5a0f2ee0fe",
+          "reason": "candidate"
+        },
+        {
+          "id": "6807de14-008d-3a22-8ad3-b861f0122280",
+          "game": 823246,
+          "split": "check",
+          "sha256": "27ad9a87e00eb9401fb2b582a71a4c131543a19733aecde5acc17144bd8dd3b9",
+          "reason": "no-continuous-lift"
+        },
+        {
+          "id": "f2370852-c946-304e-94ad-2bbdbff23737",
+          "game": 824359,
+          "split": "fit",
+          "sha256": "bc4ce01116335eb0dd8513ce215c50e3dbce61bad396eb8e5abd142ff9e1a96d",
+          "reason": "partial"
+        },
+        {
+          "id": "d0d78bc1-5ece-376b-865f-e0e0b3ba7fc5",
+          "game": 824722,
+          "split": "fit",
+          "sha256": "f8cb0d5d5818d2b18d0d4b3d4d6a6c60b18c68adc71c43132e3a5cbc369daa06",
+          "reason": "partial"
+        },
+        {
+          "id": "24629592-4d4d-37e0-85f2-5d7bad1cfc93",
+          "game": 823350,
+          "split": "fit",
+          "sha256": "1afc656dd0144a451afa552b6e7dd08d9281f848aa21fba438a0c479d2390dc8",
+          "reason": "partial"
+        },
+        {
+          "id": "eef2440b-6e42-3bfa-8721-7838c5bd0b66",
+          "game": 824880,
+          "split": "fit",
+          "sha256": "6776d2b5534d3eb99e61f5f6372d45725b7e7a2ce1950c1b380b8d49ddface44",
+          "reason": "no-continuous-lift"
+        },
+        {
+          "id": "51f73445-5ebd-33fd-9591-1775fbc6044c",
+          "game": 824062,
+          "split": "check",
+          "sha256": "3018094eee7d68880c13db84bb9acbf05abe167cb1003a2a7eb051923957fa0e",
+          "reason": "candidate"
+        },
+        {
+          "id": "03ba9a6c-87f7-3701-8349-5015bab5dd83",
+          "game": 824686,
+          "split": "fit",
+          "sha256": "a073eea47b042287932a452352ada8cea45840f49681ab3537ca8e7fb9adfe7b",
+          "reason": "no-continuous-lift"
+        },
+        {
+          "id": "13bdb995-753e-36f2-838c-7247004284d0",
+          "game": 822706,
+          "split": "fit",
+          "sha256": "3500a1df5a9d627ece617686f73a11f4022092612ad9b7bc080272763249df50",
+          "reason": "candidate"
+        },
+        {
+          "id": "74ffa4e7-aa3f-3a15-a1ae-7275921869eb",
+          "game": 823858,
+          "split": "fit",
+          "sha256": "943bf2c9570463153d2eb77c433ec6bb1dae784211983b25bf55626d6d9147cd",
+          "reason": "partial"
+        },
+        {
+          "id": "b6e7f4a2-bc47-3372-9259-d6969c448305",
+          "game": 823042,
+          "split": "fit",
+          "sha256": "ff4784b00188b033e48b3c088994b608fe5d5b9b10cf02dbd1793e85da60ed00",
+          "reason": "candidate"
+        },
+        {
+          "id": "0f548e1a-9b3b-37b5-9a70-8a27cf5bf5f3",
+          "game": 824301,
+          "split": "check",
+          "sha256": "5063e56953ab511638618549b997cdb41156008b9148ef49eaf4ee6129a5e7e0",
+          "reason": "candidate"
+        },
+        {
+          "id": "e2378296-dd40-3304-934c-ab06d88b636e",
+          "game": 824407,
+          "split": "fit",
+          "sha256": "8f416d32f3504689b6743850762fb36b182612b3da57143397967f80025c9ccd",
+          "reason": "no-continuous-lift"
+        },
+        {
+          "id": "e222c028-6ee5-38b0-bebb-de1d19effba5",
+          "game": 822901,
+          "split": "fit",
+          "sha256": "1b9d1e10ad23280a1d349469ad310640b5370caedf47603d989ee28187e73fb9",
+          "reason": "candidate"
+        },
+        {
+          "id": "8e18326f-79ee-306d-b356-e7c5b2204ef2",
+          "game": 823926,
+          "split": "fit",
+          "sha256": "00dfae87198dcd101e55d301971a71d7a1e12427b59f30659feb321bcae18c1a",
+          "reason": "ambiguous"
+        },
+        {
+          "id": "f832e16c-51bb-33c2-b1ef-87c5f1395f8a",
+          "game": 825049,
+          "split": "fit",
+          "sha256": "dd5c2725743ed82eec8afdec0d17d41c058e4a5a71f4f18e2ca47b3ab48d7c14",
+          "reason": "partial"
+        },
+        {
+          "id": "2bdb6ca5-e331-3b37-942b-0b6b4b20d0b2",
+          "game": 824142,
+          "split": "check",
+          "sha256": "8407d6ce10ef268740889d6bc889404df811aeae95c36ef1c2043098bbb7c0da",
+          "reason": "no-continuous-lift"
+        },
+        {
+          "id": "98eb5ee5-4d1e-3ba9-9421-61fca87e05bb",
+          "game": 823217,
+          "split": "fit",
+          "sha256": "7213ffdbc003cc7a50192be546aade39880cda5c74f903613fc85d9dc3246dc6",
+          "reason": "candidate"
+        },
+        {
+          "id": "d8bf9d2c-e636-3fdc-bc06-68342f24cc36",
+          "game": 824882,
+          "split": "fit",
+          "sha256": "62271137c6c9cb4b2423c43c5e54a118ab3aec18b464149ba8add4812b04abe8",
+          "reason": "no-continuous-lift"
+        },
+        {
+          "id": "a7417372-11a7-3def-b25c-c153f6d59245",
+          "game": 823043,
+          "split": "fit",
+          "sha256": "86cc9bd7c363c40bd3c45419529b9e5677b6d891a63df52656bd85f83f201e10",
+          "reason": "candidate"
+        },
+        {
+          "id": "cacbce06-e87f-3df5-8069-b0b24e2b7e6c",
+          "game": 823855,
+          "split": "fit",
+          "sha256": "1a1516624e92c91d78edf168984a59d57d339c43bad57b51b1694fffb0ad16dc",
+          "reason": "no-continuous-lift"
+        },
+        {
+          "id": "ebdbc514-964c-39c0-958f-24a701d2a6be",
+          "game": 824301,
+          "split": "check",
+          "sha256": "57760720beb0d76eda7c64f19646a5d11cce2465cdc531803adb5ddb687bf84e",
+          "reason": "candidate"
+        }
+      ]
+    },
+    {
+      "name": "Juan Morillo",
+      "player": 666661,
+      "version": "862c6364bacd48d19b0c74454f0e7d8d",
+      "method": "mound-arm-v2",
+      "count": 25,
+      "fit": 20,
+      "events": 21,
+      "arms": 14,
+      "metrics": {
+        "liftToReturn": {
+          "games": 15,
+          "checks": 4,
+          "value": 0.3357,
+          "mad": 0.001,
+          "mae": 0.0421,
+          "retained": 15,
+          "stable": true,
+          "limit": 0.12
+        },
+        "ankleRiseTorso": {
+          "games": 15,
+          "checks": 4,
+          "value": 1.586,
+          "mad": 0.179,
+          "mae": 0.15,
+          "retained": 14,
+          "stable": true,
+          "limit": 0.3
+        },
+        "liftToArm": {
+          "games": 11,
+          "checks": 3,
+          "value": 0.8028,
+          "mad": 0.0164,
+          "mae": 0.0239,
+          "retained": 11,
+          "stable": true,
+          "limit": 0.12
+        },
+        "upperArm2D": {
+          "games": 11,
+          "checks": 3,
+          "value": 32.03,
+          "mad": 2.02,
+          "mae": 2.22,
+          "retained": 11,
+          "stable": true,
+          "limit": 12.0
+        }
+      },
+      "stable": true,
+      "byKind": {
+        "CH": {
+          "liftToReturn": {
+            "games": 5,
+            "checks": 0,
+            "value": 0.3357,
+            "mad": 0.0002,
+            "mae": null,
+            "retained": 5,
+            "stable": false,
+            "limit": 0.12
+          },
+          "ankleRiseTorso": {
+            "games": 5,
+            "checks": 0,
+            "value": 1.736,
+            "mad": 0.116,
+            "mae": null,
+            "retained": 3,
+            "stable": false,
+            "limit": 0.3
+          },
+          "liftToArm": {
+            "games": 5,
+            "checks": 0,
+            "value": 0.7889,
+            "mad": 0.0165,
+            "mae": null,
+            "retained": 5,
+            "stable": false,
+            "limit": 0.12
+          },
+          "upperArm2D": {
+            "games": 5,
+            "checks": 0,
+            "value": 29.25,
+            "mad": 2.35,
+            "mae": null,
+            "retained": 5,
+            "stable": false,
+            "limit": 12.0
+          }
+        },
+        "FF": {
+          "liftToReturn": {
+            "games": 6,
+            "checks": 4,
+            "value": 0.3356,
+            "mad": 0.001,
+            "mae": 0.0505,
+            "retained": 5,
+            "stable": true,
+            "limit": 0.12
+          },
+          "ankleRiseTorso": {
+            "games": 6,
+            "checks": 4,
+            "value": 1.643,
+            "mad": 0.053,
+            "mae": 0.1555,
+            "retained": 5,
+            "stable": true,
+            "limit": 0.3
+          },
+          "liftToArm": {
+            "games": 3,
+            "checks": 3,
+            "value": 0.8223,
+            "mad": 0.0359,
+            "mae": 0.0281,
+            "retained": 3,
+            "stable": false,
+            "limit": 0.12
+          },
+          "upperArm2D": {
+            "games": 3,
+            "checks": 3,
+            "value": 30.9,
+            "mad": 0.43,
+            "mae": 3.0033,
+            "retained": 3,
+            "stable": false,
+            "limit": 12.0
+          }
+        },
+        "SI": {
+          "liftToReturn": {
+            "games": 4,
+            "checks": 0,
+            "value": 0.3356,
+            "mad": 0.0007,
+            "mae": null,
+            "retained": 4,
+            "stable": false,
+            "limit": 0.12
+          },
+          "ankleRiseTorso": {
+            "games": 4,
+            "checks": 0,
+            "value": 1.212,
+            "mad": 0.1215,
+            "mae": null,
+            "retained": 3,
+            "stable": false,
+            "limit": 0.3
+          },
+          "liftToArm": {
+            "games": 3,
+            "checks": 0,
+            "value": 0.8028,
+            "mad": 0.001,
+            "mae": null,
+            "retained": 3,
+            "stable": false,
+            "limit": 0.12
+          },
+          "upperArm2D": {
+            "games": 3,
+            "checks": 0,
+            "value": 34.05,
+            "mad": 0.43,
+            "mae": null,
+            "retained": 3,
+            "stable": false,
+            "limit": 12.0
+          }
+        },
+        "SL": {
+          "liftToReturn": {
+            "games": 1,
+            "checks": 1,
+            "value": 0.3358,
+            "mad": 0.0,
+            "mae": 0.0001,
+            "retained": 1,
+            "stable": false,
+            "limit": 0.12
+          },
+          "ankleRiseTorso": {
+            "games": 1,
+            "checks": 1,
+            "value": 1.574,
+            "mad": 0.0,
+            "mae": 0.104,
+            "retained": 1,
+            "stable": false,
+            "limit": 0.3
+          },
+          "liftToArm": {
+            "games": 0,
+            "checks": 0,
+            "value": null,
+            "mad": null,
+            "mae": null,
+            "retained": 0,
+            "stable": false,
+            "limit": 0.12
+          },
+          "upperArm2D": {
+            "games": 0,
+            "checks": 0,
+            "value": null,
+            "mad": null,
+            "mae": null,
+            "retained": 0,
+            "stable": false,
+            "limit": 12.0
+          }
+        }
+      },
+      "model": "5134a3aad27a58b93da0088d431f366da362b44e3ccfbe3462b3827a839011b1",
+      "evidence": [
+        {
+          "id": "02f7f9f5-8327-3c16-bfee-5c7195ec9ead",
+          "game": 825063,
+          "split": "fit",
+          "sha256": "5e573cdfa804800bb84ef467df6517645f57698ccc1350ec81fa74655ffafa91",
+          "reason": "partial"
+        },
+        {
+          "id": "9081aa80-076a-35c8-8c2a-f6d6f428e351",
+          "game": 823926,
+          "split": "fit",
+          "sha256": "6996ebc4b4e84cac68db1309c70b3f3664c0630984ba89f9d88032ce30ac20ba",
+          "reason": "candidate"
+        },
+        {
+          "id": "170f1bf0-f0bf-343c-9c81-773aa5a257b9",
+          "game": 824722,
+          "split": "fit",
+          "sha256": "314301318d5c104e4935582e1a234e9b8fd22c4ec9f6c695179b6374cbc78450",
+          "reason": "no-continuous-lift"
+        },
+        {
+          "id": "59e34dc8-6774-325c-964d-b987772f45c7",
+          "game": 824685,
+          "split": "fit",
+          "sha256": "d1deb350896386c2de2de11f506964519461787a3c5d9315fc4eb5c576c6c022",
+          "reason": "partial"
+        },
+        {
+          "id": "14d4e929-2492-3d21-a3d2-62fd280232b0",
+          "game": 824302,
+          "split": "check",
+          "sha256": "8cb751eaa2f4b3c4d4268e0d3e075258fda6cfe55bf4ed23c7f914840f761718",
+          "reason": "candidate"
+        },
+        {
+          "id": "bba47dfe-7bbb-3b6c-8318-89f5ba43d443",
+          "game": 822960,
+          "split": "fit",
+          "sha256": "0625ce6b0975aa13cdbeec3b95430d0cd5da921ad2014b962b4395a2dd3c3d79",
+          "reason": "candidate"
+        },
+        {
+          "id": "3b88d95e-110a-3678-af05-e931278f7e95",
+          "game": 823133,
+          "split": "fit",
+          "sha256": "1d3e3d0e27c99ad3b31441786ab9ac65f3dc0a60ab549375b8bac39abbf205f2",
+          "reason": "candidate"
+        },
+        {
+          "id": "4267ba11-de90-3a3c-8c50-79df7c326e51",
+          "game": 822900,
+          "split": "fit",
+          "sha256": "bc23b4f30b111d6c95115dc9af875e61ffffd524b4a3fc67b86653286ed59ffc",
+          "reason": "candidate"
+        },
+        {
+          "id": "37ff9f3c-abb7-304b-9321-c163699af425",
+          "game": 823216,
+          "split": "fit",
+          "sha256": "0faebcdd6239ff088cc53a6fcb22fc85b2f7d5f34e849a70927da33a82022266",
+          "reason": "partial"
+        },
+        {
+          "id": "26ec0e8e-d317-39fb-a5c6-2c0cb667c897",
+          "game": 823246,
+          "split": "check",
+          "sha256": "7518c945ec6e37b81bd54cfe7151dd81f8fbdd79beeac0b9f0f6f5da3b2af103",
+          "reason": "partial"
+        },
+        {
+          "id": "e94d00a8-b7c6-31da-a6d7-73d10b9995c4",
+          "game": 824855,
+          "split": "fit",
+          "sha256": "9c76bb34024eb00bacd4b7d2e94e014b76c592ee3894ab4179063b6e8f83d535",
+          "reason": "ambiguous"
+        },
+        {
+          "id": "2c58da9a-705e-3531-854d-2535935ed1ce",
+          "game": 823648,
+          "split": "fit",
+          "sha256": "b6edf902cb00c9c6b645a8d1e91a880aaf16ab35a6623ebc95e8ca7b9b8107ef",
+          "reason": "candidate"
+        },
+        {
+          "id": "db6c10eb-b76a-36d7-8e14-9e86b2352ee4",
+          "game": 823043,
+          "split": "fit",
+          "sha256": "e9f72841790310981ad7000a7448de03720aa25d92f8e8681c8bb19e530f8464",
+          "reason": "partial"
+        },
+        {
+          "id": "d9efcdd9-3ba4-3f50-9eae-ff9d89650c68",
+          "game": 823796,
+          "split": "fit",
+          "sha256": "4d37a546c40ecc7233ee2da634c349b32d69e2d154acbf3233c4b6ff0848893a",
+          "reason": "candidate"
+        },
+        {
+          "id": "36141d75-9610-3458-b182-696b7aaf5ccb",
+          "game": 824063,
+          "split": "check",
+          "sha256": "2d0c6ac7264dabf5c9e23cf98b4d1a17ff514edd82bbba05e3281ae861221430",
+          "reason": "partial"
+        },
+        {
+          "id": "761501ec-5078-37dd-8969-37078c8bd8ea",
+          "game": 824882,
+          "split": "fit",
+          "sha256": "f1bb2e4059252b25657e96d581da2ef3d06ccb4e969590c84b86f75d1b41eac9",
+          "reason": "candidate"
+        },
+        {
+          "id": "823de4d3-a926-39f4-bf38-f3dc626117c7",
+          "game": 823350,
+          "split": "fit",
+          "sha256": "26a909076e5c32ec98f821b6338e7e17dfe44dcb0dd4041321f6fa529740fab9",
+          "reason": "no-continuous-lift"
+        },
+        {
+          "id": "1201d887-4a7b-35a5-b9c6-6f61bf334f01",
+          "game": 824506,
+          "split": "fit",
+          "sha256": "0191ecaf46c532556005fc3fed6ab82a9c6ee95fc3f0200f619479f20a77cf9a",
+          "reason": "candidate"
+        },
+        {
+          "id": "7b4a6fac-d119-386e-80ae-affc889c09e4",
+          "game": 823482,
+          "split": "fit",
+          "sha256": "361c34b472acaf33e030a14824e9c001914bf5a2b57fb05f6c1945f4f1ceb842",
+          "reason": "no-continuous-lift"
+        },
+        {
+          "id": "0f9b2093-fcb9-3cda-a3dc-4a10c74f951e",
+          "game": 823246,
+          "split": "check",
+          "sha256": "bb24a7bb861db20c7e35f1512a1a91fc0eba246af3dc81737c528a51f4dda381",
+          "reason": "candidate"
+        },
+        {
+          "id": "40f2761e-3dbd-3535-a3d9-01498b0d9ff1",
+          "game": 822707,
+          "split": "fit",
+          "sha256": "79d4912d08cc4fcecdffa06a1813d41f0dcb196b59133570ce30126397b60394",
+          "reason": "candidate"
+        },
+        {
+          "id": "053d5d61-3d7d-374d-a677-8b7767426cf9",
+          "game": 823216,
+          "split": "fit",
+          "sha256": "55285f484fb6febc17f3c3c361e1428abcad02c0519c726a2e4555233fccd840",
+          "reason": "candidate"
+        },
+        {
+          "id": "036e1432-fa41-3b53-b3d8-6b0637e4440e",
+          "game": 825082,
+          "split": "fit",
+          "sha256": "414758bf264f02df9dee0e01e1b42622159f6af3d904d60f499a1454d3157237",
+          "reason": "candidate"
+        },
+        {
+          "id": "344e754e-48e7-37bc-88c0-4ed25b20f5ec",
+          "game": 825095,
+          "split": "fit",
+          "sha256": "93fd2314c59e661072da69e48ae27a6142cc9ba04a04c8864193718ee86c5b07",
+          "reason": "partial"
+        },
+        {
+          "id": "66cc826c-275c-34e5-9868-e09fd19c1a6d",
+          "game": 823245,
+          "split": "check",
+          "sha256": "0d1bc63e7a6d15cf2e0dda8154def297bd432527a96a1f9eed4fb61402528144",
+          "reason": "candidate"
+        }
+      ]
+    },
+    {
+      "name": "Michael Soroka",
+      "player": 647336,
+      "version": "6f5405669f834d648241058e1137ad3c",
+      "method": "mound-arm-v2",
+      "count": 25,
+      "fit": 20,
+      "events": 15,
+      "arms": 7,
+      "metrics": {
+        "liftToReturn": {
+          "games": 10,
+          "checks": 3,
+          "value": 0.4032,
+          "mad": 0.034,
+          "mae": 0.1334,
+          "retained": 10,
+          "stable": false,
+          "limit": 0.12
+        },
+        "ankleRiseTorso": {
+          "games": 10,
+          "checks": 3,
+          "value": 1.526,
+          "mad": 0.0855,
+          "mae": 0.0437,
+          "retained": 9,
+          "stable": true,
+          "limit": 0.3
+        },
+        "liftToArm": {
+          "games": 5,
+          "checks": 1,
+          "value": 0.8379,
+          "mad": 0.0328,
+          "mae": 0.1489,
+          "retained": 5,
+          "stable": false,
+          "limit": 0.12
+        },
+        "upperArm2D": {
+          "games": 5,
+          "checks": 1,
+          "value": 11.96,
+          "mad": 0.9,
+          "mae": 1.45,
+          "retained": 5,
+          "stable": false,
+          "limit": 12.0
+        }
+      },
+      "stable": false,
+      "byKind": {
+        "CH": {
+          "liftToReturn": {
+            "games": 1,
+            "checks": 1,
+            "value": 0.4025,
+            "mad": 0.0,
+            "mae": 0.0675,
+            "retained": 1,
+            "stable": false,
+            "limit": 0.12
+          },
+          "ankleRiseTorso": {
+            "games": 1,
+            "checks": 1,
+            "value": 1.574,
+            "mad": 0.0,
+            "mae": 0.012,
+            "retained": 1,
+            "stable": false,
+            "limit": 0.3
+          },
+          "liftToArm": {
+            "games": 0,
+            "checks": 0,
+            "value": null,
+            "mad": null,
+            "mae": null,
+            "retained": 0,
+            "stable": false,
+            "limit": 0.12
+          },
+          "upperArm2D": {
+            "games": 0,
+            "checks": 0,
+            "value": null,
+            "mad": null,
+            "mae": null,
+            "retained": 0,
+            "stable": false,
+            "limit": 12.0
+          }
+        },
+        "FC": {
+          "liftToReturn": {
+            "games": 2,
+            "checks": 0,
+            "value": 0.4358,
+            "mad": 0.033,
+            "mae": null,
+            "retained": 2,
+            "stable": false,
+            "limit": 0.12
+          },
+          "ankleRiseTorso": {
+            "games": 2,
+            "checks": 0,
+            "value": 1.541,
+            "mad": 0.059,
+            "mae": null,
+            "retained": 2,
+            "stable": false,
+            "limit": 0.3
+          },
+          "liftToArm": {
+            "games": 0,
+            "checks": 0,
+            "value": null,
+            "mad": null,
+            "mae": null,
+            "retained": 0,
+            "stable": false,
+            "limit": 0.12
+          },
+          "upperArm2D": {
+            "games": 0,
+            "checks": 0,
+            "value": null,
+            "mad": null,
+            "mae": null,
+            "retained": 0,
+            "stable": false,
+            "limit": 12.0
+          }
+        },
+        "FF": {
+          "liftToReturn": {
+            "games": 3,
+            "checks": 1,
+            "value": 0.47,
+            "mad": 0.0005,
+            "mae": 0.0677,
+            "retained": 3,
+            "stable": false,
+            "limit": 0.12
+          },
+          "ankleRiseTorso": {
+            "games": 3,
+            "checks": 1,
+            "value": 1.493,
+            "mad": 0.064,
+            "mae": 0.068,
+            "retained": 3,
+            "stable": false,
+            "limit": 0.3
+          },
+          "liftToArm": {
+            "games": 1,
+            "checks": 0,
+            "value": 0.8742,
+            "mad": 0.0,
+            "mae": null,
+            "retained": 1,
+            "stable": false,
+            "limit": 0.12
+          },
+          "upperArm2D": {
+            "games": 1,
+            "checks": 0,
+            "value": 11.33,
+            "mad": 0.0,
+            "mae": null,
+            "retained": 1,
+            "stable": false,
+            "limit": 12.0
+          }
+        },
+        "SI": {
+          "liftToReturn": {
+            "games": 1,
+            "checks": 1,
+            "value": 0.4025,
+            "mad": 0.0,
+            "mae": 0.1996,
+            "retained": 1,
+            "stable": false,
+            "limit": 0.12
+          },
+          "ankleRiseTorso": {
+            "games": 1,
+            "checks": 1,
+            "value": 1.607,
+            "mad": 0.0,
+            "mae": 0.117,
+            "retained": 1,
+            "stable": false,
+            "limit": 0.3
+          },
+          "liftToArm": {
+            "games": 1,
+            "checks": 1,
+            "value": 0.8889,
+            "mad": 0.0,
+            "mae": 0.0979,
+            "retained": 1,
+            "stable": false,
+            "limit": 0.12
+          },
+          "upperArm2D": {
+            "games": 1,
+            "checks": 1,
+            "value": 8.66,
+            "mad": 0.0,
+            "mae": 4.75,
+            "retained": 1,
+            "stable": false,
+            "limit": 12.0
+          }
+        },
+        "ST": {
+          "liftToReturn": {
+            "games": 1,
+            "checks": 0,
+            "value": 0.4025,
+            "mad": 0.0,
+            "mae": null,
+            "retained": 1,
+            "stable": false,
+            "limit": 0.12
+          },
+          "ankleRiseTorso": {
+            "games": 1,
+            "checks": 0,
+            "value": 1.6,
+            "mad": 0.0,
+            "mae": null,
+            "retained": 1,
+            "stable": false,
+            "limit": 0.3
+          },
+          "liftToArm": {
+            "games": 1,
+            "checks": 0,
+            "value": 0.8889,
+            "mad": 0.0,
+            "mae": null,
+            "retained": 1,
+            "stable": false,
+            "limit": 0.12
+          },
+          "upperArm2D": {
+            "games": 1,
+            "checks": 0,
+            "value": 14.04,
+            "mad": 0.0,
+            "mae": null,
+            "retained": 1,
+            "stable": false,
+            "limit": 12.0
+          }
+        },
+        "SV": {
+          "liftToReturn": {
+            "games": 3,
+            "checks": 0,
+            "value": 0.3693,
+            "mad": 0.0336,
+            "mae": null,
+            "retained": 3,
+            "stable": false,
+            "limit": 0.12
+          },
+          "ankleRiseTorso": {
+            "games": 3,
+            "checks": 0,
+            "value": 1.469,
+            "mad": 0.114,
+            "mae": null,
+            "retained": 2,
+            "stable": false,
+            "limit": 0.3
+          },
+          "liftToArm": {
+            "games": 3,
+            "checks": 0,
+            "value": 0.8051,
+            "mad": 0.0328,
+            "mae": null,
+            "retained": 3,
+            "stable": false,
+            "limit": 0.12
+          },
+          "upperArm2D": {
+            "games": 3,
+            "checks": 0,
+            "value": 13.25,
+            "mad": 0.21,
+            "mae": null,
+            "retained": 3,
+            "stable": false,
+            "limit": 12.0
+          }
+        }
+      },
+      "model": "5134a3aad27a58b93da0088d431f366da362b44e3ccfbe3462b3827a839011b1",
+      "evidence": [
+        {
+          "id": "3fce1779-8d46-3fff-869a-e67871604df2",
+          "game": 825044,
+          "split": "fit",
+          "sha256": "b053bc41c45931d324f20f5a4d966c07da966f065def872ec3236cbd80c6499b",
+          "reason": "candidate"
+        },
+        {
+          "id": "cd19b17c-45b7-3632-9fbf-affcd0b0e854",
+          "game": 823482,
+          "split": "fit",
+          "sha256": "33a1238e83f8ac69c6ad1a43e0f08f8159d8016356e95a9e96c6332bb3708c21",
+          "reason": "no-continuous-lift"
+        },
+        {
+          "id": "5899f5f4-3d09-3265-9800-0e69f2e5d440",
+          "game": 824358,
+          "split": "fit",
+          "sha256": "afe7365876a07e82f4adece9ac4c016d9964fce6fcb78cce596f81be8c02ed96",
+          "reason": "no-continuous-lift"
+        },
+        {
+          "id": "b1403550-3aa7-317b-86f8-14e06a0a4922",
+          "game": 824880,
+          "split": "fit",
+          "sha256": "c361e921ac8fd63bee637128f1c4cc8a45e9e5b9f133ff25239f4e6672b543cb",
+          "reason": "partial"
+        },
+        {
+          "id": "b4ff6c27-61b7-3be9-b0bb-1a5788a57ba3",
+          "game": 823246,
+          "split": "check",
+          "sha256": "5fb1df7dd7305d03f55194d905f180a6886258e0d989a92503ec7a687b53347c",
+          "reason": "partial"
+        },
+        {
+          "id": "27cdc825-5333-32d7-8ab5-ad08f6760946",
+          "game": 824508,
+          "split": "fit",
+          "sha256": "1feef22cfc5f1867962decc64f66ea8bced10b7b40650fa973c97ec5ed8949f0",
+          "reason": "candidate"
+        },
+        {
+          "id": "416d04b4-3d79-3c63-a073-8f1234ba1cba",
+          "game": 823217,
+          "split": "fit",
+          "sha256": "6e0ba2e89b2bddaf1a435a97187b351a3f98f1ae64882a0381c11fdc40126d52",
+          "reason": "candidate"
+        },
+        {
+          "id": "ecd809cf-3fb2-37f6-ade4-9571b0fbceeb",
+          "game": 822901,
+          "split": "fit",
+          "sha256": "8b2bb276144209827efbf6f77c6424db391bdb9b6216caba835ac03089a998d3",
+          "reason": "no-continuous-lift"
+        },
+        {
+          "id": "b0ae976d-995f-3900-bf25-3fb242ebfbfb",
+          "game": 823795,
+          "split": "fit",
+          "sha256": "7e229c7e9646c54ef3f5868f302c329a884c283a7314ba56c48aa21128310505",
+          "reason": "no-continuous-lift"
+        },
+        {
+          "id": "e22e69b4-a4cf-32d1-96c4-8b1025c60e9e",
+          "game": 824064,
+          "split": "check",
+          "sha256": "d57a31b6dbb3aafe5367be774e9cda18f007a7472771b200ba7d4d26e1a4e83c",
+          "reason": "ambiguous"
+        },
+        {
+          "id": "8008e6f8-8ff8-3f37-9b04-c1d51a3f0721",
+          "game": 825079,
+          "split": "fit",
+          "sha256": "a735acb741975713abb54551b3dd3c4b14c9bf9a7d01545fad017c9e3cec89de",
+          "reason": "partial"
+        },
+        {
+          "id": "ce48f1a4-5f58-3f9f-8456-77a7c9dc22a3",
+          "game": 825101,
+          "split": "fit",
+          "sha256": "1cbc8341b9a8628e79801159a01470e8a107a99939a8934fea1c210a2fcaeb51",
+          "reason": "no-continuous-lift"
+        },
+        {
+          "id": "dd06aea6-bfd8-39db-a530-9750797e5729",
+          "game": 825082,
+          "split": "fit",
+          "sha256": "582341838e6740a5e0e675ef72bf71520d48efc73dba3ef6ed7fd551de520156",
+          "reason": "partial"
+        },
+        {
+          "id": "ac229003-c02d-3ef0-947c-db192100bc62",
+          "game": 825048,
+          "split": "fit",
+          "sha256": "2b577da7f612292e7044447c1f59ee27515f34d69b22647d74089fb62f8b7803",
+          "reason": "partial"
+        },
+        {
+          "id": "240980b9-2a97-3d69-9936-bd6efccc628c",
+          "game": 824302,
+          "split": "check",
+          "sha256": "6a46891cd4afdc49afcc391840ce8be3dd694c959fc083b9d3e2f798c7865df9",
+          "reason": "candidate"
+        },
+        {
+          "id": "0e4dd659-cb9c-3d67-b239-4f547e65b5bb",
+          "game": 825091,
+          "split": "fit",
+          "sha256": "96f3333acbea72fae55e8ebb48117e815976101e33bd9ff67cae058eda314ae6",
+          "reason": "partial"
+        },
+        {
+          "id": "01069c2d-b3cb-3ea7-8306-e4e6cad20ba4",
+          "game": 825048,
+          "split": "fit",
+          "sha256": "6824b3de70fc93415bd501be15c0da0b368c48717755448a36dccd3eef098433",
+          "reason": "candidate"
+        },
+        {
+          "id": "017db3c5-27ac-378b-bedc-b077f8a6b596",
+          "game": 823795,
+          "split": "fit",
+          "sha256": "0abd829044223234526b39622156c16e09e97907ad960bec785000ff366ba7f7",
+          "reason": "no-continuous-lift"
+        },
+        {
+          "id": "0185518d-6f69-3aff-9e81-a2b661869371",
+          "game": 824358,
+          "split": "fit",
+          "sha256": "04b8048c6ccea7e3981e65bfa1101196c855aec66638a758d72a78669736284c",
+          "reason": "candidate"
+        },
+        {
+          "id": "fd0da874-d8f7-3ac5-a80a-a5939ce91699",
+          "game": 825030,
+          "split": "check",
+          "sha256": "2424048d48af02cb841a83913c979a8275c253fc932eefc2b8950aae04781209",
+          "reason": "partial"
+        },
+        {
+          "id": "1892f289-8267-3ec6-9250-7b9ea81ee88d",
+          "game": 825096,
+          "split": "fit",
+          "sha256": "70357e2b8f9f507a06147551538bfe31894dfb8472e5c496baf3502ebd53b87b",
+          "reason": "partial"
+        },
+        {
+          "id": "fd613c46-a4bd-3220-97dc-6aeb0b985029",
+          "game": 825108,
+          "split": "fit",
+          "sha256": "a770584bb31117984f64af667b73a180f630d6fea68d9a334288433c20ed1199",
+          "reason": "no-continuous-lift"
+        },
+        {
+          "id": "4285b71c-ad89-3245-b32f-c00f98ae57bb",
+          "game": 824508,
+          "split": "fit",
+          "sha256": "c73199c2a6ca08216444d13e6a3791db9dcb665cfc3bbad0420a171efa14072c",
+          "reason": "candidate"
+        },
+        {
+          "id": "6045ecf6-b5de-343c-92af-e750f3c7aef2",
+          "game": 824880,
+          "split": "fit",
+          "sha256": "92e8a238bf4af3092051db7250928e404b50be7873175a36a0ad837f762c1f35",
+          "reason": "no-continuous-lift"
+        },
+        {
+          "id": "8677148f-8a4b-3d6a-b04b-124bbc6852ba",
+          "game": 824064,
+          "split": "check",
+          "sha256": "3645d0a29e99368cad8aed8842e829fe4d84d5d6810c3e32fd556d1f2ab21eef",
+          "reason": "no-continuous-lift"
+        }
+      ]
+    }
+  ]
+}

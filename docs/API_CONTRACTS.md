@@ -46,6 +46,12 @@ Overview重排為三欄：左十項既有數據→Standard→WPA，中原PR元�
 
 `GET /api/batters/personal/spray?year=2026&batter_id=680779`（year2021–2026、batter_id正整數）只讀母資料與`data/venues/current.json`指向的不可變manifest；不在GET爬網。回`schema/version/year/batter_id/data_through/rows/coverage/venues/pilot/calibration/warnings`。BBE以game_pk＋at_bat_number＋pitch_number＋batter去重，regular-season且沿既有IN_PLAY_DESCRIPTIONS；保留缺圖點球在rows及分母中。每列帶實際事件鍵、date／inning／投打／count／pitch／result、EV/LA/projected distance、可用逐BBE expected欄位、raw hc_x/hc_y、官方方向、play_id/video_url與actual venue。
 
+Game 與投手 Personal 共用的逐球回放 pitch_trajectory_statcast_v1 追加可選欄位 des（官方事件文字）、launch_speed（mph）、launch_angle（度）、hit_distance_sc（ft）、hc_x、hc_y（原始圖座標）。場內球帶 spray_state，僅 official_feet 提供 spray_x_ft、spray_y_ft。核對打者、年份、唯一 play_id、日期、事件、原始座標與兩側可用球數。以本壘為原點，X 正值往右外野，Y 正值往中外野。圖點只供方向和距離參考，未提供首次觸地或觸球時間。前端估計段與 trajectory_points 分開。
+
+回放另含可選的 bases_before（一至三壘布林陣列）、fielder_3 至 fielder_9、if_fielding_alignment、of_fielding_alignment 及 defense_ft（守位編號對應 [X, Y]，英呎）。守備資料由本機球季、守隊、球員與守位配對，為球季平均值。僅有 events 的球帶 play_result。依本機官方 gamePk、最後事件 playId、打席、投打 ID、事件、局及上下半核對後，提供 home、away、outs、bases、description、rbi、source=game_feed。三出局清空壘包。無法核對時 source=pitch，保留可用的該球投後比分，出局及壘況為 null。此結果僅供歷史回放，未覆寫任何投球前欄位。
+
+核對成功時 play_result.movements 只含 details.playIndex 符合末球 index 的跑者。start 為起點（0 打者，1 至 3 為壘位），end 為到達或出局壘位（4 本壘），out 為是否出局，order 為該半局出局序或 null。credits 列出守位 position（1 至 9）及 type（f_fielded_ball、f_assist 或 f_putout）。缺失時不推斷傳球、跑者身分或逐格位置。
+
 actual venue僅由官方年度schedule的game_pk對照；衝突／缺值保留null，絕不從home_team推定。官方full_spray用year＋play_id對照，並檢查同日／事件／raw hc座標，只有驗證相符且有限的hc_x_ft/hc_y_ft用於繪圖。舊hc_x/hc_y若不通過affine對帳不得自動轉feet，hit_distance_sc也不得當作實際落點半徑。沒有來源的球保留unavailable及coverage；其他球員未收集full_spray時顯示明確狀態。
 
 D1同時把已映射的venue_id/name接入既有pitch-dataset，共用場地篩選使用同一來源，signature新增venues/current.json。2021三個跨球場續賽（632208/633224/633246）維持缺值，不把game feed最後venue套給全場逐球。PNC官方英尺圖點目前先導只收集680779；其他球員不得在GET即時下載或用legacy hc假冒feet。gap角度不明的對照只作診斷，LF/CF/RF三錨點才採1ft來源檢查門檻。
@@ -611,6 +617,7 @@ Most pitcher analysis endpoints should share these parameters where possible:
 - `POST /api/auth/logout`
 - `GET /api/auth/me`
 - `PATCH /api/auth/profile`
+- `PATCH /api/auth/avatar` for a single pixel or 3D appearance
 
 Registration accepts the existing `username` and `password` fields plus optional `favorite_team_id`. The value is either `null` or one of the 30 official MLB team IDs; unsupported IDs return validation error `422`. Authentication responses add `favorite_team_id`, derived `favorite_team_code`, and `avatar_setup_status` (`pending` or `default`).
 
@@ -692,7 +699,7 @@ Location and Sequence are loaded from top-level Game Center tabs beside Feed and
 
 `shape` is the lazy-loaded read path for the top-level Movement tab. One response contains game-only HB／IVB, compatible release X／Z fields, pitch/result/count/batter-side/catcher filter fields, Plus/Stamina context when cached, and the existing PA/pitch/video identity. The browser caches this unfiltered pitcher-game payload and applies Movement filters locally. Movement values are inches using the existing Petehub convention (`-pfx_x * 12`, `pfx_z * 12`); release position remains in the payload for compatibility, but Game Center no longer exposes a standalone Release Point tab. Pitch Out remains excluded.
 
-`replay` is a separate lazy-loaded game/pitcher payload using contract `pitch_trajectory_statcast_v1`. It returns the same local filter fields and pitch/video identity plus a 31-point release-to-plate path for each valid pitch: `progress`, `time_seconds`, `x_ft`, `y_ft`, and `z_ft`. The backend first reconciles Statcast's actual `release_pos_*` with the velocity/acceleration state defined at 50 feet, then integrates to the front of home plate (`y = 17/12 ft`). Each pitch is explicitly labeled `supported`, `limited_trajectory`, or `unavailable`; a closure difference greater than three inches stays visible as limited data and is never pulled artificially to `plate_x/z`, while missing release/velocity/acceleration fields produce no path. Pitch Out and pitchless events are excluded. The browser caches the unfiltered response for five minutes and applies Replay filters locally. This is a ball-path reconstruction only—not body motion capture or full fluid-physics simulation.
+`replay` is a separate lazy-loaded game/pitcher payload using contract `pitch_trajectory_statcast_v1`. It returns the same local filter fields and pitch/video identity plus a 31-point release-to-plate path for each valid pitch: `progress`, `time_seconds`, `x_ft`, `y_ft`, and `z_ft`. The backend first reconciles Statcast's actual `release_pos_*` with the velocity/acceleration state defined at 50 feet, then integrates to the front of home plate (`y = 17/12 ft`). Each pitch is explicitly labeled `supported`, `limited_trajectory`, or `unavailable`; a closure difference greater than three inches stays visible as limited data and is never pulled artificially to `plate_x/z`, while missing release/velocity/acceleration fields produce no path. Pitch Out and pitchless events are excluded. Optional inning, inning_topbot, outs_when_up, home_score and away_score describe the situation before each pitch. Missing fields stay unknown. The replay Server-Timing metric measures service computation in milliseconds, excluding response serialization and transfer. The browser caches the unfiltered response for five minutes per API base, account, contract, year, game and pitcher and applies Replay filters locally. Consumers share in-flight requests. The final cancellation aborts the transport. This is a ball-path reconstruction only—not body motion capture or full fluid-physics simulation.
 
 ### Batter Lab
 
@@ -1016,6 +1023,21 @@ Artifacts are rebuilt with `python backend/scripts/build_performance_state.py`; 
 
 The build uses 2025 to freeze empirical-Bayes personal baselines, thresholds, calendar-gap policy and all Slice 3A–6 parameters, then evaluates on 2026. Because Slice 3A was introduced after inspecting the first 2026 diagnostic, 2026 is labeled `test_with_documented_slice3a_amendment`, not pristine untouched validation; 2027 is reserved for prospective untouched validation. RE24 is pitcher-positive, WPA uses the shared plate-appearance boundary contract, and WPA/LI uses a shrunk 2025 empirical leverage table. `game_score_proxy` is explicitly a starter-only Bill James-style proxy, not an official earned-run Game Score.
 
+### Catcher Station · ABS challenge snapshots
+
+`GET /api/catchers/abs?year=2026` serves the read-only snapshot for `/fielders/catchers/abs`. Years 2025 and 2026 are separate competitions. An unsupported year returns 422 and an unavailable snapshot returns 503. The response is JSON with optional gzip transfer encoding.
+
+| Year | Source in abs2025/data | Coverage | Challenges | Catcher overturned / total |
+| --- | --- | --- | ---: | ---: |
+| 2025 MiLB | 2025_milb_batter_c_c.csv, 2025_milb_batter_c_o.csv, catcher_c_c.csv, catcher_c_o.csv | 2025-03-28 through 2025-09-21 | 9,342 | 2,599 / 4,833 |
+| 2026 MLB | abs/2026_abs_all_challenges_labeled.csv | 2026-03-25 through 2026-06-25 | 5,009 | 1,522 / 2,574 |
+
+The importer follows `abs2025/claude/abs_v2.py` and `build_abs_challenge_labels.py`. It validates unique game/PA/pitch keys and result labels, excluding the duplicate batter-challenged perspective. A successful batter challenge ends in a ball. A successful defensive challenge ends in a called strike. Player IDs come from batter, fielder_2 or pitcher by role. The team follows the challenger's side of the inning. WPA is delta_home_win_exp signed for that team and displayed in percentage points. It describes recorded outcomes and does not isolate the effect of a challenge.
+
+The payload includes year, start, end, rows and reference. Each row preserves the pre-pitch count, half, inning, outs and a three-bit bases mask (first = 1). Plate x/z and zone limits are feet, release speed is mph and missing measurements remain null. Zone panels share vertical medians and the legacy ±0.83 ft reference. Pitch mix uses known types only. The 2025 baseline contains 25,000 MiLB pitches from September 16–21 in 2025_milb_pitcher_all.csv. The 2026 baseline contains all challenges in the snapshot. Neither comparison estimates challenge probability. Player PR groups are role-specific player/team stints. Team PR separates offense and defense. Situation filters and the minimum challenge count set eligibility before display filters. Only overturn rate receives PR, higher is favorable.
+
+Regenerate from a local export using `python backend/scripts/import_catcher_abs.py <abs2025/data>`. The script writes portable compressed snapshots to `backend/app/data/catcher_abs/`. There is no browser-triggered download or scheduled refresh. When replacing the source, update the coverage and expected counts in `frontend/scripts/check-catcher-abs.mjs` after reconciliation.
+
 ### Catcher Descriptive Metrics
 
 - `GET /api/catchers/descriptive/leaderboard?year&minimum_outs=0`
@@ -1203,6 +1225,27 @@ The response includes player/year/context, observed cutoff, period and reference
 `GET /api/catchers/descriptive/pitch-choice/leaderboard?year=2026` reads the frozen D3 catcher diagnostic. Rows include matched pitches, games, pitchers, exact-code log loss and top-choice hit rate, and paired gain per 1,000 pitches with a pitcher-cluster interval where supported. The ablation removes only pair history at the same calibration temperature. Other seasons return `status=unavailable` and an empty row list.
 
 Requests read local sources with the existing site authentication. Cache keys include the query scope and DB/WAL/direction-file version. Empty data for a valid player/window returns `200/no_pitches`. Missing season or player returns 404, an outdated source version returns 409, and invalid query values return 422. A temporary read failure returns 503. The client methods in `useApi.ts` accept an AbortSignal. Page interaction and matching video playback are B6–B7 deliverables.
+
+## Ballpark 三維化 J2 國際音樂榜單與每月更新 · 2026-12-16
+
+- 已登入 GET /api/ballpark/music-charts，無查詢參數。未登入 401。回傳 version=1、as_of（台北日期）、charts 陣列，依序 hot100（美國地區 100）、mandarin、japanese、korean（台灣市場語言分類各 20）。每榜有 id、status、rows，成功另有 period、start、end、updated。rows 只含 rank、title、artist。禁止傳遞音軌、授權文件、票證或自訂播放網址。
+- 採每月快照。每次開榜按台北年月選取 data/ballpark/music/YYYY-MM/{id}.json。正式來源需有有效站內展示權後才供檔，以暫存檔寫完原子替換。以 UTF-8 存 version=1、id、source（billboard 或 kkbox-tw）、display_rights=true、license_ref（內部依據）、valid_until、updated（該月匯入日）、period（week 或 month）、start、end、rows。日期 YYYY-MM-DD，含首尾。週榜連續七日，月榜完整日曆月。更新與榜末相距最多 31 日。授權範圍由供檔者確認，展示權不含播放。
+- 每榜獨立回報 current、stale（本月缺檔或異常，回退到上月仍有效快照）、unavailable（無檔）、invalid（日期、排行、來源、格式異常）、restricted（未授權或過期）。本月明確禁用或過期時禁止舊版回退。撤回時，當月檔案可僅含 `{"display_rights":false}`。榜內依正規化曲名與歌手去重，衝突整榜拒收。Cache-Control 為 private, no-store。
+
+## Ballpark 美術升級　回放球場輪廓 · 2026-12-21
+
+有逐球資料時，charts.replay_venue 每份回應只附一次。以球季和 game_pk 對應場地。只讀本機年度快照與封存來源，不寫回噴射圖，不更動球次或結果。
+
+- sampled、estimated 均含 year、venue_id、name、radii_ft（本壘向左線 −45° 至右線 +45°，每 0.25° 一筆，361 筆英尺）、deepest_error_ft。sampled 另含 source_sha256、heights_ft（相同方向，每 1° 一筆，91 筆英尺），角度間的牆距與轉折為估計。來源須對應當季五向與極值。
+- estimated 為獨立校正的 SVG，含 source_errors_ft、fallback_reason=unverified_samples，搭配通用牆高。generic 為 DaPeter PARK，radii_ft 為空，fallback_reason 為 missing_outline 或 unverified_year。缺欄、格式異常皆回退。
+
+## Ballpark 三維化 B7 角色建立及外觀設定 · 2026-12-14
+
+沿用已登入的 `PATCH /api/auth/avatar`，一次只送一種外觀。原像素版維持下方的 `{ "avatar": … }`。三維版送 `{ "account_id": 登入帳號 ID, "avatar_3d": 完整外觀 }`。目標帳號取自登入身分，ID 不符回 409。混送兩版、缺欄、未知欄位或值不符回 422。
+
+- `BallparkLookV1` 的 `version` 固定為整數 1。`team` 是空字串（DaPeter）或站內 30 隊代碼。`away`、`stripes`、`cap`、`longPants` 為布林。`shoes` 取 team、black、white。
+- `face`、`build`、`hairColor` 為 0–4，`hair` 為 0–6，`beard` 為 0–3，`tone` 為 0–5。索引對照 `runtime/plaza/look.ts`。`jaw`、`nose`、`eyes`、`mouth`、`brow`、`cheek` 為 −100 至 100 的 5 倍數整數。
+- 登入、`GET /api/auth/me` 及更新皆回傳 `user.avatar_3d` 與 `user.avatar_3d_recovery_needed`。SQLite 初始化時補可空欄 `users.avatar_3d_json`，舊帳號預設 null。損壞或版本不支援時回 null 和 true，原值保留至使用者明確覆寫。三維寫入保留 `avatar_json`、`avatar_setup_status`、喜愛球隊與位置。像素寫入也保留三維設定。
 
 # Ballpark D4 avatar profile (draft, not D5-released)
 

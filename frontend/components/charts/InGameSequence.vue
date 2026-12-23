@@ -14,6 +14,7 @@
   </section>
 </template>
 <script setup lang="ts">
+import { createReplayRequests } from '~/utils/replayRequests'
 import type { AnalysisResponse } from '~/types/api'
 import {previousReplayPitch,type InGameRow} from '~/utils/pitcherInGame'
 const props=defineProps<{year:number;pitcherId:number;rows:InGameRow[];selected:InGameRow}>()
@@ -24,20 +25,28 @@ const valid=computed(()=>side.value&&props.selected.balls!=null&&props.selected.
 const previous=computed(()=>previousReplayPitch(props.rows,props.selected))
 const mix=computed(()=>Array.isArray(data.value?.charts.conditioned_count_pitch_mix)?data.value!.charts.conditioned_count_pitch_mix as Record<string,unknown>[]:[])
 const branchSummary=computed(()=>(data.value?.charts.conditioned_summary||{}) as Record<string,unknown>)
-const cache=new Map<string,AnalysisResponse>();let version=0,timer:ReturnType<typeof setTimeout>|undefined
+const cache=createReplayRequests<string,AnalysisResponse>(key=>key,24,()=>120000)
+let controller:AbortController|undefined
+let version=0,timer:ReturnType<typeof setTimeout>|undefined
 async function load(){
+  controller?.abort();controller=new AbortController()
   const token=++version;data.value=null;error.value=false;loading.value=false
-  if(!valid.value||previous.value.key==null)return
-  const key=[props.year,props.pitcherId,side.value,count.value,previous.value.key].join(':')
+  const previousPitch = previous.value.key
+  if(!valid.value||previousPitch==null)return
+  const params = {
+    year:props.year, pitcherId:props.pitcherId, stand:side.value, count:count.value,
+    detailCount:count.value, conditionCount:count.value, conditionPitch:'All', previousPitch
+  }
+  const key=JSON.stringify(params)
   loading.value=true
   try{
-    const result=cache.get(key)||await api.personalSequence({year:props.year,pitcherId:props.pitcherId,stand:side.value,count:count.value,detailCount:count.value,conditionCount:count.value,conditionPitch:'All',previousPitch:previous.value.key})
+    const result=await cache.load(key,(_,signal)=>api.personalSequence(params,signal),false,controller.signal)
     if(token!==version)return
-    data.value=result;if(cache.size>=24)cache.delete(cache.keys().next().value!);cache.set(key,result)
+    data.value=result
   }catch{if(token===version)error.value=true}finally{if(token===version)loading.value=false}
 }
-watch(()=>[props.year,props.pitcherId,side.value,count.value,previous.value.key],()=>{++version;data.value=null;error.value=false;loading.value=Boolean(valid.value&&previous.value.key!=null);clearTimeout(timer);timer=setTimeout(load,100)},{immediate:true})
-onBeforeUnmount(()=>{++version;clearTimeout(timer)})
+watch(()=>[props.year,props.pitcherId,side.value,count.value,previous.value.key],()=>{controller?.abort();++version;data.value=null;error.value=false;loading.value=Boolean(valid.value&&previous.value.key!=null);clearTimeout(timer);timer=setTimeout(load,100)},{immediate:true})
+onBeforeUnmount(()=>{controller?.abort();++version;clearTimeout(timer)})
 </script>
 <style scoped>
 .in-game-sequence{display:grid;gap:8px;min-width:0;padding:10px;border:1px solid var(--color-border);border-radius:12px;background:var(--color-surface);font-size:12px}header{display:grid;gap:5px}h3,p{margin:0}h3{font-size:14px}header span,p,small{color:var(--color-muted-text);line-height:1.5}.sequence-results{display:grid;gap:8px;min-width:0}button{font:inherit;cursor:pointer}summary{cursor:pointer}

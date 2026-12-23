@@ -1,25 +1,40 @@
 import {scoutKey,type ScoutRequest,type ScoutResponse} from '~/utils/pitchScout'
 
+import { createReplayRequests } from '~/utils/replayRequests'
+
 export function usePitchScout(request:ComputedRef<ScoutRequest|null>,next:ComputedRef<ScoutRequest|null>){
   const api=useApi(),data=shallowRef<ScoutResponse|null>(null),loading=ref(false),error=ref(false)
-  const values=new Map<string,{data:ScoutResponse;until:number}>(),pending=new Map<string,Promise<ScoutResponse>>()
-  let version=0,timer:ReturnType<typeof setTimeout>|undefined
-  function fetch(p:ScoutRequest,force=false){
-    const key=scoutKey(p),cached=values.get(key)
-    if(!force&&cached&&cached.until>Date.now())return Promise.resolve(cached.data)
-    const active=pending.get(key);if(active)return active
-    const result=api.pitchScout(p).then(value=>{if(values.size>=64)values.delete(values.keys().next().value!);values.set(key,{data:value,until:Date.now()+120000});return value}).finally(()=>pending.delete(key))
-    pending.set(key,result);return result
-  }
+  const cache=createReplayRequests<ScoutRequest,ScoutResponse>(scoutKey,64,()=>120000)
+  let current:AbortController|undefined, ahead:AbortController|undefined
+  let version=0, timer:ReturnType<typeof setTimeout>|undefined
   async function load(force=false){
-    const token=++version,p=request.value;data.value=null;loading.value=false;error.value=false;clearTimeout(timer)
+    const token=++version,p=request.value
+    current?.abort()
+    data.value=null
+    loading.value=false
+    error.value=false
     if(!p)return
-    const cached=values.get(scoutKey(p))
-    if(!force&&cached&&cached.until>Date.now())data.value=cached.data
-    else{loading.value=true;try{const result=await fetch(p,force);if(token===version)data.value=result}catch{if(token===version)error.value=true}finally{if(token===version)loading.value=false}}
-    if(token===version&&next.value){const n=next.value;timer=setTimeout(()=>{void fetch(n).catch(()=>{})},80)}
+    const cached=force?undefined:cache.peek(p)
+    if(cached){data.value=cached;return}
+    current=new AbortController()
+    loading.value=true
+    try{
+      const result=await cache.load(p,api.pitchScout,force,current.signal)
+      if(token===version)data.value=result
+    }catch{if(token===version)error.value=true}
+    finally{if(token===version)loading.value=false}
   }
   watch(()=>request.value?scoutKey(request.value):'',()=>void load(),{immediate:true,flush:'sync'})
-  onBeforeUnmount(()=>{++version;clearTimeout(timer)})
+  watch([()=>next.value?scoutKey(next.value):'',data],()=>{
+    clearTimeout(timer)
+    ahead?.abort()
+    const p=next.value
+    if(!p||!data.value||cache.peek(p))return
+    timer=setTimeout(()=>{
+      ahead=new AbortController()
+      void cache.load(p,api.pitchScout,false,ahead.signal).catch(()=>{})
+    },80)
+  },{immediate:true})
+  onBeforeUnmount(()=>{++version;clearTimeout(timer);current?.abort();ahead?.abort()})
   return {data,loading,error,retry:()=>load(true)}
 }

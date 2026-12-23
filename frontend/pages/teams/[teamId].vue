@@ -112,6 +112,20 @@ definePageMeta({ key: route => route.fullPath })
 const route = useRoute()
 const api = useApi()
 const year = 2026
+// A direct link from an office board can arrive while only the loading skeleton exists.
+onMounted(() => {
+  const id = route.hash.slice(1)
+  if (!['rotation','impact','bullpen','lineups','outings','hitting','leaders','transactions','payroll','roster'].includes(id)) return
+  const stop = watch([pending, dashboard], () => {
+    if (pending.value || !dashboard.value) return
+    stop()
+    if (route.hash === '#' + id) document.getElementById(id)?.scrollIntoView({ block: 'start' })
+  }, { flush:'post' })
+  if (!pending.value && dashboard.value) {
+    stop()
+    document.getElementById(id)?.scrollIntoView({ block:'start' })
+  }
+})
 const teamId = computed(() => String(route.params.teamId || '').toUpperCase())
 const starterVideoSelection = ref<{ teamId: string; pitcherId: number; pitcherName: string; gamePk: number } | null>(null)
 

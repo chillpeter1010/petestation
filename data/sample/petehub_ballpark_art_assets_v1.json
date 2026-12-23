@@ -1,0 +1,259 @@
+{
+  "id": "ballpark-art-assets-v1",
+  "version": 1,
+  "recorded": "2026-12-18",
+  "sourceHead": "af1742bdb889499951fcf6573ba6cc1b5dfda40f",
+  "dirty": true,
+  "mode": "historical replay with generic motion / park presentation",
+  "model": {
+    "jointOrder": "park-person-rig-v1",
+    "localTrsSha256": "3a0fcbb15c5ede524c17a188923234b4087fec172ff096384fbcb3be7e330667",
+    "inverseBindSha256": "6fb04c032f611b9391a05d94780f3d8214a1bbc826d09481e5a24416e19bde5c",
+    "materials": [
+      "hair",
+      "eyes",
+      "skin",
+      "uniform_jersey",
+      "uniform_pants",
+      "socks",
+      "cleats",
+      "cleat_outsole",
+      "cleat_laces",
+      "cleat_studs",
+      "uniform_cuff"
+    ],
+    "triangles": 14628,
+    "sharedAccessors": [
+      32,
+      33,
+      29,
+      30
+    ],
+    "seamVertices": {
+      "skin/uniform_cuff": 70,
+      "skin/uniform_jersey": 79,
+      "socks/uniform_pants": 82,
+      "uniform_cuff/uniform_jersey": 84,
+      "uniform_jersey/uniform_pants": 76
+    },
+    "influences": 4,
+    "weightSumTolerance": 1e-05
+  },
+  "origin": {
+    "author": "Quaternius / Petehub",
+    "license": "CC0-1.0",
+    "source": "https://quaternius.itch.io/universal-base-characters",
+    "licenseFile": "output/ballpark/f2-character-source-v1/LICENSE-Quaternius.txt",
+    "personRevision": 2,
+    "builtAt": "2026-12-14T03:08:10.936Z",
+    "tools": {
+      "node": "v20.20.2",
+      "three": "187"
+    },
+    "embeddedPngPixels": {
+      "T_Hair_1_BaseColor.png": [
+        2048,
+        2048
+      ],
+      "T_Eye_Brown.png": [
+        256,
+        256
+      ],
+      "T_Superhero_Male_Dark.png": [
+        2048,
+        2048
+      ]
+    },
+    "lod": "single mesh tier, embedded original PNGs, no geometry compression",
+    "units": "metres, Y up, local +Z front, origin at ground between feet",
+    "clipCount": 0,
+    "rootMotion": false,
+    "changes": "Fit torso, upper arms and bind landmarks. Relax fingers. Cut shared seams on the posed body. Interpolate skin weights at new vertices. Black masked eyebrows. No replay clips."
+  },
+  "procedural": {
+    "author": "Petehub",
+    "externalLicense": "No separate redistribution grant recorded for project code or team branding. CC0 applies to the source character.",
+    "kitCanvas": [
+      2048,
+      1024
+    ],
+    "boardCanvas": [
+      1024,
+      512
+    ],
+    "sourceDifferenceFromAppearance": [
+      "frontend/components/ballpark/runtime/plaza/personRig.ts"
+    ],
+    "activeRigReference": "park-person-rig-v1"
+  },
+  "anchors": {
+    "units": "metres, local hand frame unless specified",
+    "pitcher": {
+      "sign": "R=1,L=-1",
+      "throwingHand": [
+        "-sign*(0.022+0.037/scale)",
+        0.116,
+        0.027
+      ],
+      "gloveHand": [
+        "sign*0.061",
+        0.124,
+        0.014
+      ],
+      "ballRadius": 0.037,
+      "switchAtReleaseSec": 0
+    },
+    "batter": {
+      "hand_l": [
+        0.035,
+        0.086,
+        0
+      ],
+      "hand_r": [
+        -0.035,
+        0.086,
+        0
+      ],
+      "batAxis": "+Y",
+      "lead": -0.045,
+      "rear": 0.045,
+      "rearFullBunt": 0.309,
+      "sweet": 0.59,
+      "tip": 0.735
+    },
+    "defense": {
+      "hand_l": [
+        0.06,
+        0.135,
+        0.015
+      ],
+      "hand_r": [
+        -0.02,
+        0.08,
+        0.015
+      ]
+    },
+    "shoe": {
+      "relativeTo": "foot_l or foot_r",
+      "selectYBelow": -0.075,
+      "surface": "moundSurface or batter plane y=0"
+    },
+    "parkPalm": {
+      "origin": "middle_01",
+      "offsetAlongPalmNormalTowardThumbWorld": 0.045
+    }
+  },
+  "archive": "output/ballpark/art-baseline-v1/snapshot.zip",
+  "scope": "Art inputs and numerical checks only. Restore into a separate directory. No account data, dependencies, browser, or legacy runtime actor.",
+  "hashPolicy": "SHA256, LF-normalized .ts/.mjs/.py/.md/.json/.vue, raw bytes otherwise",
+  "groups": {
+    "editable": [
+      "output/ballpark/f2-character-source-v1/LICENSE-Quaternius.txt",
+      "output/ballpark/f2-character-source-v1/actor-base-v1.gltf",
+      "output/ballpark/f2-character-source-v1/actor-base-v1.bin",
+      "output/ballpark/f2-character-source-v1/T_Hair_1_BaseColor.png",
+      "output/ballpark/f2-character-source-v1/T_Eye_Brown.png",
+      "output/ballpark/f2-character-source-v1/T_Superhero_Male_Dark.png",
+      "output/ballpark/f2-character-source-v1/README.md"
+    ],
+    "character": [
+      "frontend/assets/ballpark/characters3d/park-person-v1.glb",
+      "frontend/scripts/build-ballpark-person.mjs",
+      "frontend/components/ballpark/runtime/plaza/personRig.ts"
+    ],
+    "clothesAndFace": [
+      "frontend/components/ballpark/runtime/plaza/appearance.ts",
+      "frontend/components/ballpark/runtime/plaza/uniform.ts",
+      "frontend/components/ballpark/runtime/plaza/headwear.ts",
+      "frontend/components/ballpark/runtime/plaza/look.ts",
+      "frontend/config/ballparkUniform.ts",
+      "frontend/config/mlbTeams.ts"
+    ],
+    "movement": [
+      "frontend/components/ballpark/runtime/plaza/locomotion.ts",
+      "frontend/components/ballpark/runtime/plaza/playerMotion.ts",
+      "frontend/components/ballpark/runtime/plaza/playerActions.ts"
+    ],
+    "equipmentAndActors": [
+      "frontend/components/charts/replay3d/parkReplayActors.ts",
+      "frontend/components/charts/replay3d/parkPitcher.ts",
+      "frontend/components/charts/replay3d/parkDefense.ts",
+      "frontend/components/charts/replay3d/pitchDelivery.ts",
+      "frontend/components/charts/replay3d/battingSwing.ts"
+    ],
+    "fieldAndLighting": [
+      "frontend/components/charts/replay3d/buildReplayWorld.ts",
+      "frontend/components/charts/replay3d/stadiumEffects.ts",
+      "frontend/components/charts/replay3d/createReplayScene.ts"
+    ],
+    "timingAndGeometry": [
+      "frontend/components/charts/replay3d/replayContract.ts",
+      "frontend/components/charts/replay3d/diamond.ts",
+      "frontend/components/charts/replay3d/defense.ts",
+      "frontend/components/charts/replay3d/battedFlight.ts"
+    ],
+    "references": [
+      "data/sample/petehub_ballpark_person_v1.json",
+      "data/sample/petehub_ballpark_person_rig_v1.json",
+      "data/sample/petehub_ballpark_appearance_v1.json",
+      "data/sample/petehub_ballpark_locomotion_v1.json",
+      "data/sample/petehub_ballpark_art_baseline_v1.json",
+      "data/sample/petehub_replay_actor_manifest_v1.json",
+      "frontend/assets/ballpark/characters/character-kit-v1.json",
+      "frontend/components/charts/replay3d/createReplayActors.ts",
+      "frontend/components/charts/replay3d/playResult.ts"
+    ],
+    "checks": [
+      "frontend/scripts/check-pitch-delivery.mjs",
+      "frontend/scripts/check-ballpark-person-rig.mjs",
+      "frontend/scripts/check-ballpark-appearance.mjs",
+      "backend/scripts/check_ballpark_art_assets.py"
+    ]
+  },
+  "files": {
+    "output/ballpark/f2-character-source-v1/LICENSE-Quaternius.txt": "0f4beaf0fe360a7732e58bbe3dbf60a2422367fbea60cb9ea4add968f383268e",
+    "output/ballpark/f2-character-source-v1/actor-base-v1.gltf": "74ae2bf09c391eb9edc978e225771c36fe35bc4a6e54579f41830483d3b15f48",
+    "output/ballpark/f2-character-source-v1/actor-base-v1.bin": "e197c85bfcf34255443739312345db9fad6081ccc70fd519692c5e3822b02f0a",
+    "output/ballpark/f2-character-source-v1/T_Hair_1_BaseColor.png": "bc7aa863bd22ab0a995cd838cceb4d3a5186ee54ee2fb0108fad85d20c057e6e",
+    "output/ballpark/f2-character-source-v1/T_Eye_Brown.png": "d08e3356a83211bc6ca21fe3a8e39f4b5c1a3b8f85457fc2c0fb57be09935025",
+    "output/ballpark/f2-character-source-v1/T_Superhero_Male_Dark.png": "df680cbc1967a61e85998bfafb8f7bc0a36dd604bb3266486c4b06b1a184bb45",
+    "output/ballpark/f2-character-source-v1/README.md": "10e79b74b616abdb4de467b69931423c901e6658edaabb9148dbaa471005cc7b",
+    "frontend/assets/ballpark/characters3d/park-person-v1.glb": "1bdc774511884bbe53046b4c0e4ff295fadcb5410f5a093afd1179d607174d21",
+    "frontend/scripts/build-ballpark-person.mjs": "6683f47df4d0729e5148e7fcc0404618a6afc9cd4dd7cedd3b8d915f672f38b4",
+    "frontend/components/ballpark/runtime/plaza/personRig.ts": "3b20ab211c33cf978cc6b99d8f2b76d6f2f8e68f597268c58220d433aebcc36d",
+    "frontend/components/ballpark/runtime/plaza/appearance.ts": "6d2353bdc20b66b1286cb7cea851bcecfe029fb9643e34a4938b88d6180a7795",
+    "frontend/components/ballpark/runtime/plaza/uniform.ts": "b7d3e36ee5684f724be54a2068a6eb92563031787488bbe8581b41a5338089f5",
+    "frontend/components/ballpark/runtime/plaza/headwear.ts": "327889f5f33fa0deed227474705a0414d67e2be762b0b97e54403a0cb7ef0c05",
+    "frontend/components/ballpark/runtime/plaza/look.ts": "31617e22e026280ab707f1bc0e11ef20d2f3d8361cbb9cb6c1f31de832bfd2fc",
+    "frontend/config/ballparkUniform.ts": "2708575bf78044315a1cf667de12229b15f8a703e4268a90827465ec1309fa94",
+    "frontend/config/mlbTeams.ts": "45c09786517566e55f9b925a92e56d90304d55f1cb6ce59df7fc8ac30cabaf52",
+    "frontend/components/ballpark/runtime/plaza/locomotion.ts": "cca7e4c12ae132965bb4fa7a46a2c22047c88bcf38f509ea025d4a7eeb7eee38",
+    "frontend/components/ballpark/runtime/plaza/playerMotion.ts": "0a19946c30b4293f710afef2e3ec06ff10c094b16c8b5e47775eb4e5e27f05e0",
+    "frontend/components/ballpark/runtime/plaza/playerActions.ts": "8a720c776c3228a3cf4f78687af77708aa81fd238c09c4d600e73dfaff36d6e2",
+    "frontend/components/charts/replay3d/parkReplayActors.ts": "a17b35c083574dce0fd45e701e2105e9a8673f091c79eac49c83138ec6f4910b",
+    "frontend/components/charts/replay3d/parkPitcher.ts": "e01190455e35b2207f2db77992fdbf450cf985907f3dd830ba79c74449b6d6af",
+    "frontend/components/charts/replay3d/parkDefense.ts": "14fbf56ce6d0efa008933ebc08665475d53996d0c969441a4a32e1fc49d42e36",
+    "frontend/components/charts/replay3d/pitchDelivery.ts": "7a8b6614d31aecf025e6acc17daa3d94ab51cda69e494b65bdaef93372426461",
+    "frontend/components/charts/replay3d/battingSwing.ts": "5101251dd05f9083948e58562e2329e9ff3e968823f0b497fa3eece25a5d1cf1",
+    "frontend/components/charts/replay3d/buildReplayWorld.ts": "bd4dc63201f251134e20578e374747f327baf53163aa7500c273c49eab946c7c",
+    "frontend/components/charts/replay3d/stadiumEffects.ts": "e8f3e1bc025b34a7ce3a9fc833230f5e2d8d8040c5eb19c03dbfe50ea8ec8dfd",
+    "frontend/components/charts/replay3d/createReplayScene.ts": "ab342685b1eeec5c4f8a88d1b36b733ad443dd5de9ccf0e155118d85f0d35546",
+    "frontend/components/charts/replay3d/replayContract.ts": "eb951ce3363ed31e18aa5f7a1c62ad71ee6737dead8977539624a80b89a5ff9b",
+    "frontend/components/charts/replay3d/diamond.ts": "fa510694f7f261b54128645c9020a83fcfcef052d45e422b2b6dbc2bd6b8565e",
+    "frontend/components/charts/replay3d/defense.ts": "13cfdfb39ad1aa9d25dd3df99a9ee1eb58ffc60025bd7242ce0a556bf221babb",
+    "frontend/components/charts/replay3d/battedFlight.ts": "b999c04b0428d041667dd1c9caa4ca5e11cfd9a4791fa50b0b9a2db64d88be3d",
+    "data/sample/petehub_ballpark_person_v1.json": "6195da0bb94731f0dbb0cc539d9d06b7d002bd3d9e7849409efc4d2b5f9ed828",
+    "data/sample/petehub_ballpark_person_rig_v1.json": "b443f4ebee943882ee788267af3d1e958c057bc4c3b3dc8923c6ddd694e4b134",
+    "data/sample/petehub_ballpark_appearance_v1.json": "d33b96a5688a7de98f270b30e79d551184ee910345c80656a0db3ac3bc5bdfa8",
+    "data/sample/petehub_ballpark_locomotion_v1.json": "55ca7b554a18ed1be70dfba2808202639e291ede362cc670aa332db07be2a8b9",
+    "data/sample/petehub_ballpark_art_baseline_v1.json": "2b42d37752de6def9d881ed0984bd87734b90e21ad3ad27ce19bb12964c6ecca",
+    "data/sample/petehub_replay_actor_manifest_v1.json": "425e6fb5e01011335411943e9540079fbb832e9a9de3222438236c26c1e60b93",
+    "frontend/scripts/check-pitch-delivery.mjs": "4654938d46ce4a164953190af52b7db73e513b9ad59ca362dca82a30dc08e503",
+    "frontend/scripts/check-ballpark-person-rig.mjs": "6ba2b51a4bf5aad012e443881c8df449621c060a1934b443fefcd3235c740bbb",
+    "frontend/scripts/check-ballpark-appearance.mjs": "845a575d3808464a44b28179f485457fd43aef5b6ed4410a0f2c2d64618cca50",
+    "backend/scripts/check_ballpark_art_assets.py": "d8a0daec0583853509a6f9ed7493a6ab00b849dc2f73ccf93405fe7937b2f183",
+    "frontend/assets/ballpark/characters/character-kit-v1.json": "a6f1b4d51e90f4cb4d62131f55cbb19f279ac4732522b565ec40e9921a5fb0ba",
+    "frontend/components/charts/replay3d/createReplayActors.ts": "8ffc9fef5cf011089194e70cc606f0975689f7da252297a5bfb69a56f49d70b8",
+    "frontend/components/charts/replay3d/playResult.ts": "d60913bcaf1360b6b4eb0d455e5d3288ee4a5efaddde4179659725bf021f9bc6"
+  }
+}

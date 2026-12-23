@@ -1,0 +1,282 @@
+{
+  "version": "ballpark-clubhouse-plaza-v1",
+  "world_revision": "ballpark-metric-v1",
+  "date": "2026-12-16",
+  "source_dir": "frontend/components/ballpark/runtime/plaza",
+  "source_sha256_lf": {
+    "buildPlaza": "612364cf8750aded1aeec912a44859d76c896cd64f0d5479e7ecd448249baa3b",
+    "surfaces": "9966fdba1c885756d23155c3f5652d27e301a183528c6c15823afa21a1654d2a",
+    "campusPlan": "b884068745d69deafd0cdc84fe988aad6c81ed1e84a6e5259520b98f26de6475",
+    "campusExterior": "891c0e5f6c935f78c764b6c1524046bc8764810ad18594eb7b602f932a6a3c1b",
+    "campusSound": "a98b4c868be75edef6fa0cf737005e510fe7bb0c0eb702004d9092f657da32d8",
+    "interiorPlan": "7d94734c6900286af546d00c846feaeab48b63da9c7639ccc2d96e75a89b833d",
+    "buildInterior": "f56ddb30660b8277a73e4a9d0ddbe25a30140efd06a85d3e8b88e1e5b1112cbc",
+    "amenities": "8c61b0231399c1b3994832963111b7bee474cb8f352001c36e7934c2eb16ebf5",
+    "parkCrew": "20d86b54f465ca4c09e1552997b769e22847db0f4c5b54d6f167d05f98d794b3",
+    "npcPaths": "bfa916c9b05dfc245269c126c3de7ed2c8a7d5917c246dbe5730147faca7508e",
+    "crewPlan": "f2b42b89d8e1a6cc16ed3c71bc3d9ce3ad30e5048359604ad7500af356a3ea4f",
+    "officeArt": "2b2c2429f0e00519979ccbb45e2c7fd80b60763e72f58c6144f9c5d77c01be19",
+    "buildOffice": "5cb13949ae8fc33e6d428bc64f5bcc459b42b1d839fb94e46b5f06a748f85b3c",
+    "roomDividers": "26cbcb6ac7b26dd2e318666c9c3818232786dcfd04aaff274c2a4cdb97b8275b",
+    "plazaPhysics": "b9fcfd47852f1e9d42c4b2f03de81c89be47951ecb3cc2e703890065c392d29c",
+    "createPlaza": "33e9d7603e6454eec6cc79c8645481331e9c209b6b68a448b0846e7f4afce341",
+    "plazaSession": "71deca755fc49e41ac5b70a1ba3a8331d1d9e8c68f4cb86704b59e19f9fb2814",
+    "plazaWalk": "14dae95f7d79531cea0a9806d0d6bb374750455fb8d8d87b00398c8be7de79e0",
+    "playerMotion": "0a19946c30b4293f710afef2e3ec06ff10c094b16c8b5e47775eb4e5e27f05e0",
+    "locomotion": "cca7e4c12ae132965bb4fa7a46a2c22047c88bcf38f509ea025d4a7eeb7eee38",
+    "personRig": "3b20ab211c33cf978cc6b99d8f2b76d6f2f8e68f597268c58220d433aebcc36d",
+    "playerActions": "8a720c776c3228a3cf4f78687af77708aa81fd238c09c4d600e73dfaff36d6e2",
+    "courtyard": "c66d3737a2c513a38bf2ce101c514dc32ef5c2b33f414a05cf32b5fec64a5de0",
+    "courtProps": "c47f99433ca4abf727f7de101b4430e2b8fe7fe18324bf2c1957cd349c237067",
+    "furniture": "e75056fcc0fbc910affd2fdac608893f7f938ceb7a282a4d75924d7fc44995a2",
+    "clubRadio": "021b0857b68f908ccdb8fe952004f532b97080621418e736859bcc2444d0589b"
+  },
+  "provenance": "Petehub 原創程序幾何、材質、裝置內建字型及合成環境音。主場沿用 ballparkUniform 球隊配色及 mlbTeams 名稱。無外部圖檔、音檔或模型。",
+  "anchor": "campus.doors.clubhouse.center = plaza local [0, 0, 1] m",
+  "scope": "D1–D7 室外園區，64 × 48 公尺，七座設施、戶外練習區與中央廣場。E1–E6 六間室內場景。 I1–I2 休息室附屬庭院與虛構玩家動作。J1–J3 休息室音響。K1 共用素材庫。",
+  "seeds": {
+    "layout": 814,
+    "materials": 410,
+    "ambience": 421
+  },
+  "runtime": "Three.js 0.187.0 (MIT), instancing and local canvas textures. No skeleton, mesh LOD or external exports. Shadow sizes 0/1024/2048, night point lights 0/1/3.",
+  "check": "node frontend/scripts/check-ballpark-3d-contract.mjs",
+  "environment": {
+    "revision": "campus-exterior-v1",
+    "units": "m",
+    "home_flag_px": [
+      256,
+      384
+    ],
+    "home_board_px": [
+      1024,
+      192
+    ],
+    "waymark_px": [
+      512,
+      128
+    ],
+    "ambient_audio": "Web Audio API, optional mono 22050 Hz, 12 s generated loop, muted by default"
+  },
+  "interiors": {
+    "revision": "ballpark-interior-v1",
+    "rooms": [
+      "clubhouse",
+      "team-office",
+      "pitcher-mound",
+      "batting-cages",
+      "training-lab",
+      "video-game-room",
+      "clubhouse-smoking-area"
+    ],
+    "dimensions_m": [
+      24,
+      5.7,
+      20
+    ],
+    "anchor": "A3 local origin, Y-up, -Z forward. The walk frame reverses both horizontal axes.",
+    "materials": "Procedural instanced geometry, 512 × 128 labels, 128 × 128 floor marker and fence, 32 runtime locker plates. No imported assets or new skeleton.",
+    "load": "One interior per walk. Dispose room meshes, textures and physics on exit. Active roster names and jersey numbers are not baked into the asset.",
+    "office": {
+      "height_m": 3.65,
+      "doors": 4,
+      "staff": [
+        "總教練",
+        "總管"
+      ],
+      "art": "原創球場版畫與示意圖，無即時數據"
+    },
+    "courtyard": {
+      "width_m": 16,
+      "depth_m": 16,
+      "open_sky": true,
+      "return": "clubhouse/smoking-door",
+      "action_keys": [
+        "drink",
+        "smoke",
+        "extinguish",
+        "lean"
+      ]
+    }
+  },
+  "crowd": {
+    "rig": "park-person-v1",
+    "campus": 4,
+    "interior": 3,
+    "per_room": {
+      "team-office": 2,
+      "batting-cages": 2,
+      "clubhouse-smoking-area": 0
+    },
+    "owner": "E7–E9 / H0.4",
+    "description": "虛構園區隊員共用一份獨立幾何，骨架各自控制。球員名單只用於 Nuxt 資料卡。"
+  },
+  "player_motion": "data/sample/petehub_ballpark_locomotion_v1.json",
+  "interactions": {
+    "slices": "G1, H1–H5, I1–I2, J1–J3, K1",
+    "player_seats": {
+      "campus": 8,
+      "clubhouse": 12,
+      "video-game-room": 6,
+      "team-office": 7,
+      "clubhouse-smoking-area": 2
+    },
+    "shutters": 32,
+    "drawers": 2,
+    "prop": "Clubhouse baseball and transient courtyard hand props. No shared instances between rooms.",
+    "persistence": "session only, no scene objects in user saves"
+  },
+  "art": {
+    "version": 1,
+    "author": "Petehub",
+    "source": "frontend/components/ballpark/runtime/plaza/furniture.ts",
+    "license": "Petehub project original, no third-party assets",
+    "date": "2026-12-16",
+    "runtime": "Three.js 0.187.0, procedural instances, no separate binary or compression",
+    "origin": "Floor centre, m, +Y up. feet = NPC or player approach. Mirror X for opposite bank. Local face sign in front.",
+    "quality": "Full or simplified parts at room creation. Same solid, seat and hand coordinates. No new meshes downloaded.",
+    "changes": "Extracted existing office desk, bullpen catcher rack and outdoor bench. Reused bench in courtyard.",
+    "objects": {
+      "bench": {
+        "id": "park-bench-v1",
+        "size": [
+          0.55,
+          0.94,
+          2.35
+        ],
+        "solid": [
+          0.55,
+          0.92,
+          2.35
+        ],
+        "front": "-X",
+        "seat": [
+          -0.25,
+          0.487,
+          0
+        ],
+        "hand": [
+          -0.22,
+          0.487,
+          0.27
+        ],
+        "feet": [
+          -0.73,
+          0,
+          0
+        ],
+        "finishes": [
+          "oak",
+          "steel"
+        ]
+      },
+      "desk": {
+        "id": "office-desk-v1",
+        "size": [
+          3.18,
+          0.825,
+          1.054
+        ],
+        "solid": [
+          3.04,
+          0.818,
+          0.95
+        ],
+        "front": "+Z",
+        "seat": [
+          0,
+          0.51,
+          -1.44
+        ],
+        "hand": [
+          0,
+          0.825,
+          -0.34
+        ],
+        "feet": [
+          0,
+          0,
+          -0.94
+        ],
+        "finishes": [
+          "oak",
+          "steel",
+          "leather",
+          "fabric"
+        ]
+      },
+      "rack": {
+        "id": "catcher-rack-v1",
+        "size": [
+          1.24,
+          2.58,
+          5.18
+        ],
+        "solid": [
+          0.85,
+          2.58,
+          5.18
+        ],
+        "front": "-X",
+        "seat": null,
+        "hand": [
+          -0.64,
+          1.34,
+          0
+        ],
+        "feet": [
+          -1.24,
+          0,
+          0
+        ],
+        "finishes": [
+          "steel",
+          "oak",
+          "leather",
+          "fabric"
+        ]
+      }
+    },
+    "materials": {
+      "oak": {
+        "color": "#926748",
+        "roughness": 0.68,
+        "metalness": 0
+      },
+      "steel": {
+        "color": "#243536",
+        "roughness": 0.63,
+        "metalness": 0.52
+      },
+      "glass": {
+        "color": "#91afba",
+        "roughness": 0.21,
+        "metalness": 0.18
+      },
+      "fabric": {
+        "color": "#244d4e",
+        "roughness": 0.94,
+        "metalness": 0
+      },
+      "leather": {
+        "color": "#895137",
+        "roughness": 0.56,
+        "metalness": 0
+      }
+    },
+    "signage": {
+      "width": 512,
+      "height": 128,
+      "lettering": "#fff7e6",
+      "trim": "#f1b954",
+      "marker": "#ffd477"
+    }
+  },
+  "radio": {
+    "source": "clubRadio.ts",
+    "author": "Petehub",
+    "license": "Original synthesized scores, no recordings or samples",
+    "audio": "22050 Hz mono, 16 bars per track",
+    "external_playback": false
+  }
+}

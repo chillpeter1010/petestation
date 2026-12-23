@@ -19,7 +19,7 @@
       </header>
       <label class="search-box"><Search :size="18" aria-hidden="true" /><input v-model.trim="query" type="search" placeholder="Search hitter or team" /></label>
       <div class="results">
-        <NuxtLink v-for="batter in visibleBatters" :key="batter.value" :to="playerLink(batter)"><span><strong>{{ batter.name }}</strong><small>{{ batter.team }}</small></span><span>{{ batter.plate_appearances }} PA</span></NuxtLink>
+        <a v-for="batter in visibleBatters" :key="batter.value" :href="playerLink(batter)"><span><strong>{{ batter.name }}</strong><small>{{ batter.team }}</small></span><span>{{ batter.plate_appearances }} PA</span></a>
         <p v-if="!visibleBatters.length">No matching hitters.</p>
       </div>
     </section>
@@ -49,12 +49,12 @@ const visibleBatters = computed(() => {
   const needle = query.value.toLowerCase()
   return batters.value.filter(row => (team.value === 'All' || row.team === team.value) && (!needle || `${row.name} ${row.team}`.toLowerCase().includes(needle))).slice(0, 8)
 })
-function playerLink(batter: BatterOption) { return { path: '/batter-personal', query: { year, team: batter.team, batter_id: batter.value } } }
+function playerLink(batter: BatterOption) { return router.resolve({ path: '/batter-personal', query: { year, team: batter.team, batter_id: batter.value } }).href }
 const router = useRouter()
 watch(team, () => { selectedBatterId.value = '' })
 function openSelectedBatter() {
   const batter = teamBatters.value.find(row => String(row.value) === selectedBatterId.value)
-  if (batter) router.push(playerLink(batter))
+  if (batter) window.location.assign(playerLink(batter))
 }
 </script>
 

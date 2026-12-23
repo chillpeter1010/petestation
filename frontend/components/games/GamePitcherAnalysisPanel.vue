@@ -1,5 +1,5 @@
 <template>
-  <PitchReplayPanel v-if="mode === 'replay'" title="In game" :year="year" :game-pk="gamePk" :pitcher-id="pitcherId" :pitcher-name="pitcherName" @select-pitch="emit('select-pitch', $event)" />
+  <PitchReplayPanel v-if="mode === 'replay'" title="In game" :year="year" :game-pk="gamePk" :pitcher-id="pitcherId" :pitcher-name="pitcherName" />
   <section v-else class="game-analysis" :aria-label="`${pitcherName} ${mode} analysis`">
     <header class="analysis-header">
       <div>

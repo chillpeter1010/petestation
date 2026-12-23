@@ -1,0 +1,30 @@
+{
+  "id": "park-preview-kit-v1",
+  "generated_at": "2026-12-15T07:38:04.009Z",
+  "three": "187",
+  "base": "frontend/assets/ballpark/characters3d/park-person-v1.glb",
+  "sha256": "1bdc774511884bbe53046b4c0e4ff295fadcb5410f5a093afd1179d607174d21",
+  "geometry": "Original procedural DaPeter hat, hair, clothing inputs and vertex deformations over B1/B2",
+  "author": "Petehub",
+  "inherited_license": "CC0-1.0",
+  "source_url": "https://quaternius.itch.io/universal-base-characters",
+  "base_manifest": "data/sample/petehub_ballpark_person_v1.json",
+  "skeleton": "park-person-rig-v1",
+  "units": "metres, local +Z front. Headwear anchored at Head in B1 standing pose.",
+  "export": "Runtime Three.js geometry, single tier. One 2048 x 1024 sRGB jersey atlas. No additional external images, fonts or animation clips.",
+  "sources_sha256_lf": {
+    "frontend/components/ballpark/runtime/plaza/appearance.ts": "6d2353bdc20b66b1286cb7cea851bcecfe029fb9643e34a4938b88d6180a7795",
+    "frontend/components/ballpark/runtime/plaza/uniform.ts": "b7d3e36ee5684f724be54a2068a6eb92563031787488bbe8581b41a5338089f5",
+    "frontend/components/ballpark/runtime/plaza/headwear.ts": "327889f5f33fa0deed227474705a0414d67e2be762b0b97e54403a0cb7ef0c05",
+    "frontend/components/ballpark/runtime/plaza/look.ts": "31617e22e026280ab707f1bc0e11ef20d2f3d8361cbb9cb6c1f31de832bfd2fc",
+    "frontend/components/ballpark/runtime/plaza/personRig.ts": "a56cf5911107996f149ffdf56d8b5af5d523f7d6792db9089b769fb92e1cc348",
+    "frontend/config/ballparkUniform.ts": "2708575bf78044315a1cf667de12229b15f8a703e4268a90827465ec1309fa94",
+    "frontend/config/mlbTeams.ts": "45c09786517566e55f9b925a92e56d90304d55f1cb6ce59df7fc8ac30cabaf52"
+  },
+  "numeric_checks": {
+    "team_color_pairs": 30,
+    "hair_cap": 14,
+    "body_face_pose": 125
+  },
+  "scope": "No image decoding, canvas text, shader compilation, visual or performance validation."
+}

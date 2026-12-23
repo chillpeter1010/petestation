@@ -1,6 +1,6 @@
 <template>
   <section class="batter-heatmap" aria-label="Batter Personal pitch-location heatmap">
-    <header><strong>Batter heatmap · <NuxtLink :to="{path:'/batter-personal',query:{year,batter_id:batterId,tab:'discipline'}}">{{ batterName || 'Batter' }}</NuxtLink></strong><div class="header-actions"><slot name="header-actions" /><label><input v-model="enabled" type="checkbox"> Show heatmap</label></div></header>
+    <header><strong>Batter heatmap · <BallparkToolLink :to="{path:'/batter-personal',query:{year,batter_id:batterId,tab:'discipline'}}">{{ batterName || 'Batter' }}</BallparkToolLink></strong><div class="header-actions"><slot name="header-actions" /><label><input v-model="enabled" type="checkbox"> Show heatmap</label></div></header>
     <div class="heatmap-controls">
       <label>Pitcher hand<select v-model="hand"><option value="All">All hands</option><option value="R">vs RHP</option><option value="L">vs LHP</option></select></label>
       <label>Heatmap<select v-model="metric"><option value="choice">Swing%</option><option value="density">Pitch density</option><option value="bat-speed">Bat speed</option></select></label>
@@ -23,20 +23,22 @@ import { createBatterHeatmapCache, heatmapRequestKey, type HeatmapRequest } from
 
 const props=defineProps<{year:number;batterId:number;batterName?:string;pitcherId:number;pitcherHand:string;prefetchBatterId?:number;contextMode?:boolean;contextKey?:string;stand?:string;count?:string;zoneBottom:number;zoneTop:number}>()
 const emit=defineEmits<{overlay:[value:BatterHeatmapOverlay|null]}>()
-const api=useApi(),enabled=ref(true),hand=ref<'All'|'L'|'R'>('All'),metric=ref<PitchHeatMode>('choice'),blend=ref(1)
+const api=useApi(),enabled=ref(false),hand=ref<'All'|'L'|'R'>('All'),metric=ref<PitchHeatMode>('choice'),blend=ref(1)
 const data=shallowRef<AnalysisResponse|null>(null),dataKey=ref(''),loading=ref(false),error=ref(false)
 const cache=createBatterHeatmapCache<AnalysisResponse>(undefined,()=>120_000)
 const request=computed<HeatmapRequest>(()=>({year:props.year,batterId:props.batterId,pitcherHand:'All'}))
 let version=0
 watch(()=>props.pitcherHand,()=>{hand.value=props.pitcherHand==='L'||props.pitcherHand==='R'?props.pitcherHand:'All'},{immediate:true})
-const fetcher=(p:HeatmapRequest)=>api.batterPersonalDiscipline({year:p.year,batterId:p.batterId})
+let current:AbortController|undefined, ahead:AbortController|undefined
+const fetcher=(p:HeatmapRequest,signal:AbortSignal)=>api.batterPersonalDiscipline({year:p.year,batterId:p.batterId},signal)
 async function load(force=false){
+  current?.abort();current=new AbortController()
   const token=++version;error.value=false;loading.value=false
   if(!enabled.value||!props.batterId){data.value=null;return}
   const p=request.value,key=heatmapRequestKey(p),cached=force?undefined:cache.peek(p)
   if(cached){data.value=cached;dataKey.value=key;return}
   data.value=null;loading.value=true
-  try{const result=await cache.load(p,fetcher,force);if(token===version){data.value=result;dataKey.value=key}}
+  try{const result=await cache.load(p,fetcher,force,current.signal);if(token===version){data.value=result;dataKey.value=key}}
   catch{if(token===version)error.value=true}
   finally{if(token===version)loading.value=false}
 }
@@ -51,17 +53,17 @@ const points=computed(()=>{
 })
 // Identical compact Personal domain, bandwidth, palette and blend semantics.
 const cells=computed(()=>buildPitchHeatmap(points.value.map(row=>({x:-Number(row.plate_x),z:Number(row.plate_z),swung:Boolean(row.is_swing),batSpeed:row.bat_speed==null?null:Number(row.bat_speed)})),{blend:blend.value,mode:metric.value,xDomain:[-2.2,2.2],zDomain:[0,4.8]}))
-const bands=computed(()=>pitchHeatmapReplayBands(cells.value,props.zoneBottom,props.zoneTop))
+const bands=computed(()=>points.value.length<8?[]:pitchHeatmapReplayBands(cells.value,props.zoneBottom,props.zoneTop))
 watch(()=>[bands.value,enabled.value,props.year,props.batterId,props.pitcherId,props.pitcherHand,props.contextMode,props.contextKey],()=>emit('overlay',enabled.value?{bands:bands.value,metric:metric.value,context:`${props.year}:${props.batterId}:${props.pitcherId}:${props.pitcherHand}${props.contextMode?':'+props.contextKey:''}`} :null),{immediate:true})
 let prefetchTimer:ReturnType<typeof setTimeout>|undefined
-watch(()=>[props.prefetchBatterId,props.year,enabled.value],()=>{
-  clearTimeout(prefetchTimer)
+watch(()=>[props.prefetchBatterId,props.year,props.batterId,enabled.value],()=>{
+  clearTimeout(prefetchTimer);ahead?.abort()
   if(enabled.value&&props.prefetchBatterId&&props.prefetchBatterId!==props.batterId){
     const p:HeatmapRequest={year:props.year,batterId:props.prefetchBatterId,pitcherHand:'All'}
-    prefetchTimer=setTimeout(()=>{void cache.load(p,fetcher).catch(()=>{})},150)
+    prefetchTimer=setTimeout(()=>{ahead=new AbortController();void cache.load(p,fetcher,false,ahead.signal).catch(()=>{})},150)
   }
 },{immediate:true})
-onBeforeUnmount(()=>{version++;clearTimeout(prefetchTimer);emit('overlay',null)})
+onBeforeUnmount(()=>{version++;current?.abort();ahead?.abort();clearTimeout(prefetchTimer);emit('overlay',null)})
 </script>
 
 <style scoped>

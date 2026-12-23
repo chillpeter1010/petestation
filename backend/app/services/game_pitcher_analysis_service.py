@@ -211,6 +211,44 @@ def build_pitch_trajectory(row: pd.Series) -> dict[str, Any]:
     }
 
 
+def attach_replay_spray(rows: list[dict[str, Any]], year: int) -> None:
+    """Join local full_spray snapshots to in-play events, never to nearby pitches."""
+    from app.services.ballpark_refresh_service import read_player_source
+    from app.services.batter_spray_service import verified_official_point
+
+    by_batter: dict[int, list[dict[str, Any]]] = {}
+    for row in rows:
+        if row.get("description") not in {"hit_into_play", "hit_into_play_no_out", "hit_into_play_score"}:
+            continue
+        row["spray_state"] = "missing_identity"
+        if row.get("play_id") and row.get("batter"):
+            by_batter.setdefault(int(row["batter"]), []).append(row)
+
+    for batter, plays in by_batter.items():
+        try:
+            source = read_player_source(batter)
+            points = {}
+            if source:
+                if int(source["player_id"]) != batter:
+                    raise ValueError("Wrong spray snapshot")
+                for point in source["rows"]:
+                    if int(point["year"]) == year:
+                        key = point["play_id"]
+                        points[key] = point if key not in points else None
+        except (OSError, TypeError, ValueError, KeyError, OverflowError):
+            for row in plays:
+                row["spray_state"] = "snapshot_unavailable"
+            continue
+        for row in plays:
+            try:
+                xy, reason = verified_official_point(row, points.get(row["play_id"]))
+            except (TypeError, ValueError, OverflowError):
+                xy, reason = None, "invalid_point"
+            row["spray_state"] = reason or "official_feet"
+            if xy is not None:
+                row["spray_x_ft"], row["spray_y_ft"] = xy
+
+
 def build_game_pitch_replay_response(
     pitch_df: pd.DataFrame,
     *,
@@ -251,10 +289,16 @@ def build_game_pitch_replay_response(
 
     scalar_columns = [
         "game_date", "game_pk", "pitcher", "batter", "pitcher_name", "batter_name", "at_bat_number", "pitch_number", "pitch_uid",
-        "pitch_name", "pitch_type", "description", "events", "stand", "p_throws", "balls", "strikes",
+        "pitch_name", "pitch_type", "description", "events", "des", "stand", "p_throws", "balls", "strikes",
+        "attack_angle", "attack_direction", "swing_path_tilt",
+        "launch_speed", "launch_angle", "hit_distance_sc", "hc_x", "hc_y",
         "bb_type", "fielder_2", "catcher_name", "release_speed", "release_extension", "release_pos_x",
         "release_pos_y", "release_pos_z", "plate_x", "plate_z", "sz_top", "sz_bot", "play_id", "video_url",
         "pitch_result_group", "in_play_result_group", "pa_result_group", "arm_angle", "home_team", "away_team", "inning_topbot",
+        "inning", "outs_when_up", "home_score", "away_score",
+        "post_home_score", "post_away_score", "on_1b", "on_2b", "on_3b",
+        "if_fielding_alignment", "of_fielding_alignment",
+        *(f"fielder_{pos}" for pos in range(3, 10)),
         "pitch_stuff_plus", "location_plus_pitch", "stamina_plus_trait", "stamina_expected_retention_delta", "stamina_expected_stuff_plus",
     ]
     rows: list[dict[str, Any]] = []
@@ -267,6 +311,10 @@ def build_game_pitch_replay_response(
             replay_row["batter_bio"] = player_bios.get(int(batter_id)) if pd.notna(batter_id) else None
         rows.append(replay_row)
 
+    from app.services.replay_context import attach_replay_context
+    from app.services.replay_venue import replay_venue
+    attach_replay_context(rows, year, game_pk, settings.data_dir)
+    attach_replay_spray(rows, year)
     statuses = pd.Series([row["trajectory_status"] for row in rows], dtype="object")
     pitch_names = sorted({str(value) for value in working["pitch_name"].dropna() if str(value).strip()})
     stands = sorted({str(value).upper() for value in working.get("stand", pd.Series(dtype="object")).dropna() if str(value).upper() in {"L", "R"}})
@@ -297,6 +345,7 @@ def build_game_pitch_replay_response(
         ],
         charts={
             "pitch_replay": rows,
+            "replay_venue": replay_venue(year, game_pk),
             "filter_options": {
                 "pitch_names": pitch_names,
                 "catchers": build_catcher_options(working, year=year),

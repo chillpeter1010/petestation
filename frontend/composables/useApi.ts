@@ -1,3 +1,4 @@
+import { createReplayRequests } from '~/utils/replayRequests'
 import type { ResearchDataset } from '~/types/researchWorkbench'
 import type { BatterReport, BatterReportOptions, BatterReportQuery } from '~/types/batterReport'
 import type { PitcherScoutReport, ScoutPeriod, ScoutRole } from '~/types/pitcherScout'
@@ -63,6 +64,7 @@ import type {
   StuffCalculatorResponse
 } from '~/types/api'
 
+const replayRequests = createReplayRequests<string, AnalysisResponse>(key => key, 24, () => 300_000)
 const gameAnalysisRequests = new Map<string, { expiresAt: number; request: Promise<unknown> }>()
 
 function cachedGameAnalysis<T>(key: string, requestFactory: () => Promise<T>): Promise<T> {
@@ -85,6 +87,7 @@ function cachedGameAnalysis<T>(key: string, requestFactory: () => Promise<T>): P
 export function useApi() {
   const config = useRuntimeConfig()
   const apiBase = config.public.apiBase
+  const account = useState<{id:number} | null>('auth-user', () => null)
   const forwardedHeaders = import.meta.server ? useRequestHeaders(['cookie']) : undefined
   const $fetch = globalThis.$fetch.create({ credentials: 'include', headers: forwardedHeaders })
 
@@ -207,10 +210,11 @@ export function useApi() {
         query: { year, _ts: Date.now() },
         cache: 'no-store'
       }),
-    homeRecommendations: (year = 2026) =>
-      $fetch<HomeRecommendationsResponse>(`${apiBase}/home/recommendations`, { query: { year } }),
-    homeVideoSearch: (params: { year: number; query: string; limit?: number }) =>
+    homeRecommendations: (year = 2026, signal?: AbortSignal) =>
+      $fetch<HomeRecommendationsResponse>(`${apiBase}/home/recommendations`, { query: { year }, signal }),
+    homeVideoSearch: (params: { year: number; query: string; limit?: number }, signal?: AbortSignal) =>
       $fetch<HomeRecommendationsResponse>(`${apiBase}/home/videos/search`, {
+        signal,
         query: { year: params.year, q: params.query, limit: params.limit || 12 }
       }),
     teamDashboard: (params: { year: number; teamId: string }) =>
@@ -243,9 +247,9 @@ export function useApi() {
       $fetch<TeamPitchVideoResponse>(`${apiBase}/teams/${params.teamId}/starter-pitch-videos`, {
         query: { year: params.year, pitcher_id: params.pitcherId, game_pk: params.gamePk }
       }),
-    teamDirectVideo: (playId: string) =>
+    teamDirectVideo: (playId: string, signal?: AbortSignal) =>
       $fetch<{ play_id: string; video_url: string | null; direct_video_url: string | null; title: string | null }>(`${apiBase}/teams/media/video-direct`, {
-        query: { play_id: playId }
+        signal, query: { play_id: playId }
       }),
     pitchers: (params: { year: number; role: string }) =>
       $fetch<PitcherOption[]>(`${apiBase}/pitchers`, {
@@ -339,9 +343,9 @@ export function useApi() {
         },
         cache: 'no-store'
       }),
-    pitchScout: (p: import('~/utils/pitchScout').ScoutRequest) =>
+    pitchScout: (p: import('~/utils/pitchScout').ScoutRequest, signal?: AbortSignal) =>
       $fetch<import('~/utils/pitchScout').ScoutResponse>(`${apiBase}/batters/personal/pitch-scout`, {
-        query:{year:p.year,batter_id:p.batterId,pitcher_hand:p.pitcherHand,stand:p.stand,before_date:p.beforeDate,balls:p.balls,strikes:p.strikes,previous_type:p.previousType,previous_result:p.previousResult}
+        signal, query:{year:p.year,batter_id:p.batterId,pitcher_hand:p.pitcherHand,stand:p.stand,before_date:p.beforeDate,balls:p.balls,strikes:p.strikes,previous_type:p.previousType,previous_result:p.previousResult}
       }),
     batterZoneRates: (params: { year: number; batterId: number; pitcherHand: 'All' | 'L' | 'R' }) =>
       $fetch<BatterZoneRatesResponse>(`${apiBase}/batters/personal/zone-rates`, {
@@ -371,9 +375,9 @@ export function useApi() {
       battedBall?: string
       startDate?: string
       endDate?: string
-    }) =>
+    }, signal?: AbortSignal) =>
       $fetch<AnalysisResponse>(`${apiBase}/batters/personal/discipline`, {
-        query: {
+        signal, query: {
           year: params.year,
           batter_id: params.batterId,
           stand: params.stand || 'All',
@@ -388,6 +392,8 @@ export function useApi() {
         },
         cache: 'no-store'
       }),
+    catcherAbs: (year: number, signal: AbortSignal) =>
+      $fetch<import('~/utils/catcherAbs').AbsSeason>(`${apiBase}/catchers/abs`, { query: { year }, signal }),
     catcherOptions: (year: number) =>
       $fetch<OptionItem[]>(`${apiBase}/catchers/options`, { query: { year } }),
     catcherDescriptiveLeaderboard: (params: { year: number; minimumOuts?: number }) =>
@@ -462,9 +468,9 @@ export function useApi() {
         query: { year: params.year, pitcher_id: params.pitcherId, limit: params.limit || 250, _ts: Date.now() },
         cache: 'no-store'
       }),
-    personalOutings: (params: { year: number; pitcherId: number }) =>
+    personalOutings: (params: { year: number; pitcherId: number }, signal?: AbortSignal) =>
       $fetch<AnalysisResponse>(`${apiBase}/personal/outings`, {
-        query: { year: params.year, pitcher_id: params.pitcherId, _ts: Date.now() },
+        signal, query: { year: params.year, pitcher_id: params.pitcherId, _ts: Date.now() },
         cache: 'no-store'
       }),
     personalOutingReport: (params: { year: number; pitcherId: number; gamePk: number }) =>
@@ -496,9 +502,9 @@ export function useApi() {
         query: { year: params.year, pitcher_id: params.pitcherId, stand: params.stand, count: params.count, pitch: params.pitch, catcher: params.catcher, _ts: Date.now() },
         cache: 'no-store'
       }),
-    personalSequence: (params: { year: number; pitcherId: number; startDate?: string; endDate?: string; currentPitch?: string; stand?: string; count?: string; pitch?: string; pitchResult?: string; catcher?: string; conditionCount?: string; conditionPitch?: string; detailCount?: string; followupPitch?: string; previousPitch?:string }) =>
+    personalSequence: (params: { year: number; pitcherId: number; startDate?: string; endDate?: string; currentPitch?: string; stand?: string; count?: string; pitch?: string; pitchResult?: string; catcher?: string; conditionCount?: string; conditionPitch?: string; detailCount?: string; followupPitch?: string; previousPitch?:string }, signal?: AbortSignal) =>
       $fetch<AnalysisResponse>(`${apiBase}/personal/sequence`, {
-        query: {
+        signal, query: {
           year: params.year,
           pitcher_id: params.pitcherId,
           start_date: params.startDate || undefined,
@@ -832,18 +838,18 @@ export function useApi() {
           pitch_number: params.pitchNumber
         }
       }),
-    gamesList: (params: { year: number; date?: string; team?: string; limit?: number }) =>
+    gamesList: (params: { year: number; date?: string; team?: string; limit?: number }, signal?:AbortSignal) =>
       $fetch<Record<string, unknown>>(`${apiBase}/games`, {
-        query: {
+        signal, query: {
           year: params.year,
           date: params.date || undefined,
           team: params.team || undefined,
           limit: params.limit || 100
         }
       }),
-    gamePitching: (params: { year: number; gamePk: number }) =>
+    gamePitching: (params: { year: number; gamePk: number }, signal?:AbortSignal) =>
       $fetch<Record<string, unknown>>(`${apiBase}/games/${params.gamePk}`, {
-        query: { year: params.year }
+        signal, query: { year: params.year }
       }),
     gamePitcherLocation: (params: { year: number; gamePk: number; pitcherId: number; stand?: string; count?: string; pitch?: string; pitchResult?: string; inPlayResult?: string; paResult?: string; catcher?: string }) => {
       const key = `location:${JSON.stringify(params)}`
@@ -884,14 +890,26 @@ export function useApi() {
         query: { year: params.year }
       }))
     },
-    gamePitcherReplay: (params: { year: number; gamePk: number; pitcherId: number }) => {
-      const key = `replay:${JSON.stringify(params)}`
-      return cachedGameAnalysis(key, () => $fetch<AnalysisResponse>(`${apiBase}/games/${params.gamePk}/pitchers/${params.pitcherId}/replay`, {
-        query: { year: params.year }
-      }))
+    gamePitcherReplay: (params: { year: number; gamePk: number; pitcherId: number }, signal?: AbortSignal, force = false) => {
+      const contract = 'pitch_trajectory_statcast_v1'
+      const key = JSON.stringify([apiBase, account.value?.id, contract, params.year, params.gamePk, params.pitcherId])
+      const request = async (_key: string, sourceSignal?: AbortSignal) => {
+        const response = await $fetch<AnalysisResponse>(`${apiBase}/games/${params.gamePk}/pitchers/${params.pitcherId}/replay`, {
+          signal: sourceSignal, query: { year: params.year }
+        })
+        const scope = response.charts.game_scope as {game_pk?:number;pitcher_id?:number} | undefined
+        const rows = response.charts.pitch_replay as Record<string,unknown>[]
+        if (response.charts.contract_version !== contract || Number(response.meta.year) !== params.year ||
+            scope?.game_pk !== params.gamePk || scope?.pitcher_id !== params.pitcherId || !Array.isArray(rows) ||
+            rows.some(row => Number(row.game_pk) !== params.gamePk || Number(row.pitcher) !== params.pitcherId)) {
+          throw new Error('回放資料與指定場次、投手或版本不符，請重試。')
+        }
+        return response
+      }
+      return import.meta.server ? request(key, signal) : replayRequests.load(key, request, force, signal)
     },
-    inGameCountContext: (params:{year:number;pitcherId:number;batterId:number;batterSide:'L'|'R'|'unknown';pitcherHand:'L'|'R'|'unknown';balls:number;strikes:number}) =>
-      $fetch<import('~/types/api').InGameCountContext>(`${apiBase}/games/matchup-context`,{query:{year:params.year,pitcher_id:params.pitcherId,batter_id:params.batterId,batter_side:params.batterSide,pitcher_hand:params.pitcherHand,balls:params.balls,strikes:params.strikes}}),
+    inGameCountContext: (params:{year:number;pitcherId:number;batterId:number;batterSide:'L'|'R'|'unknown';pitcherHand:'L'|'R'|'unknown';balls:number;strikes:number}, signal?: AbortSignal) =>
+      $fetch<import('~/types/api').InGameCountContext>(`${apiBase}/games/matchup-context`,{signal, query:{year:params.year,pitcher_id:params.pitcherId,batter_id:params.batterId,batter_side:params.batterSide,pitcher_hand:params.pitcherHand,balls:params.balls,strikes:params.strikes}}),
     gamePitcherTags: (params: { year: number; gamePk: number; pitcherId: number; role: 'SP' | 'RP' | string }) => {
       const key = `tags:${JSON.stringify(params)}`
       return cachedGameAnalysis(key, () => $fetch<Record<string, unknown>>(`${apiBase}/games/${params.gamePk}/pitchers/${params.pitcherId}/tags`, {

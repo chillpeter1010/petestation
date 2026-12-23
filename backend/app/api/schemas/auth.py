@@ -3,7 +3,7 @@ from typing import Literal
 from pydantic import BaseModel, Field, field_validator
 
 from app.core.mlb_teams import MLB_TEAM_ID_TO_CODE
-from app.core.ballpark_avatar import BallparkAvatarV1
+from app.core.ballpark_avatar import BallparkAvatarV1, BallparkLookV1
 
 
 class AuthUser(BaseModel):
@@ -18,10 +18,19 @@ class AuthUser(BaseModel):
     avatar_setup_status: Literal["pending", "default"] = "pending"
     avatar: BallparkAvatarV1 = Field(default_factory=BallparkAvatarV1)
     avatar_recovery_needed: bool = False
+    avatar_3d: BallparkLookV1 | None = None
+    avatar_3d_recovery_needed: bool = False
 
 
 class AvatarUpdateRequest(BaseModel):
+    model_config = {"extra": "forbid"}
     avatar: BallparkAvatarV1
+
+
+class LookUpdateRequest(BaseModel):
+    model_config = {"extra": "forbid"}
+    account_id: int = Field(strict=True, gt=0)
+    avatar_3d: BallparkLookV1
 
 
 class LoginRequest(BaseModel):

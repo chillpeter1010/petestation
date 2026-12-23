@@ -1,12 +1,34 @@
 from pathlib import Path
 
 import pytest
-from fastapi import Request, Response
-from pydantic import ValidationError
+from fastapi import HTTPException, Request, Response
+from pydantic import TypeAdapter, ValidationError
 
 import app.api.routes.auth as auth_routes
-from app.api.schemas.auth import LoginRequest, RegisterRequest, UserProfileRequest
+from app.api.schemas.auth import AvatarUpdateRequest, LoginRequest, LookUpdateRequest, RegisterRequest, UserProfileRequest
 from app.services.auth_service import AuthStore
+
+
+def test_wardrobe_contract_and_stale_account(tmp_path: Path, monkeypatch) -> None:
+    store = AuthStore(tmp_path / "wardrobe.sqlite3")
+    monkeypatch.setattr(auth_routes, "get_auth_store", lambda: store)
+    user = store.create_user("data_contract", "a-secure-password")
+    contract = TypeAdapter(AvatarUpdateRequest | LookUpdateRequest)
+    payload = dict(
+        version=1, team="", away=False, stripes=False, cap=True, longPants=False, shoes="team",
+        face=0, hair=2, beard=0, hairColor=0, tone=2, build=2,
+        jaw=0, nose=0, eyes=0, mouth=0, brow=0, cheek=0,
+    )
+    with pytest.raises(HTTPException) as error:
+        auth_routes.update_avatar(contract.validate_python({"account_id": user.id + 1, "avatar_3d": payload}), user)
+    assert error.value.status_code == 409
+    assert store.list_users()[0].avatar_3d is None
+    with pytest.raises(ValidationError):
+        contract.validate_python({"account_id": user.id, "avatar": user.avatar, "avatar_3d": payload})
+    saved = auth_routes.update_avatar(contract.validate_python({"account_id": user.id, "avatar_3d": payload}), user)
+    assert saved.user.avatar_3d.model_dump() == payload
+    pixel = auth_routes.update_avatar(contract.validate_python({"avatar": user.avatar}), user)
+    assert pixel.user.avatar_3d == saved.user.avatar_3d == auth_routes.me(store.list_users()[0]).user.avatar_3d
 
 
 def test_registration_and_profile_bootstrap_round_trip(tmp_path: Path, monkeypatch) -> None:

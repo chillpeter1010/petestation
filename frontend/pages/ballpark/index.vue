@@ -1,12 +1,8 @@
 <template>
-  <NuxtPage v-if="route.path.startsWith('/ballpark/play')" />
-  <main v-else class="ballpark-shell">
+  <main class="ballpark-shell">
     <header class="topbar">
-      <div class="brand-block">
-        <PetehubLogo size="compact" aria-label="DaPeter Classic UI home" />
-        <span class="version-label">{{ ballparkVersion }}</span>
-      </div>
       <NuxtLink class="walk-open" to="/ballpark/play">Walk V0</NuxtLink>
+      <a class="avatar-open" :href="plazaHref">3D 廣場</a>
       <button ref="avatarButton" class="avatar-open" type="button" @click="openAvatarCreator">Character</button>
     </header>
 
@@ -97,6 +93,8 @@
         <span class="panel-label">D4 · Character creator</span>
         <h2 id="avatar-title">Your Ballpark character</h2>
         <p class="avatar-note">Preview all four directions and animations. Your saved appearance is used in the walking scene.</p>
+        <NuxtLink class="avatar-open" :to="{ path: '/ballpark/play-3d', query: { view: 'person', room: activeView, team: viewedTeam || undefined } }"
+          no-prefetch>三維角色設定（獨立儲存）</NuxtLink>
         <p v-if="user?.avatar_recovery_needed" class="profile-error" role="alert">Your previous character data could not be read. The original is retained for recovery; a neutral preview is shown.</p>
         <div class="avatar-layout">
           <div class="avatar-preview">
@@ -143,10 +141,23 @@ import clubhouseImage from '~/assets/ballpark/clubhouse-v2.png'
 import teamOfficeImage from '~/assets/ballpark/team-office-v4.png'
 import { MLB_TEAMS, normalizeMlbTeamCode, teamIdForCode } from '~/config/mlbTeams'
 import type { BallparkAvatarV1 } from '~/composables/useAuth'
+import type { RouteLocationNormalized } from 'vue-router'
 
 type BallparkView = 'campus' | 'clubhouse' | 'team-office'
 
+definePageMeta({
+  middleware: (to: RouteLocationNormalized) => {
+    if (to.query.view === 'map') return
+    return navigateTo({
+      path: '/ballpark/play-3d',
+      query: { ...to.query, view: to.query.view === 'person' ? 'person' : 'walk', room: to.query.room || 'campus' },
+      hash: to.hash
+    }, { replace: true })
+  }
+})
+
 const route = useRoute()
+const router = useRouter()
 const activeView = computed<BallparkView>(() => route.query.room === 'clubhouse' || route.query.room === 'team-office' ? route.query.room : 'campus')
 const homeTeam = ref('')
 const videoPanelOpen = ref(false)
@@ -164,10 +175,13 @@ const avatarTones: BallparkAvatarV1['body_id'][] = ['tone_1', 'tone_2', 'tone_3'
 const avatarDraft = ref<BallparkAvatarV1>({ ...defaultAvatar })
 const avatarHistory = ref<BallparkAvatarV1[]>([])
 const avatarRestoring = ref(false)
-const ballparkVersion = 'v0.1.0-design-preview'
 const auth = useAuth()
 const user = auth.user
 const viewedTeam = computed(() => normalizeMlbTeamCode(route.query.team) || homeTeam.value)
+const plazaHref = computed(() => router.resolve({
+  path: '/ballpark/play-3d',
+  query: { view: 'walk', room: activeView.value, team: viewedTeam.value || undefined, year: route.query.year }
+}).href)
 
 const isBackstageAdmin = auth.isBackstageAdmin
 const viewTitle = computed(() => ({ campus: 'Petehub Ballpark', clubhouse: 'Clubhouse', 'team-office': 'Team Office' })[activeView.value])
@@ -242,7 +256,7 @@ function handleAvatarKeydown(event: KeyboardEvent) {
     closeAvatarCreator()
   }
   if (event.key !== 'Tab' || !avatarPanel.value) return
-  const controls = [...avatarPanel.value.querySelectorAll<HTMLElement>('select, input, button:not(:disabled)')]
+  const controls = [...avatarPanel.value.querySelectorAll<HTMLElement>('a[href], select, input, button:not(:disabled)')]
   if (!controls.length) return
   if (event.shiftKey && document.activeElement === controls[0]) {
     event.preventDefault()
@@ -255,12 +269,12 @@ function handleAvatarKeydown(event: KeyboardEvent) {
 
 function openView(view: BallparkView) {
   const team = normalizeMlbTeamCode(route.query.team)
-  return navigateTo({ path: '/ballpark', query: view === 'campus' ? {} : { room: view, ...(team ? { team } : {}) } })
+  return navigateTo({ path: '/ballpark', query: { view: 'map', room: view, team: team || undefined, year: route.query.year } })
 }
 
 function selectViewedTeam(event: Event) {
   const team = normalizeMlbTeamCode((event.target as HTMLSelectElement).value)
-  return navigateTo({ path: '/ballpark', query: { room: activeView.value, ...(team ? { team } : {}) } })
+  return navigateTo({ path: '/ballpark', query: { view: 'map', room: activeView.value, team: team || undefined, year: route.query.year } })
 }
 
 async function persistHomeTeam() {
@@ -318,12 +332,12 @@ useHead({
 .ballpark-shell { --orange: #f3a22c; min-height: 100dvh; color: #f6f0dd; background: #000; }
 .topbar, .scene { max-width: 1500px; margin-inline: auto; }
 .topbar { min-height: 68px; display: flex; align-items: center; gap: 20px; padding: 12px clamp(14px, 2vw, 28px); }
-.brand-block { display: flex; align-items: center; gap: 13px; }
 .avatar-open { margin-left: auto; border: 1px solid #bd7a2f; border-radius: 7px; padding: 9px 14px; color: #f7ebd6; background: #000; font: 850 12px/1.2 Consolas, monospace; letter-spacing: .04em; cursor: pointer; }
 .walk-open { margin-left: auto; border: 1px solid #bd7a2f; border-radius: 7px; padding: 9px 14px; color: #121923; background: #f3a22c; font: 850 12px/1.2 Consolas, monospace; letter-spacing: .04em; text-decoration: none; }
-.walk-open + .avatar-open { margin-left: 0; }
+.topbar { flex-wrap: wrap; }
+.topbar .avatar-open { margin-left: 0; text-decoration: none; }
 .avatar-open:hover { background: #27313a; }
-.version-label, .panel-label { color: #ff9900; font: 850 11px/1.2 Consolas, monospace; letter-spacing: .09em; text-transform: uppercase; }
+.panel-label { color: #ff9900; font: 850 11px/1.2 Consolas, monospace; letter-spacing: .09em; text-transform: uppercase; }
 .panel-actions a, .panel-actions button { border: 1px solid #465044; border-radius: 7px; padding: 9px 12px; color: #f6f0dd; background: #000; font: inherit; font-weight: 800; text-decoration: none; }
 .scene { padding: 0 clamp(0px, 2vw, 28px) 28px; }
 .scene-art { position: relative; overflow: hidden; border: 1px solid #394237; border-radius: 12px; background: #000; box-shadow: 0 24px 80px rgb(0 0 0 / 45%); }
@@ -388,7 +402,6 @@ useHead({
 button:focus-visible, a:focus-visible, select:focus-visible { outline: 3px solid #ffe08a; outline-offset: 2px; }
 @media (max-width: 760px) {
   .topbar { align-items: flex-start; }
-  .version-label { font-size: 9px; }
   .image-hud--home { width: 27%; }
   .image-nav { width: 53%; overflow-x: auto; }
   .image-nav a, .image-nav button { min-width: 86px; flex: 0 0 86px; font-size: 9px; }

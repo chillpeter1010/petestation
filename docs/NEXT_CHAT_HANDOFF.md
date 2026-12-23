@@ -1,5 +1,19 @@
 # Petehub 新對話交接
 
+## 2026-12-16 Ballpark 三維化與 In game 重構分案
+
+新對話先讀 **[新對話交接與後續排程](handoffs/BALLPARK_3D_2026-12-16.md)**，內含工作邊界、操作和程式位置。I–K 接續進度與檢查網址見[三維化主文件](BALLPARK_3D_REBUILD.md)開頭。
+
+Per aspera ad astra 的 `/admin/updates` 專案追蹤表已分列兩案。[Ballpark 三維化與園區重構](BALLPARK_3D_REBUILD.md) 已完成 61／97。Ballpark 三維化 A2 三維引擎與物理系統選型採 Three.js 0.187.0 及按需使用的 Rapier compat 0.12.0，已列直接依賴。Ballpark 三維化 A3 三維場景與座標規格在 `world3d.ts`，9 房間、16 個換房入口、5 個功能別名及 35 個物件位置通過資料檢查。
+
+Ballpark 三維化 A 階段完成。使用者於 2026-12-14 回報 A4 測試廣場與基本光影、A5 場景載入、卸載與品質設定驗收通過。由靜態地圖或像素園區的「3D 廣場」進入 `/ballpark/play-3d`。未單獨回報故障回退，實機效能未量測。
+
+2026-12-16 Ballpark 三維化 A–K（含 H0）已完成。使用者回報 G1、H1–H5「功能大致通過」。使用者確認室內擺臂與 08 PRACTICE 圍網滑門兩項通過。I1–I2、J1–J3、K1 六項使用者回報「都通過」。目前進度 61／97。2026-12-17 使用者回報第一階段「上面的驗收大致通過」。Ballpark 三維化 L1–L2、In game 重構 A1–A3、B1–B3、C1–C2、E1–E2 共 12 項結案。In game 重構 D1 觀察功能一併收到回報，實機數值待補。J2 保留官方連結及每月授權快照讀取，商業榜單展示及錄音播放仍待授權。
+
+歷史編號對照。原 F1–F5 依序改列 L1、L2、G1、N1、N2，原 G1–G4 改列 R1–R4，原 H1–H9 改列 K1、Q1–Q8。H0.3–H0.6 保留使用者「基本上都通過」的驗收紀錄。完整對照見三維化主文件。
+
+[In game 共用介面與投打場景重構](INGAME_SHARED_REBUILD.md) 已建立四階段 Section 索引。第一階段 A–E 的 D1 待實機數據。第二階段 G–L 通用投打，第三階段 M–O 個人化，第四階段 P–R 歷史擊球飛行。第四階段 In game 重構 P1–P2 歷史擊球資料、Q1–Q2 擊球後飛行已實作，與 L1–L2 一併待使用者驗收。官方圖點和估計空中初段分開顯示。R1–R2 未啟動。J–K 使用者回報「基本沒問題」，G–I 保留待微調，D1 待實機數據。熱圖以 11 月 15 日整季逐球平滑版為準。原 Ballpark 40／66 與 Game Center 6／18 及人工驗收紀錄保留。
+
 ## 2026-12-13 捕手榜配球回顧分頁
 
 依使用者要求把 D3 可預測性診斷接到 `/fielders/catchers/leaderboard?year=2026&view=calling`。111 位捕手、713,496 球，87 位達門檻。實值排序為球種 Log Loss、命中率和同溫度移除投捕搭配後的誤差差。舊 Slice 8 策略診斷另保留原版本。資料見 `data/sample/petehub_catcher_pitch_choice_v1.json`，畫面待人工確認。
@@ -1350,10 +1364,13 @@ Extension答覆：有逐球release_extension與release XYZ，球路起點未改�
 2026-11-02 最新補充（優先於後方歷史摘要）：使用者已明確回報 D4 與全部 followup「都通過，進入 D5」。**D4 Done，22／51**；favorite-team 隊色、R／L／S、移除樣本按鈕、圍網與 70vw 頁寬不再待驗。現行 v3 **133 collision／82 foreground／16 portals**。D5 已授權並補齊角色／來源／組合／紋理 source-only gate，零 findings、十項 focused tests PASS，證據在 `data/sample/petehub_ballpark_d5_source_gate_v1.json`。PNG 12.44 MiB，單房＋User RGBA8 估算 18.70 MiB，不是實測 GPU／heap。D5 只剩載入／depth／邊緣、窄版／實機、reduced-motion、缺圖 fallback 的使用者結果；不可重問 D4 功能或同張素材。`production_ready=false`，D5 保持 in_progress，無代理瀏覽器／截圖／操作驗收。FPS／LCP／cleanup 的 E6 尚未開始，不自動進入 Section E。
 
 <!-- PROJECT_PROGRESS:START -->
-Tracker updated: 2026-12-13
+Tracker updated: 2026-12-23
 
 | Project | Status | Slices | Current direction |
 | --- | --- | ---: | --- |
+| Ballpark 三維化與園區重構 | in_progress | 61/97 | Ballpark 三維化 L1–L2 已收到使用者回報，後續階段尚未啟動。J2 保留官方連結及每月授權快照讀取，商業榜單展示及錄音播放仍待授權。 |
+| In game 共用介面與投打場景重構 | in_progress | 26/53 | G–L、P–Q 已實作，J–K 和近期擊球調整收到正面回報，保留原分項驗收狀態。D1 待裝置數據。M1–M2、N1、O1–O2 為三投手離線試辦，正式回放仍用通用骨架，N2 暫緩。 |
+| Ballpark 美術升級 | in_progress | 25/50 | B 區與 D11 已結案。靜態地圖至 3D 廣場入口另待驗收，實機效能數據待補。下一步為 C1 模型相容與單人試接。 |
 | Player Similarity Migration | in_progress | 10/18 | Discuss ten-facet definitions, neutral batted-ball style, duplicated/correlated features, sparse same-side offspeed and switch-hitter support; preserve official Timing summary grain versus event Stuff. Feasibility evidence and proposal in roadmap section12; no model fitting, fixed ten clusters, radar UI or Similarity E/F implementation yet. |
 | Research Workbenches & Batter Data Expansion | in_progress | 18/28 | User checks: pitcher Regression data/role/IP/photos; both-role multiple-X fits and invalidation; compatible count GLMs and missingness; both-role ML submission/progress/cancel/history/export; model comparison/coverage/prediction scatter and contained responsive layout. Core implementation through G3 delivered, no visual acceptance inferred. Next detailed pitcher-content work is planned E3-E6, beginning with user-directed E3 overview design; do not auto-start H1. |
 | Batter Comparison & Research | done | 10/10 | Only reopen when a verified exact timing, stance, roster or injury source becomes available. |

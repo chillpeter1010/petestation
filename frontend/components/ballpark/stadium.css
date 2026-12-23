@@ -1,0 +1,196 @@
+/* Only the 3D park mounts this owner. The shared Classic replay retains its grid. */
+.park-theatre .game-bridge.stadium-watch {
+  --top:calc(46px + env(safe-area-inset-top));
+  --dock:calc(90px + env(safe-area-inset-bottom));
+  --side:min(416px,94vw);
+  --rail:74px;
+  --ink:#071621;
+  --glass:rgb(6 19 31 / 93%);
+  --edge:#ffffff32;
+  --gold:#ffc862;
+  --color-background:#0a1924;
+  --color-surface:#10222f;
+  --color-foreground:#f7fcff;
+  --color-border:#354b58;
+  --color-muted-text:#bcd0dc;
+  --color-primary:#ffb74b;
+  --color-on-primary:#141c20;
+  position:absolute;inset:0;display:block;overflow:hidden;color:#f7fcff;
+  background:radial-gradient(ellipse at 50% 48%,#183d46,#07141e 70%);
+  font:500 14px/1.4 system-ui,sans-serif;font-variant-numeric:tabular-nums;
+}
+.game-bridge.stadium-watch *{box-sizing:border-box}
+.game-bridge.stadium-watch .pitch-replay-panel,.game-bridge.stadium-watch .replay-main,.game-bridge.stadium-watch .park-chart,
+.game-bridge.stadium-watch .replay-stage,.game-bridge.stadium-watch .scene-layout,.game-bridge.stadium-watch .scene-shell,
+.game-bridge.stadium-watch .spatial-replay,.game-bridge.stadium-watch .spatial-canvas {
+  display:block;position:absolute;inset:0;width:100%;height:100%;max-height:none;
+  padding:0;margin:0;border:0;border-radius:0;box-shadow:none;background:transparent;
+}
+.game-bridge.stadium-watch .scene-shell>svg{width:100%;height:100%;max-height:none}
+.game-bridge.stadium-watch .scene-caption,.game-bridge.stadium-watch .scene-view-help{display:none}
+.game-bridge.stadium-watch .park-top{position:absolute;inset:0 0 auto;height:var(--top);display:flex;align-items:center;gap:6px;padding:env(safe-area-inset-top) 14px 0 calc(88px + env(safe-area-inset-left));z-index:48;background:linear-gradient(#07121df7,#07121dce);border-bottom:1px solid var(--edge)}
+.game-bridge.stadium-watch .park-switch{margin-right:auto;display:flex;gap:8px;align-items:center}
+.game-bridge.stadium-watch .park-date{color:var(--gold);padding-right:10px;border-right:1px solid var(--edge)}
+.game-bridge.stadium-watch .park-sheet{position:absolute;z-index:30;overflow:auto;overscroll-behavior:contain;padding:16px;background:var(--glass);border:1px solid var(--edge);border-radius:12px;box-shadow:0 10px 42px #0007;max-height:calc(100% - var(--top) - 16px);backdrop-filter:blur(13px)}
+.game-bridge.stadium-watch .park-dock{position:absolute;inset:auto 0 0;z-index:20;height:var(--dock);background:var(--glass);padding:3px 2% env(safe-area-inset-bottom);transition:opacity .2s}
+.game-bridge.stadium-watch .park-dock nav,.game-bridge.stadium-watch .park-track{display:flex;align-items:center;gap:6px;flex-wrap:nowrap}
+.game-bridge.stadium-watch .park-scrub{position:relative;flex:1}
+.game-bridge.stadium-watch .park-scrub input{width:100%;margin:0;accent-color:var(--gold)}
+.game-bridge.stadium-watch .park-menu,.game-bridge.stadium-watch .park-options{bottom:calc(var(--dock) + 6px);right:12px;width:min(750px,96%)}
+.game-bridge.stadium-watch .park-stats,.game-bridge.stadium-watch .matchup-names,.game-bridge.stadium-watch .scoreline,.game-bridge.stadium-watch .park-rail{position:absolute;z-index:10}
+.game-bridge.stadium-watch .park-stats{right:16px;bottom:calc(var(--dock) + 12px)}
+.game-bridge.stadium-watch .matchup-names{left:16px;bottom:calc(var(--dock) + 12px)}
+.game-bridge.stadium-watch .scoreline{left:16px;top:calc(var(--top) + 12px)}
+.game-bridge.stadium-watch .park-rail{right:12px;top:calc(var(--top) + 12px)}
+
+.game-bridge.stadium-watch :is(.park-top,.park-sheet,.park-dock,.park-rail,.scoreline,.park-stats) :is(button,select,input[type=date]) {
+  min-height:32px;padding:6px 10px;font:600 12px/1.3 system-ui,sans-serif;
+  cursor:pointer;background:#142837;color:#e9f4fc;border:1px solid var(--edge);border-radius:6px;white-space:nowrap;
+}
+.game-bridge.stadium-watch :is(.park-top,.park-dock,.park-rail) button{background:transparent}
+.game-bridge.stadium-watch :is(.park-top,.park-dock,.park-rail,.park-sheet) :is(button:hover,button[aria-expanded=true],button[aria-pressed=true],.park-play) {
+  color:#20180b;background:var(--gold);border-color:var(--gold);
+}
+.game-bridge.stadium-watch button:hover .park-date,.game-bridge.stadium-watch button[aria-expanded=true] .park-date{color:inherit}
+.game-bridge.stadium-watch :is(button,select,input,a,summary):focus-visible{outline:2px solid #ffcf75;outline-offset:2px}
+.game-bridge.stadium-watch button:disabled{opacity:.5;cursor:default}
+.game-bridge.stadium-watch :is(.park-sheet,.park-rail) header{display:flex;align-items:center;gap:8px}
+.game-bridge.stadium-watch .park-sheet>header{margin-bottom:12px}
+.game-bridge.stadium-watch .park-sheet header strong{margin-right:auto;letter-spacing:.05em}
+.game-bridge.stadium-watch :is(.park-board,.park-room,.park-book){top:var(--top);z-index:46;border-radius:0 0 14px 14px}
+.game-bridge.stadium-watch .park-board{left:5%;width:90%;border-top:2px solid var(--gold)}
+.game-bridge.stadium-watch .park-room{right:10px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;max-width:96%}
+.game-bridge.stadium-watch :is(.board-options,.book-options){display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:8px 0 14px}
+.game-bridge.stadium-watch .board-options label{display:flex;gap:5px;align-items:center;font-size:13px}
+.game-bridge.stadium-watch .park-games{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:9px}
+.game-bridge.stadium-watch .park-games button{display:grid;gap:7px;padding:11px;background:#061923;font-weight:800;text-align:left}
+.game-bridge.stadium-watch .park-games small{opacity:.8;letter-spacing:.08em}
+.game-bridge.stadium-watch .park-games button>span{display:flex;align-items:center;gap:10px;font-size:15px}
+.game-bridge.stadium-watch .park-games .home-badge{margin-left:-5px;padding:1px 3px;border:1px solid currentColor;border-radius:3px;font:700 10px/1.1 system-ui;opacity:.82}
+.game-bridge.stadium-watch .park-games button>span>b{margin-left:auto;font:700 17px ui-monospace,monospace}
+.game-bridge.stadium-watch .park-book{right:12px;width:min(440px,95%);padding:20px 18px;background:repeating-linear-gradient(#f6f0df 0 31px,#e7e1d2 31px 32px);color:#152639;border:6px solid #755039;border-top-width:12px}
+.game-bridge.stadium-watch .park-book:before{content:"";position:absolute;top:0;left:37%;width:26%;height:12px;border-radius:0 0 5px 5px;background:linear-gradient(#60696a,#a8b1ac,#616968)}
+.game-bridge.stadium-watch .park-book a{color:#20586e;font-size:12px;white-space:nowrap}
+.game-bridge.stadium-watch .park-book button{background:#152b39}
+.game-bridge.stadium-watch .book-row{display:flex;align-items:center;gap:9px;padding:4px 0;border-bottom:1px solid #17293438}
+.game-bridge.stadium-watch .book-row button{flex:1;display:flex;min-width:0;align-items:center;gap:9px;background:transparent;color:inherit;white-space:normal;text-align:left}
+.game-bridge.stadium-watch .book-row button small{margin-left:auto}
+.game-bridge.stadium-watch .park-book details{padding:9px 0;border-bottom:1px solid #17293438}
+.game-bridge.stadium-watch .park-book summary{font-weight:700;cursor:pointer}
+.game-bridge.stadium-watch .park-book details button{display:block;margin:6px 0;white-space:normal}
+.game-bridge.stadium-watch .stadium-analysis{
+  top:var(--top);bottom:var(--dock);right:0;width:var(--side);max-height:none;
+  z-index:42;min-width:0;border-radius:0;padding:12px;overflow-x:hidden
+}
+.game-bridge.stadium-watch.with-analysis .pitch-replay-panel :is(.park-rail,.analysis-summary,.analysis-filters){display:none}
+.game-bridge.stadium-watch .stadium-analysis :is(.game-analysis,.location-layout,.shape-layout,.sequence-layout,.table-grid,.analysis-header){
+  grid-template-columns:minmax(0,1fr);min-width:0;max-width:100%;gap:10px
+}
+.game-bridge.stadium-watch .stadium-analysis .game-analysis{padding:6px}
+.game-bridge.stadium-watch .stadium-analysis .analysis-header{align-items:start;flex-direction:column}
+.game-bridge.stadium-watch .stadium-analysis .analysis-filters{grid-template-columns:repeat(2,minmax(0,1fr));width:100%;position:static}
+.game-bridge.stadium-watch .stadium-analysis :is(.analysis-summary,.sequence-detail,.condition-controls,.table-grid)>*{min-width:0;max-width:100%}
+.game-bridge.stadium-watch .stadium-analysis :is(.table-wrap,.table-grid>*,.shape-layout>*,.location-layout>*,.sequence-detail,.data-table){min-width:0;max-width:100%;overflow-x:auto}
+.game-bridge.stadium-watch .stadium-analysis>nav button{padding:6px;font-size:11px}
+.game-bridge.stadium-watch .stadium-analysis>nav{display:flex;gap:5px;flex-wrap:wrap;position:sticky;top:-12px;padding-block:10px;z-index:2;background:var(--ink)}
+.game-bridge.stadium-watch>p,.game-bridge.stadium-watch .pitch-replay-panel>.state-message,.game-bridge.stadium-watch .empty-state{
+  position:absolute;top:44%;left:50%;transform:translate(-50%,-50%);z-index:11;width:min(460px,94%);
+  background:var(--glass);border-left:3px solid var(--gold);padding:16px;color:white
+}
+.game-bridge.stadium-watch>p[role=status]{pointer-events:none}
+.game-bridge.stadium-watch .scoreline{display:grid;grid-template-columns:auto auto auto;gap:5px 16px;padding:10px 14px;background:var(--glass);border-radius:7px;border-left:3px solid var(--gold);box-shadow:0 4px 12px #0003;font-size:13px;line-height:1.35}
+.game-bridge.stadium-watch .scoreline span:nth-child(2){grid-area:2/1}
+.game-bridge.stadium-watch .scoreline span:nth-child(4){grid-area:2/2}
+.game-bridge.stadium-watch .scoreline span:nth-child(5){grid-area:2/3}
+.game-bridge.stadium-watch .scoreline span b{color:#fff;float:right;font-size:14px}
+.game-bridge.stadium-watch .scoreline small{grid-column:1/-1;margin:0;letter-spacing:.04em;font-size:10px}
+.game-bridge.stadium-watch .scoreline button{min-height:20px;padding:0;border:none}
+.game-bridge.stadium-watch .matchup-names{display:flex;gap:7px;align-items:center;flex-wrap:wrap;background:var(--glass);border-radius:6px;padding:10px 14px;border-left:3px solid var(--gold);font-size:13px;max-width:54%}
+.game-bridge.stadium-watch .matchup-names small,.game-bridge.stadium-watch .matchup-names .supported{display:none}
+.game-bridge.stadium-watch .park-stats button{display:grid;gap:3px;text-align:left;border:none;border-right:3px solid #73dfd4;border-radius:8px;color:#fff;background:var(--glass);padding:12px 16px;box-shadow:0 6px 20px #0003}
+.game-bridge.stadium-watch .park-stats small{letter-spacing:.06em;text-transform:uppercase;color:#8be4df}
+.game-bridge.stadium-watch .park-stats b{font:800 28px/1.2 system-ui,sans-serif}
+.game-bridge.stadium-watch .park-stats i{font-size:11px;font-style:normal}
+.game-bridge.stadium-watch .park-stats span{font-weight:500;color:#cbdae4}
+.game-bridge.stadium-watch .park-rail{display:grid;gap:3px;border-radius:9px;background:var(--glass);padding:4px;z-index:24}
+.game-bridge.stadium-watch .analysis-summary.park-sheet{
+  top:var(--top);bottom:var(--dock);right:var(--rail);width:calc(var(--side) - var(--rail));
+  padding:12px 10px;max-height:none;min-width:0;display:block;z-index:22;border-radius:0;
+  overflow-x:hidden;overflow-y:auto;overflow-wrap:anywhere;margin:0
+}
+.game-bridge.stadium-watch .analysis-summary.park-sheet :is(.matchup-cards,.matchup-card,.in-game-sequence,.sequence-results,.pitch-table){min-width:0;max-width:100%}
+.game-bridge.stadium-watch .analysis-summary.park-sheet :is(header,.matchup-card header){flex-wrap:wrap;gap:6px}
+.game-bridge.stadium-watch .analysis-summary.park-sheet :is(.pitch-table,.in-game-sequence){overflow-x:auto}
+.game-bridge.stadium-watch .analysis-summary.park-sheet .matchup-card header{display:grid;grid-template-columns:minmax(0,1fr)}
+.game-bridge.stadium-watch .analysis-summary.park-sheet svg{max-width:100%}
+.game-bridge.stadium-watch .park-rail{right:4px;width:calc(var(--rail) - 8px)}
+.game-bridge.stadium-watch .park-rail button{padding-inline:3px}
+.game-bridge.stadium-watch .analysis-summary .matchup-cards,.game-bridge.stadium-watch .analysis-summary .in-game-sequence{margin-top:12px}
+.game-bridge.stadium-watch .analysis-summary[data-tab=pitcher] [data-role=batter],
+.game-bridge.stadium-watch .analysis-summary[data-tab=batter] [data-role=pitcher],
+.game-bridge.stadium-watch .analysis-summary[data-tab=sequence] .matchup-cards,
+.game-bridge.stadium-watch .analysis-summary:not([data-tab=sequence]) .in-game-sequence{display:none}
+.game-bridge.stadium-watch .pitch-replay-panel .analysis-filters{top:calc(var(--top) + 6px);right:78px;grid-template-columns:repeat(2,minmax(0,1fr));width:min(550px,calc(100% - 86px));z-index:33}
+.game-bridge.stadium-watch .park-options,.game-bridge.stadium-watch .park-numbers{max-height:calc(100% - var(--top) - var(--dock) - 14px);z-index:35}
+.game-bridge.stadium-watch .park-numbers{bottom:calc(var(--dock) + 8px);right:10px;width:min(430px,96%)}
+.game-bridge.stadium-watch .park-options .segmented-control{flex-wrap:wrap}
+.game-bridge.stadium-watch .park-options.replay-controls:not(.park-stepping) :is(.timeline,.clock-tools,.button-row),
+.game-bridge.stadium-watch .park-options.park-stepping>:not(.clock-tools):not(.timeline){display:none}
+.game-bridge.stadium-watch .park-dock nav{overflow-x:auto;scrollbar-width:thin;padding:2px 0 4px}
+.game-bridge.stadium-watch .park-dock nav>*{flex-shrink:0}
+.game-bridge.stadium-watch .park-track{height:33px;gap:13px}
+.game-bridge.stadium-watch .park-track small{min-width:100px;font-size:11px;color:#fdd38b}
+.game-bridge.stadium-watch .park-track button{border:0;padding:0 6px;min-height:24px}
+.game-bridge.stadium-watch .park-scrub{display:flex;align-items:center}
+.game-bridge.stadium-watch .park-track .park-scrub button{
+  position:absolute;bottom:100%;height:7px;min-height:0;width:7px;min-width:0;transform:translateX(-50%);
+  padding:0;background:var(--gold);border:0;border-radius:50%
+}
+.game-bridge.stadium-watch .park-track .park-markers{display:flex;align-items:center;gap:4px;white-space:nowrap;font-size:11px;cursor:pointer}
+.game-bridge.stadium-watch .park-markers input{margin:0;accent-color:var(--gold)}
+.game-bridge.stadium-watch .park-dock .park-pitch{min-width:110px;flex:1;max-width:420px;text-overflow:ellipsis}
+.game-bridge.stadium-watch .park-dock.quiet:not(:hover):not(:has(:focus-visible)){opacity:0;pointer-events:none}
+.game-bridge.stadium-watch .play-result{bottom:calc(var(--dock) + 70px);z-index:12}
+.game-bridge.stadium-watch .pitch-tooltip{top:calc(var(--top) + 14px);right:80px}
+.game-bridge.stadium-watch .scene-shell>.motion-note{position:absolute;left:10px;top:42%;z-index:8}
+.game-bridge.stadium-watch .park-chart[data-view=live] .matchup-names{display:none}
+@media(min-width:880px){
+  .game-bridge.stadium-watch.with-tablet .park-chart{width:calc(100% - var(--side))}
+  .game-bridge.stadium-watch.with-tablet .park-dock{width:calc(100% + var(--side))}
+}
+@media(max-width:850px){
+  .game-bridge.stadium-watch .park-top{gap:3px;padding-right:5px}
+  .game-bridge.stadium-watch .park-top :is(button,select){padding-inline:6px}
+  .game-bridge.stadium-watch .park-switch{gap:4px}
+  .game-bridge.stadium-watch .park-date{display:none}
+  .game-bridge.stadium-watch .park-dock .park-pitch{flex:0 0 170px}
+  .game-bridge.stadium-watch .matchup-names{font-size:11px;max-width:46%;gap:4px}
+  .game-bridge.stadium-watch .park-stats button{padding:7px 9px}
+  .game-bridge.stadium-watch .park-stats b{font-size:20px}
+}
+@media(max-width:520px){
+  .game-bridge.stadium-watch .park-track{gap:6px}
+  .game-bridge.stadium-watch .park-track small{min-width:0;font-size:10px}
+  .game-bridge.stadium-watch .park-top .park-switch .mlb-team-logo{display:none}
+  .game-bridge.stadium-watch .park-top{padding-left:76px;overflow-x:auto;flex-wrap:nowrap}
+  .game-bridge.stadium-watch .park-top>*{flex-shrink:0}
+  .game-bridge.stadium-watch .park-top :is(button,select){font-size:11px;padding-inline:4px}
+  .game-bridge.stadium-watch .park-board{left:1%;width:98%;padding:10px}
+  .game-bridge.stadium-watch .park-games{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .game-bridge.stadium-watch .park-stats span,.game-bridge.stadium-watch .matchup-names .status-badge{display:none}
+  .game-bridge.stadium-watch .scoreline{top:calc(var(--top) + 5px);left:5px;gap:3px 9px;padding:6px 9px}
+  .game-bridge.stadium-watch .analysis-filters{grid-template-columns:1fr}
+}
+@media(max-height:510px){
+  .game-bridge.stadium-watch .matchup-names,.game-bridge.stadium-watch .park-stats span{display:none}
+  .game-bridge.stadium-watch .scoreline{gap:2px 9px;padding:5px 9px}
+  .game-bridge.stadium-watch .park-stats button{padding:6px 9px}
+  .game-bridge.stadium-watch .park-stats b{font-size:16px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .game-bridge.stadium-watch .park-sheet{animation:park-arrive .16s ease-out}
+  .game-bridge.stadium-watch .park-book{animation:park-book-in .24s ease-out}
+}
+@media(prefers-reduced-motion:reduce){.game-bridge.stadium-watch .park-dock{transition:none}}
+@keyframes park-arrive{from{opacity:0;transform:translateY(-8px)}}
+@keyframes park-book-in{from{opacity:0;transform:translateY(14%) rotate(2deg)}}

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-13",
+  "updated_at": "2026-12-23",
   "instructions": "This is the authoritative project and slice tracker. Update project status, slice status, verification, next_step and updated_at whenever scoped work materially changes. Then run backend/scripts/sync_project_tracker.py to regenerate docs/PROJECT_TRACKER.md and the marked current-progress block in docs/NEXT_CHAT_HANDOFF.md. Keep one canonical human-readable Markdown document per small project; represent slices as sections inside it and keep exact generated evidence in machine-readable artifacts.",
   "status_legend": {
     "idea": "Captured but not scoped",
@@ -12,6 +12,1481 @@
     "deferred": "Intentionally postponed"
   },
   "projects": [
+    {
+      "id": "ballpark-3d-rebuild",
+      "title": "Ballpark 三維化與園區重構",
+      "area": "Ballpark 園區、角色與第三人稱操作",
+      "status": "in_progress",
+      "document": "docs/BALLPARK_3D_REBUILD.md",
+      "route": "/ballpark/play-3d",
+      "summary": "2026-12-16 Ballpark 三維化 A–K（含 H0）已完成。使用者回報 G1、H1–H5「功能大致通過」。使用者確認室內擺臂與 08 PRACTICE 圍網滑門兩項通過。I1–I2、J1–J3、K1 六項使用者回報「都通過」。2026-12-17 使用者回報 L1–L2「大致通過」。",
+      "next_step": "Ballpark 三維化 L1–L2 已收到使用者回報，後續階段尚未啟動。J2 保留官方連結及每月授權快照讀取，商業榜單展示及錄音播放仍待授權。",
+      "updated_at": "2026-12-17",
+      "slices": [
+        {
+          "id": "A1",
+          "label": "Ballpark 三維化 A1 現有架構與可重用功能盤點",
+          "status": "done",
+          "deliverable": "列出九場景、入口、存檔、角色及本機工具，區分沿用、轉接與重建。",
+          "verification": "已核對 v4 場景包、程式、套件鎖檔、本機版本與 GLB。詳見主文件 A1，僅完成來源盤點。"
+        },
+        {
+          "id": "A2",
+          "label": "Ballpark 三維化 A2 三維引擎與物理系統選型",
+          "status": "done",
+          "deliverable": "以測試廣場比較 Three.js 搭配簡易碰撞或 Rapier 的需求、成本與降級方案。",
+          "verification": "Three.js 0.187.0 與 Rapier compat 0.12.0 已列直接依賴。Node 已核對 WASM 初始化、空世界與控制器建立及釋放。載入、成本與回退決策見主文件 A2。"
+        },
+        {
+          "id": "A3",
+          "label": "Ballpark 三維化 A3 三維場景與座標規格",
+          "status": "done",
+          "deliverable": "定義公尺、軸向、朝向、房間、出生點、入口與互動區資料。",
+          "verification": "TypeScript 與資料檢查通過，9 房間、16 個換房入口、5 個功能別名、35 個物件位置。已檢查範圍、往返與存檔隔離，未作實走驗收。"
+        },
+        {
+          "id": "A4",
+          "label": "Ballpark 三維化 A4 測試廣場與基本光影",
+          "status": "done",
+          "deliverable": "建立地面、草地、紅土、入口、階梯、長椅與圍網的簡化場景，以尺度標尺代替新角色。",
+          "verification": "已核對入口座標、1.80 m 標尺與 644 個實例的變換矩陣。2026-12-14 使用者回報測試廣場預覽驗收通過。"
+        },
+        {
+          "id": "A5",
+          "label": "Ballpark 三維化 A5 場景載入、卸載與品質設定",
+          "status": "done",
+          "deliverable": "按需載入原型，處理切頁、背景、釋放、重試及回靜態地圖或 Classic。",
+          "verification": "前端型別與載入取消契約檢查通過。2026-12-14 使用者回報 A5 預覽驗收通過，未單獨回報故障回退，實機效能未量測。"
+        },
+        {
+          "id": "B1",
+          "label": "Ballpark 三維化 B1 正式三維人體母模型",
+          "status": "done",
+          "deliverable": "建立可編輯的通用角色與比例基準。",
+          "verification": "Quaternius CC0 來源、含鞋身高及 GLB 重建檢查通過。2026-12-14 使用者確認 B1 修訂 2 驗收通過，包含接縫、眉色與肩臂修正。"
+        },
+        {
+          "id": "B2",
+          "label": "Ballpark 三維化 B2 人體骨架與蒙皮",
+          "status": "done",
+          "deliverable": "定義骨架、關節及衣物權重。",
+          "verification": "已核對 65 關節、共用蒙皮及 21 組數值樣本，局部前端型別檢查通過。2026-12-14 使用者回報 B2 人工驗收通過。"
+        },
+        {
+          "id": "B3",
+          "label": "Ballpark 三維化 B3 球衣、球帽與球鞋",
+          "status": "done",
+          "deliverable": "依隊伍配置球衣、帽鞋與材質，暫不印字或背號。",
+          "verification": "已核對 30 隊主客場配色、帽型幾何及左右鞋面與鞋底前後界線。2026-12-14 使用者回報 B3 修訂版驗收通過。"
+        },
+        {
+          "id": "B4",
+          "label": "Ballpark 三維化 B4 臉型、髮型、膚色與體型",
+          "status": "done",
+          "deliverable": "設計可組合的外觀變體。",
+          "verification": "14 組髮帽、125 組體型、臉型、姿勢及精瘦型大腿內側頂點通過數值檢查。2026-12-14 使用者回報 B4 修訂版驗收通過。"
+        },
+        {
+          "id": "B5",
+          "label": "Ballpark 三維化 B5 站立、呼吸、走路及跑步",
+          "status": "done",
+          "deliverable": "建立循環動畫與步速資料。",
+          "verification": "已核對呼吸、走跑週期及鞋釘高度，1962 幀數值樣本含 B6。2026-12-14 使用者回報原地步態、擺臂及足部接地驗收通過。"
+        },
+        {
+          "id": "B6",
+          "label": "Ballpark 三維化 B6 動作融合與轉身",
+          "status": "done",
+          "deliverable": "銜接起步、停止、轉向與走跑。",
+          "verification": "已核對走跑銜接、暫停與左右 90° 轉身，轉身取樣雙踝水平間距至少 19.5 cm。2026-12-14 使用者回報走跑切換、起停及左右轉身驗收通過。"
+        },
+        {
+          "id": "B7",
+          "label": "Ballpark 三維化 B7 角色建立及外觀設定",
+          "status": "done",
+          "deliverable": "對接 Nuxt 角色設定與舊版資料回退。",
+          "verification": "局部前端型別、外觀回退及 5 項後端資料檢查通過。2026-12-14 使用者回報建立角色、修改外觀、儲存與重載驗收通過。"
+        },
+        {
+          "id": "C1",
+          "label": "Ballpark 三維化 C1 第三人稱跟隨攝影機",
+          "status": "done",
+          "deliverable": "加入環繞、距離調整與重設。",
+          "verification": "已核對鏡頭方向、跟隨與重設的數值。2026-12-14 使用者回報 C1 驗收通過。"
+        },
+        {
+          "id": "C2",
+          "label": "Ballpark 三維化 C2 移動、加速與慣性",
+          "status": "done",
+          "deliverable": "整合相對相機的方向與加減速。",
+          "verification": "已核對走跑速度、斜向、轉向、停步、範圍和清鍵。2026-12-14 使用者回報 C2 驗收通過。後續 Shift 跑速提高至 3.84 m/s，使用者亦回報通過。"
+        },
+        {
+          "id": "C3",
+          "label": "Ballpark 三維化 C3 人物碰撞與地面接觸",
+          "status": "done",
+          "deliverable": "處理牆角、坡道、台階及落地。",
+          "verification": "已核對膠囊、固定碰撞體與支撐高度資料。2026-12-14 使用者回報測試廣場碰撞、樓梯及接地驗收通過，正式坡道待建成後補驗。"
+        },
+        {
+          "id": "C4",
+          "label": "Ballpark 三維化 C4 攝影機避障與牆面遮擋",
+          "status": "done",
+          "deliverable": "調整近牆距離及遮擋恢復。",
+          "verification": "已核對鏡頭掃掠距離、收近與恢復的數值。2026-12-14 使用者回報測試廣場鏡頭避障與恢復驗收通過，室內視野待建成後補驗。"
+        },
+        {
+          "id": "C5",
+          "label": "Ballpark 三維化 C5 設施互動及輸入切換",
+          "status": "done",
+          "deliverable": "門口光圈、進入確認與共用設施面板，開啟時釋放移動輸入。",
+          "verification": "2026-12-14 使用者回報設施光圈與面板驗收通過。"
+        },
+        {
+          "id": "C6",
+          "label": "Ballpark 三維化 C6 鍵盤操作與焦點管理",
+          "status": "done",
+          "deliverable": "鍵盤移動、視角、互動、關閉與焦點返回，保留既有滑鼠視角。",
+          "verification": "2026-12-14 使用者回報鍵盤操作、地圖及焦點驗收通過。"
+        },
+        {
+          "id": "C7",
+          "label": "Ballpark 三維化 C7 三維世界存檔與返回位置",
+          "status": "done",
+          "deliverable": "版本化三維位置、朝向及安全復原。",
+          "verification": "2026-12-14 使用者回報世界存檔與返回位置驗收通過。"
+        },
+        {
+          "id": "D1",
+          "label": "Ballpark 三維化 D1 園區整體配置",
+          "status": "done",
+          "deliverable": "配置道路、設施與快速移動節點。",
+          "verification": "2026-12-14 使用者回報全區配置與快速移動驗收通過。"
+        },
+        {
+          "id": "D2",
+          "label": "Ballpark 三維化 D2 主球場外觀",
+          "status": "done",
+          "deliverable": "建立場館量體與主要入口。",
+          "verification": "主球場入口、看台、燈塔與門面已實作。2026-12-14 使用者回報 D2 驗收通過。"
+        },
+        {
+          "id": "D3",
+          "label": "Ballpark 三維化 D3 中央廣場與道路",
+          "status": "done",
+          "deliverable": "整合廣場、步道及交叉口。",
+          "verification": "中央廣場、步道及路口導引已實作。2026-12-14 使用者回報 D3 驗收通過。"
+        },
+        {
+          "id": "D4",
+          "label": "Ballpark 三維化 D4 各設施建築物",
+          "status": "done",
+          "deliverable": "建立外觀及室內外轉接點。",
+          "verification": "各設施外觀與既有面板轉接已實作。2026-12-14 使用者回報 D4 驗收通過。"
+        },
+        {
+          "id": "D5",
+          "label": "Ballpark 三維化 D5 植栽、路燈與環境物件",
+          "status": "done",
+          "deliverable": "配置公共設施與植栽。",
+          "verification": "植栽、座椅、路燈與環境物件已實作。2026-12-14 使用者回報 D5 驗收通過。"
+        },
+        {
+          "id": "D6",
+          "label": "Ballpark 三維化 D6 球隊主場裝飾",
+          "status": "done",
+          "deliverable": "套用瀏覽球隊的場館識別。",
+          "verification": "瀏覽球隊識別及中性回退已實作。2026-12-14 使用者回報 D6 驗收通過。"
+        },
+        {
+          "id": "D7",
+          "label": "Ballpark 三維化 D7 日夜光影與環境音",
+          "status": "done",
+          "deliverable": "依品質設定調整光照及音訊。",
+          "verification": "日夜光影、畫質與環境音生命週期已實作。2026-12-14 使用者回報 D7 驗收通過。"
+        },
+        {
+          "id": "E0",
+          "label": "Ballpark 三維化 E0 母站功能盤點與三維物件配置",
+          "status": "done",
+          "deliverable": "對照母站路由、舊版物件、傳入資料及返回方式，規劃牛棚捕手區。",
+          "verification": "已核對母站頁面、舊版物件與捕手區規劃座標。僅完成文件規劃，無三維室內實作。"
+        },
+        {
+          "id": "E1",
+          "label": "Ballpark 三維化 E1 Clubhouse 三維休息室",
+          "status": "done",
+          "deliverable": "配置置物櫃與球員目錄。",
+          "verification": "2026-12-15 使用者回報休息室畫面與操作通過，複查後確認現有母站連結通過。"
+        },
+        {
+          "id": "E2",
+          "label": "Ballpark 三維化 E2 Team Office 三維辦公室",
+          "status": "done",
+          "deliverable": "配置教練與管理工作區。",
+          "verification": "2026-12-15 使用者回報球團辦公室畫面與操作通過，複查後確認現有母站連結通過。"
+        },
+        {
+          "id": "E3",
+          "label": "Ballpark 三維化 E3 Pitcher Bullpen 三維牛棚",
+          "status": "done",
+          "deliverable": "保留雙牛棚與投手工具，依 E0 配置捕手工作區。",
+          "verification": "2026-12-15 使用者回報牛棚與捕手區畫面與操作通過，複查後確認現有母站連結通過。"
+        },
+        {
+          "id": "E4",
+          "label": "Ballpark 三維化 E4 Batting Cages 三維打擊場",
+          "status": "done",
+          "deliverable": "配置打擊區、圍網及打者工具。",
+          "verification": "2026-12-15 使用者回報打擊練習場畫面與操作通過，複查後確認現有母站連結通過。"
+        },
+        {
+          "id": "E5",
+          "label": "Ballpark 三維化 E5 Training Lab 三維訓練中心",
+          "status": "done",
+          "deliverable": "對接已發布的研究工具。",
+          "verification": "2026-12-15 使用者回報三維訓練中心驗收通過。"
+        },
+        {
+          "id": "E6",
+          "label": "Ballpark 三維化 E6 Game Room 三維遊戲室",
+          "status": "done",
+          "deliverable": "保留推薦影片與遊戲配置空間。",
+          "verification": "2026-12-15 使用者回報三維遊戲室驗收通過。街機仍未開放。"
+        },
+        {
+          "id": "E7",
+          "label": "Ballpark 三維化 E7 NPC 自由走動與尋路",
+          "status": "done",
+          "deliverable": "室外四人，館內依 H0.4 分區，辦公室兩位主管固定就座。",
+          "verification": "首版 45 個停靠點資料檢查通過。H0.4 後為 38 個移動停靠點與 2 個主管座位。2026-12-16 使用者回報 E7–E9 驗收通過。"
+        },
+        {
+          "id": "E8",
+          "label": "Ballpark 三維化 E8 NPC 生活動作與互動",
+          "status": "done",
+          "deliverable": "隊員轉頭、伸展、站坐，按 E 開啟名單，關閉後恢復。",
+          "verification": "獨立骨架與腳踝定位檢查通過。2026-12-16 使用者回報 E7–E9 驗收通過。"
+        },
+        {
+          "id": "E9",
+          "label": "Ballpark 三維化 E9 球隊球員名單與人物對應",
+          "status": "done",
+          "deliverable": "虛構隊員對應守位名單，官方現役球員資料卡連接 Personal 與捕手研究。",
+          "verification": "隊年、ID、缺值及快取契約檢查通過。2026-12-16 使用者回報 E7–E9 驗收通過。"
+        },
+        {
+          "id": "F1",
+          "label": "Ballpark 三維化 F1 角色動作狀態管理",
+          "status": "done",
+          "deliverable": "整合站立、走跑、轉身與中斷，預留坐姿及持物切換。",
+          "verification": "2026-12-16 使用者回報 F1–F5 驗收通過。"
+        },
+        {
+          "id": "F2",
+          "label": "Ballpark 三維化 F2 走路、跑步與高速衝刺",
+          "status": "done",
+          "deliverable": "對齊位移、步幅、步頻、擺臂及蹬地，區分室內外速度。",
+          "verification": "2026-12-16 使用者回報 F1–F5 驗收通過。"
+        },
+        {
+          "id": "F3",
+          "label": "Ballpark 三維化 F3 起跑、急停與轉向",
+          "status": "done",
+          "deliverable": "加上起跑前傾、煞車步和轉彎重心變化。",
+          "verification": "2026-12-16 使用者回報 F1–F5 驗收通過。"
+        },
+        {
+          "id": "F4",
+          "label": "Ballpark 三維化 F4 第三人稱動態攝影機",
+          "status": "done",
+          "deliverable": "依速度平順調整跟隨距離和視角，保留避障與手動縮放。",
+          "verification": "2026-12-16 使用者回報 F1–F5 驗收通過。"
+        },
+        {
+          "id": "F5",
+          "label": "Ballpark 三維化 F5 自然待機與生活動作",
+          "status": "done",
+          "deliverable": "讓玩家在閒置時呼吸、環顧、伸展或整理衣物。",
+          "verification": "2026-12-16 使用者回報 F1–F5 驗收通過。"
+        },
+        {
+          "id": "G1",
+          "label": "Ballpark 三維化 G1 遊戲 HUD 與小地圖",
+          "status": "done",
+          "deliverable": "沿用 M 地圖與快速移動，加入即時方位、室內導覽、可隱藏提示和暫停選單。",
+          "verification": "2026-12-16 使用者回報 G1、H1–H5「功能大致通過」。原驗收範圍包含鍵盤、窄版、視角轉向、面板焦點及關閉後恢復。"
+        },
+        {
+          "id": "H0.1",
+          "label": "Ballpark 三維化 H0.1 真實球團設施參考資料庫",
+          "status": "done",
+          "deliverable": "記錄案例來源、用途與適用限制。",
+          "verification": "主文件收錄六個案例、來源連結及應用限制。"
+        },
+        {
+          "id": "H0.2",
+          "label": "Ballpark 三維化 H0.2 六館平面配置與空間比例",
+          "status": "done",
+          "deliverable": "建立六館分區、比例、門廳與動線規格。",
+          "verification": "已按六館現有物件位置及公尺尺度繪製分區圖。"
+        },
+        {
+          "id": "H0.3",
+          "label": "Ballpark 三維化 H0.3 牆面、隔間、門與房間連接系統",
+          "status": "done",
+          "deliverable": "共用隔牆與感應門，辦公室四間房同層連通。",
+          "verification": "已核對四個門洞與八片滑門資料。2026-12-16 使用者回報 H0.3–H0.6「基本上都通過」。"
+        },
+        {
+          "id": "H0.4",
+          "label": "Ballpark 三維化 H0.4 NPC 職務與區域活動限制",
+          "status": "done",
+          "deliverable": "依場所調整活動範圍，總教練與總管各自留在座位。",
+          "verification": "已核對主管座位與分側路網。2026-12-16 使用者回報 H0.3–H0.6「基本上都通過」。"
+        },
+        {
+          "id": "H0.5",
+          "label": "Ballpark 三維化 H0.5 功能物件整合及大型告示牌移除",
+          "status": "done",
+          "deliverable": "改用桌面、文件櫃、戰術板與小型工具台。",
+          "verification": "已核對目錄及授權。2026-12-16 使用者回報 H0.3–H0.6「基本上都通過」。"
+        },
+        {
+          "id": "H0.6",
+          "label": "Ballpark 三維化 H0.6 球團辦公室完整樣板製作",
+          "status": "done",
+          "deliverable": "完成門廳、兩間主管室、會議室、分析室與牆上掛畫。",
+          "verification": "已核對八個一般工作點與一個授權點。2026-12-16 使用者回報 H0.3–H0.6「基本上都通過」。"
+        },
+        {
+          "id": "H1",
+          "label": "Ballpark 三維化 H1 物件選取與情境互動",
+          "status": "done",
+          "deliverable": "以距離、朝向與遮擋選定 E 的目標，兼容設施和隊員。",
+          "verification": "2026-12-16 使用者回報 G1、H1–H5「功能大致通過」。原驗收範圍包含多物件重疊、隔牆、轉向和原連結。"
+        },
+        {
+          "id": "H2",
+          "label": "Ballpark 三維化 H2 座椅與坐下起身",
+          "status": "done",
+          "deliverable": "共用座位定位、朝向與高度，處理 NPC 占用和安全起身。",
+          "verification": "2026-12-16 使用者回報 G1、H1–H5「功能大致通過」。原驗收範圍包含長椅、沙發、辦公椅、被占用座位及退出。"
+        },
+        {
+          "id": "H3",
+          "label": "Ballpark 三維化 H3 手部定位與握持姿勢",
+          "status": "done",
+          "deliverable": "定義手掌、手指與道具握點，依姿勢調整手臂。",
+          "verification": "2026-12-16 使用者回報 G1、H1–H5「功能大致通過」。原驗收範圍包含拿球自動沿用角色慣用手，並檢查不同體型的手腕及肩肘範圍。"
+        },
+        {
+          "id": "H4",
+          "label": "Ballpark 三維化 H4 拿取、攜帶與放置",
+          "status": "done",
+          "deliverable": "先用單件道具串接伸手、持物移動、放回及取消。",
+          "verification": "2026-12-16 使用者回報 G1、H1–H5「功能大致通過」。原驗收範圍包含中斷、換館和重載不重複產生或遺失道具。"
+        },
+        {
+          "id": "H5",
+          "label": "Ballpark 三維化 H5 櫃門、抽屜與設備操作",
+          "status": "done",
+          "deliverable": "同步開合、碰撞、手部動作與設備面板。",
+          "verification": "2026-12-16 使用者回報 G1、H1–H5「功能大致通過」。原驗收範圍包含阻擋、重複操作、Esc 及離館復原。"
+        },
+        {
+          "id": "I1",
+          "label": "Ballpark 三維化 I1 休息室附屬庭院與吸菸區",
+          "status": "done",
+          "deliverable": "沿用現有側門座標，配置庭院、座位、遮棚和返回位置。",
+          "verification": "側門及庭院雙向落點、32 櫃與分帳號存檔已納入資料契約。2026-12-16 使用者回報 I–K「都通過」。"
+        },
+        {
+          "id": "I2",
+          "label": "Ballpark 三維化 I2 庭院休息與生活動作",
+          "status": "done",
+          "deliverable": "安排坐靠、喝水與指定區域自選抽菸、熄菸動作，限虛構角色。",
+          "verification": "已取樣 13 組庭院骨架姿勢。2026-12-16 使用者回報 I–K「都通過」。"
+        },
+        {
+          "id": "J1",
+          "label": "Ballpark 三維化 J1 休息室音響與播放器",
+          "status": "done",
+          "deliverable": "由玩家啟動音響，支援播放、暫停、切歌、音量及來源不可用提示。",
+          "verification": "已核對四首免訂閱原創曲的音訊資料。2026-12-16 使用者回報 I–K「都通過」。"
+        },
+        {
+          "id": "J2",
+          "label": "Ballpark 三維化 J2 國際音樂榜單與每月更新",
+          "status": "done",
+          "deliverable": "評估 Billboard Hot 100 與華語、日語、韓語各前 20。依來源授權標明榜期、語言或地區及更新日。",
+          "verification": "榜單資料測試 9 項通過。2026-12-16 使用者回報 I–K「都通過」。驗收範圍為現有官方連結與快照機制，未包含商業授權與供檔。"
+        },
+        {
+          "id": "J3",
+          "label": "Ballpark 三維化 J3 個人歌單與空間環境音效",
+          "status": "done",
+          "deliverable": "整合收藏及歌單，僅對授權允許的音源套用距離衰減與淡出。",
+          "verification": "已接帳號隔離、收藏、排序、靜音、距離衰減及淡出。2026-12-16 使用者回報 I–K「都通過」。"
+        },
+        {
+          "id": "K1",
+          "label": "Ballpark 三維化 K1 室內美術規格與共用素材庫",
+          "status": "done",
+          "deliverable": "統一全園區尺度、識別、材質、標牌與座位錨點，建置可回退的物件庫。",
+          "verification": "已核對三種樣板來源、尺寸、接觸點與簡化版外框。2026-12-16 使用者回報 I–K「都通過」。"
+        },
+        {
+          "id": "L1",
+          "label": "Ballpark 三維化 L1 母站數據功能串接",
+          "status": "done",
+          "deliverable": "補齊母站直達與面板功能，維持登入、球隊、年度、球員身分及 R 返回原位。",
+          "verification": "2026-12-17 使用者回報第一階段「大致通過」。已串接設施工具、年度與球員連結。原驗收範圍包含登入、直達、切隊和 R 返回。"
+        },
+        {
+          "id": "L2",
+          "label": "Ballpark 三維化 L2 三維 In game 入口",
+          "status": "done",
+          "deliverable": "沿用主球場和牛棚入口，銜接 Game 的 tab=replay 與投手 Personal 的 tab=in-game，保留手選場次與來源。",
+          "verification": "2026-12-17 使用者回報第一階段「大致通過」。主球場與東西牛棚共用逐球回放，地圖新增三個入口。原驗收範圍包含場次、投手與返回。"
+        },
+        {
+          "id": "M1",
+          "label": "Ballpark 三維化 M1 隨身裝備與切換",
+          "status": "planned",
+          "deliverable": "切換球帽、手套、球棒與棒球，定義雙手占用和收納位置。",
+          "verification": "確認互斥、換裝、奔跑與坐下時的狀態。"
+        },
+        {
+          "id": "M2",
+          "label": "Ballpark 三維化 M2 棒球專屬待機動作",
+          "status": "planned",
+          "deliverable": "加入轉球、整理手套及持棒熱身等通用動作。",
+          "verification": "確認左右手、打斷及空間不足時的回退。"
+        },
+        {
+          "id": "M3",
+          "label": "Ballpark 三維化 M3 更衣與個人置物櫃",
+          "status": "planned",
+          "deliverable": "連接個人裝備、坐下換鞋及既有更衣鏡。",
+          "verification": "核對角色保存與球員名單櫃位互不干擾。"
+        },
+        {
+          "id": "M4",
+          "label": "Ballpark 三維化 M4 NPC 生活互動",
+          "status": "planned",
+          "deliverable": "加入揮手、點頭和雙人擊掌，保留設施與隊員名單入口。",
+          "verification": "確認站位、身高差、取消、回復及多名隊員靠近。"
+        },
+        {
+          "id": "M5",
+          "label": "Ballpark 三維化 M5 全園區互動整合",
+          "status": "planned",
+          "deliverable": "統一各場館及庭院的移動、坐姿、持物、面板與安全返回。",
+          "verification": "逐館確認目標選取、焦點、裝備和中斷清理。"
+        },
+        {
+          "id": "N1",
+          "label": "Ballpark 三維化 N1 小遊戲共用框架",
+          "status": "planned",
+          "deliverable": "共用啟動、鏡頭與鍵盤切換、暫停、重開、退出及模擬資料隔離。實際玩法由 P 與 S 負責。",
+          "verification": "確認退出清理，實際玩法另排。"
+        },
+        {
+          "id": "N2",
+          "label": "Ballpark 三維化 N2 角色及世界資料保存",
+          "status": "planned",
+          "deliverable": "整合角色外觀、裝備、場景版本、位置、面向、個人設定與安全回復，預留遊戲紀錄。",
+          "verification": "確認跨版本重載與帳號隔離。"
+        },
+        {
+          "id": "O1",
+          "label": "Ballpark 三維化 O1 休息室牌桌與娛樂設備",
+          "status": "planned",
+          "deliverable": "配置四人座位、遊戲室撞球桌互動及視角切換位置。",
+          "verification": "驗收加入、退出、空位、動線及尚未開放提示。"
+        },
+        {
+          "id": "O2",
+          "label": "Ballpark 三維化 O2 NPC 日常活動與場所行為",
+          "status": "planned",
+          "deliverable": "安排隊員依場館落座、休息、等候或參與娛樂，保留辦公室職務限制。",
+          "verification": "核對座位占用、讓路、離場及不同畫質。"
+        },
+        {
+          "id": "P1",
+          "label": "Ballpark 三維化 P1 撞球桌與球體物理",
+          "status": "planned",
+          "deliverable": "建立球桌、球袋、庫邊、碰撞、滾動與停止規則。",
+          "verification": "核對進袋、反彈、靜止及不同幀率一致性。"
+        },
+        {
+          "id": "P2",
+          "label": "Ballpark 三維化 P2 撞球瞄準與擊球操作",
+          "status": "planned",
+          "deliverable": "以鍵盤瞄準、蓄力、擊球並切換俯視。",
+          "verification": "確認出桿鎖定、取消蓄力、暫停及操作回復。"
+        },
+        {
+          "id": "P3",
+          "label": "Ballpark 三維化 P3 八號球規則與電腦對戰",
+          "status": "planned",
+          "deliverable": "支援自由練習、輪次、犯規、勝負與電腦對手。",
+          "verification": "核對開球、黑球判定、重開和中途退出。"
+        },
+        {
+          "id": "P4",
+          "label": "Ballpark 三維化 P4 四人牌桌與卡牌共用系統",
+          "status": "planned",
+          "deliverable": "管理洗牌、發牌、手牌、座位和輪次。",
+          "verification": "核對每張牌唯一、手牌隱藏及中途離場。"
+        },
+        {
+          "id": "P5",
+          "label": "Ballpark 三維化 P5 大老二規則與電腦對戰",
+          "status": "planned",
+          "deliverable": "確定牌型與比牌規則，提供一人對三位電腦的娛樂模式。",
+          "verification": "核對合法出牌、跳過、重取出牌權與結局。"
+        },
+        {
+          "id": "P6",
+          "label": "Ballpark 三維化 P6 棒球知識與球員猜謎",
+          "status": "planned",
+          "deliverable": "建立有來源與賽季的題庫、提示與作答流程。",
+          "verification": "核對球員身分、同名、資料缺漏及答案可追溯性。"
+        },
+        {
+          "id": "P7",
+          "label": "Ballpark 三維化 P7 小遊戲成績與個人紀錄",
+          "status": "planned",
+          "deliverable": "沿用 N2 保存個人最佳紀錄，區分遊戲、規則版本與難度。",
+          "verification": "核對帳號隔離、重複結算及模擬紀錄與母站統計分離。"
+        },
+        {
+          "id": "Q1",
+          "label": "Ballpark 三維化 Q1 真實統計螢幕與動態資訊看板",
+          "status": "planned",
+          "deliverable": "依站點呈現不同圖表或名單，連接既有資料與缺值提示。",
+          "verification": "核對隊年、來源、時效、換隊清除及遠距閱讀。"
+        },
+        {
+          "id": "Q2",
+          "label": "Ballpark 三維化 Q2 球團辦公室與教練工作區精修",
+          "status": "planned",
+          "deliverable": "以輪值日曆、打序卡、牛棚板、交易文件與薪資圖取代重複長條圖。",
+          "verification": "確認教練與總管桌分工、管理員權限及入口辨識。"
+        },
+        {
+          "id": "Q3",
+          "label": "Ballpark 三維化 Q3 球員休息室與個人物品精修",
+          "status": "planned",
+          "deliverable": "分層配置衣櫃、球袋、毛巾與名牌，保留更衣及長椅空間。",
+          "verification": "確認櫃位、名單變動、站坐及更衣焦點。"
+        },
+        {
+          "id": "Q4",
+          "label": "Ballpark 三維化 Q4 牛棚、捕手裝備與投球設施精修",
+          "status": "planned",
+          "deliverable": "分區展示手套、面罩、護胸、護腿、球桶和配球平板。",
+          "verification": "確認裝備辨識、雙牛棚視線及六個捕手站點可達。"
+        },
+        {
+          "id": "Q5",
+          "label": "Ballpark 三維化 Q5 打擊練習場與棒球器材精修",
+          "status": "planned",
+          "deliverable": "精修球網、打擊座、球棒架、球車與擊球研究站。",
+          "verification": "核對網面遮擋、器材比例及通道。"
+        },
+        {
+          "id": "Q6",
+          "label": "Ballpark 三維化 Q6 訓練中心與遊戲室精修",
+          "status": "planned",
+          "deliverable": "區分跑道、研究設備、重量區、片庫及休息家具的材質與照明。",
+          "verification": "確認五站、影片、關閉及預留街機狀態。"
+        },
+        {
+          "id": "Q7",
+          "label": "Ballpark 三維化 Q7 建築外觀、植栽與園區環境細節",
+          "status": "planned",
+          "deliverable": "整合主球場、各館立面、戶外練習區、道路、導視、植栽與夜間路燈。",
+          "verification": "核對各入口光圈、地圖方向、快速移動及植栽遮擋。"
+        },
+        {
+          "id": "Q8",
+          "label": "Ballpark 三維化 Q8 室內外光影、材質與氛圍統整",
+          "status": "planned",
+          "deliverable": "統一日夜光影、材質層級、陰影及低畫質回退，回交 R 階段量測。",
+          "verification": "使用者驗收六館與室外，另比對各畫質資源用量及卸載。"
+        },
+        {
+          "id": "R1",
+          "label": "Ballpark 三維化 R1 模型與材質最佳化",
+          "status": "planned",
+          "deliverable": "依量測調整幾何、貼圖與細節層級。",
+          "verification": "比較資源用量與外觀。"
+        },
+        {
+          "id": "R2",
+          "label": "Ballpark 三維化 R2 場景分區與資源管理",
+          "status": "planned",
+          "deliverable": "限制預載並釋放離開的場景。",
+          "verification": "查核重複進出後資源與事件。"
+        },
+        {
+          "id": "R3",
+          "label": "Ballpark 三維化 R3 高中低畫質設定",
+          "status": "planned",
+          "deliverable": "制定不同裝置品質及減少動態選項。",
+          "verification": "確認切換及低效能回退。"
+        },
+        {
+          "id": "R4",
+          "label": "Ballpark 三維化 R4 裝置效能與人工驗收",
+          "status": "planned",
+          "deliverable": "彙整載入、幀時間、記憶體與操作結果。",
+          "verification": "按裝置記錄已測、未測及發布判定。"
+        },
+        {
+          "id": "S1",
+          "label": "Ballpark 三維化 S1 棒球物理與三維場地共用",
+          "status": "deferred",
+          "deliverable": "先確認 In game 場地、動作、時間軸、座標和球路來源契約。",
+          "verification": "比對左右投打、鏡頭方向、缺值與歷史球身分。"
+        },
+        {
+          "id": "S2",
+          "label": "Ballpark 三維化 S2 投手傳接球與熱身",
+          "status": "deferred",
+          "deliverable": "配置雙人接傳、距離選擇及移動目標。",
+          "verification": "核對出手、接捕、落球和角色同步。"
+        },
+        {
+          "id": "S3",
+          "label": "Ballpark 三維化 S3 打擊練習與揮棒判定",
+          "status": "deferred",
+          "deliverable": "選歷史球路練習，依玩家時機和球棒接觸估算擊球結果。",
+          "verification": "檢查揮空、擦棒、接觸時間，區分玩家結果與原打席。"
+        },
+        {
+          "id": "S4",
+          "label": "Ballpark 三維化 S4 擊球飛行與落地反彈",
+          "status": "deferred",
+          "deliverable": "由擊球初速、仰角與方向推演飛行、落地和反彈。",
+          "verification": "核對單位、邊界、缺值與估計標示。"
+        },
+        {
+          "id": "S5",
+          "label": "Ballpark 三維化 S5 內野守備與傳球",
+          "status": "deferred",
+          "deliverable": "整合滾地接球、傳壘選擇與連續守備。",
+          "verification": "確認接球範圍、失誤及傳球時序。"
+        },
+        {
+          "id": "S6",
+          "label": "Ballpark 三維化 S6 外野跑動與接殺",
+          "status": "deferred",
+          "deliverable": "整合高飛球判讀、跑位、接殺與回傳。",
+          "verification": "核對落點、牆邊鏡頭、接捕與漏接。"
+        },
+        {
+          "id": "S7",
+          "label": "Ballpark 三維化 S7 全壘打大賽",
+          "status": "deferred",
+          "deliverable": "依場地邊界、擊球軌跡、局數與出局規則結算。",
+          "verification": "確認界外、越牆、重開及紀錄隔離。"
+        },
+        {
+          "id": "S8",
+          "label": "Ballpark 三維化 S8 投打對決與歷史打席挑戰",
+          "status": "deferred",
+          "deliverable": "依同場、同投手、同打席與球序還原情境，另記模擬結果。",
+          "verification": "核對前球時間邊界、場次切換及模擬資料不回寫真實資料。"
+        }
+      ]
+    },
+    {
+      "id": "ingame-shared-rebuild",
+      "title": "In game 共用介面與投打場景重構",
+      "area": "Game／Pitcher Personal 共用逐球分析",
+      "status": "in_progress",
+      "document": "docs/INGAME_SHARED_REBUILD.md",
+      "route": "/games/today?tab=replay",
+      "summary": "2026-12-16 Game 與投手 Personal 共用逐球回放、影片與分析。2026-12-17 使用者回報第一階段「大致通過」，A–C、E 結案。 2026-12-18 使用者回報打席結算與守備「基本上都通過」，記為 Ballpark 功能通過。R2、S1、S2 結案。 In game 重構 R1、T1–T4、U1–U4、V1–V4 共 13 項依使用者「驗收都通過」記為 Ballpark 功能通過。換局首球、手動鏡頭延續、觸擊與落點圈已複驗。",
+      "next_step": "G–L、P–Q 已實作，J–K 和近期擊球調整收到正面回報，保留原分項驗收狀態。D1 待裝置數據。M1–M2、N1、O1–O2 為三投手離線試辦，正式回放仍用通用骨架，N2 暫緩。",
+      "updated_at": "2026-12-18",
+      "slices": [
+        {
+          "id": "A1",
+          "label": "In game 重構 A1 閱讀密度與主次配置",
+          "status": "done",
+          "deliverable": "整理主畫面、工具列、場景及右欄的空間。",
+          "verification": "2026-12-17 使用者回報第一階段「大致通過」。主欄集中選球和回放，側欄放投打資料與分支。原驗收範圍包含兩入口 100% 縮放的閱讀與捲動。"
+        },
+        {
+          "id": "A2",
+          "label": "In game 重構 A2 篩選收合與常駐播放列",
+          "status": "done",
+          "deliverable": "篩選獨立收合，保留選球、播放、暫停及拖軸。",
+          "verification": "2026-12-17 使用者回報第一階段「大致通過」。篩選預設收合，播放列獨立於篩選和熱圖。原驗收範圍包含收合時的回放與設定。"
+        },
+        {
+          "id": "A3",
+          "label": "In game 重構 A3 資訊卡與分析口徑",
+          "status": "done",
+          "deliverable": "整理投打卡、分支、熱圖及 Scout 的說明。",
+          "verification": "2026-12-17 使用者回報第一階段「大致通過」。已標明篩選、相鄰前球、整季樣本與日前限制。原驗收範圍包含年度、手別、球數及不足提示。"
+        },
+        {
+          "id": "B1",
+          "label": "In game 重構 B1 選球與播放狀態整理",
+          "status": "done",
+          "deliverable": "整合身分、待播、換球、變速及背景暫停。",
+          "verification": "2026-12-17 使用者回報第一階段「大致通過」。選球和待播綁定球次，換球、拖軸及背景會取消舊待播。原驗收範圍包含變速與逐球續播。"
+        },
+        {
+          "id": "B2",
+          "label": "In game 重構 B2 影片彈窗與焦點返回",
+          "status": "done",
+          "deliverable": "沿用播放器，統一兩入口的開關、重疊點選球與焦點。",
+          "verification": "2026-12-17 使用者回報第一階段「大致通過」。影片共用彈窗可換球、提示無片及返回焦點。原驗收範圍包含重疊落點、重試、關閉與捲動。"
+        },
+        {
+          "id": "B3",
+          "label": "In game 重構 B3 請求取消與快取一致性",
+          "status": "done",
+          "deliverable": "整理合併、有限預讀、快取失效與卸載取消。",
+          "verification": "2026-12-17 使用者回報第一階段「大致通過」。已檢查共用請求、最後訂閱者取消、晚到與重試。原驗收範圍包含快速切換後的資料一致性。"
+        },
+        {
+          "id": "C1",
+          "label": "In game 重構 C1 園區入口與快速移動",
+          "status": "done",
+          "deliverable": "核對 Game 與雙牛棚來源、直接網址及場次選擇。",
+          "verification": "2026-12-17 使用者回報第一階段「大致通過」。母站與園區共用年度、場次及投手身分。原驗收範圍包含直接進入 Game、Personal 及雙牛棚。"
+        },
+        {
+          "id": "C2",
+          "label": "In game 重構 C2 設施返回與安全位置",
+          "status": "done",
+          "deliverable": "保留來源、R 鍵防誤觸與面板返回。",
+          "verification": "2026-12-17 使用者回報第一階段「大致通過」。來源連結限制為允許的步行參數。原驗收範圍包含 R 防誤觸、Back、重新整理及安全落點。"
+        },
+        {
+          "id": "D1",
+          "label": "In game 重構 D1 裝置觀察與效能收尾",
+          "status": "in_progress",
+          "deliverable": "依使用者回報記錄延遲、資源、裝置及回退。",
+          "verification": "2026-12-17 使用者回報第一階段「大致通過」。裝置、資源、延遲與回退尚無實測數據。"
+        },
+        {
+          "id": "E1",
+          "label": "In game 重構 E1 球場空間與光影",
+          "status": "done",
+          "deliverable": "保留出手座標及歷史球路，改善球場和觀眾席。",
+          "verification": "2026-12-17 使用者回報第一階段「大致通過」。看台、壘線和光源已更新。出手點與球路座標數值檢查通過，原驗收範圍包含場景和二維回退。"
+        },
+        {
+          "id": "E2",
+          "label": "In game 重構 E2 攝影機與轉播資訊",
+          "status": "done",
+          "deliverable": "調整鏡頭與比分球數，保留自由視角。",
+          "verification": "2026-12-17 使用者回報第一階段「大致通過」。新增轉播視角與投球前比分、局數、出局及球數。原驗收範圍包含左右投打、自由鏡頭與缺值。"
+        },
+        {
+          "id": "G1",
+          "label": "In game 重構 G1 共用人物基準",
+          "status": "in_progress",
+          "deliverable": "比對園區與回放人物的綁定姿勢、比例、朝向和地面原點。",
+          "verification": "共用園區人物並提供原始站姿對照。待人工確認　並排看正面與側面，確認肩寬、手長、腳底和頭身比例。"
+        },
+        {
+          "id": "G2",
+          "label": "In game 重構 G2 關節與服裝",
+          "status": "in_progress",
+          "deliverable": "校準肩肘、骨盆、膝踝，檢查球衣和鞋子隨骨架變形。",
+          "verification": "沿用衣物權重、球衣印花和鞋底。待人工確認　慢看抬臂、屈膝和轉身，確認關節與衣物沒有異常扭折。"
+        },
+        {
+          "id": "G3",
+          "label": "In game 重構 G3 左右側與裝備",
+          "status": "in_progress",
+          "deliverable": "分開配置左右投打、手套、持球手與棒柄定位點。",
+          "verification": "左右投裝備與左右打握柄分開定位。待人工確認　切換四種投打組合，核對左右手、裝備、球衣和場地方向。"
+        },
+        {
+          "id": "H1",
+          "label": "In game 重構 H1 踩板與抬腿",
+          "status": "in_progress",
+          "deliverable": "建立後腳支撐、骨盆移重和前膝抬起的關鍵姿勢。",
+          "verification": "支撐腳與抬腿已分段。待人工確認　從正面看平衡，側面看後腳踩板與骨盆位置。"
+        },
+        {
+          "id": "H2",
+          "label": "In game 重構 H2 跨步與骨盆前移",
+          "status": "in_progress",
+          "deliverable": "分開調整骨盆位移、前腳伸出和步幅，保留步幅來源標示。",
+          "verification": "步幅按身高估計，與出手深度分開。待人工確認　側面逐格看骨盆、膝和腳尖，確認沒有原地伸腿或整人滑行。"
+        },
+        {
+          "id": "H3",
+          "label": "In game 重構 H3 斜坡落地與承重",
+          "status": "in_progress",
+          "deliverable": "按投手丘坡面處理前腳落地、承重、後腳離板和拖曳。",
+          "verification": "鞋底與鞋釘依丘面定位。待人工確認　暫停在前腳接地前後，核對鞋底滑移、膝蓋反折與後腿扭轉。"
+        },
+        {
+          "id": "I1",
+          "label": "In game 重構 I1 分手與髖肩轉動",
+          "status": "in_progress",
+          "deliverable": "安排分手、手套側引導及骨盆與胸廓轉動。",
+          "verification": "分手、髖肩先後轉動與收手套已分段。待人工確認　側面慢放，核對落腳、轉髖、轉肩的連續性。"
+        },
+        {
+          "id": "I2",
+          "label": "In game 重構 I2 投球臂與出手點",
+          "status": "in_progress",
+          "deliverable": "校準肩、肘、腕與來源出手點，標示手球距離和不可及情況。",
+          "verification": "保留球路並列出出手格手球距離。待人工確認　左右投分別檢查出手格，確認手臂不拉長，球路座標不變。"
+        },
+        {
+          "id": "I3",
+          "label": "In game 重構 I3 減速與收勢",
+          "status": "in_progress",
+          "deliverable": "處理軀幹前傾、投球臂減速、後腿跟進與恢復平衡。",
+          "verification": "含前傾、減速、後腿跟進及回穩。待人工確認　看出手後的支撐、手臂穿身和回位跳動。"
+        },
+        {
+          "id": "J1",
+          "label": "In game 重構 J1 左右打站位與握棒",
+          "status": "in_progress",
+          "deliverable": "校準打擊區站位、上下手順序、雙手間距和棒柄方向。",
+          "verification": "從正面及側面確認握柄、手腕角度和肘部空間。"
+        },
+        {
+          "id": "J2",
+          "label": "In game 重構 J2 蓄力與踏步",
+          "status": "in_progress",
+          "deliverable": "分開處理移重、抬腳、踏步或不踏步及前腳承重。",
+          "verification": "慢放到起棒前，檢查重心、鞋底與雙手是否穩定。"
+        },
+        {
+          "id": "K1",
+          "label": "In game 重構 K1 轉髖與帶棒",
+          "status": "in_progress",
+          "deliverable": "拆開骨盆、胸廓、雙手和棒柄啟動時機。",
+          "verification": "側面檢查軀幹與雙臂的先後，留意手掌脫柄和手肘穿身。"
+        },
+        {
+          "id": "K2",
+          "label": "In game 重構 K2 棒頭通過擊球區",
+          "status": "in_progress",
+          "deliverable": "顯示棒頭路徑，分開處理未出棒、揮空和有接觸的來源結果。",
+          "verification": "逐格比對棒頭與球的位置，缺觸球時間時保留未知。"
+        },
+        {
+          "id": "K3",
+          "label": "In game 重構 K3 延伸與收棒",
+          "status": "in_progress",
+          "deliverable": "處理手臂延伸、後腳轉動及收勢平衡。",
+          "verification": "左右打慢放，確認棒頭連續、手腕和肩膀沒有突然翻轉。"
+        },
+        {
+          "id": "L1",
+          "label": "In game 重構 L1 共用回放時鐘",
+          "status": "in_progress",
+          "deliverable": "以出手為時間零點，串接準備、投球、打者反應和收勢。",
+          "verification": "同一球拖回出手格，核對球、手與來源座標。"
+        },
+        {
+          "id": "L2",
+          "label": "In game 重構 L2 播放控制與缺值回退",
+          "status": "in_progress",
+          "deliverable": "銜接變速、暫停、換球、重播與缺資料時的靜態顯示。",
+          "verification": "在兩入口切換左右投打與視角，核對快慢播放及重播一致性。"
+        },
+        {
+          "id": "M1",
+          "label": "In game 重構 M1 影片與逐球對應",
+          "status": "in_progress",
+          "deliverable": "核對場次、投手、打席、球次、影片來源與可用範圍。",
+          "verification": "核對指定球與影片，錯配或缺片不套用。"
+        },
+        {
+          "id": "M2",
+          "label": "In game 重構 M2 關鍵格與可信度",
+          "status": "in_progress",
+          "deliverable": "標記可見的抬腿、落腳、出手、揮棒與遮擋區段。",
+          "verification": "對看片段，確認可見、估計及未知分開標示。"
+        },
+        {
+          "id": "N1",
+          "label": "In game 重構 N1 投手節奏與姿勢",
+          "status": "in_progress",
+          "deliverable": "依可見資料調整準備節奏、抬腿和手臂路徑。",
+          "verification": "對照通用與個人版本，檢查腳步及出手位置。"
+        },
+        {
+          "id": "N2",
+          "label": "In game 重構 N2 打者站姿與揮棒",
+          "status": "deferred",
+          "deliverable": "依可見資料調整站姿、蓄力和揮棒節奏。",
+          "verification": "核對左右打、雙手握棒與遮擋區段，缺資料回退通用姿勢。"
+        },
+        {
+          "id": "O1",
+          "label": "In game 重構 O1 遮擋與缺失補全",
+          "status": "in_progress",
+          "deliverable": "限制深度估計和短暫缺格補全，提供來源與通用版本對照。",
+          "verification": "確認遠側肢體缺值時不跳動、不冒充實測。"
+        },
+        {
+          "id": "O2",
+          "label": "In game 重構 O2 跨球員回放複核",
+          "status": "in_progress",
+          "deliverable": "跨投手、打者和左右手組合複核同步。",
+          "verification": "兩入口換球與拖軸，確認身份、球路及動作不串球。"
+        },
+        {
+          "id": "P1",
+          "label": "In game 重構 P1 擊球資料盤點",
+          "status": "in_progress",
+          "deliverable": "逐球核對初速、仰角、方向、落點、觸球時間及單位。",
+          "verification": "抽看完整、部分和缺資料的球，核對來源與可用欄位。"
+        },
+        {
+          "id": "P2",
+          "label": "In game 重構 P2 觸球銜接與缺值",
+          "status": "in_progress",
+          "deliverable": "定義可重建、僅估算及只能看結果或影片的條件。",
+          "verification": "核對揮空、界外、場內球與缺值，避免虛構觸球時間。"
+        },
+        {
+          "id": "Q1",
+          "label": "In game 重構 Q1 飛行與場地方向",
+          "status": "in_progress",
+          "deliverable": "重建可支持的滾地、平飛與高飛初段，標示估計範圍。",
+          "verification": "從本壘與側面確認方向、弧線和來源落點差異。"
+        },
+        {
+          "id": "Q2",
+          "label": "In game 重構 Q2 追球鏡頭",
+          "status": "in_progress",
+          "deliverable": "安排投打視角轉到追球視角，保留自由鏡頭。",
+          "verification": "換球、暫停和拖軸時確認鏡頭連續且能重設。"
+        },
+        {
+          "id": "R1",
+          "label": "In game 重構 R1 落地與反彈",
+          "status": "done",
+          "deliverable": "推估紅土與草地反彈、滾動及示意球場牆面碰撞。全壘打依官方結果。",
+          "verification": "2026-12-18 使用者回報「驗收都通過」，按本輪整體回報結案。原檢查項目為核對 PA 26 全壘打、PA 46 安打、PA 48 接殺及 PA 67 滾地。"
+        },
+        {
+          "id": "R2",
+          "label": "In game 重構 R2 完整打席複核",
+          "status": "done",
+          "deliverable": "串接投球、揮棒、飛行與結果，保留原始影片和資料入口。",
+          "verification": "2026-12-18 使用者回報打席結算與守備「基本上都通過」，記為 Ballpark 功能通過。原檢查範圍為從兩入口重播同一打席，核對原始結果、效能及估計標示。"
+        },
+        {
+          "id": "S1",
+          "label": "In game 重構 S1 守備站位",
+          "status": "done",
+          "deliverable": "Ballpark 動作選單可關閉守備。七名內外野手和蹲捕沿用園區共用骨架，捕手機位隱藏捕手。",
+          "verification": "2026-12-18 使用者回報打席結算與守備「基本上都通過」，記為 Ballpark 功能通過。原檢查範圍為確認球衣、左右打、內外野調整及鏡頭遮擋。"
+        },
+        {
+          "id": "S2",
+          "label": "In game 重構 S2 接殺跑動",
+          "status": "done",
+          "deliverable": "文字確認守位且有飛行資料時，對應內外野手以園區跑步動作和手套接近推估接殺點。",
+          "verification": "2026-12-18 使用者回報打席結算與守備「基本上都通過」，記為 Ballpark 功能通過。原檢查範圍為重播 823246 的 PA 48 P1 與 PA 49 P3，比對二壘手、右外野手和倒拖重播。"
+        },
+        {
+          "id": "T1",
+          "label": "In game 重構 T1 守備員選擇與追球路線",
+          "status": "done",
+          "deliverable": "依末球守備紀錄安排追球和補位，估計跑速與可達距離。",
+          "verification": "2026-12-18 使用者回報「驗收都通過」，按本輪整體回報結案。原檢查項目為核對 PA 55 三壘手和 PA 67 游擊手的起跑及停步。"
+        },
+        {
+          "id": "T2",
+          "label": "In game 重構 T2 彎腰接球、手套與球銜接",
+          "status": "done",
+          "deliverable": "低球以屈膝、前傾和手套目標銜接。",
+          "verification": "2026-12-18 使用者回報「驗收都通過」，按本輪整體回報結案。原檢查項目為倒拖 PA 55、67 確認手套與球的位置。"
+        },
+        {
+          "id": "T3",
+          "label": "In game 重構 T3 傳球與接球動作",
+          "status": "done",
+          "deliverable": "接球起身後轉身，以估計拋物線傳至出局壘包。",
+          "verification": "2026-12-18 使用者回報「驗收都通過」，按本輪整體回報結案。原檢查項目為核對傳球出手與接球時序。"
+        },
+        {
+          "id": "T4",
+          "label": "In game 重構 T4 封殺、雙殺及守備結果串接",
+          "status": "done",
+          "deliverable": "依出局序處理持球踩壘或傳球。",
+          "verification": "2026-12-18 使用者回報「驗收都通過」，按本輪整體回報結案。原檢查項目為PA 55 三傳二，PA 67 游擊踩二傳一。"
+        },
+        {
+          "id": "U1",
+          "label": "In game 重構 U1 壘上跑者建模與離壘站位",
+          "status": "done",
+          "deliverable": "以園區共用骨架、進攻方球衣呈現離壘。",
+          "verification": "2026-12-18 使用者回報「驗收都通過」，按本輪整體回報結案。原檢查項目為檢查左右打與不同壘況。"
+        },
+        {
+          "id": "U2",
+          "label": "In game 重構 U2 打者擊球後起跑",
+          "status": "done",
+          "deliverable": "以同隊跑者接續打者，支援保送上壘。",
+          "verification": "2026-12-18 使用者回報「驗收都通過」，按本輪整體回報結案。原檢查項目為核對揮棒轉起跑及保送。"
+        },
+        {
+          "id": "U3",
+          "label": "In game 重構 U3 跑者推進、回壘與得分",
+          "status": "done",
+          "deliverable": "依官方起訖壘位安排進壘、回壘和繞壘。",
+          "verification": "2026-12-18 使用者回報「驗收都通過」，按本輪整體回報結案。原檢查項目為PA 26 繞壘，PA 46 二壘跑者回本壘、一壘跑者上三壘。"
+        },
+        {
+          "id": "U4",
+          "label": "In game 重構 U4 跑壘與守備事件同步",
+          "status": "done",
+          "deliverable": "依同一時間軸處理跑者出局及投後記分板。",
+          "verification": "2026-12-18 使用者回報「驗收都通過」，按本輪整體回報結案。原檢查項目為核對 PA 67 先後出局及回拖重播。"
+        },
+        {
+          "id": "V1",
+          "label": "In game 重構 V1 捕手接球、主審及基本判決動作",
+          "status": "done",
+          "deliverable": "投球端點後估計接捕，依紀錄呈現好球、壞球及三振。捕手視角隱藏捕手與主審。",
+          "verification": "2026-12-18 使用者回報「驗收都通過」，按本輪整體回報結案。原檢查項目為以一壘側查看見逃及揮空三振。"
+        },
+        {
+          "id": "V2",
+          "label": "In game 重構 V2 得分與出局時的轉播鏡頭",
+          "status": "done",
+          "deliverable": "追球後拉回內野或本壘，支援按時間倒拖。",
+          "verification": "2026-12-18 使用者回報「驗收都通過」，按本輪整體回報結案。原檢查項目為核對得分、接殺及手動鏡頭。"
+        },
+        {
+          "id": "V3",
+          "label": "In game 重構 V3 局間、攻守交換及換投",
+          "status": "done",
+          "deliverable": "依打席順序在結算卡顯示半局和投手交接。",
+          "verification": "2026-12-18 使用者回報「驗收都通過」，按本輪整體回報結案。原檢查項目為檢查三出局及局中換投。"
+        },
+        {
+          "id": "V4",
+          "label": "In game 重構 V4 完整比賽連續播放",
+          "status": "done",
+          "deliverable": "播放設定可從首局或當前球開始，跨投手交接倍速和鏡頭模式。",
+          "verification": "2026-12-18 使用者回報「驗收都通過」，按本輪整體回報結案。原檢查項目為核對跨半局、點擊續播、暫停、最後一球停止。"
+        }
+      ],
+      "archived_slices": [
+        {
+          "id": "F1",
+          "label": "In game 重構 F1 通用投打動作與重心",
+          "status": "deferred",
+          "deliverable": "先建立有跨步、足部接地、握棒及收勢的通用動畫。",
+          "verification": "待確認項目　評估側面位移、關節、握棒與自然度。"
+        },
+        {
+          "id": "F2",
+          "label": "In game 重構 F2 單一背後轉播特徵",
+          "status": "deferred",
+          "deliverable": "提取可見姿勢、節奏及可信度，區分遮擋和估計。",
+          "verification": "待確認項目　對照可見特徵與漏點，保留未知。"
+        },
+        {
+          "id": "F3",
+          "label": "In game 重構 F3 個人化與缺失補全",
+          "status": "deferred",
+          "deliverable": "以模板和人體限制融合來源特徵，評估合成遮擋與深度估計。",
+          "verification": "待確認項目　分開標示估計、通用與實測資料。"
+        },
+        {
+          "id": "F4",
+          "label": "In game 重構 F4 球路與動作同步",
+          "status": "deferred",
+          "deliverable": "以真實出手事件驅動共用時鐘與缺資料回退。",
+          "verification": "待確認項目　核對暫停、拖軸、手別、缺觸球時間與來源不變。"
+        }
+      ],
+      "section_mapping": {
+        "F1": "G–K",
+        "F2": "M",
+        "F3": "N、O",
+        "F4": "L"
+      }
+    },
+    {
+      "id": "ballpark-art-upgrade",
+      "title": "Ballpark 美術升級",
+      "area": "Ballpark 觀賽與園區共用美術",
+      "status": "in_progress",
+      "document": "docs/BALLPARK_ART_UPGRADE.md",
+      "route": "/ballpark/play-3d",
+      "summary": "A1–A6 已完成，B1–B18 全部驗收通過。使用者已確認首輪平面輪廓、主球場進場、Personal 共用回放及工具收合、投手褲型與後拉節奏。D11 滾地球落點、彈跳與滾速已由使用者確認通過。",
+      "next_step": "B 區與 D11 已結案。靜態地圖至 3D 廣場入口另待驗收，實機效能數據待補。下一步為 C1 模型相容與單人試接。",
+      "updated_at": "2026-12-23",
+      "slices": [
+        {
+          "id": "A1",
+          "label": "Ballpark 美術升級 A1 既有功能與待驗項目",
+          "status": "done",
+          "deliverable": "對照 In game 重構 G–L、P–Q、R–V，列出已通過、待複驗與已知限制。",
+          "verification": "2026-12-18 對照 In game 重構 36 項，16 項有結案回報，20 項保留分項待驗。原驗收狀態不變。"
+        },
+        {
+          "id": "A2",
+          "label": "Ballpark 美術升級 A2 固定比賽與鏡頭樣本",
+          "status": "done",
+          "deliverable": "固定 823246 的投打、觸擊、守備、換局案例及鏡頭、播放倍速和時間點。",
+          "verification": "2026-12-18 823246 的 14 球、824948 的 4 球均有唯一 play_id、31 點球路，已校對鏡頭、定位時間及缺值回退。限資料與時間軸數值。"
+        },
+        {
+          "id": "A3",
+          "label": "Ballpark 美術升級 A3 裝置與效能基準",
+          "status": "done",
+          "deliverable": "沿用 In game 重構 D1，按裝置、解析度及畫質整理載入、幀時間與換投延遲。",
+          "verification": "2026-12-18 已記錄兩投手各三次離線組裝、裝置分組及待測欄位。換投計時通過合成時間測試與 vue-tsc。實機載入、幀間隔與換投仍待使用者量測，不代結 In game 重構 D1。"
+        },
+        {
+          "id": "A4",
+          "label": "Ballpark 美術升級 A4 骨架與動作相容規格",
+          "status": "done",
+          "deliverable": "列出關節名稱、階層、綁定姿勢、單位、朝向、共用頂點與權重限制。",
+          "verification": "2026-12-18 從 GLB 及骨架表核對 65 關節、父子順序、綁定及站姿雜湊、四權重與 5 條共邊 391 個頂點。21 個姿勢及移動、外觀數值檢查通過。"
+        },
+        {
+          "id": "A5",
+          "label": "Ballpark 美術升級 A5 手腳與裝備接觸點",
+          "status": "done",
+          "deliverable": "整理左右手握球、手套、握棒、觸擊分手及鞋底定位，銜接 Ballpark 三維化 M1。",
+          "verification": "2026-12-18 已記錄左右手別、球心、手套、揮棒、觸擊、鞋底與園區持物定位。1,206 個投球與 7,488 個打擊姿勢及五組觸擊測例通過數值檢查。未作畫面驗收。"
+        },
+        {
+          "id": "A6",
+          "label": "Ballpark 美術升級 A6 資產版本與還原清單",
+          "status": "done",
+          "deliverable": "列出現用模型、材質、可編輯來源、授權、匯出工具及舊版保留位置。",
+          "verification": "2026-12-18 已保留 45 件本機 ZIP 與來源版本、授權、雜湊及還原方式。獨立目錄重建 GLB 與現版逐位元組一致，副本通過骨架、外觀、動作與投打數值檢查。ZIP 由 Git 忽略。"
+        },
+        {
+          "id": "B1",
+          "label": "Ballpark 美術升級 B1 原版與樣板切換",
+          "status": "done",
+          "deliverable": "為同一回放保留原版與美術樣板，可分別切換光照、人物及球場材質。",
+          "verification": "2026-12-18 使用者回報 B1–B3 通過。切換不改球次、鏡頭、播放進度與比分，樣板載入失敗可回原版。"
+        },
+        {
+          "id": "B2",
+          "label": "Ballpark 美術升級 B2 日間光照與色調",
+          "status": "done",
+          "deliverable": "統一日照方向、天空補光、曝光及白色球衣亮度。",
+          "verification": "2026-12-18 使用者回報 B1–B3 通過。捕手與投手側面都看得清球、臉和白色球衣細節。"
+        },
+        {
+          "id": "B3",
+          "label": "Ballpark 美術升級 B3 人物與球場接觸陰影",
+          "status": "done",
+          "deliverable": "加入鞋底、投手丘、人物、裝備及球的近地陰影，區分高低畫質。",
+          "verification": "2026-12-18 使用者回報 B1–B3 通過。抬腿時陰影與腳分離，跨步落地時貼地，低畫質仍能辨認球。"
+        },
+        {
+          "id": "B4",
+          "label": "Ballpark 美術升級 B4 皮膚與頭髮材質",
+          "status": "done",
+          "deliverable": "調整皮膚細紋、局部反光、汗水和頭髮明暗。",
+          "verification": "2026-12-23 使用者回報 B4–B6 通過。檢查重點為近景、背光與不同膚色下的五官輪廓及帽沿下的可讀性。"
+        },
+        {
+          "id": "B5",
+          "label": "Ballpark 美術升級 B5 球衣與球褲材質",
+          "status": "done",
+          "deliverable": "保留動態隊色、背號及印字，加入布紋、車線、刺繡及粗糙度差異。",
+          "verification": "2026-12-23 使用者回報 B4–B6 通過。檢查重點為換隊、抬臂與跨步時的印字位置、接縫和遠景閃爍。投手褲型與後拉節奏修正一併通過。"
+        },
+        {
+          "id": "B6",
+          "label": "Ballpark 美術升級 B6 棒球與隨身裝備材質",
+          "status": "done",
+          "deliverable": "改善棒球縫線、手套皮革、球棒木紋、球鞋及護具表面。",
+          "verification": "2026-12-23 使用者回報 B4–B6 通過。檢查重點為握球、揮棒、觸擊和接球時的材質差異及原接觸點。"
+        },
+        {
+          "id": "B7",
+          "label": "Ballpark 美術升級 B7 草皮與割草紋",
+          "status": "done",
+          "deliverable": "調整草向、近景細節與遠景割草色帶。",
+          "verification": "2026-12-21 使用者回報 B7–B9 通過。在捕手及全景鏡頭查看草紋穩定度、白線和球的辨識度。"
+        },
+        {
+          "id": "B8",
+          "label": "Ballpark 美術升級 B8 紅土、投手丘與壘包",
+          "status": "done",
+          "deliverable": "加入土粒、踩踏磨損、打擊區粉線及壘包表面細節。",
+          "verification": "2026-12-21 使用者回報 B7–B9 通過。確認投手板、本壘前緣、壘距、腳底高度及反彈座標未改。"
+        },
+        {
+          "id": "B9",
+          "label": "Ballpark 美術升級 B9 看台、外野牆與記分板",
+          "status": "done",
+          "deliverable": "增加座椅層次、護墊接縫、牆頂和電子看板的材質差異。",
+          "verification": "2026-12-21 使用者回報 B7–B9 通過。在追球與越牆鏡頭確認牆界、球體和記分板資訊清晰。"
+        },
+        {
+          "id": "B10",
+          "label": "Ballpark 美術升級 B10 夜間照明與天空",
+          "status": "done",
+          "deliverable": "建立夜場樣板，調整燈光方向、天空、陰影與看板亮度。",
+          "verification": "2026-12-21 使用者驗收通過。日夜共用鏡頭、時間與畫質。"
+        },
+        {
+          "id": "B11",
+          "label": "Ballpark 美術升級 B11 畫質分級與資源成本",
+          "status": "done",
+          "deliverable": "以 A3 為基準，比較各材質、光影開關的載入與幀時間成本，整理降級順序。",
+          "verification": "2026-12-21 使用者驗收通過。精簡、標準、精細與前次比較已提供，實機數據未補。"
+        },
+        {
+          "id": "B12",
+          "label": "Ballpark 美術升級 B12 樣板比較與人物升級決策",
+          "status": "done",
+          "deliverable": "逐項區分材質、輪廓、關節變形和動作時序問題，列出保留、局部修整、換模三種選擇。",
+          "verification": "2026-12-21 使用者驗收通過。原版定格對照與案例建議已交付。沿用現有模型，未啟動 C 階段。"
+        },
+        {
+          "id": "B13",
+          "label": "Ballpark 美術升級 B13 逐場球場資料與照片對位",
+          "status": "done",
+          "deliverable": "用球季與 game_pk 找 venue_id，共用 Batter Personal 的輪廓及尺寸。逐場記錄照片來源、年份、視角與回退原因。",
+          "verification": "2026-12-22 使用者整體驗收通過。已核對 2,430 場、34 個場地和照片索引。2,428 場具逐度樣點。墨西哥城 2 場及未確認年度沿用通用場。"
+        },
+        {
+          "id": "B14",
+          "label": "Ballpark 美術升級 B14 外野輪廓校正與分段牆高",
+          "status": "done",
+          "deliverable": "提取界外標竿間的界內輪廓，保留牆角與高低落差。區分實測樣點、估算牆段與未校正資料。",
+          "verification": "2026-12-22 使用者整體驗收通過。33 個場地各 91 組牆距、牆高，核對五向、極值與全部樣點。大落差端點推估。"
+        },
+        {
+          "id": "B15",
+          "label": "Ballpark 美術升級 B15 球場外牆、警戒區與看台",
+          "status": "done",
+          "deliverable": "以同一份牆段資料建立外牆、牆頂、標竿、警戒區及看台前緣。分開場館名稱和賽程入口，保留通用場。",
+          "verification": "2026-12-22 使用者整體驗收通過。牆、標竿、警戒區、看台前緣與燈光按場地調整。修正共用看板偏移，僅主球場看板下方開啟賽程。"
+        },
+        {
+          "id": "B16",
+          "label": "Ballpark 美術升級 B16 撞牆反彈與越牆判定",
+          "status": "done",
+          "deliverable": "讓擊球、反彈、落點與守備共用牆面及法線，逐段求首次接觸，保留官方結果並標記估算差異。",
+          "verification": "2026-12-23 已接逐段球牆交點、牆角法線、反彈、擦頂、越牆與守備邊界。34 場地各 361 方位高低球數值檢查通過。官方結果與估計差異另列。使用者回報 B16–B18 驗收通過。"
+        },
+        {
+          "id": "B17",
+          "label": "Ballpark 美術升級 B17 球場地標與外野特色",
+          "status": "done",
+          "deliverable": "首批建立 Petco 左外野倉庫、Fenway 綠色怪物與手動計分板、Chase 右中外野泳池。按照片與年度分批擴充。",
+          "verification": "2026-12-23 已接 2026 Petco 紅磚倉庫、Fenway 高牆手動計分板及 Chase 右中外野泳池。示意建物只套用對應年度及場地，換場釋放及回退通過程式檢查。使用者回報 B16–B18 驗收通過。"
+        },
+        {
+          "id": "B18",
+          "label": "Ballpark 美術升級 B18 越牆落球與跨場驗收",
+          "status": "done",
+          "deliverable": "處理看台、看板、屋頂和水面首次接觸，分開收尾與繞壘時鐘。逐場交付畫質分級、載入成本與回退清單。",
+          "verification": "2026-12-23 已接座席、看台、看板、倉庫、陽台、屋頂、池畔與入水收尾。13 球數值回歸與合成倒帶檢查通過。逐場離線成本見 BALLPARK_VENUE_REFERENCES.md。使用者回報 B16–B18 驗收通過。"
+        },
+        {
+          "id": "C1",
+          "label": "Ballpark 美術升級 C1 模型相容與單人試接",
+          "status": "planned",
+          "deliverable": "以一名通用人物試接新網格，適配原 65 關節、綁定姿勢與服裝資料。",
+          "verification": "舊版與新版能切換，測試站姿、抬腿及握棒，無法載入時保留原人物。"
+        },
+        {
+          "id": "C2",
+          "label": "Ballpark 美術升級 C2 肩膀、胸背與腋下",
+          "status": "planned",
+          "deliverable": "修整上半身輪廓、肩胛區與抬臂變形，必要時增加局部修正。",
+          "verification": "左右投分手、架臂、出手及收勢時檢查上臂與胸背連接。"
+        },
+        {
+          "id": "C3",
+          "label": "Ballpark 美術升級 C3 骨盆、臀部與大腿",
+          "status": "planned",
+          "deliverable": "修整髖部網格、褲襠接縫及大跨步時的骨架權重。",
+          "verification": "正背面比對抬腿、跨步、蹲捕及彎腰接球。"
+        },
+        {
+          "id": "C4",
+          "label": "Ballpark 美術升級 C4 手指、手腕與腳踝",
+          "status": "planned",
+          "deliverable": "改善手部與鞋底形狀，依 A5 重校接觸點。",
+          "verification": "比較握球、雙手持棒、觸擊、後腳旋轉及回穩。"
+        },
+        {
+          "id": "C5",
+          "label": "Ballpark 美術升級 C5 球衣與身體分層",
+          "status": "planned",
+          "deliverable": "針對需要的部位分離衣物與身體，處理衣領、袖口、腰帶和皺褶。",
+          "verification": "切換隊色與姿勢，檢查破面、穿透及背號拉伸。"
+        },
+        {
+          "id": "C6",
+          "label": "Ballpark 美術升級 C6 體型差異與比例",
+          "status": "planned",
+          "deliverable": "依可用身高體重調整軀幹與四肢比例，缺值使用通用體型。",
+          "verification": "比較不同體型的腳底、握棒、出手點及手套高度，保留原始座標。"
+        },
+        {
+          "id": "C7",
+          "label": "Ballpark 美術升級 C7 頭部、五官與髮型",
+          "status": "planned",
+          "deliverable": "加強通用人物近景五官、髮型及帽盔接合，評估眨眼等基本表情。",
+          "verification": "查看正側面、帽沿遮擋及遠景切換，保持角色設定一致。"
+        },
+        {
+          "id": "C8",
+          "label": "Ballpark 美術升級 C8 裝備近景模型",
+          "status": "planned",
+          "deliverable": "替換需要立體輪廓的手套、鞋、帽盔和護具，沿用 A5 的定位。",
+          "verification": "換手與換裝時檢查尺寸、貼合、持物方向及收納。"
+        },
+        {
+          "id": "C9",
+          "label": "Ballpark 美術升級 C9 遠近模型切換",
+          "status": "planned",
+          "deliverable": "為特寫、一般投打及遠景守備選擇不同精度，沿用相同時間及姿勢。",
+          "verification": "推拉鏡頭及追球時確認人物不跳位、裝備不消失，記錄效能差異。"
+        },
+        {
+          "id": "C10",
+          "label": "Ballpark 美術升級 C10 全場相容與版本選定",
+          "status": "planned",
+          "deliverable": "將選定部位套入投打、守備、跑者及裁判，核對同場多人與版本回退。",
+          "verification": "重看 A2 全組案例，列出各角色採用版本、已知缺陷與實機成本。"
+        },
+        {
+          "id": "D1",
+          "label": "Ballpark 美術升級 D1 動作候選與來源審核",
+          "status": "planned",
+          "deliverable": "接續 In game 重構 M1–M2、O1，整理三投手試辦的錯球、遮擋、視角與信心分布。",
+          "verification": "能追到每個候選的來源、時間和可用關節，低可信資料不套用。"
+        },
+        {
+          "id": "D2",
+          "label": "Ballpark 美術升級 D2 投手動作與通用版本切換",
+          "status": "planned",
+          "deliverable": "承接 In game 重構 N1、O2，把核可的節奏與姿勢參數接到選定人物版本。",
+          "verification": "同球比較通用和候選動作，左右投、出手座標、換投與缺值回退一致。"
+        },
+        {
+          "id": "D3",
+          "label": "Ballpark 美術升級 D3 打者動作相容試辦",
+          "status": "planned",
+          "deliverable": "待 In game 重構 N2 恢復後，再評估站姿、抬腳、握棒與揮棒節奏的個別差異。",
+          "verification": "左右打、未出棒、觸擊和正常揮棒能分開，來源不足保留通用動作。"
+        },
+        {
+          "id": "D4",
+          "label": "Ballpark 美術升級 D4 捕手蹲姿、接捕與擋球",
+          "status": "planned",
+          "deliverable": "補上蹲姿切換、低球接捕、擋球和起身銜接。",
+          "verification": "檢查低球與一般球的接捕差異，不能僅憑球高推定暴投或捕逸。"
+        },
+        {
+          "id": "D5",
+          "label": "Ballpark 美術升級 D5 逐球跑壘事件對應",
+          "status": "planned",
+          "deliverable": "把打席中途的跑壘事件對應至實際球次或投球間事件，與末球結算分開。",
+          "verification": "同一打席有盜壘又有擊球時不重複推進，倒拖可還原壘況。"
+        },
+        {
+          "id": "D6",
+          "label": "Ballpark 美術升級 D6 牽制與回壘",
+          "status": "planned",
+          "deliverable": "依可核對事件串接投手轉身、牽制傳球、補位與跑者回壘。",
+          "verification": "比較安全回壘、牽制出局與無資料案例，不新增虛構結果。"
+        },
+        {
+          "id": "D7",
+          "label": "Ballpark 美術升級 D7 盜壘、捕手傳壘與補位",
+          "status": "planned",
+          "deliverable": "同步跑者起跑、捕手起身出手與二、三壘補位。",
+          "verification": "核對盜壘成功及失敗的出局數、壘包與事件順序。"
+        },
+        {
+          "id": "D8",
+          "label": "Ballpark 美術升級 D8 滑壘、觸殺及判決",
+          "status": "planned",
+          "deliverable": "銜接進壘、滑壘、手套觸碰及安全或出局判決。",
+          "verification": "區分封殺與觸殺，重播時由紀錄決定判決，未知細節標為推估。"
+        },
+        {
+          "id": "D11",
+          "label": "Ballpark 美術升級 D11 滾地球落點、彈跳與滾速",
+          "status": "done",
+          "deliverable": "依擊球初速、仰角與場地估計首次觸地，校準紅土與草地的連續彈跳、水平速度保留與轉入滾動的時機，銜接守備接球。",
+          "verification": "2026-12-23 使用者確認 D11 已驗收通過。對照強勁滾地、高彈跳、慢滾與觸擊。區分第一落點與守備圖點，確認強勁球不過早減速或貼地，接球前不停球等人，重播與倒拖結果一致。"
+        },
+        {
+          "id": "D9",
+          "label": "Ballpark 美術升級 D9 中繼、截傳與多段守備",
+          "status": "planned",
+          "deliverable": "依守備分工串接外野回傳、內野中繼及多段傳接。",
+          "verification": "檢查每一段球權及接傳順序，分工不足時縮短示意並保留結果。"
+        },
+        {
+          "id": "D10",
+          "label": "Ballpark 美術升級 D10 整場連播與事件複核",
+          "status": "planned",
+          "deliverable": "整合新增事件、鏡頭、換投和記分板，檢查播放、暫停及逆向拖動。",
+          "verification": "重播原樣本和補充事件，核對首球、比分、出局數與最終壘況。"
+        },
+        {
+          "id": "E1",
+          "label": "Ballpark 美術升級 E1 園區角色與裝備接合",
+          "status": "planned",
+          "deliverable": "把選定人物、持物點及材質交給 Ballpark 三維化 M1–M5，核對廣場與更衣室共用方式。",
+          "verification": "切換園區與球場後，服裝、慣用手、裝備及未載入時的預設外觀一致。"
+        },
+        {
+          "id": "E2",
+          "label": "Ballpark 美術升級 E2 角色外觀與存檔相容",
+          "status": "planned",
+          "deliverable": "對應 Ballpark 三維化 N1–N2，整理外觀版本、舊存檔及缺少裝備的轉換規則。",
+          "verification": "載入舊設定、切換帳號及缺資產時不覆蓋原資料。"
+        },
+        {
+          "id": "E3",
+          "label": "Ballpark 美術升級 E3 室內活動與持物銜接",
+          "status": "planned",
+          "deliverable": "對應 Ballpark 三維化 O1–P7，檢查坐姿、持物和離開活動時的人物狀態。",
+          "verification": "以一個座位及一種手持道具複核進出，遊戲規則仍由原項目驗收。"
+        },
+        {
+          "id": "E4",
+          "label": "Ballpark 美術升級 E4 場館共用材質與效能交接",
+          "status": "planned",
+          "deliverable": "將日夜照明、裝備材質與分級結果交給 Ballpark 三維化 Q1–Q8、R1–R4。",
+          "verification": "列出場館可共用材質、例外、效能差異及降級方式，場館整體驗收留在原案。"
+        },
+        {
+          "id": "E5",
+          "label": "Ballpark 美術升級 E5 棒球練習共用範圍",
+          "status": "planned",
+          "deliverable": "整理可交給 Ballpark 三維化 S1–S8 的場地、人物、動作與歷史資料邊界。",
+          "verification": "列明可共用項目及需另作的即時判定，保留原 S 階段暫緩狀態。"
+        }
+      ]
+    },
     {
       "id": "player-similarity-migration",
       "title": "Player Similarity Migration",
@@ -2408,15 +3883,15 @@
       "roadmap_migration": {
         "date": "2026-11-23",
         "old_to_new": {
-          "16.11.2": "25.1",
-          "16.11.3": "25.2",
-          "16.11.4": "25.3",
           "17": "23",
           "18": "26",
           "19": "24.1",
           "20": "24.2",
           "21": "27",
-          "22": "28"
+          "22": "28",
+          "16.11.2": "25.1",
+          "16.11.3": "25.2",
+          "16.11.4": "25.3"
         },
         "legacy_archive": "data/research/pitcher_battery_prototype_v1/legacy_future_slices.json",
         "note": "完成至20.7全部留版；新21拆問題、22封裝、23預測validation/test、24研究UI、25收益另線、26歷史、27前瞻、28其他。歷史舊17收益資格不因預測驗證放行，原false保留；編號依映射解讀。",
@@ -2425,16 +3900,16 @@
           "date": "2026-11-23",
           "previous_to_current": {
             "20": "21",
-            "20.1": "21.1",
-            "20.2": "21.2",
             "21": "22",
-            "21.1": "22.1",
-            "21.2": "22.2",
-            "21.3": "22.3",
             "22": "23",
             "23": "24",
             "24": "25",
-            "25": "26"
+            "25": "26",
+            "20.1": "21.1",
+            "20.2": "21.2",
+            "21.1": "22.1",
+            "21.2": "22.2",
+            "21.3": "22.3"
           }
         },
         "next_route_revision": {
@@ -2442,16 +3917,16 @@
           "date": "2026-11-23",
           "previous_to_current": {
             "21": "24",
-            "21.1": "24.1",
-            "21.2": "24.2",
             "22": "25",
-            "22.1": "25.1",
-            "22.2": "25.2",
-            "22.3": "25.3",
             "23": "23",
             "24": "26",
             "25": "27",
-            "26": "28"
+            "26": "28",
+            "21.1": "24.1",
+            "21.2": "24.2",
+            "22.1": "25.1",
+            "22.2": "25.2",
+            "22.3": "25.3"
           }
         }
       },
@@ -2461,16 +3936,16 @@
         "planning_only": true,
         "old_to_new": {
           "20": "21",
-          "20.1": "21.1",
-          "20.2": "21.2",
           "21": "22",
-          "21.1": "22.1",
-          "21.2": "22.2",
-          "21.3": "22.3",
           "22": "23",
           "23": "24",
           "24": "25",
-          "25": "26"
+          "25": "26",
+          "20.1": "21.1",
+          "20.2": "21.2",
+          "21.1": "22.1",
+          "21.2": "22.2",
+          "21.3": "22.3"
         },
         "old_results_preserved_through": "19.9",
         "next": "20.1",
@@ -2486,16 +3961,16 @@
         "execution_started": true,
         "previous_to_current": {
           "21": "24",
-          "21.1": "24.1",
-          "21.2": "24.2",
           "22": "25",
-          "22.1": "25.1",
-          "22.2": "25.2",
-          "22.3": "25.3",
           "23": "23",
           "24": "26",
           "25": "27",
-          "26": "28"
+          "26": "28",
+          "21.1": "24.1",
+          "21.2": "24.2",
+          "22.1": "25.1",
+          "22.2": "25.2",
+          "22.3": "25.3"
         },
         "preserved_through": "20.7",
         "rollback": "21已完成來源／時點稽核與有限表示／預警比較，保留原SP S2／RP S0及19 R0。0–20.7與正式Plus留版；未證明上游錯誤不全面退版，警示／推薦仍關閉。",

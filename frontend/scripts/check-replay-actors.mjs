@@ -103,7 +103,7 @@ const duration=2.4,releaseFrame=replayMotionFrame(DELIVERY_LEAD_SECONDS/duration
 assert.equal(releaseFrame.phase,'release');assert.equal(releaseFrame.timeSeconds,0);assert.equal(releaseFrame.ballProgress,0)
 assert.equal(replayMotionFrame(1.6/duration,.4,'swinging_strike',0).phase,'plate')
 assert.equal(replayMotionFrame(1.6/duration,.4,'swinging_strike',0).ballProgress,1)
-assert.equal(replayMotionFrame(.5,.4,'foul_bunt',null).batterAction,'unknown')
+assert.equal(replayMotionFrame(.5,.4,'foul_bunt',null).batterAction,'bunt')
 assert.equal(replayMotionFrame(.5,.4,'ball',null).armAngleDeg,null)
 assert.equal(replayMotionFrame(.5,.4,'hit_into_play',0).armAngleDeg,0)
 let maximumReleaseError=0,maximumAngleError=0

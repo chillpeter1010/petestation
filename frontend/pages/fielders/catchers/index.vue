@@ -26,7 +26,7 @@ const modules = [
   { title: 'Framing', kicker: 'Receiving', copy: 'Called-strike lift and zone value staging page.', to: '/fielders/catchers/framing' },
   { title: 'Blocking', kicker: 'Control', copy: 'Blocked balls, passed-ball risk, and dirt management staging page.', to: '/fielders/catchers/blocking' },
   { title: 'Throwing', kicker: 'Run Game', copy: 'Pop time, exchange, arm, and caught-stealing staging page.', to: '/fielders/catchers/throwing' },
-  { title: 'ABS', kicker: 'Challenge', copy: 'Automated-zone review and challenge context staging page.', to: '/fielders/catchers/abs' },
+  { title: 'ABS', kicker: 'Challenge', copy: '比較捕手、投手與打者的挑戰位置、改判率和逐球結果。', to: '/fielders/catchers/abs' },
   { title: 'Sequence', kicker: 'Pairing', copy: 'Pitch mix by count for each catcher and paired pitcher.', to: '/fielders/catchers/sequence' }
 ]
 </script>

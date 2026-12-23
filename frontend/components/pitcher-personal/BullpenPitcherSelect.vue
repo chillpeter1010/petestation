@@ -22,24 +22,23 @@ const config=useRuntimeConfig(),route=useRoute(),router=useRouter()
 const roster=ref<Roster|null>(null),loading=ref(false),error=ref('')
 const players=computed(()=>roster.value?.freshness==='unavailable'?[]:(roster.value?.players||[]).filter(p=>p.position_type==='Pitcher'))
 let version=0
-function choose(id:number){if(!players.value.some(p=>p.player_id===id))return;void router.replace({query:{...route.query,pitcher_id:id,game_pk:undefined,gamePk:undefined}})}
+let controller:AbortController|undefined
+function choose(id:number){if(id===0){changeContext({});return}if(!players.value.some(p=>p.player_id===id))return;void router.replace({query:{...route.query,pitcher_id:id,game_pk:undefined,gamePk:undefined}})}
 function changeContext(values:{team?:string;year?:number}){emit('ready',false);void router.replace({query:{...route.query,...values,pitcher_id:undefined,pitcherId:undefined,game_pk:undefined,gamePk:undefined}})}
 async function load(){
+  controller?.abort();controller=new AbortController()
   const request=++version;roster.value=null;loading.value=true;error.value='';emit('ready',false)
   try{
     if(!props.team){error.value='Choose a team to load its official roster.';return}
-    const result=await $fetch<Roster>(`${config.public.apiBase}/teams/${props.team}/active-roster`,{query:{year:props.year},credentials:'include',timeout:15000})
+    const result=await $fetch<Roster>(`${config.public.apiBase}/teams/${props.team}/active-roster`,{signal:controller.signal,query:{year:props.year},credentials:'include',timeout:15000})
     if(request!==version)return
     roster.value=result
-    // Explicit historical choices win; otherwise select the first official entry.
-    const requested=Number(route.query.pitcher_id||route.query.pitcherId)
-    if(!Number.isSafeInteger(requested)||requested<=0){if(players.value[0])choose(players.value[0].player_id)}
   }catch(e){if(request===version)error.value=e instanceof Error?e.message:'Official roster unavailable.'}
   finally{if(request===version){loading.value=false;emit('ready',true)}}
 }
 watch(()=>[props.year,props.team],load,{immediate:true})
 watch(()=>[props.pitcherId,players.value],()=>{const p=players.value.find(p=>p.player_id===props.pitcherId);if(p)emit('identity',{id:p.player_id,name:p.name})},{immediate:true})
-onBeforeUnmount(()=>{++version})
+onBeforeUnmount(()=>{++version;controller?.abort()})
 </script>
 <style scoped>
 .bullpen-select{padding:16px;border:1px solid var(--color-border);border-radius:12px;background:var(--color-surface);display:grid;gap:12px}header,.controls{display:flex;flex-wrap:wrap;gap:12px;align-items:end}header{justify-content:space-between}header span,p{color:var(--color-muted-text);font-size:13px;margin:0;line-height:1.6}label{display:grid;gap:6px;flex:1 1 180px;font-size:12px}select,button{font:inherit;color:var(--color-foreground);background:var(--color-background);border:1px solid var(--color-border);border-radius:6px;min-height:44px;padding:8px;max-width:100%}select:focus-visible,button:focus-visible{outline:2px solid var(--color-primary);outline-offset:3px}

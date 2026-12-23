@@ -1,0 +1,73 @@
+{
+  "id": "park-locomotion-v1",
+  "generated_at": "2026-12-16T08:07:36.766Z",
+  "three": "187",
+  "skeleton": "park-person-rig-v1",
+  "glb_sha256": "1bdc774511884bbe53046b4c0e4ff295fadcb5410f5a093afd1179d607174d21",
+  "gaits": {
+    "idle": {
+      "speed": 0,
+      "seconds": 3.8,
+      "contact": 1
+    },
+    "walk": {
+      "speed": 1.3,
+      "seconds": 1.04,
+      "contact": 0.57
+    },
+    "run": {
+      "speed": 3.2,
+      "seconds": 0.72,
+      "contact": 0.35
+    }
+  },
+  "player": {
+    "source": "frontend/components/ballpark/runtime/plaza/playerMotion.ts",
+    "sha256_lf": "0a19946c30b4293f710afef2e3ec06ff10c094b16c8b5e47775eb4e5e27f05e0",
+    "speeds_m_s": {
+      "outside": {
+        "walk": 1.5,
+        "run": 3.8,
+        "sprint": 6
+      },
+      "inside": {
+        "walk": 1.5,
+        "run": 2.7,
+        "sprint": 3.84
+      }
+    },
+    "actions": [
+      "adjust",
+      "brake",
+      "idle",
+      "look",
+      "run",
+      "sprint",
+      "start",
+      "stretch",
+      "turn",
+      "walk"
+    ]
+  },
+  "source": "frontend/components/ballpark/runtime/plaza/locomotion.ts",
+  "sha256_lf": "cca7e4c12ae132965bb4fa7a46a2c22047c88bcf38f509ea025d4a7eeb7eee38",
+  "rig_sha256_lf": "3b20ab211c33cf978cc6b99d8f2b76d6f2f8e68f597268c58220d433aebcc36d",
+  "provenance": "Petehub procedural gait over B1 Quaternius CC0 model. No imported clips.",
+  "units": "Metres, seconds, local +Z forward, feet at origin. No root translation. Three-step 90 degree turn.",
+  "checks": {
+    "frames": 1962,
+    "minY": -6.048637338652157e-7,
+    "maxWalkY": 0.001916041580025729,
+    "maxRunY": 0.018607219857301495,
+    "turnDrift": 8.756030368478488e-8,
+    "loopError": 7.146306160690423e-15,
+    "minAnkleSpacing": 0.1954067890423427,
+    "poseSamples": 774,
+    "gripSamples": 6,
+    "courtSamples": 13,
+    "minStud": -6.576452128807808e-7,
+    "sprintFlight": 0.049769599288206366
+  },
+  "dt": 0.01,
+  "scope": "CPU joint and stud samples only, no visual, interaction or device acceptance."
+}

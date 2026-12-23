@@ -16,6 +16,10 @@ const {canStand}=await import(geometryUrl)
 const {baseWalkQuery,safeWalkReturn}=await import(moduleUrl(read('../components/ballpark/runtime/bridgeContract.ts')))
 assert.deepEqual(baseWalkQuery({room:'pitcher-mound',spawn:'return',team:'AZ',object:'pitcher-mound/in-game-west',year:'2026',player:'123',game:'42',date:'2026-10-01',mode:'replay'}),{room:'pitcher-mound',spawn:'return',team:'AZ'})
 assert.ok(safeWalkReturn('/ballpark/play?room=pitcher-mound&team=AZ'))
+assert.ok(safeWalkReturn('/ballpark/play-3d?view=walk&team=AZ&year=2026'))
+for (const query of ['view=person','view=walk&object=clubhouse/player-list','view=walk&view=walk','view=walk&spawn=default']) {
+  assert.ok(!safeWalkReturn('/ballpark/play-3d?' + query))
+}
 for(const invalid of ['https://example.com','//example.com/ballpark/play','/ballpark/playground','/ballpark/play/../../admin/updates',null,'/ballpark/play\\..\\admin'])assert.ok(!safeWalkReturn(invalid))
 assert.equal(new Set(INTERACTIONS.map(o=>o.id)).size,INTERACTIONS.length)
 for(const object of INTERACTIONS){

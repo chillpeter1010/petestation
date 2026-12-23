@@ -7,8 +7,7 @@ import type { Replay3DInput, ReplayActorIdentity, ReplayMotionFrame, ReplayVideo
 // Generic palette variants, not exact historical MLB uniform editions or logos.
 const PALETTES:Record<string,string>={ATH:'#004b35',OAK:'#004b35',AZ:'#a71930',ATL:'#15345a',BAL:'#df570a',BOS:'#bd3039',CHC:'#174996',CWS:'#20232a',CIN:'#c6011f',CLE:'#123659',COL:'#42316b',DET:'#18365b',HOU:'#e66b23',KC:'#1767ab',LAA:'#bf153e',LAD:'#07579b',MIA:'#008ca2',MIL:'#18365b',MIN:'#16365a',NYM:'#16498b',NYY:'#1b3557',PHI:'#c92542',PIT:'#292b30',SD:'#604333',SEA:'#006d70',SF:'#df570a',STL:'#bd2035',TB:'#173f6c',TEX:'#17579d',TOR:'#1d5fa1',WSH:'#b82035'}
 const UP=new THREE.Vector3(0,1,0)
-// User rejected the procedural delivery (twisted legs). Keep the accepted ready
-// rig until video keypoints and retargeting have a separate acceptance gate.
+// Archived research driver only. Live In game loads parkReplayActors.
 const PITCHER_DELIVERY_AVAILABLE=false
 const PITCHER_ACTOR_AVAILABLE=false // User removed the pitcher figure; source release remains.
 const BATTER_SWING_RETARGET_AVAILABLE=false // User paused all actor motion.
@@ -18,7 +17,7 @@ type Actor = ReturnType<typeof makeActor>
 type ActorMotion = {frame:ReplayMotionFrame;releaseWorld:THREE.Vector3}
 const ease=(a:number,b:number,x:number)=>{const t=THREE.MathUtils.clamp((x-a)/(b-a),0,1);return t*t*(3-2*t)}
 
-function disposeObjects(root:THREE.Object3D){
+export function disposeObjects(root:THREE.Object3D){
   const geometries=new Set<THREE.BufferGeometry>(),materials=new Set<THREE.Material>(),textures=new Set<THREE.Texture>(),skeletons=new Set<THREE.Skeleton>()
   root.traverse(o=>{
     const m=o as THREE.SkinnedMesh
@@ -32,7 +31,7 @@ function disposeObjects(root:THREE.Object3D){
   geometries.forEach(g=>g.dispose());materials.forEach(m=>m.dispose());textures.forEach(t=>{const image=t.source.data as {close?:()=>void}|null;if(image&&typeof image.close==='function')image.close();t.dispose()});skeletons.forEach(s=>s.dispose())
 }
 
-export function makeActor(source:THREE.Group,clips:THREE.AnimationClip[],role:'pitcher'|'batter'){
+export function makeActor(source:THREE.Group,clips:THREE.AnimationClip[],role:'pitcher'|'batter',park=false){
   const root=new THREE.Group(),model=clone(source) as THREE.Group
   root.name=`generic-${role}-actor`;root.add(model)
   const bones=new Map<string,THREE.Bone>(),rest:{bone:THREE.Bone;position:THREE.Vector3;quaternion:THREE.Quaternion}[]=[]
@@ -49,7 +48,8 @@ export function makeActor(source:THREE.Group,clips:THREE.AnimationClip[],role:'p
     }
   })
   model.updateMatrixWorld(true)
-  const box=new THREE.Box3().setFromObject(model),baseHeight=box.max.y-box.min.y,groundOffset=-box.min.y
+  const box=park?null:new THREE.Box3().setFromObject(model)
+  const baseHeight=box?box.max.y-box.min.y:1.8,groundOffset=box?-box.min.y:0
   const localPoint=(o:THREE.Object3D)=>model.worldToLocal(o.getWorldPosition(new THREE.Vector3()))
   const feet={l:localPoint(bones.get('foot_l')!),r:localPoint(bones.get('foot_r')!)}
   const footRot={l:bones.get('foot_l')!.getWorldQuaternion(new THREE.Quaternion()),r:bones.get('foot_r')!.getWorldQuaternion(new THREE.Quaternion())}
@@ -82,18 +82,20 @@ export function makeActor(source:THREE.Group,clips:THREE.AnimationClip[],role:'p
   for(const side of ['l','r'] as const){releaseSockets[side].name=`pitch-release-socket-${side}`;releaseSockets[side].position.set(0,.10,0);bones.get(`hand_${side}`)!.add(releaseSockets[side])}
   const heldBall=object(new THREE.SphereGeometry(.037,12,8),'#f7f5ee','pitcher-held-ball');model.add(heldBall);heldBall.visible=false
   const seam=object(new THREE.TorusGeometry(.054,.003,4,20),'#deb982','glove-seam');glove.add(seam);seam.scale.y=1.15;seam.position.set(0,.025,.031)
-  const belt=object(new THREE.CylinderGeometry(.215,.215,.032,24),'#253340','belt');setModelPoint(belt,bones.get('pelvis')!,new THREE.Vector3(0,1.005,0));belt.scale.z=.74
-  const badge=object(new THREE.BoxGeometry(.045,.045,.006),'#d5b265','jersey-badge');setModelPoint(badge,bones.get('spine_03')!,new THREE.Vector3(.12,1.35,.184))
   const uniformTrim:THREE.Mesh[]=[]
-  const collar=object(new THREE.CylinderGeometry(.117,.123,.052,24,1,true),'#17354b','jersey-collar')
-  setModelPoint(collar,bones.get('spine_03')!,new THREE.Vector3(0,1.553,-.012));collar.scale.z=.95;uniformTrim.push(collar)
-  const placketPoints=[new THREE.Vector3(0,1.07,.165),new THREE.Vector3(0,1.20,.186),new THREE.Vector3(0,1.36,.200),new THREE.Vector3(0,1.49,.168)]
-  for(const x of [-.012,.012]){
-    const pipe=object(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(placketPoints.map(p=>p.clone().add(new THREE.Vector3(x,0,0)))),20,.0035,6,false),'#17354b','jersey-placket-piping')
-    setModelPoint(pipe,bones.get('spine_03')!,new THREE.Vector3());uniformTrim.push(pipe)
+  if(!park){
+    const belt=object(new THREE.CylinderGeometry(.215,.215,.032,24),'#253340','belt');setModelPoint(belt,bones.get('pelvis')!,new THREE.Vector3(0,1.005,0));belt.scale.z=.74
+    const badgeMesh=object(new THREE.BoxGeometry(.045,.045,.006),'#d5b265','jersey-badge');setModelPoint(badgeMesh,bones.get('spine_03')!,new THREE.Vector3(.12,1.35,.184))
+    const collar=object(new THREE.CylinderGeometry(.117,.123,.052,24,1,true),'#17354b','jersey-collar')
+    setModelPoint(collar,bones.get('spine_03')!,new THREE.Vector3(0,1.553,-.012));collar.scale.z=.95;uniformTrim.push(collar)
+    const placketPoints=[new THREE.Vector3(0,1.07,.165),new THREE.Vector3(0,1.20,.186),new THREE.Vector3(0,1.36,.200),new THREE.Vector3(0,1.49,.168)]
+    for(const x of [-.012,.012]){
+      const pipe=object(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(placketPoints.map(p=>p.clone().add(new THREE.Vector3(x,0,0)))),20,.0035,6,false),'#17354b','jersey-placket-piping')
+      setModelPoint(pipe,bones.get('spine_03')!,new THREE.Vector3());uniformTrim.push(pipe)
+    }
+    for(const [y,z] of [[1.12,.177],[1.20,.190],[1.28,.198],[1.36,.204]])setModelPoint(object(new THREE.SphereGeometry(.007,8,6),'#b9c0c0','jersey-button'),bones.get('spine_03')!,new THREE.Vector3(0,y,z))
   }
-  for(const [y,z] of [[1.12,.177],[1.20,.190],[1.28,.198],[1.36,.204]])setModelPoint(object(new THREE.SphereGeometry(.007,8,6),'#b9c0c0','jersey-button'),bones.get('spine_03')!,new THREE.Vector3(0,y,z))
-
+  const badge=model.getObjectByName('jersey-badge') as THREE.Mesh | undefined
   function worldRotate(bone:THREE.Bone,q:THREE.Quaternion){
     bone.quaternion.copy(bone.parent!.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(q));model.updateMatrixWorld(true)
   }
@@ -288,7 +290,7 @@ export function makeActor(source:THREE.Group,clips:THREE.AnimationClip[],role:'p
       mats.get('uniform_jersey')?.color.set(identity?.home===false?color:'#f3f3ed');mats.get('uniform_pants')?.color.set(pants);mats.get('socks')?.color.set(color)
       uniformTrim.forEach(m=>(m.material as THREE.MeshStandardMaterial).color.set(identity?.home===false?'#dce2df':color))
       mats.get('uniform_cuff')?.color.set(identity?.home===false?'#dce2df':color)
-      ;(crown.material as THREE.MeshStandardMaterial).color.set(color);(visor.material as THREE.MeshStandardMaterial).color.set(color);(badge.material as THREE.MeshStandardMaterial).color.set(identity?.home===false?'#e5e9e5':color)
+      ;(crown.material as THREE.MeshStandardMaterial).color.set(color);(visor.material as THREE.MeshStandardMaterial).color.set(color);if(badge)(badge.material as THREE.MeshStandardMaterial).color.set(identity?.home===false?'#e5e9e5':color)
       lastKit=kit
     }
     model.updateMatrixWorld(true)

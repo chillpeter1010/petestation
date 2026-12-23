@@ -2,7 +2,7 @@
   <header class="global-site-navigation" :class="{ 'has-account': hasAccount }">
     <PetehubLogo size="compact" :aria-label="`${brandName} home`" />
     <nav aria-label="全站頁面導覽">
-      <NuxtLink v-for="item in beforeTeams" :key="item.to" :to="item.to" :class="{ active: active(item.to) }" :aria-current="active(item.to) ? 'page' : undefined">{{ item.label }}</NuxtLink>
+      <a href="/ballpark/play-3d?view=walk&amp;room=campus" :class="{ active: active('/ballpark') }" :aria-current="active('/ballpark') ? 'page' : undefined">Ballpark</a>
       <HomeTeamMenu :hover-open="false" />
       <NuxtLink v-for="item in sections" :key="item.to" :to="item.to" :class="{ active: active(item.to) }" :aria-current="active(item.to) ? 'page' : undefined">{{ item.label }}</NuxtLink>
     </nav>
@@ -13,7 +13,6 @@
 defineProps<{ hasAccount: boolean }>()
 const route = useRoute()
 const { brandName } = useSiteBrand()
-const beforeTeams = [{ label: 'Ballpark', to: '/ballpark' }]
 const sections = [
   { label: 'Pitchers', to: '/pitchers' }, { label: 'Batters', to: '/batters' },
   { label: 'Fielders', to: '/fielders' }, { label: 'Games', to: '/games/today' }, { label: 'Lab', to: '/lab' }

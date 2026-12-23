@@ -186,6 +186,13 @@ const selectedGamePitchLabel = computed(() => {
   return `${pitch.pitch_name || 'Pitch'} · ${speedLabel} · ${humanizePitchResult(String(pitch.description || ''))}`
 })
 
+let listController: AbortController | undefined, detailController: AbortController | undefined
+onBeforeUnmount(() => {
+  ++listVersion
+  ++detailVersion
+  listController?.abort()
+  detailController?.abort()
+})
 await loadGames(true)
 
 async function syncGameQuery() {
@@ -195,6 +202,10 @@ async function syncGameQuery() {
   try { await router.replace(target) } finally { routeWrites-- }
 }
 async function loadGames(restore = false) {
+  listController?.abort()
+  detailController?.abort()
+  listController = new AbortController()
+  const {signal} = listController
   const token = ++listVersion; ++detailVersion
   const requested = restore ? gameContext(route.query) : {gamePk:selectedGamePk.value,pitcherId:undefined}
   const scope = {year:year.value,date:gameDate(selectedDate.value,year.value),team:teamFilter.value}
@@ -204,17 +215,17 @@ async function loadGames(restore = false) {
   try {
     let cached: GameDetail | undefined
     if (restore && requested.gamePk && !scope.date) {
-      try { cached = await api.gamePitching({year:scope.year,gamePk:requested.gamePk}) as unknown as GameDetail }
+      try { cached = await api.gamePitching({year:scope.year,gamePk:requested.gamePk},signal) as unknown as GameDetail }
       catch { cached = undefined }
       if (token !== listVersion) return
       if (cached && Number(cached.game?.game_pk) === requested.gamePk && gameFitsScope(cached.game,scope)) scope.date = String(cached.game.game_date).slice(0,10)
     }
-    let response = await api.gamesList({year:scope.year,date:scope.date||undefined,team:scope.team||undefined,limit:120})
+    let response = await api.gamesList({year:scope.year,date:scope.date||undefined,team:scope.team||undefined,limit:120},signal)
     if (token !== listVersion) return
     latestGameDate.value = String(response.latest_game_date || '')
     if (!scope.date && gameDate(latestGameDate.value,scope.year)) {
       scope.date = latestGameDate.value
-      response = await api.gamesList({year:scope.year,date:scope.date,team:scope.team||undefined,limit:120})
+      response = await api.gamesList({year:scope.year,date:scope.date,team:scope.team||undefined,limit:120},signal)
       if (token !== listVersion) return
     }
     selectedDate.value = scope.date
@@ -229,11 +240,13 @@ async function loadGames(restore = false) {
 }
 async function selectGame(gamePk: number, sync = true, cached?: GameDetail, requestedPitcher?: number) {
   if (!games.value.some(game => Number(game.game_pk) === gamePk)) return
+  detailController?.abort()
+  detailController = new AbortController()
   const token = ++detailVersion, selectedYear = year.value
   selectedGamePk.value = gamePk; selectedPitcherId.value = null; gameDetail.value = null; selectedAtBat.value = null; selectedGamePitch.value = null; gameVideoOpen.value = false
   loadingDetail.value = true; loadError.value = ''
   try {
-    const result = cached || await api.gamePitching({year:selectedYear,gamePk}) as unknown as GameDetail
+    const result = cached || await api.gamePitching({year:selectedYear,gamePk},detailController.signal) as unknown as GameDetail
     if (token !== detailVersion) return
     if (Number(result.game?.game_pk) !== gamePk || !gameFitsScope(result.game,{year:selectedYear,date:selectedDate.value,team:teamFilter.value})) throw new Error('Mismatched game')
     gameDetail.value = result
@@ -260,7 +273,7 @@ function playBatterLink(play: PlayRow) { return { path: '/batter-personal', quer
 function playPitcherLink(play: PlayRow) { return { path: '/pitcher-personal', query: { year: year.value, pitcher_id: play.pitcher_id, team: play.inning_half === 'Top' ? selectedGame.value?.home_team : selectedGame.value?.away_team } } }
 function playPitcherRole(play: PlayRow) { return gamePitchers.value.find(pitcher => pitcher.pitcher_id === play.pitcher_id)?.role || 'RP' }
 function prefetchSelectedPitcherAnalysis() {
-  if (!import.meta.client || !selectedGamePk.value || !selectedPitcher.value) return
+  if (activeTab.value === 'replay' || !import.meta.client || !selectedGamePk.value || !selectedPitcher.value) return
   const params = { year: year.value, gamePk: selectedGamePk.value, pitcherId: selectedPitcher.value.pitcher_id }
   void api.gamePitcherLocation(params).then(() => api.gamePitcherSequence({ ...params, conditionCount: '0-0', conditionPitch: 'All', detailCount: '0-0', followupPitch: 'All' })).catch(() => undefined)
 }
@@ -271,7 +284,7 @@ function selectGamePitch(pitch: Record<string, unknown>) { selectedGamePitch.val
 function pitchMixGradient(mix: PitchMixSlice[] = []) { const total = mix.reduce((sum, row) => sum + Number(row.pitches || 0), 0); if (!total) return getPitchColor('Unknown'); let start = 0; const stops = mix.map(row => { const end = start + (Number(row.pitches || 0) / total) * 100; const stop = `${getPitchColor(row.pitch)} ${start.toFixed(2)}% ${end.toFixed(2)}%`; start = end; return stop }); return `conic-gradient(${stops.join(', ')})` }
 watch(selectedAtBat, () => { selectedGamePitch.value = null; gameVideoOpen.value = false })
 watch(() => user.value?.favorite_team_code, favorite => {
-  if (!favorite || loading.value) return
+  if (!favorite || loading.value || route.query.game_pk) return
   const next = preferredGame(games.value,undefined,favorite)
   if (next && (next.home_team === favorite || next.away_team === favorite) && Number(next.game_pk) !== selectedGamePk.value) void selectGame(Number(next.game_pk))
 })
@@ -282,7 +295,6 @@ watch(() => [route.query.year,route.query.date,route.query.team,route.query.game
   year.value = next.year; selectedDate.value = next.date; activeTab.value = next.tab
   void loadGames(true)
 })
-onBeforeUnmount(() => { ++listVersion; ++detailVersion })
 </script>
 
 <style scoped>

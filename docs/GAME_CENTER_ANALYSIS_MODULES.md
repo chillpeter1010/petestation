@@ -1,5 +1,7 @@
 # Game Center Analysis Modules
 
+2026-12-14　[In game 共用介面與投打場景重構](INGAME_SHARED_REBUILD.md) 已獨立立案，2026-12-17 第一階段 A–E 使用者回報「大致通過」，D1 待實機數值。現行打者熱圖依 2026-11-15 交接及程式採整季逐球平滑 Swing%／Blend 100%，Pitch scout 另採比賽日前資料。下方分區 PR 及逐球情境熱區切換為歷史版本。原 3H 已接受，3I 仍進行中。
+
 > 狀態：In progress
 > 更新：2026-11-09
 > Tracker project：`game-center-analysis-modules`

@@ -48,10 +48,11 @@ const panelPath = 'frontend/components/charts/PitchReplayPanel.vue', tabPath = '
 const gamePath = 'frontend/components/games/GamePitcherAnalysisPanel.vue', pagePath = 'frontend/pages/pitcher-personal.vue'
 const panel = read(panelPath), tab = read(tabPath), game = read(gamePath), page = read(pagePath)
 check('Game and Personal delegate to the same lazy panel and unchanged game-scoped API', () => {
-  assert.match(game, /<LazyPitchReplayPanel v-if="mode === 'replay'"/)
+  assert.match(game, /<PitchReplayPanel v-if="mode === 'replay'"/)
+  for (const component of [game,tab]) assert.match(component, /defineAsyncComponent\(\(\) => import\('~\/components\/charts\/PitchReplayPanel.vue'\)\)/)
   assert.doesNotMatch(game, /api\.gamePitcherReplay/)
-  assert.match(tab, /<LazyPitchReplayPanel/)
-  assert.match(panel, /api\.gamePitcherReplay\(\{ year: props.year, gamePk: props.gamePk, pitcherId: props.pitcherId \}\)/)
+  assert.match(tab, /<PitchReplayPanel/)
+  assert.match(panel, /api\.gamePitcherReplay\(\{ year: props.year, gamePk: props.gamePk, pitcherId: props.pitcherId \}, replayRequest.signal, force\)/)
 })
 check('In game label/direct tab, lazy fetch and keyed context are wired', () => {
   assert.match(page, /key: 'in-game', label: 'In game'/)
@@ -64,17 +65,21 @@ check('pending response and unmount source guards clear previous context', () =>
   for (const source of [panel, tab]) {
     assert.match(source, /\+\+requestVersion/)
     assert.match(source, /version (?:===|!==) requestVersion/)
-    assert.match(source, /onBeforeUnmount\(\(\) => \{ requestVersion \+= 1 \}\)/)
+    assert.match(source, /onBeforeUnmount\(\(\) => \{ requestVersion \+= 1; \w+\?\.abort\(\) \}\)/)
   }
   assert.match(panel, /analysis.value = null/)
   assert.match(tab, /selectedGamePk.value = null/)
 })
-check('chart change is title-only and historical trajectory contract remains named', () => {
-  assert.match(read('frontend/components/charts/PitchReplayChart.vue'), /<h3>\{\{ title \}\}<\/h3>/)
-  assert.match(panel, /Historical Statcast ball-path reconstruction/)
+check('filters, playback and shared video have independent controls', () => {
+  const chart = read('frontend/components/charts/PitchReplayChart.vue')
+  assert.match(panel, /v-show="controlsOpen" class="analysis-filters"/)
+  assert.match(panel, /Statcast/)
+  assert.doesNotMatch(chart, /controlsOpen/)
+  assert.match(chart, /<PitchVideoDialog v-model:open="videoOpen"/)
+  assert.match(chart, /epoch === playbackEpoch && selectedKey.value === nextKey/)
   assert.match(read('backend/app/services/game_pitcher_analysis_service.py'), /PITCH_REPLAY_CONTRACT_VERSION = "pitch_trajectory_statcast_v1"/)
 })
-const report = { updated_at: '2026-11-04', scope: 'source_only_not_visual_acceptance', status: 'pass', checks,
+const report = { updated_at: '2026-12-17', scope: 'source_only_not_visual_acceptance', status: 'pass', checks,
   files: Object.fromEntries([utilPath, panelPath, tabPath, gamePath, pagePath, 'frontend/components/charts/PitchReplayChart.vue', 'backend/app/services/game_pitcher_analysis_service.py'].map(name => [name, crypto.createHash('sha256').update(read(name)).digest('hex')])),
   manual_acceptance: 'pending_user; no browser/DOM/image/API interaction tests performed' }
 const reportIndex = process.argv.indexOf('--report')

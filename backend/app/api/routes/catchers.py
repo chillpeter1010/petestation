@@ -1,4 +1,7 @@
-from fastapi import APIRouter, HTTPException, Query
+import gzip
+from pathlib import Path
+
+from fastapi import APIRouter, HTTPException, Query, Request, Response
 
 from app.api.schemas.common import AnalysisResponse, OptionItem
 from app.services.catcher_service import get_catcher_options, get_catcher_pitcher_options, get_catcher_sequence
@@ -11,6 +14,22 @@ from app.services.catcher_descriptive_strategy_service import get_catcher_descri
 from app.services.catcher_pitch_choice_leaderboard_service import get_catcher_pitch_choice_leaderboard
 
 router = APIRouter()
+
+
+@router.get("/abs")
+def read_abs_challenges(request: Request, year: int = Query(default=2026, ge=2025, le=2026)) -> Response:
+    """One season per snapshot. No dependency on the original research workstation."""
+    path = Path(__file__).resolve().parents[2] / "data" / "catcher_abs" / f"{year}.json.gz"
+    headers = {"Vary": "Accept-Encoding", "Cache-Control": "private, max-age=300"}
+    try:
+        payload = path.read_bytes()
+        if "gzip" in [part.strip().lower() for part in request.headers.get("accept-encoding", "").split(",")]:
+            headers["Content-Encoding"] = "gzip"
+        else:
+            payload = gzip.decompress(payload)
+    except (OSError, EOFError) as exc:
+        raise HTTPException(status_code=503, detail="ABS 研究資料暫時無法讀取。") from exc
+    return Response(content=payload, media_type="application/json", headers=headers)
 
 
 @router.get('/descriptive/pitch-choice/leaderboard')

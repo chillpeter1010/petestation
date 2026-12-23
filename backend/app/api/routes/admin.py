@@ -6,6 +6,7 @@ from typing import Any, Callable
 from uuid import uuid4
 
 from fastapi import APIRouter, BackgroundTasks, Query
+from app.api.routes import motion_lab
 
 from app.services.admin_service import (
     get_admin_status,
@@ -31,6 +32,7 @@ from app.services.video_service import get_video_lookup_status
 
 
 router = APIRouter()
+router.include_router(motion_lab.router)
 JOB_REGISTRY: dict[str, dict[str, Any]] = {}
 _VIDEO_JOB_LOCK = Lock()
 

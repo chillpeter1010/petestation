@@ -1,16 +1,5 @@
 <template>
   <main class="petehub-home">
-    <header class="top-bar">
-      <PetehubLogo aria-label="DaPeter home" />
-      <nav class="top-nav" aria-label="Primary">
-        <NuxtLink to="/comparison">Comparison</NuxtLink>
-        <NuxtLink to="/rotation">Rotation</NuxtLink>
-        <NuxtLink to="/lab">Lab</NuxtLink>
-        <NuxtLink to="/leaderboards">Leaderboards</NuxtLink>
-        <NuxtLink to="/games">Games</NuxtLink>
-      </nav>
-    </header>
-
     <section class="home-hero">
       <span class="eyebrow">2026 Baseball Search</span>
       <p>
@@ -49,18 +38,18 @@
       </label>
 
       <div class="result-list">
-        <NuxtLink
+        <a
           v-for="pitcher in visiblePitchers"
           :key="`${pitcher.role}-${pitcher.value}`"
           class="result-row"
-          :to="playerLink(pitcher)"
+          :href="playerLink(pitcher)"
         >
           <span>
             <strong>{{ pitcher.name }}</strong>
             <small>{{ pitcher.team }} - {{ pitcher.role }}</small>
           </span>
           <span class="row-meta">{{ appearanceMeta(pitcher) }}</span>
-        </NuxtLink>
+        </a>
         <p v-if="!visiblePitchers.length" class="empty-state">No matching players.</p>
       </div>
     </section>
@@ -114,6 +103,7 @@
 import type { PitcherOption } from '~/types/api'
 
 const api = useApi()
+const router = useRouter()
 const year = 2026
 const searchText = ref('')
 const selectedRole = ref<'All' | 'SP' | 'RP'>('All')
@@ -150,7 +140,7 @@ const visiblePitchers = computed(() => filteredPitchers.value.slice(0, 8))
 const teamOptions = computed(() => [...new Set(allPitchers.value.map((pitcher) => pitcher.team).filter(Boolean))].sort())
 
 function playerLink(pitcher: PitcherOption) {
-  return {
+  return router.resolve({
     path: '/pitcher-personal',
     query: {
       year,
@@ -158,7 +148,7 @@ function playerLink(pitcher: PitcherOption) {
       team: pitcher.team,
       pitcher_id: pitcher.value
     }
-  }
+  }).href
 }
 
 function appearanceMeta(pitcher: PitcherOption) {
@@ -199,87 +189,11 @@ function appearanceMeta(pitcher: PitcherOption) {
     #000;
 }
 
-.petehub-home .top-bar,
 .petehub-home .home-hero,
 .petehub-home .search-panel,
 .petehub-home .portal-grid {
   max-width: 1320px;
   margin-inline: auto;
-}
-
-.petehub-home .top-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 18px;
-  margin-bottom: 36px;
-}
-
-.petehub-home .pitcher-home-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  border: 0;
-  padding: 0;
-  color: var(--hub-muted);
-  background: transparent;
-  font-size: 14px;
-  font-weight: 800;
-  line-height: 1;
-  text-decoration: none;
-}
-
-.petehub-home .pitcher-home-link svg {
-  width: 17px;
-  height: 17px;
-  fill: none;
-  stroke: currentColor;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-width: 1.8;
-}
-
-.petehub-home .pitcher-home-link:hover,
-.petehub-home .pitcher-home-link:focus-visible {
-  color: var(--hub-orange);
-}
-
-.petehub-home .brand-lockup {
-  display: inline-flex;
-  align-items: center;
-  color: var(--hub-text);
-  font-size: clamp(30px, 4vw, 48px);
-  font-weight: 900;
-  letter-spacing: -1px;
-  text-decoration: none;
-}
-
-.petehub-home .brand-lockup strong {
-  margin-left: 4px;
-  border-radius: 6px;
-  padding: 1px 8px 4px;
-  color: #111111;
-  background: var(--hub-orange);
-}
-
-.petehub-home .top-nav {
-  display: flex;
-  gap: 10px;
-}
-
-.petehub-home .top-nav a {
-  border: 1px solid var(--hub-line);
-  border-radius: 999px;
-  padding: 8px 13px;
-  color: var(--hub-muted);
-  background: #000;
-  font-weight: 800;
-  text-decoration: none;
-}
-
-.petehub-home .top-nav a:hover {
-  color: var(--hub-text);
-  border-color: var(--hub-orange);
 }
 
 .petehub-home .home-hero {
@@ -496,7 +410,6 @@ function appearanceMeta(pitcher: PitcherOption) {
 }
 
 @media (max-width: 720px) {
-  .petehub-home .top-bar,
   .petehub-home .search-heading {
     align-items: stretch;
     flex-direction: column;

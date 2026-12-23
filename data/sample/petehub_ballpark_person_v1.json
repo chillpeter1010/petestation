@@ -1,0 +1,48 @@
+{
+  "id": "park-person-v1",
+  "version": 1,
+  "revision": 2,
+  "author": "Quaternius / Petehub",
+  "source_url": "https://quaternius.itch.io/universal-base-characters",
+  "license": "CC0-1.0",
+  "license_file": "output/ballpark/f2-character-source-v1/LICENSE-Quaternius.txt",
+  "editable_source": "output/ballpark/f2-character-source-v1/actor-base-v1.gltf",
+  "source_hashes": {
+    "LICENSE-Quaternius.txt": "0f4beaf0fe360a7732e58bbe3dbf60a2422367fbea60cb9ea4add968f383268e",
+    "actor-base-v1.gltf": "74ae2bf09c391eb9edc978e225771c36fe35bc4a6e54579f41830483d3b15f48",
+    "actor-base-v1.bin": "e197c85bfcf34255443739312345db9fad6081ccc70fd519692c5e3822b02f0a",
+    "T_Hair_1_BaseColor.png": "bc7aa863bd22ab0a995cd838cceb4d3a5186ee54ee2fb0108fad85d20c057e6e",
+    "T_Eye_Brown.png": "d08e3356a83211bc6ca21fe3a8e39f4b5c1a3b8f85457fc2c0fb57be09935025",
+    "T_Superhero_Male_Dark.png": "df680cbc1967a61e85998bfafb8f7bc0a36dd604bb3266486c4b06b1a184bb45"
+  },
+  "builder": "frontend/scripts/build-ballpark-person.mjs",
+  "recipe_sha256_lf": "6683f47df4d0729e5148e7fcc0404618a6afc9cd4dd7cedd3b8d915f672f38b4",
+  "tools": {
+    "node": "v20.20.2",
+    "three": "187"
+  },
+  "modifications": "Fit torso, upper arms and bind landmarks. Relax fingers. Cut shared seams on the posed body. Interpolate skin weights at new vertices. Black masked eyebrows. No replay clips.",
+  "seam_vertices": 391,
+  "runtime": "frontend/assets/ballpark/characters3d/park-person-v1.glb",
+  "sha256": "1bdc774511884bbe53046b4c0e4ff295fadcb5410f5a093afd1179d607174d21",
+  "bytes": 4108404,
+  "triangles": 14628,
+  "size_m": [
+    0.59203,
+    1.8,
+    0.30526
+  ],
+  "ground_m": 0,
+  "shoulder_joint_span_m": 0.35588,
+  "wrist_m": [
+    0.26171,
+    0.99145,
+    0.00931
+  ],
+  "head_joint_m": 1.59227,
+  "space": "metres, Y up, local +Z front, origin at ground between feet",
+  "skeleton": "Quaternius inherited 65 joints, fitted bind, static pose only",
+  "clips": [],
+  "lod": "single mesh tier, embedded original PNGs, no geometry compression",
+  "built_at": "2026-12-14T03:08:10.936Z"
+}

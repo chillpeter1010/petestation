@@ -3,7 +3,7 @@ from functools import lru_cache
 from fastapi import APIRouter, Cookie, Depends, HTTPException, Request, Response, status
 
 from app.api.dependencies.auth import require_admin, require_user
-from app.api.schemas.auth import AuthResponse, AuthUser, AvatarUpdateRequest, LoginRequest, RegisterRequest, RegisterResponse, UserListResponse, UserProfileRequest, UserStatusRequest
+from app.api.schemas.auth import AuthResponse, AuthUser, AvatarUpdateRequest, LoginRequest, LookUpdateRequest, RegisterRequest, RegisterResponse, UserListResponse, UserProfileRequest, UserStatusRequest
 from app.core.config import settings
 from app.services.auth_service import AuthServiceError, AuthStore, UserRecord
 
@@ -92,9 +92,12 @@ def update_profile(payload: UserProfileRequest, user: UserRecord = Depends(requi
 
 
 @router.patch("/avatar", response_model=AuthResponse)
-def update_avatar(payload: AvatarUpdateRequest, user: UserRecord = Depends(require_user)) -> AuthResponse:
+def update_avatar(payload: AvatarUpdateRequest | LookUpdateRequest, user: UserRecord = Depends(require_user)) -> AuthResponse:
+    if isinstance(payload, LookUpdateRequest) and payload.account_id != user.id:
+        raise HTTPException(status_code=409, detail="The signed-in account has changed.")
     try:
-        updated = get_auth_store().update_avatar(user.id, payload.avatar)
+        avatar = payload.avatar_3d if isinstance(payload, LookUpdateRequest) else payload.avatar
+        updated = get_auth_store().update_avatar(user.id, avatar)
     except AuthServiceError as exc:
         raise auth_error(exc) from exc
     return AuthResponse(user=auth_user(updated))

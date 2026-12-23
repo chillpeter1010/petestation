@@ -4,7 +4,7 @@ import sqlite3
 import pytest
 
 from app.services.auth_service import AuthServiceError, AuthStore, hash_password, verify_password
-from app.core.ballpark_avatar import BallparkAvatarV1, default_ballpark_avatar
+from app.core.ballpark_avatar import BallparkAvatarV1, BallparkLookV1, default_ballpark_avatar
 
 
 def test_password_hash_is_salted_and_verifiable() -> None:
@@ -110,3 +110,33 @@ def test_avatar_round_trip_and_corrupt_save_fallback_preserves_original(tmp_path
     assert recovered.avatar_recovery_needed
     with sqlite3.connect(path) as connection:
         assert connection.execute("SELECT avatar_json FROM users WHERE id = ?", (user.id,)).fetchone()[0] == '{"avatar_version":999}'
+
+
+def test_three_dimensional_wardrobe_is_independent(tmp_path: Path) -> None:
+    path = tmp_path / "wardrobe.sqlite3"
+    store = AuthStore(path)
+    owner = store.create_user("wardrobe_owner", "a-secure-password", favorite_team_id=109)
+    assert owner.avatar_3d is None and not owner.avatar_3d_recovery_needed
+    look = BallparkLookV1(
+        version=1, team="NYY", away=True, stripes=True, cap=False, longPants=True, shoes="black",
+        face=3, hair=6, beard=2, hairColor=1, tone=5, build=0,
+        jaw=-100, nose=10, eyes=0, mouth=100, brow=0, cheek=5,
+    )
+    saved = store.update_avatar(owner.id, look)
+    assert saved.avatar == owner.avatar and saved.avatar_setup_status == owner.avatar_setup_status
+    assert saved.favorite_team_id == 109
+    pixel = BallparkAvatarV1(number=35, bats="L")
+    store.update_avatar(owner.id, pixel)
+    loaded = AuthStore(path).list_users()[0]
+    assert loaded.avatar_3d == look.model_dump() and loaded.avatar == pixel.model_dump()
+    for invalid in ({"version": 2}, {"face": 5}, {"tone": -1}, {"cap": 1}, {"eyes": 7},
+                    {"team": "invalid"}, {"build": True}, {"nose": 110}, {"extra": "x"}):
+        with pytest.raises(ValueError):
+            BallparkLookV1.model_validate({**look.model_dump(), **invalid})
+    with sqlite3.connect(path) as db:
+        db.execute("UPDATE users SET avatar_3d_json = ? WHERE id = ?", ('{"version":8}', owner.id))
+    fallback = store.list_users()[0]
+    assert fallback.avatar_3d is None and fallback.avatar_3d_recovery_needed
+    assert fallback.avatar == pixel.model_dump()
+    with sqlite3.connect(path) as db:
+        assert db.execute("SELECT avatar_3d_json FROM users WHERE id = ?", (owner.id,)).fetchone()[0] == '{"version":8}'

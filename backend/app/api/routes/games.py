@@ -1,8 +1,9 @@
 from __future__ import annotations
 
+from time import perf_counter
 from typing import Any
 
-from fastapi import APIRouter, Query
+from fastapi import APIRouter, Query, Response
 from typing import Literal
 from app.services.pitch_matchup_service import get_pitch_matchup
 
@@ -107,11 +108,15 @@ def read_game_pitch_shape(
 
 @router.get("/{game_pk}/pitchers/{pitcher_id}/replay", response_model=AnalysisResponse)
 def read_game_pitch_replay(
+    response: Response,
     game_pk: int,
     pitcher_id: int,
     year: int = 2026,
 ) -> AnalysisResponse:
-    return get_game_pitch_replay(year=year, game_pk=game_pk, pitcher_id=pitcher_id)
+    started = perf_counter()
+    result = get_game_pitch_replay(year=year, game_pk=game_pk, pitcher_id=pitcher_id)
+    response.headers["Server-Timing"] = f"replay;dur={(perf_counter() - started) * 1000:.1f}"
+    return result
 
 
 @router.get("/{game_pk}/pitchers/{pitcher_id}/tags")

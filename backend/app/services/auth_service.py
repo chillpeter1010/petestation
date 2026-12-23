@@ -11,7 +11,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from app.core.mlb_teams import MLB_TEAM_ID_TO_CODE, validate_mlb_team_id
-from app.core.ballpark_avatar import BallparkAvatarV1, default_ballpark_avatar
+from app.core.ballpark_avatar import BallparkAvatarV1, BallparkLookV1, default_ballpark_avatar
 
 
 USERNAME_PATTERN = re.compile(r"^[A-Za-z0-9_.-]+$")
@@ -39,6 +39,8 @@ class UserRecord:
     avatar_setup_status: str
     avatar: dict[str, object]
     avatar_recovery_needed: bool
+    avatar_3d: dict[str, object] | None = None
+    avatar_3d_recovery_needed: bool = False
 
     def as_dict(self) -> dict[str, object]:
         return {
@@ -53,6 +55,8 @@ class UserRecord:
             "avatar_setup_status": self.avatar_setup_status,
             "avatar": self.avatar,
             "avatar_recovery_needed": self.avatar_recovery_needed,
+            "avatar_3d": self.avatar_3d,
+            "avatar_3d_recovery_needed": self.avatar_3d_recovery_needed,
         }
 
 
@@ -102,6 +106,8 @@ class AuthStore:
                 )
             if "avatar_json" not in user_columns:
                 connection.execute("ALTER TABLE users ADD COLUMN avatar_json TEXT")
+            if "avatar_3d_json" not in user_columns:
+                connection.execute("ALTER TABLE users ADD COLUMN avatar_3d_json TEXT")
 
     def create_user(
         self,
@@ -251,13 +257,16 @@ class AuthStore:
             row = connection.execute("SELECT * FROM users WHERE id = ?", (user_id,)).fetchone()
         return row_to_user(row)
 
-    def update_avatar(self, user_id: int, avatar: BallparkAvatarV1) -> UserRecord:
+    def update_avatar(self, user_id: int, avatar: BallparkAvatarV1 | BallparkLookV1) -> UserRecord:
         payload = avatar.model_dump_json()
+        # Never serialize a stale copy of the other avatar or change pixel setup for a 3D save.
+        statement = (
+            "UPDATE users SET avatar_3d_json = ? WHERE id = ?"
+            if isinstance(avatar, BallparkLookV1)
+            else "UPDATE users SET avatar_json = ?, avatar_setup_status = 'default' WHERE id = ?"
+        )
         with self._connect() as connection:
-            cursor = connection.execute(
-                "UPDATE users SET avatar_json = ?, avatar_setup_status = 'default' WHERE id = ?",
-                (payload, user_id),
-            )
+            cursor = connection.execute(statement, (payload, user_id))
             if cursor.rowcount == 0:
                 raise AuthServiceError("user_not_found", "Account not found.")
             row = connection.execute("SELECT * FROM users WHERE id = ?", (user_id,)).fetchone()
@@ -305,6 +314,12 @@ def digest_token(raw_token: str) -> str:
 
 
 def row_to_user(row: sqlite3.Row) -> UserRecord:
+    look = None
+    if row["avatar_3d_json"] is not None:
+        try:
+            look = BallparkLookV1.model_validate_json(row["avatar_3d_json"]).model_dump()
+        except (ValueError, TypeError):
+            pass  # Retain the original bytes until the owner explicitly saves a replacement.
     avatar = default_ballpark_avatar()
     avatar_recovery_needed = False
     if row["avatar_json"] is not None:
@@ -323,4 +338,6 @@ def row_to_user(row: sqlite3.Row) -> UserRecord:
         avatar_setup_status=str(row["avatar_setup_status"]),
         avatar=avatar,
         avatar_recovery_needed=avatar_recovery_needed,
+        avatar_3d=look,
+        avatar_3d_recovery_needed=look is None and row["avatar_3d_json"] is not None,
     )

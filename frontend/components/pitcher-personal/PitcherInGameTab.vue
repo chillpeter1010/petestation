@@ -7,13 +7,13 @@
       <p v-if="selectionNotice" class="state-message" role="status">{{ selectionNotice }}</p>
       <div class="outing-toolbar">
         <label>Game
-          <select v-model.number="selectedGamePk" aria-label="In game outing">
+          <select v-model.number="selectedGamePk" @change="selectionNotice=''" aria-label="In game outing">
             <option v-for="outing in outings" :key="outing.gamePk" :value="outing.gamePk">{{ outing.label }}</option>
           </select>
         </label>
         <span>{{ outings.length }} outings · latest first</span>
       </div>
-      <PitchReplayPanel v-if="selectedGamePk" :key="`${year}:${pitcherId}:${selectedGamePk}`" title="In game" :year="year" :game-pk="selectedGamePk" :pitcher-id="pitcherId!" :pitcher-name="pitcherName" @select-pitch="emit('select-pitch', $event)" />
+      <PitchReplayPanel v-if="selectedGamePk" :key="`${year}:${pitcherId}:${selectedGamePk}`" title="In game" :year="year" :game-pk="selectedGamePk" :pitcher-id="pitcherId!" :pitcher-name="pitcherName" />
     </template>
     <p v-else class="state-message">No outings are available for this pitcher in {{ year }}.</p>
   </section>
@@ -21,11 +21,11 @@
 
 <script setup lang="ts">
 import { defineAsyncComponent } from 'vue'
-import { inGameOutings, initialInGameOuting, type InGameOuting, type InGameRow } from '~/utils/pitcherInGame'
+import { inGameOutings, initialInGameOuting, type InGameOuting } from '~/utils/pitcherInGame'
 
 const PitchReplayPanel = defineAsyncComponent(() => import('~/components/charts/PitchReplayPanel.vue'))
 const props = defineProps<{ year: number; pitcherId: number | null; pitcherName: string; initialGamePk?: number; refreshToken?: number; videoPosePilot?:boolean }>()
-const emit = defineEmits<{ 'select-pitch': [pitch: InGameRow]; 'select-game': [gamePk: number] }>()
+const emit = defineEmits<{ 'select-game': [gamePk: number] }>()
 const api = useApi()
 const outings = ref<InGameOuting[]>([])
 const selectedGamePk = ref<number | null>(null)
@@ -33,7 +33,10 @@ const loading = ref(false)
 const errorMessage = ref('')
 const selectionNotice=ref('')
 let requestVersion = 0
+let controller: AbortController | undefined
 async function loadOutings() {
+  controller?.abort()
+  controller = new AbortController()
   const version = ++requestVersion
   outings.value = []
   selectedGamePk.value = null
@@ -43,7 +46,7 @@ async function loadOutings() {
   if (!props.pitcherId) return
   loading.value = true
   try {
-    const result = await api.personalOutings({ year: props.year, pitcherId: props.pitcherId })
+    const result = await api.personalOutings({ year: props.year, pitcherId: props.pitcherId }, controller.signal)
     if (version !== requestVersion) return
     outings.value = inGameOutings(result.tables.outings?.rows || [])
     selectedGamePk.value = initialInGameOuting(outings.value, props.initialGamePk)
@@ -55,9 +58,16 @@ async function loadOutings() {
   }
 }
 watch(() => [props.year, props.pitcherId, props.refreshToken], loadOutings, { immediate: true })
-watch(()=>props.initialGamePk,value=>{if(value && outings.value.some(o=>o.gamePk===value))selectedGamePk.value=value})
+watch(()=>props.initialGamePk,value=>{
+  if (!outings.value.length) return
+  const next = initialInGameOuting(outings.value, value)
+  if (next !== selectedGamePk.value || value !== next) {
+    selectionNotice.value = value && value !== next ? '該場次無法使用，已選擇最近一次出賽。' : ''
+    selectedGamePk.value = next
+  }
+})
 watch(selectedGamePk, value => { if (value) emit('select-game', value) })
-onBeforeUnmount(() => { requestVersion += 1 })
+onBeforeUnmount(() => { requestVersion += 1; controller?.abort() })
 </script>
 
 <style scoped>

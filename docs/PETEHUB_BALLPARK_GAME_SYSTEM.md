@@ -1,5 +1,9 @@
 # Petehub Ballpark Game System
 
+2026-12-16 Ballpark 三維化 A–K（含 H0）已完成。使用者回報 G1、H1–H5「功能大致通過」。使用者確認室內擺臂與 08 PRACTICE 圍網滑門兩項通過。I1–I2、J1–J3、K1 六項使用者回報「都通過」。目前進度 61／97。2026-12-17 使用者回報第一階段「上面的驗收大致通過」。Ballpark 三維化 L1–L2、In game 重構 A1–A3、B1–B3、C1–C2、E1–E2 共 12 項結案。In game 重構 D1 觀察功能一併收到回報，實機數值待補。J2 保留官方連結及每月授權快照讀取，商業榜單展示及錄音播放仍待授權。詳見[三維化主文件](BALLPARK_3D_REBUILD.md)。原像素園區 F4 獨立追蹤。
+
+2026-12-14　[Ballpark 三維化與園區重構](BALLPARK_3D_REBUILD.md) 已獨立立案。Ballpark 三維化 A1–A3 完成盤點、選型及座標規格。A4 測試廣場與基本光影、A5 場景載入、卸載與品質設定新增獨立預覽 `/ballpark/play-3d`，靜態地圖和 Walk 頁首提供入口。使用者已回報 A4、A5 預覽驗收通過。原像素場景、角色及驗收保留。
+
 更新日期：2026-11-07
 
 專案 ID：`petehub-ballpark-game-system`

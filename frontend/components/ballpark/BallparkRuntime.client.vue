@@ -14,7 +14,7 @@
         <p>{{ errorMessage }}</p>
         <div class="ballpark-runtime__state-actions">
           <button type="button" @click="mountRuntime">Try again</button>
-          <NuxtLink to="/ballpark">Open static Ballpark</NuxtLink>
+          <NuxtLink to="/ballpark?view=map">開啟 2D 地圖</NuxtLink>
           <NuxtLink :to="fallbackRoute || '/'" @click="emit('classic')">Open Classic UI</NuxtLink>
         </div>
       </div>

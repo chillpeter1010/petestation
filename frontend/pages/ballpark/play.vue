@@ -1,9 +1,9 @@
 <template>
   <main class="walk-shell">
     <header class="walk-header">
-      <PetehubLogo size="compact" aria-label="DaPeter home" />
       <span class="walk-version">BALLPARK WALK · E5 / E6 · SCENES V4</span>
-      <NuxtLink class="static-link" to="/ballpark">Static map</NuxtLink>
+      <NuxtLink class="static-link" :to="{ path: '/ballpark', query: { ...roomLink(room).query, view: 'map' } }">2D 地圖</NuxtLink>
+      <a class="static-link" :href="router.resolve({ path: '/ballpark/play-3d', query: { ...roomLink(room).query, view: 'walk' } }).href" @click="checkpoint">3D 廣場</a>
     </header>
 
     <nav class="room-nav" aria-label="Walk preview rooms">
@@ -192,7 +192,8 @@ function handlePortal(target: BallparkPortalTarget) {
 
 <style scoped>
 .walk-shell { width: min(2000px, 70vw); max-width: 100%; min-height: 100dvh; margin: auto; padding: 12px clamp(12px, 2vw, 28px) 32px; color: #f6f0dd; background: #000; }
-.walk-header { display: flex; align-items: center; gap: 14px; min-height: 56px; }
+.walk-header { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; min-height: 56px; }
+.static-link + .static-link { margin-left: 0; }
 .walk-version { color: #f3a22c; font: 850 12px/1.2 Consolas, monospace; letter-spacing: .08em; }
 .static-link { margin-left: auto; color: #f6f0dd; text-decoration: none; }
 .room-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
